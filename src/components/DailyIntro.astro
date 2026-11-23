@@ -1,0 +1,34 @@
+---
+import type { PageCopy } from "../i18n/messages";
+
+interface Props {
+  copy: PageCopy;
+}
+
+const { copy } = Astro.props;
+---
+
+<div class="flex flex-col gap-8">
+  <div class="flex flex-col gap-6 sm:flex-row sm:items-center">
+    <span
+      aria-hidden="true"
+      class="bg-saffron ring-maroon size-16 shrink-0 rounded-full ring-8 sm:size-24"
+    ></span>
+    <div class="min-w-0">
+      <p class="text-saffron-ink text-sm font-bold">{copy.eyebrow}</p>
+      <h1 class="text-ink mt-2 text-4xl leading-normal font-bold sm:text-6xl">
+        {copy.heading}
+      </h1>
+    </div>
+  </div>
+  <p class="text-muted max-w-2xl text-lg leading-relaxed">{copy.lead}</p>
+  <section
+    class="border-line bg-raised rounded-3xl border p-6 sm:p-8"
+    aria-labelledby="daily-card-title"
+  >
+    <h2 id="daily-card-title" class="text-ink text-2xl font-bold">
+      {copy.cardTitle}
+    </h2>
+    <p class="text-muted mt-3 text-lg leading-relaxed">{copy.cardBody}</p>
+  </section>
+</div>

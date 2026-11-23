@@ -1,0 +1,11 @@
+---
+import DailyIntro from "../../components/DailyIntro.astro";
+import { pageCopy } from "../../i18n/messages";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+
+const copy = pageCopy.en;
+---
+
+<BaseLayout locale="en" copy={copy}>
+  <DailyIntro copy={copy} />
+</BaseLayout>

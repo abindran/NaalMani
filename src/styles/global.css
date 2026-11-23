@@ -1,0 +1,82 @@
+@import "tailwindcss";
+@import "@fontsource/noto-sans/latin-400.css";
+@import "@fontsource/noto-sans/latin-700.css";
+@import "@fontsource/noto-sans-tamil/tamil-400.css";
+@import "@fontsource/noto-sans-tamil/tamil-700.css";
+
+@theme inline {
+  --font-sans:
+    "Noto Sans Tamil", "Noto Sans", ui-sans-serif, system-ui, sans-serif;
+  --color-canvas: var(--nm-bg);
+  --color-ink: var(--nm-ink);
+  --color-line: var(--nm-line);
+  --color-maroon: var(--nm-maroon);
+  --color-muted: var(--nm-muted);
+  --color-raised: var(--nm-raised);
+  --color-saffron: var(--nm-saffron);
+  --color-saffron-ink: var(--nm-saffron-ink);
+}
+
+:root {
+  --nm-bg: #fbf3e4;
+  --nm-focus: #8f4508;
+  --nm-ink: #3f1420;
+  --nm-line: #ead7c3;
+  --nm-maroon: #7c2433;
+  --nm-muted: #5c3333;
+  --nm-raised: #fffaf2;
+  --nm-saffron: #e08a1e;
+  --nm-saffron-ink: #8f4508;
+
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --nm-bg: #1a1210;
+    --nm-focus: #f0b56a;
+    --nm-ink: #f8efe4;
+    --nm-line: #4a332c;
+    --nm-maroon: #f0b8be;
+    --nm-muted: #e4d0c3;
+    --nm-raised: #2a1d19;
+    --nm-saffron: #f0b56a;
+    --nm-saffron-ink: #f0b56a;
+
+    color-scheme: dark;
+  }
+}
+
+:root[data-theme="dark"] {
+  --nm-bg: #1a1210;
+  --nm-focus: #f0b56a;
+  --nm-ink: #f8efe4;
+  --nm-line: #4a332c;
+  --nm-maroon: #f0b8be;
+  --nm-muted: #e4d0c3;
+  --nm-raised: #2a1d19;
+  --nm-saffron: #f0b56a;
+  --nm-saffron-ink: #f0b56a;
+
+  color-scheme: dark;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+body {
+  font-family:
+    "Noto Sans Tamil", "Noto Sans", ui-sans-serif, system-ui, sans-serif;
+}
+
+:focus-visible {
+  outline: 3px solid var(--nm-focus);
+  outline-offset: 3px;
+}
+
+@media (forced-colors: active) {
+  :focus-visible {
+    outline: 3px solid canvastext;
+  }
+}

@@ -1,0 +1,6 @@
+LICENSE
+dist
+node_modules
+.astro
+coverage
+pnpm-lock.yaml
