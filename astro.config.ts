@@ -4,7 +4,7 @@ import { defineConfig } from "astro/config";
 import { defaultLocale, localeCodes } from "./src/i18n/locales";
 
 export default defineConfig({
-  site: "https://naalmani.com",
+  site: "https://naalmani.uyil.org",
   output: "static",
   trailingSlash: "always",
   build: {

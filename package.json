@@ -5,7 +5,7 @@
   "description": "Tamil daily calendar and panchangam.",
   "license": "AGPL-3.0-only",
   "type": "module",
-  "homepage": "https://naalmani.com",
+  "homepage": "https://naalmani.uyil.org",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/abindran/NaalMani.git"

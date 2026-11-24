@@ -86,7 +86,7 @@ AGPL-3.0-only. A later phase may link Swiss Ephemeris, which is AGPL. This phase
 
 ## Owner setup
 
-Branch protection, the `naalmani.com` zone, Cloudflare Pages, and Cloudflare Web Analytics are not configured from this repository. The steps below are for the repository owner.
+Branch protection, the `uyil.org` zone, Cloudflare Pages, and Cloudflare Web Analytics are not configured from this repository. Naalmani is served at `https://naalmani.uyil.org`. The steps below are for the repository owner.
 
 ### Branch protection on `main`
 
@@ -109,8 +109,8 @@ If the UI offers rulesets instead: **Settings → Rules → Rulesets → New bra
 ### Domain and Cloudflare zone
 
 1. Use the Cloudflare account that will own the site.
-2. Add the site `naalmani.com` and finish plan selection.
-3. At the registrar, replace the nameservers with the two Cloudflare nameservers shown for the zone.
+2. Add the site `uyil.org` and finish plan selection. Naalmani uses the subdomain `naalmani.uyil.org` on that zone.
+3. At the registrar for `uyil.org`, replace the nameservers with the two Cloudflare nameservers shown for the zone.
 4. Wait until the zone status is Active.
 5. After Pages is connected, set SSL/TLS to Full (strict).
 
@@ -127,12 +127,12 @@ Do not install `@astrojs/cloudflare`. Output stays `static`, and the build direc
    - `NODE_VERSION` = `22.23.4`
    - `PNPM_VERSION` = `10.33.4`
 7. Save and deploy. Do not add an analytics token.
-8. On the Pages project, open **Custom domains** and add `naalmani.com`. Add `www.naalmani.com` only if you want that name, and redirect it to the apex.
+8. On the Pages project, open **Custom domains** and add `naalmani.uyil.org`. No `www` redirect is needed.
 
 ### Cloudflare Web Analytics
 
 Do not add a beacon token in this phase.
 
 1. Cloudflare dashboard → **Analytics & logs → Web Analytics → Add a site**.
-2. Site: `naalmani.com`.
+2. Site: `naalmani.uyil.org`.
 3. Leave automatic injection off. Do not commit the site token or the beacon snippet. A later change can add the snippet after a separate approval.
