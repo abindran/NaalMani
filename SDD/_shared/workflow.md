@@ -1,0 +1,51 @@
+# Workflow
+
+Gates, in order. Do not skip one.
+
+1. PRD
+2. Spec
+3. Plan
+4. Tasks
+5. Implement
+6. Tests
+7. Verify
+
+The owner approves the PRD, the spec, and the plan. The owner merges
+by the squash rule in [AI_ROOT](../AI_ROOT.md).
+
+## PRD
+
+Draft the PRD. Do not write a spec before approval.
+
+## Spec
+
+Draft the spec from the approved PRD. Follow
+[requirements format](requirements-format.md).
+Do not write production code. Do not widen the PRD.
+
+## Plan
+
+Draft the plan from the approved spec.
+Do not start implementation. Do not add work the spec does not require.
+
+## Tasks
+
+Split the approved plan into ordered tasks. Each task names a
+requirement ID.
+Do not start before the plan is approved.
+
+## Implement
+
+Change code only for an approved spec and a requirement ID.
+Do not add work the spec does not require.
+Do not open a pull request from this gate.
+
+## Tests
+
+Write tests after the implementation.
+Follow [traceability](traceability.md).
+Do not weaken a requirement so a test passes.
+
+## Verify
+
+Open the pull request by following [raise-pr](skills/raise-pr/SKILL.md).

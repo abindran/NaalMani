@@ -1,0 +1,26 @@
+---
+name: raise-pr
+description: >
+  MUST be used before opening any pull request. Check the branch,
+  run local checks, fill the template, and target main.
+---
+
+# Raise a pull request
+
+1. Check the branch name with
+   [create-branch](../create-branch/SKILL.md).
+2. Run lint and tests locally. Follow
+   [traceability](../../traceability.md).
+3. Pick the template.
+   - `bugfix__` and `hotfix__`: `?template=bugfix.md`.
+   - Every other branch: the default template.
+4. Fill every section.
+   - Spec: path to the spec, or N/A.
+   - Requirements: REQ IDs, or N/A.
+   - Summary: why, and what.
+   - Bug fix also: Current behavior, Expected behavior, Root cause.
+   - QA: the spec's Given/When/Then scenarios.
+5. Target `main`.
+6. Title: `<changetype>: <summary>`.
+7. Squash-merge into `main`. The commit message is that title.
+   Follow the hard rule in [AI_ROOT](../../../AI_ROOT.md).

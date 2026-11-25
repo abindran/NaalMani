@@ -1,0 +1,37 @@
+# AI root
+
+You MUST read this file before any action. ALWAYS follow it.
+
+## Hard rules
+
+ALWAYS start a change from an approved spec in `SDD/specs/`.
+You MUST NOT write or change code without an approved spec and REQ ID.
+NEVER commit or push directly to `main`.
+NEVER create a branch or open a PR without the matching skill.
+NEVER open a PR without the PR template.
+NEVER merge when CI fails.
+ALWAYS squash-merge to one commit. NEVER merge-commit or rebase-merge.
+NEVER add unnecessary comments.
+
+Gates live only in [workflow](_shared/workflow.md).
+
+## When doing this, load
+
+| When | Load |
+| --- | --- |
+| Running a gate | [workflow](_shared/workflow.md) |
+| Writing a requirement | [format](_shared/requirements-format.md) |
+| Adding tests | [traceability](_shared/traceability.md) |
+| Creating a branch | [create-branch](_shared/skills/create-branch/SKILL.md) |
+| Opening a PR | [raise-pr](_shared/skills/raise-pr/SKILL.md) |
+| Writing a PRD | `prd/NNN-feature/` + [template](_shared/templates/prd.md) |
+| Writing a spec | [spec template](_shared/templates/spec.md) |
+| Writing a plan | [template](_shared/templates/plan.md) |
+| Writing tasks | [template](_shared/templates/tasks.md) |
+| Recording a decision | [adr template](_shared/templates/adr.md) |
+| Checking principles | [constitution](project/constitution.md) |
+| Choosing a stack | [tech stack](project/tech-stack.md) |
+| Using a calendar term | [glossary](project/glossary.md) |
+
+Paths: `SDD/prd/NNN-feature/`, `SDD/specs/NNN-feature/spec.md`,
+`SDD/decisions/ADR-NNNN-title.md`. Do not reuse `NNN` or `NNNN`.
