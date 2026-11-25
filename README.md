@@ -2,7 +2,7 @@
 
 Naalmani (நாள்மணி) is a Tamil daily calendar and panchangam. Tamil is served at `/` and English at `/en/`.
 
-This repository is the Phase 1 project shell: a static site, design tokens, and the tooling around it. It does not calculate a panchangam, ship city data, or call Swiss Ephemeris.
+The site shell is still the Phase 1 placeholder: Tamil at `/` and English at `/en/`, with no calendar page yet. Phase 2, in `src/lib` and `data/`, calculates the 2027 panchangam for 16 cities. The rules are in [docs/methodology.md](docs/methodology.md). Thiyajyam offsets are present as a pending table and are not filled in.
 
 ## Stack
 
@@ -12,6 +12,8 @@ This repository is the Phase 1 project shell: a static site, design tokens, and 
 - Self-hosted Noto Sans Tamil and Noto Sans (no font CDN)
 - Vitest and fast-check
 - ESLint, Prettier, and Stylelint
+- Swiss Ephemeris 2.10.03 via `@kuntay/swisseph` 0.2.2 (WebAssembly), with `ephe/sepl_18.se1` and `ephe/semo_18.se1`
+- Zod 4 for the city, astronomy, Thiyajyam, and day-record schemas
 - Node.js 22.23.4 and pnpm 10.33.4
 
 TypeScript 7.0.2 is published, and this project does not use it. `typescript-eslint` 8.73.0 accepts TypeScript below 6.1, and `@astrojs/check` 0.9.12 accepts TypeScript 5 or 6.
@@ -37,20 +39,22 @@ Dependencies are pinned to exact versions. `.npmrc` sets `save-exact=true` and `
 
 ## Scripts
 
-| Command             | What it does                                              |
-| ------------------- | --------------------------------------------------------- |
-| `pnpm dev`          | Astro dev server. Tamil at `/`, English at `/en/`.        |
-| `pnpm build`        | Static build into `dist/`.                                |
-| `pnpm preview`      | Serve `dist/`.                                            |
-| `pnpm lint`         | ESLint (`--max-warnings=0`) and Stylelint.                |
-| `pnpm format`       | Prettier write.                                           |
-| `pnpm format:check` | Prettier check.                                           |
-| `pnpm typecheck`    | `astro check` and `tsc --noEmit`.                         |
-| `pnpm test`         | Vitest with coverage.                                     |
-| `pnpm verify`       | `format:check`, `lint`, `typecheck`, `test`, and `build`. |
-| `pnpm check:repro`  | Build twice and fail if `dist/` is not byte-identical.    |
+| Command             | What it does                                                          |
+| ------------------- | --------------------------------------------------------------------- |
+| `pnpm dev`          | Astro dev server. Tamil at `/`, English at `/en/`.                    |
+| `pnpm build`        | Static build into `dist/`.                                            |
+| `pnpm preview`      | Serve `dist/`.                                                        |
+| `pnpm lint`         | ESLint (`--max-warnings=0`) and Stylelint.                            |
+| `pnpm format`       | Prettier write.                                                       |
+| `pnpm format:check` | Prettier check.                                                       |
+| `pnpm typecheck`    | `astro check` and `tsc --noEmit`.                                     |
+| `pnpm test`         | Vitest with coverage.                                                 |
+| `pnpm verify`       | `format:check`, `lint`, `typecheck`, `test`, and `build`.             |
+| `pnpm check:repro`  | Build twice and fail if `dist/` is not byte-identical.                |
+| `pnpm compute`      | Write 2027 day records. `--year 2027 --city chennai` or `--city all`. |
+| `pnpm check:data`   | Compute `data/2027` again and fail on any byte difference.            |
 
-GitHub Actions runs `pnpm install --frozen-lockfile`, then the `verify` steps, then `pnpm check:repro`.
+GitHub Actions runs `pnpm install --frozen-lockfile`, then the `verify` steps, then `pnpm check:data`, then `pnpm check:repro`.
 
 The pre-commit hook runs ESLint and Prettier on staged files. A commit-msg hook is optional and is not installed.
 
@@ -82,7 +86,7 @@ Every inline lint disable names the rule and gives a description. A disable that
 
 ## License
 
-AGPL-3.0-only. A later phase may link Swiss Ephemeris, which is AGPL. This phase does not include it.
+AGPL-3.0-only. Swiss Ephemeris is included under AGPL-3.0-or-later. See `ephe/NOTICE.md`.
 
 ## Owner setup
 

@@ -25,15 +25,19 @@
     "typecheck": "astro check && tsc --noEmit",
     "test": "vitest run --coverage",
     "verify": "pnpm format:check && pnpm lint && pnpm typecheck && pnpm test && pnpm build",
+    "compute": "tsx scripts/compute.ts",
+    "check:data": "tsx scripts/check-data.ts",
     "check:repro": "node scripts/check-reproducible-build.mjs",
     "prepare": "husky"
   },
   "dependencies": {
     "@fontsource/noto-sans": "5.3.0",
     "@fontsource/noto-sans-tamil": "5.3.0",
+    "@kuntay/swisseph": "0.2.2",
     "@tailwindcss/vite": "4.3.5",
     "astro": "7.4.13",
-    "tailwindcss": "4.3.5"
+    "tailwindcss": "4.3.5",
+    "zod": "4.6.7"
   },
   "devDependencies": {
     "@astrojs/check": "0.9.12",
@@ -41,6 +45,7 @@
     "@eslint/js": "10.0.1",
     "@types/node": "22.20.5",
     "@vitest/coverage-v8": "5.1.1",
+    "astronomy-engine": "2.1.19",
     "eslint": "10.15.0",
     "eslint-config-prettier": "10.1.8",
     "eslint-import-resolver-typescript": "4.4.5",
@@ -56,6 +61,7 @@
     "prettier-plugin-tailwindcss": "0.8.1",
     "stylelint": "18.1.0",
     "stylelint-config-standard": "41.1.0",
+    "tsx": "4.23.15",
     "typescript": "6.0.3",
     "typescript-eslint": "8.73.0",
     "vite": "8.3.8",

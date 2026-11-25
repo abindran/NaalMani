@@ -1,0 +1,169 @@
+{
+  "basis": "nakshatra",
+  "nakshatras": [
+    {
+      "durationNaazhigai": null,
+      "name": "ashwini",
+      "number": 1,
+      "startNaazhigai": null
+    },
+    {
+      "durationNaazhigai": null,
+      "name": "bharani",
+      "number": 2,
+      "startNaazhigai": null
+    },
+    {
+      "durationNaazhigai": null,
+      "name": "karthigai",
+      "number": 3,
+      "startNaazhigai": null
+    },
+    {
+      "durationNaazhigai": null,
+      "name": "rohini",
+      "number": 4,
+      "startNaazhigai": null
+    },
+    {
+      "durationNaazhigai": null,
+      "name": "mrigashirsham",
+      "number": 5,
+      "startNaazhigai": null
+    },
+    {
+      "durationNaazhigai": null,
+      "name": "thiruvathirai",
+      "number": 6,
+      "startNaazhigai": null
+    },
+    {
+      "durationNaazhigai": null,
+      "name": "punarpoosam",
+      "number": 7,
+      "startNaazhigai": null
+    },
+    {
+      "durationNaazhigai": null,
+      "name": "poosam",
+      "number": 8,
+      "startNaazhigai": null
+    },
+    {
+      "durationNaazhigai": null,
+      "name": "ayilyam",
+      "number": 9,
+      "startNaazhigai": null
+    },
+    {
+      "durationNaazhigai": null,
+      "name": "magam",
+      "number": 10,
+      "startNaazhigai": null
+    },
+    {
+      "durationNaazhigai": null,
+      "name": "pooram",
+      "number": 11,
+      "startNaazhigai": null
+    },
+    {
+      "durationNaazhigai": null,
+      "name": "uthram",
+      "number": 12,
+      "startNaazhigai": null
+    },
+    {
+      "durationNaazhigai": null,
+      "name": "astham",
+      "number": 13,
+      "startNaazhigai": null
+    },
+    {
+      "durationNaazhigai": null,
+      "name": "chithirai",
+      "number": 14,
+      "startNaazhigai": null
+    },
+    {
+      "durationNaazhigai": null,
+      "name": "swathi",
+      "number": 15,
+      "startNaazhigai": null
+    },
+    {
+      "durationNaazhigai": null,
+      "name": "visakam",
+      "number": 16,
+      "startNaazhigai": null
+    },
+    {
+      "durationNaazhigai": null,
+      "name": "anusham",
+      "number": 17,
+      "startNaazhigai": null
+    },
+    {
+      "durationNaazhigai": null,
+      "name": "kettai",
+      "number": 18,
+      "startNaazhigai": null
+    },
+    {
+      "durationNaazhigai": null,
+      "name": "mulam",
+      "number": 19,
+      "startNaazhigai": null
+    },
+    {
+      "durationNaazhigai": null,
+      "name": "pooradam",
+      "number": 20,
+      "startNaazhigai": null
+    },
+    {
+      "durationNaazhigai": null,
+      "name": "uthradam",
+      "number": 21,
+      "startNaazhigai": null
+    },
+    {
+      "durationNaazhigai": null,
+      "name": "thiruvonam",
+      "number": 22,
+      "startNaazhigai": null
+    },
+    {
+      "durationNaazhigai": null,
+      "name": "avittam",
+      "number": 23,
+      "startNaazhigai": null
+    },
+    {
+      "durationNaazhigai": null,
+      "name": "sathayam",
+      "number": 24,
+      "startNaazhigai": null
+    },
+    {
+      "durationNaazhigai": null,
+      "name": "poorattathi",
+      "number": 25,
+      "startNaazhigai": null
+    },
+    {
+      "durationNaazhigai": null,
+      "name": "uthrattathi",
+      "number": 26,
+      "startNaazhigai": null
+    },
+    {
+      "durationNaazhigai": null,
+      "name": "revathi",
+      "number": 27,
+      "startNaazhigai": null
+    }
+  ],
+  "status": "pending",
+  "unit": "naazhigai-from-nakshatra-start"
+}
