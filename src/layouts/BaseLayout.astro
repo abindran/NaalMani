@@ -1,0 +1,202 @@
+---
+import { getAbsoluteLocaleUrl, getRelativeLocaleUrl } from "astro:i18n";
+
+import {
+  defaultLocale,
+  locales,
+  otherLocale,
+  wordmark,
+  type LocaleCode,
+  type LocaleDefinition,
+} from "../i18n/locales";
+import { CANONICAL_TIME_ZONE } from "../lib/time-zone";
+
+import type { PageCopy } from "../i18n/messages";
+import "../styles/global.css";
+
+interface Props {
+  copy: PageCopy;
+  locale: LocaleCode;
+}
+
+function absoluteLocaleUrl(code: LocaleCode): string {
+  const href = getAbsoluteLocaleUrl(code);
+  if (!href.startsWith("https://")) {
+    throw new Error(
+      "hreflang URLs must be absolute. Set site in astro.config.ts.",
+    );
+  }
+  return href;
+}
+
+const { copy, locale } = Astro.props;
+const alternate: LocaleDefinition = otherLocale(locale);
+const homeHref = getRelativeLocaleUrl(locale);
+const alternateHref = getRelativeLocaleUrl(alternate.code);
+const canonical = absoluteLocaleUrl(locale);
+---
+
+<html lang={locale} translate="no">
+  <head>
+    <meta charset="utf-8" />
+    <script is:inline>
+      (function () {
+        const key = "naalmani-theme";
+        try {
+          const stored = localStorage.getItem(key);
+          if (stored !== "light" && stored !== "dark") {
+            return;
+          }
+          document.documentElement.dataset.theme = stored;
+          document.documentElement.classList.toggle("dark", stored === "dark");
+        } catch {
+          return;
+        }
+      })();
+    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{copy.title}</title>
+    <meta name="description" content={copy.description} />
+    <link rel="canonical" href={canonical} />
+    {locales.map((entry) => (
+      <link
+        rel="alternate"
+        hreflang={entry.hreflang}
+        href={absoluteLocaleUrl(entry.code)}
+      />
+    ))}
+    <link
+      rel="alternate"
+      hreflang="x-default"
+      href={absoluteLocaleUrl(defaultLocale)}
+    />
+    <meta
+      name="theme-color"
+      content="#fbf3e4"
+      media="(prefers-color-scheme: light)"
+    />
+    <meta
+      name="theme-color"
+      content="#1a1210"
+      media="(prefers-color-scheme: dark)"
+    />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body class="bg-canvas font-sans text-ink antialiased">
+    <a
+      href="#content"
+      class="bg-maroon text-raised focus:not-sr-only sr-only focus:fixed focus:start-4 focus:top-4 focus:z-50 focus:inline-flex focus:min-h-11 focus:items-center focus:rounded-full focus:px-4 focus:py-3 focus:font-bold"
+    >
+      {copy.skip}
+    </a>
+    <div class="mx-auto flex min-h-screen w-full max-w-3xl flex-col px-5 py-6 sm:px-8">
+      <header class="border-line flex flex-wrap items-center justify-between gap-x-4 gap-y-3 border-b pb-4">
+        <a
+          href={homeHref}
+          lang="ta"
+          class="text-maroon inline-flex min-h-11 items-center text-xl font-bold"
+        >
+          {wordmark}
+        </a>
+        <nav
+          aria-label={copy.navLabel}
+          class="flex flex-wrap items-center gap-3"
+        >
+          <a
+            href={alternateHref}
+            hreflang={alternate.hreflang}
+            lang={alternate.code}
+            class="decoration-maroon inline-flex min-h-11 items-center underline decoration-2 underline-offset-4"
+          >
+            {alternate.label}
+          </a>
+          <button
+            type="button"
+            data-theme-toggle
+            hidden
+            class="border-maroon bg-maroon text-raised inline-flex min-h-11 items-center justify-center rounded-full border px-4 text-sm font-bold"
+          >
+            {copy.themeLabel}
+          </button>
+        </nav>
+      </header>
+      <main
+        id="content"
+        tabindex="-1"
+        class="flex flex-1 flex-col py-10 outline-offset-8 sm:py-16"
+      >
+        <slot />
+      </main>
+      <footer class="border-line text-muted border-t pt-4 text-sm">
+        <p>
+          {wordmark}
+          <span aria-hidden="true"> · </span>
+          <span class="sr-only">. </span>
+          {copy.timeZoneLabel}: <span lang="en">{CANONICAL_TIME_ZONE}</span>
+        </p>
+      </footer>
+    </div>
+    <script is:inline>
+      (function () {
+        const key = "naalmani-theme";
+        const root = document.documentElement;
+
+        function systemTheme() {
+          if (window.matchMedia("(prefers-color-scheme: dark)").matches) {
+            return "dark";
+          }
+          return "light";
+        }
+
+        function explicitTheme() {
+          const value = root.dataset.theme;
+          if (value === "light" || value === "dark") {
+            return value;
+          }
+          return null;
+        }
+
+        function effectiveTheme() {
+          const chosen = explicitTheme();
+          if (chosen !== null) {
+            return chosen;
+          }
+          return systemTheme();
+        }
+
+        function syncPressed(button) {
+          button.setAttribute(
+            "aria-pressed",
+            effectiveTheme() === "dark" ? "true" : "false",
+          );
+        }
+
+        const button = document.querySelector("[data-theme-toggle]");
+        if (!(button instanceof HTMLButtonElement)) {
+          return;
+        }
+
+        button.hidden = false;
+        syncPressed(button);
+        button.addEventListener("click", function () {
+          const next = effectiveTheme() === "dark" ? "light" : "dark";
+          root.dataset.theme = next;
+          root.classList.toggle("dark", next === "dark");
+          syncPressed(button);
+          try {
+            localStorage.setItem(key, next);
+          } catch {
+            return;
+          }
+        });
+        window
+          .matchMedia("(prefers-color-scheme: dark)")
+          .addEventListener("change", function () {
+            if (explicitTheme() === null) {
+              syncPressed(button);
+            }
+          });
+      })();
+    </script>
+  </body>
+</html>
