@@ -55,6 +55,7 @@ Dependencies are pinned to exact versions. `.npmrc` sets `save-exact=true` and `
 | `pnpm check:data`   | Compute `data/2027` again and fail on any byte difference.            |
 | `pnpm accuracy`     | Rewrite `docs/accuracy/2027.md` from the saved reference pages.       |
 | `pnpm collect`      | Fetch reference pages one at a time. Not part of the build.           |
+| `pnpm build:manual` | Rewrite `data/manual` from the saved reference pages.                 |
 
 GitHub Actions runs `pnpm install --frozen-lockfile`, then the `verify` steps, then `pnpm check:data`, then `pnpm check:repro`.
 

@@ -7,6 +7,13 @@ and this project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-11-25
+
+### Added
+
+- Festivals, muhurtham dates, government holidays, weekday good times, and the 2027 Rasi Palan text, each with its source.
+- `docs/manual/coverage-2027.md` for the gaps: no monthly text, no daily text, and no Tamil Nadu government order yet.
+
 ## [0.3.0] - 2026-11-25
 
 ### Changed
@@ -36,7 +43,8 @@ The package version was still `0.0.0` when this phase merged. This entry records
 
 The package version was still `0.0.0` when this phase merged. This entry records it.
 
-[Unreleased]: https://github.com/abindran/NaalMani/compare/v0.3.0...HEAD
+[Unreleased]: https://github.com/abindran/NaalMani/compare/v0.4.0...HEAD
+[0.4.0]: https://github.com/abindran/NaalMani/compare/v0.3.0...v0.4.0
 [0.3.0]: https://github.com/abindran/NaalMani/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/abindran/NaalMani/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/abindran/NaalMani/releases/tag/v0.1.0

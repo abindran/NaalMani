@@ -1,6 +1,6 @@
 {
   "name": "naalmani",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "private": true,
   "description": "Tamil daily calendar and panchangam.",
   "license": "AGPL-3.0-only",
@@ -29,6 +29,7 @@
     "check:data": "tsx scripts/check-data.ts",
     "accuracy": "tsx scripts/accuracy-report.ts",
     "collect": "tsx scripts/collect.ts",
+    "build:manual": "tsx scripts/build-manual.ts",
     "check:repro": "node scripts/check-reproducible-build.mjs",
     "prepare": "husky"
   },

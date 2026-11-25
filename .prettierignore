@@ -7,3 +7,5 @@ pnpm-lock.yaml
 *.se1
 data/reference/snapshots
 docs/accuracy/2027.md
+docs/manual/coverage-2027.md
+data/raw

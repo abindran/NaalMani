@@ -49,7 +49,7 @@ The site is static. It has no database and no accounts. Do not commit a Cloudfla
 
 ## Data sources
 
-See `SOURCES.md` and `docs/permissions/collection.md`. Manual data names its source. Missing Rasi Palan or holiday text is reported and not invented. Thiyajyam offsets stay empty until a collected page prints a real range.
+See `SOURCES.md` and `docs/permissions/collection.md`. Manual data names its source. Missing Rasi Palan or holiday text is reported and not invented. `docs/manual/coverage-2027.md` lists the gaps. Thiyajyam offsets stay empty until a collected page prints a real range.
 
 ## Owner steps
 

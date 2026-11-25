@@ -1,0 +1,126 @@
+{
+  "holidays": [
+    {
+      "date": "2027-01-01",
+      "nameEn": "New Year’s Day",
+      "nameTa": "ஆங்கிலப் புத்தாண்டு"
+    },
+    {
+      "date": "2027-01-15",
+      "nameEn": "Thai Pongal",
+      "nameTa": "தைப் பொங்கல்"
+    },
+    {
+      "date": "2027-01-16",
+      "nameEn": "Thiruvalluvar Day/Maattu Pongal",
+      "nameTa": "திருவள்ளுவர் தினம் / மாட்டுப் பொங்கல்"
+    },
+    {
+      "date": "2027-01-17",
+      "nameEn": "Uzhavar Thirunal",
+      "nameTa": "உழவர் திருநாள்"
+    },
+    {
+      "date": "2027-01-22",
+      "nameEn": "Thai Poosham",
+      "nameTa": "தைப்பூசம்"
+    },
+    {
+      "date": "2027-01-26",
+      "nameEn": "Republic Day",
+      "nameTa": "குடியரசு தினம்"
+    },
+    {
+      "date": "2027-03-10",
+      "nameEn": "Ramzan Festival",
+      "nameTa": "ரமலான் பெருநாள்"
+    },
+    {
+      "date": "2027-03-26",
+      "nameEn": "Good Friday",
+      "nameTa": "புனித வெள்ளி"
+    },
+    {
+      "date": "2027-04-01",
+      "nameEn": "Bank Year end Closing(Bank Holiday only)",
+      "nameTa": "வங்கி ஆண்டு இறுதி விடுமுறை"
+    },
+    {
+      "date": "2027-04-07",
+      "nameEn": "Telegu New Year",
+      "nameTa": "தெலுங்குப் புத்தாண்டு"
+    },
+    {
+      "date": "2027-04-14",
+      "nameEn": "Tamil New Year",
+      "nameTa": "தமிழ்ப் புத்தாண்டு"
+    },
+    {
+      "date": "2027-04-19",
+      "nameEn": "Mahaveer Jayanthi",
+      "nameTa": "மகாவீர் ஜெயந்தி"
+    },
+    {
+      "date": "2027-05-01",
+      "nameEn": "Labour Day",
+      "nameTa": "தொழிலாளர் தினம்"
+    },
+    {
+      "date": "2027-05-17",
+      "nameEn": "Bakrid Festival",
+      "nameTa": "பக்ரீத்"
+    },
+    {
+      "date": "2027-06-16",
+      "nameEn": "Moharam Festival",
+      "nameTa": "முஹர்ரம்"
+    },
+    {
+      "date": "2027-08-15",
+      "nameEn": "Independence Day, Miladi Nabi",
+      "nameTa": "சுதந்திர தினம், மிலாதி நபி"
+    },
+    {
+      "date": "2027-08-24",
+      "nameEn": "Sri Gokulashtami",
+      "nameTa": "கோகுலாஷ்டமி"
+    },
+    {
+      "date": "2027-09-04",
+      "nameEn": "Sri Vinayagar Chaturthi",
+      "nameTa": "விநாயகர் சதுர்த்தி"
+    },
+    {
+      "date": "2027-10-02",
+      "nameEn": "Gandhi Jayanthi",
+      "nameTa": "காந்தி ஜெயந்தி"
+    },
+    {
+      "date": "2027-10-08",
+      "nameEn": "Saraswathi Pooja/Ayudha Pooja",
+      "nameTa": "சரஸ்வதி பூஜை / ஆயுத பூஜை"
+    },
+    {
+      "date": "2027-10-09",
+      "nameEn": "Vijaya Dhasami",
+      "nameTa": "விஜய தசமி"
+    },
+    {
+      "date": "2027-10-28",
+      "nameEn": "Diwali Festival",
+      "nameTa": "தீபாவளி"
+    },
+    {
+      "date": "2027-12-25",
+      "nameEn": "Christmas Festival",
+      "nameTa": "கிறிஸ்துமஸ்"
+    }
+  ],
+  "source": {
+    "name": "dailycalendartamil.com",
+    "note": "tamildailycalendar.com has no 2027 government-holiday list. The Tamil Nadu government order was not available to compare. Tamil labels are translations of the English names on this page.",
+    "retrieved": "2026-11-25",
+    "url": "https://www.dailycalendartamil.com/tamil-calendar-2027/"
+  },
+  "year": 2027
+}

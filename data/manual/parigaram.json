@@ -1,0 +1,52 @@
+{
+  "source": {
+    "name": "tamildailycalendar.com",
+    "note": "Direction and remedy read from the same 10 to 16 January 2027 sheet images.",
+    "retrieved": "2026-11-25",
+    "url": "https://www.tamildailycalendar.com/tamil_monthly_calendar.php?month=01&year=2027"
+  },
+  "weekdays": [
+    {
+      "direction": "west",
+      "remedy": "jaggery",
+      "remedyTa": "வெல்லம்",
+      "weekday": "sunday"
+    },
+    {
+      "direction": "east",
+      "remedy": "curd",
+      "remedyTa": "தயிர்",
+      "weekday": "monday"
+    },
+    {
+      "direction": "north",
+      "remedy": "milk",
+      "remedyTa": "பால்",
+      "weekday": "tuesday"
+    },
+    {
+      "direction": "north",
+      "remedy": "milk",
+      "remedyTa": "பால்",
+      "weekday": "wednesday"
+    },
+    {
+      "direction": "south",
+      "remedy": "oil",
+      "remedyTa": "தைலம்",
+      "weekday": "thursday"
+    },
+    {
+      "direction": "west",
+      "remedy": "jaggery",
+      "remedyTa": "வெல்லம்",
+      "weekday": "friday"
+    },
+    {
+      "direction": "east",
+      "remedy": "curd",
+      "remedyTa": "தயிர்",
+      "weekday": "saturday"
+    }
+  ]
+}
