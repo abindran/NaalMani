@@ -4,7 +4,6 @@
 
 - Spec: path to `SDD/specs/NNN-feature/spec.md`, or N/A
 - Requirements: requirement IDs covered, or N/A
-- Branch follows `SDD/_shared/guidelines/branch-naming.md`: [ ]
 
 ## Summary
 
