@@ -1,6 +1,6 @@
 {
   "name": "naalmani",
-  "version": "0.0.0",
+  "version": "0.3.0",
   "private": true,
   "description": "Tamil daily calendar and panchangam.",
   "license": "AGPL-3.0-only",
@@ -19,7 +19,7 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "lint": "eslint . --max-warnings=0 && stylelint \"src/**/*.css\" --max-warnings 0",
+    "lint": "eslint . --max-warnings=0 && stylelint \"src/**/*.css\" --max-warnings 0 && markdownlint-cli2 \"**/*.md\"",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "typecheck": "astro check && tsc --noEmit",
@@ -27,6 +27,8 @@
     "verify": "pnpm format:check && pnpm lint && pnpm typecheck && pnpm test && pnpm build",
     "compute": "tsx scripts/compute.ts",
     "check:data": "tsx scripts/check-data.ts",
+    "accuracy": "tsx scripts/accuracy-report.ts",
+    "collect": "tsx scripts/collect.ts",
     "check:repro": "node scripts/check-reproducible-build.mjs",
     "prepare": "husky"
   },
@@ -56,6 +58,7 @@
     "globals": "17.14.0",
     "husky": "9.1.7",
     "lint-staged": "17.6.2",
+    "markdownlint-cli2": "0.24.2",
     "prettier": "3.10.1",
     "prettier-plugin-astro": "1.1.2",
     "prettier-plugin-tailwindcss": "0.8.1",

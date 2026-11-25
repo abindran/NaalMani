@@ -16,6 +16,10 @@ function sunrise(date: { day: number; month: number; year: number }): number {
   return at(date.year, date.month, date.day, 6);
 }
 
+function sunset(date: { day: number; month: number; year: number }): number {
+  return at(date.year, date.month, date.day, 18);
+}
+
 describe("Tamil year and month", () => {
   it("anchors Prabhava on the Chithirai that falls in 1987", () => {
     expect(tamilYearIndex(1987)).toBe(0);
@@ -39,6 +43,7 @@ describe("Tamil year and month", () => {
       rule: "sunrise",
       sankrantis: [...sankrantis].reverse(),
       sunriseMs: sunrise,
+      sunsetMs: sunset,
     });
     const civilRule = tamilDate({
       civil: january,
@@ -48,9 +53,23 @@ describe("Tamil year and month", () => {
       sunriseMs: () => {
         throw new Error("civil-date does not ask for sunrise");
       },
+      sunsetMs: () => {
+        throw new Error("civil-date does not ask for sunset");
+      },
+    });
+    const sunsetRule = tamilDate({
+      civil: january,
+      offsetMinutes: OFFSET,
+      rule: "sunset",
+      sankrantis,
+      sunriseMs: () => {
+        throw new Error("sunset rule does not ask for sunrise");
+      },
+      sunsetMs: sunset,
     });
     expect(sunriseRule).toEqual({ day: 1, monthIndex: 9, yearGregorian: 2026 });
     expect(civilRule).toEqual({ day: 2, monthIndex: 9, yearGregorian: 2026 });
+    expect(sunsetRule).toEqual({ day: 2, monthIndex: 9, yearGregorian: 2026 });
     expect(
       tamilDate({
         civil: { day: 14, month: 4, year: 2027 },
@@ -58,6 +77,7 @@ describe("Tamil year and month", () => {
         rule: "sunrise",
         sankrantis,
         sunriseMs: sunrise,
+        sunsetMs: sunset,
       }).yearGregorian,
     ).toBe(2027);
   });
@@ -70,6 +90,7 @@ describe("Tamil year and month", () => {
         rule: "civil-date",
         sankrantis: [],
         sunriseMs: sunrise,
+        sunsetMs: sunset,
       }),
     ).toThrow(/no sankranti/);
     expect(() =>
@@ -79,6 +100,7 @@ describe("Tamil year and month", () => {
         rule: "civil-date",
         sankrantis: [{ atMs: at(2027, 1, 14, 10), rashi: 9 }],
         sunriseMs: sunrise,
+        sunsetMs: sunset,
       }),
     ).toThrow(/Chithirai/);
   });

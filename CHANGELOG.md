@@ -1,0 +1,42 @@
+# Changelog
+
+All notable changes to this project are documented in this file.
+
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
+and this project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [Unreleased]
+
+## [0.3.0] - 2026-11-25
+
+### Changed
+
+- Tamil months start at sunset, and the ayanamsa is True Chitra, so the 2027 month starts match the muhurtham day numbers.
+- The accuracy report, decisions, and source notes record what was compared and what was left pending.
+
+### Added
+
+- A polite collector, parser tests on saved pages, and `docs/accuracy/2027.md`.
+- `AGENTS.md`, this changelog, and markdownlint in the lint gate.
+
+## [0.2.0] - 2026-11-25
+
+### Added
+
+- The 2027 calculation engine for 16 cities, Swiss Ephemeris files, and `docs/methodology.md`.
+- `pnpm compute` and `pnpm check:data`.
+
+The package version was still `0.0.0` when this phase merged. This entry records it.
+
+## [0.1.0] - 2026-11-25
+
+### Added
+
+- The Astro site shell, Tamil and English routes, theme tokens, self-hosted fonts, and the CI gate.
+
+The package version was still `0.0.0` when this phase merged. This entry records it.
+
+[Unreleased]: https://github.com/abindran/NaalMani/compare/v0.3.0...HEAD
+[0.3.0]: https://github.com/abindran/NaalMani/compare/v0.2.0...v0.3.0
+[0.2.0]: https://github.com/abindran/NaalMani/compare/v0.1.0...v0.2.0
+[0.1.0]: https://github.com/abindran/NaalMani/releases/tag/v0.1.0

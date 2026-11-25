@@ -165,6 +165,7 @@ export interface AssembleInput {
   };
   sunriseLookup: (date: CivilDate) => number;
   sunriseMs: number;
+  sunsetLookup: (date: CivilDate) => number;
   sunsetMs: number;
   tamilMonthStart: TamilMonthRule;
   thiyajyam: ThiyajyamTable;
@@ -333,6 +334,7 @@ export function assembleDay(input: AssembleInput): DayRecord {
     rule: input.tamilMonthStart,
     sankrantis: input.sankrantis,
     sunriseMs: input.sunriseLookup,
+    sunsetMs: input.sunsetLookup,
   });
   const weekday = weekdayIndex(input.civil);
   const parts = inauspiciousParts(weekday);

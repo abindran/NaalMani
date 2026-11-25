@@ -35,8 +35,9 @@ describe("input schemas", () => {
       new Set(CITY_IDS),
     );
     expect(inputs.astronomy).toMatchObject({
-      ayanamsa: "lahiri",
+      ayanamsa: "true-chitra",
       sunrise: "apparent",
+      tamilMonthStart: "sunset",
       year: 2027,
     });
     expect(inputs.thiyajyam.status).toBe("pending");

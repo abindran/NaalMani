@@ -39,7 +39,15 @@ describe("2027 Chennai", () => {
       monthName: "shaban",
       year: 1448,
     });
+    expect(january?.tamil.month.name).toBe("thai");
+    expect(january?.tamil.day).toBe(1);
     expect(january?.tamil.year.name).toBe("parabhava");
+    expect(year.astronomy.ayanamsa).toBe("true-chitra");
+    expect(year.astronomy.tamilMonthStart).toBe("sunset");
+    const chithirai = year.days.find((day) => day.date === "2027-04-14");
+    expect(chithirai?.tamil.day).toBe(1);
+    expect(chithirai?.tamil.month.name).toBe("chithirai");
+    expect(chithirai?.tamil.year.name).toBe("plavanga");
     expect(january?.thiyajyam.status).toBe("pending");
     const june = year.days.find((day) => day.date === "2027-06-15");
     expect(june?.tamil.year.name).toBe("plavanga");

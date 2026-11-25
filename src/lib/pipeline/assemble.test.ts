@@ -53,6 +53,8 @@ function input(
     sunriseLookup: (date: { day: number; month: number; year: number }) =>
       at(date.day, date.month, date.year, 6),
     sunriseMs,
+    sunsetLookup: (date: { day: number; month: number; year: number }) =>
+      at(date.day, date.month, date.year, 18),
     sunsetMs,
     tamilMonthStart: "sunrise" as const,
     thiyajyam:

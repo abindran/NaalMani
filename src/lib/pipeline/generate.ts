@@ -142,6 +142,8 @@ export function buildCityYear(input: {
   }
   const lookup = (date: CivilDate): number =>
     mapValue(sunriseMs, formatIsoDate(date), "sunrise");
+  const sunsetLookup = (date: CivilDate): number =>
+    mapValue(sunsetMs, formatIsoDate(date), "sunset");
   const days = civilDaysFromUntil(
     { day: 1, month: 1, year: input.year },
     { day: 1, month: 1, year: input.year + 1 },
@@ -163,7 +165,8 @@ export function buildCityYear(input: {
       sky,
       sunriseLookup: lookup,
       sunriseMs: rise,
-      sunsetMs: mapValue(sunsetMs, formatIsoDate(date), "sunset"),
+      sunsetLookup,
+      sunsetMs: sunsetLookup(date),
       tamilMonthStart: input.settings.tamilMonthStart,
       thiyajyam: input.thiyajyam,
     });
