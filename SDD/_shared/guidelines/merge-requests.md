@@ -4,9 +4,9 @@
 - `bugfix__` and `hotfix__` branches use the bug-fix template:
   `?template=bugfix.md`.
 - Other branches use the default template.
-- The default template has Spec, Summary, QA, Help doc, and Mobile.
+- The default template has Spec, Summary, and QA.
 - The bug-fix template has Spec, Summary, Current behavior, Expected
-  behavior, Root cause, QA, and Help doc.
+  behavior, Root cause, and QA.
 - QA lists the spec's Given/When/Then scenarios. It does not link out
   to a separate use-case document.
 - Root cause names the pull request that introduced the bug, when that

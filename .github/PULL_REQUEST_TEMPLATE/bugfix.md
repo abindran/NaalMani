@@ -29,9 +29,3 @@ Use cases to test. Point at the Given/When/Then scenarios in the spec.
 
 - Scenario 1
 - Scenario 2
-
-## Help doc
-
-Help-doc changes, or N/A.
-
-- Change 1
