@@ -4,15 +4,7 @@
 
 ## Requirements
 
-### REQ-`<AREA>`-001
-
-The system shall ...
-
-Acceptance criteria:
-
-- Given ...
-- When ...
-- Then ...
+Follow [requirements format](../requirements-format.md).
 
 ## Out of scope
 

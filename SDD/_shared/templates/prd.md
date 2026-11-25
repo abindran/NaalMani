@@ -8,8 +8,6 @@
 
 ## Non-goals
 
-## Open questions
-
 ## Approval
 
 - Status: draft

@@ -7,5 +7,4 @@
 - Every test references a requirement.
 - A pull request MUST NOT be opened until those tests pass.
 
-A continuous integration check for these rules is planned. It is not built
-yet.
+A CI check for this is planned. It is not built yet.

@@ -1,9 +1,6 @@
 # Tech stack
 
-The stack is not chosen. A later spec decides it.
-
-The list below is a candidate only. It is the stack that was on
-`backup/main-2026-11-25`. It is not a decision.
+Not decided. Candidate only, from `backup/main-2026-11-25`:
 
 - Node.js 22.23.4 and pnpm 10.33.4
 - Astro 7.4.13, static output

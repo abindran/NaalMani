@@ -17,7 +17,7 @@ description: >
    - Use lowercase letters, digits, and underscores only.
    - Put a double underscore after the type.
    - Separate words with a single underscore.
-3. Validate the name against this regex:
+3. Validate the name against:
 
    `^(feature|bugfix|build|enhancement|hotfix)__[a-z0-9]+(_[a-z0-9]+)*$`
 
@@ -30,6 +30,3 @@ Examples:
 - `bugfix__change_group_member_to_moderator`
 - `build__ember_1_7_0_upgrade`
 - `enhancement__rest_2_0`
-
-NEVER push directly to `main`.
-NEVER use another branch-name format.
