@@ -136,6 +136,8 @@ Do not install `@astrojs/cloudflare`. Output stays `static`, and the build direc
 7. Save and deploy. Do not add an analytics token.
 8. On the Pages project, open **Custom domains** and add `naalmani.uyil.org`. No `www` redirect is needed.
 
+`public/_headers` and `public/_redirects` ship with the build. Handover, rollback, and why there is no nightly rebuild are in [docs/launch](docs/launch/handover.md).
+
 ### Cloudflare Web Analytics
 
 The layout loads the Cloudflare beacon only when `PUBLIC_CF_BEACON_TOKEN` is set. Leave it unset here. Do not commit the token.

@@ -60,3 +60,5 @@ These cannot be done from the repository:
 3. Cloudflare Web Analytics token, stored as an environment variable, not in git.
 4. Search Console and Bing verification, and sitemap submission.
 5. The Tamil Nadu government holiday order for 2027, when it is published.
+
+Handover, rollback, and the rebuild rule are in `docs/launch`. Do not add a daily cron.
