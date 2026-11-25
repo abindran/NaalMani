@@ -1,0 +1,291 @@
+{
+  "festivals": [
+    {
+      "date": "2027-01-14",
+      "descriptionEn": "The day before Pongal, when the old is set aside.",
+      "descriptionTa": "பொங்கலுக்கு முந்தைய நாள் விழா.",
+      "nameEn": "Bogi",
+      "nameTa": "போகி பண்டிகை"
+    },
+    {
+      "date": "2027-01-15",
+      "descriptionEn": "The harvest festival on the first day of Thai.",
+      "descriptionTa": "தை முதல் நாள் அறுவடை விழா.",
+      "nameEn": "Thai Pongal",
+      "nameTa": "தைப் பொங்கல்"
+    },
+    {
+      "date": "2027-01-16",
+      "descriptionEn": "The day cattle are honoured after Pongal.",
+      "descriptionTa": "மாடுகளுக்கு நன்றி சொல்லும் பொங்கல் நாள்.",
+      "nameEn": "Mattu Pongal",
+      "nameTa": "மாட்டுப் பொங்கல்"
+    },
+    {
+      "date": "2027-01-17",
+      "descriptionEn": "The day families visit one another after Pongal.",
+      "descriptionTa": "பொங்கலுக்குப் பின் உறவினரைக் காணும் நாள்.",
+      "nameEn": "Kaanum Pongal",
+      "nameTa": "காணும் பொங்கல்"
+    },
+    {
+      "date": "2027-01-23",
+      "descriptionEn": "The Poosam star day in the month of Thai.",
+      "descriptionTa": "தை மாதப் பூச நட்சத்திர நாள்.",
+      "nameEn": "Thai Poosam",
+      "nameTa": "தைப் பூசம்"
+    },
+    {
+      "date": "2027-02-06",
+      "descriptionEn": "The new-moon day in the month of Thai.",
+      "descriptionTa": "தை மாத அமாவாசை.",
+      "nameEn": "Thai Amavasai",
+      "nameTa": "தை அமாவாசை"
+    },
+    {
+      "date": "2027-02-11",
+      "descriptionEn": "The fifth lunar day that opens the spring observances.",
+      "descriptionTa": "வசந்த காலப் பஞ்சமி.",
+      "nameEn": "Vasant Panchami",
+      "nameTa": "வசந்த பஞ்சமி"
+    },
+    {
+      "date": "2027-02-13",
+      "descriptionEn": "The seventh lunar day kept for the Sun.",
+      "descriptionTa": "சூரியனுக்குரிய சப்தமி.",
+      "nameEn": "Ratha Saptami",
+      "nameTa": "ரத ஸப்தமி"
+    },
+    {
+      "date": "2027-02-21",
+      "descriptionEn": "The Magam star day in the month of Maasi.",
+      "descriptionTa": "மாசி மாத மக நட்சத்திர நாள்.",
+      "nameEn": "Masi Magam",
+      "nameTa": "மாசி மகம்"
+    },
+    {
+      "date": "2027-03-06",
+      "descriptionEn": "The night kept for Shiva.",
+      "descriptionTa": "சிவனுக்குரிய இரவு விரதம்.",
+      "nameEn": "Maha Shivaratri",
+      "nameTa": "மஹா சிவராத்திரி"
+    },
+    {
+      "date": "2027-03-15",
+      "descriptionEn": "The fast kept when the Sun enters Pisces.",
+      "descriptionTa": "சூரியன் மீனத்தில் நுழையும் நாள் நோன்பு.",
+      "nameEn": "Karadaiyan Nombu",
+      "nameTa": "காரடையான் நோன்பு"
+    },
+    {
+      "date": "2027-03-22",
+      "descriptionEn": "The Uthram star day in the month of Panguni.",
+      "descriptionTa": "பங்குனி மாத உத்திர நட்சத்திர நாள்.",
+      "nameEn": "Panguni Uthiram",
+      "nameTa": "பங்குனி உத்திரம்"
+    },
+    {
+      "date": "2027-04-14",
+      "descriptionEn": "The first day of the month of Chithirai.",
+      "descriptionTa": "சித்திரை முதல் நாள், தமிழ் வருடப்பிறப்பு.",
+      "nameEn": "Tamil New Year",
+      "nameTa": "தமிழ் புத்தாண்டு"
+    },
+    {
+      "date": "2027-04-15",
+      "descriptionEn": "The ninth lunar day kept for Rama's birth.",
+      "descriptionTa": "இராமர் பிறந்த நவமி.",
+      "nameEn": "Rama Navami",
+      "nameTa": "ராம நவமி"
+    },
+    {
+      "date": "2027-04-20",
+      "descriptionEn": "The full-moon day in the month of Chithirai.",
+      "descriptionTa": "சித்திரை மாதப் பௌர்ணமி.",
+      "nameEn": "Chitra Pournami",
+      "nameTa": "சித்ரா பௌர்ணமி"
+    },
+    {
+      "date": "2027-05-09",
+      "descriptionEn": "The third lunar day kept for beginning lasting work.",
+      "descriptionTa": "நிலைத்த காரியங்களைத் தொடங்கும் மூன்றாம் நாள்.",
+      "nameEn": "Akshaya Tritiyai",
+      "nameTa": "அட்சய திரிதியை"
+    },
+    {
+      "date": "2027-05-10",
+      "descriptionEn": "The observance of Adi Shankara's birth.",
+      "descriptionTa": "ஆதி சங்கரர் பிறந்த நாள் விழா.",
+      "nameEn": "Adi Shankara Jayanthi",
+      "nameTa": "ஆதி சங்கரர் ஜெயந்தி"
+    },
+    {
+      "date": "2027-05-10",
+      "descriptionEn": "The observance of Ramanuja's birth.",
+      "descriptionTa": "ராமானுஜர் பிறந்த நாள் விழா.",
+      "nameEn": "Ramanuja Jayanthi",
+      "nameTa": "ராமானுஜர் ஜெயந்தி"
+    },
+    {
+      "date": "2027-05-18",
+      "descriptionEn": "The observance of Narasimha's appearance.",
+      "descriptionTa": "நரசிம்மர் தோன்றிய நாள் விழா.",
+      "nameEn": "Narasimha Jayanthi",
+      "nameTa": "நரசிம்ம ஜெயந்தி"
+    },
+    {
+      "date": "2027-05-20",
+      "descriptionEn": "The full-moon day associated with the Buddha.",
+      "descriptionTa": "புத்தருக்குரிய பௌர்ணமி.",
+      "nameEn": "Buddha Purnima",
+      "nameTa": "புத்த பூர்ணிமா"
+    },
+    {
+      "date": "2027-05-20",
+      "descriptionEn": "The Visakam star day in the month of Vaikasi.",
+      "descriptionTa": "வைகாசி மாத விசாக நட்சத்திர நாள்.",
+      "nameEn": "Vaikasi Visakam",
+      "nameTa": "வைகாசி விசாகம்"
+    },
+    {
+      "date": "2027-07-28",
+      "descriptionEn": "The day Karthigai star falls in Aadi.",
+      "descriptionTa": "ஆடியில் கார்த்திகை நட்சத்திரம் வரும் நாள்.",
+      "nameEn": "Aadi Krithigai",
+      "nameTa": "ஆடி கிருத்திகை"
+    },
+    {
+      "date": "2027-08-02",
+      "descriptionEn": "The new-moon day in the month of Aadi.",
+      "descriptionTa": "ஆடி மாத அமாவாசை.",
+      "nameEn": "Aadi Amavasai",
+      "nameTa": "ஆடி அமாவாசை"
+    },
+    {
+      "date": "2027-08-03",
+      "descriptionEn": "The rising of the river in the month of Aadi.",
+      "descriptionTa": "ஆடி மாதத்தில் ஆறு பெருக்கெடுக்கும் விழா.",
+      "nameEn": "Aadi Perukku",
+      "nameTa": "ஆடிப்பெருக்கு விழா"
+    },
+    {
+      "date": "2027-08-05",
+      "descriptionEn": "The Pooram star day in Aadi, kept for Andal.",
+      "descriptionTa": "ஆண்டாள் வழிபாட்டுக்குரிய ஆடிப் பூரம்.",
+      "nameEn": "Aadi Pooram",
+      "nameTa": "ஆடிப் பூரம்"
+    },
+    {
+      "date": "2027-08-13",
+      "descriptionEn": "The Friday fast kept for Lakshmi.",
+      "descriptionTa": "லட்சுமிக்குரிய வெள்ளிக்கிழமை விரதம்.",
+      "nameEn": "Varalakshmi Viratham",
+      "nameTa": "ஸ்ரீவரலட்சுமி விரதம்"
+    },
+    {
+      "date": "2027-08-16",
+      "descriptionEn": "The Avittam star day in Aavani, when the sacred thread is renewed.",
+      "descriptionTa": "பூணூல் மாற்றும் ஆவணி அவிட்டம்.",
+      "nameEn": "Aavani Avittam",
+      "nameTa": "ஆவணி அவிட்டம்"
+    },
+    {
+      "date": "2027-08-20",
+      "descriptionEn": "The fourth lunar day kept for Ganesha in this month.",
+      "descriptionTa": "விநாயகருக்குரிய மாதச் சதுர்த்தி.",
+      "nameEn": "Sankatahara Chaturthi",
+      "nameTa": "ஸ்ரீமஹா சங்கடஹர சதுர்த்தி"
+    },
+    {
+      "date": "2027-08-23",
+      "descriptionEn": "The observance of Balarama's birth.",
+      "descriptionTa": "பலராமர் பிறந்த நாள் விழா.",
+      "nameEn": "Balarama Jayanthi",
+      "nameTa": "பலராம ஜெயந்தி"
+    },
+    {
+      "date": "2027-08-25",
+      "descriptionEn": "The eighth lunar day kept for Krishna's birth.",
+      "descriptionTa": "கிருஷ்ணர் பிறந்த அஷ்டமி.",
+      "nameEn": "Gokulashtami",
+      "nameTa": "கோகுலாஷ்டமி"
+    },
+    {
+      "date": "2027-09-04",
+      "descriptionEn": "The fourth lunar day kept for Ganesha.",
+      "descriptionTa": "விநாயகருக்குரிய சதுர்த்தி.",
+      "nameEn": "Vinayaka Chaturthi",
+      "nameTa": "ஸ்ரீவிநாயகர் சதுர்த்தி"
+    },
+    {
+      "date": "2027-09-29",
+      "descriptionEn": "The new-moon day kept for the ancestors.",
+      "descriptionTa": "முன்னோருக்குரிய அமாவாசை.",
+      "nameEn": "Mahalaya Amavasai",
+      "nameTa": "மஹாளய அமவாஸ்யை"
+    },
+    {
+      "date": "2027-10-08",
+      "descriptionEn": "The day tools and books are set aside for worship.",
+      "descriptionTa": "கருவிகளுக்கும் ஏடுகளுக்கும் பூசை செய்யும் நாள்.",
+      "nameEn": "Ayudha Poojai",
+      "nameTa": "ஆயுத பூஜை"
+    },
+    {
+      "date": "2027-10-09",
+      "descriptionEn": "The tenth lunar day that closes Navaratri.",
+      "descriptionTa": "நவராத்திரியின் இறுதித் தசமி.",
+      "nameEn": "Vijayadasami",
+      "nameTa": "விஜய தசமி"
+    },
+    {
+      "date": "2027-10-28",
+      "descriptionEn": "The lamp festival kept at the new moon of Aippasi.",
+      "descriptionTa": "ஐப்பசி அமாவாசையில் விளக்கேற்றும் விழா.",
+      "nameEn": "Deepavali",
+      "nameTa": "தீபாவளி"
+    },
+    {
+      "date": "2027-11-04",
+      "descriptionEn": "The day Murugan is worshipped as the victor over Suran.",
+      "descriptionTa": "முருகன் சூரனை வென்ற நாள் விழா.",
+      "nameEn": "Soorasamharam",
+      "nameTa": "சூரசம்ஹாரம்"
+    },
+    {
+      "date": "2027-11-11",
+      "descriptionEn": "The day the tulasi plant is ceremonially married.",
+      "descriptionTa": "துளசிக்குத் திருமணம் செய்யும் நாள்.",
+      "nameEn": "Tulasi Kalyanam",
+      "nameTa": "துளசி கல்யாணம்"
+    },
+    {
+      "date": "2027-12-12",
+      "descriptionEn": "The lamp festival of the month of Karthigai.",
+      "descriptionTa": "கார்த்திகை மாத விளக்கீட்டு விழா.",
+      "nameEn": "Karthigai Deepam",
+      "nameTa": "கார்த்திகை தீபம்"
+    },
+    {
+      "date": "2027-12-20",
+      "descriptionEn": "The eighth lunar day kept for Kala Bhairava.",
+      "descriptionTa": "கால பைரவருக்குரிய அஷ்டமி.",
+      "nameEn": "Kala Bhairava Ashtami",
+      "nameTa": "கால பைரவர் அஷ்டமி"
+    },
+    {
+      "date": "2027-12-27",
+      "descriptionEn": "The observance of Hanuman's birth.",
+      "descriptionTa": "அனுமன் பிறந்த நாள் விழா.",
+      "nameEn": "Hanuman Jayanthi",
+      "nameTa": "அனுமன் ஜெயந்தி"
+    }
+  ],
+  "source": {
+    "name": "tamildailycalendar.com",
+    "note": "Tamil names are the page text. English names and the one-line descriptions were written for this site.",
+    "retrieved": "2026-11-25",
+    "url": "https://www.tamildailycalendar.com/tamil_festival_dates.php?Year=2027"
+  },
+  "year": 2027
+}

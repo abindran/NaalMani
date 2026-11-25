@@ -1,0 +1,455 @@
+{
+  "dates": [
+    {
+      "date": "2027-01-20",
+      "paksha": "shukla",
+      "tamilDay": 6,
+      "tamilMonth": "thai"
+    },
+    {
+      "date": "2027-01-28",
+      "paksha": "shukla",
+      "tamilDay": 14,
+      "tamilMonth": "thai"
+    },
+    {
+      "date": "2027-02-08",
+      "paksha": "krishna",
+      "tamilDay": 25,
+      "tamilMonth": "thai"
+    },
+    {
+      "date": "2027-02-10",
+      "paksha": "krishna",
+      "tamilDay": 27,
+      "tamilMonth": "thai"
+    },
+    {
+      "date": "2027-02-11",
+      "paksha": "krishna",
+      "tamilDay": 28,
+      "tamilMonth": "thai"
+    },
+    {
+      "date": "2027-02-12",
+      "paksha": "krishna",
+      "tamilDay": 29,
+      "tamilMonth": "thai"
+    },
+    {
+      "date": "2027-02-18",
+      "paksha": "krishna",
+      "tamilDay": 6,
+      "tamilMonth": "maasi"
+    },
+    {
+      "date": "2027-02-25",
+      "paksha": "shukla",
+      "tamilDay": 13,
+      "tamilMonth": "maasi"
+    },
+    {
+      "date": "2027-02-26",
+      "paksha": "shukla",
+      "tamilDay": 14,
+      "tamilMonth": "maasi"
+    },
+    {
+      "date": "2027-03-04",
+      "paksha": "krishna",
+      "tamilDay": 20,
+      "tamilMonth": "maasi"
+    },
+    {
+      "date": "2027-03-10",
+      "paksha": "krishna",
+      "tamilDay": 26,
+      "tamilMonth": "maasi"
+    },
+    {
+      "date": "2027-03-11",
+      "paksha": "krishna",
+      "tamilDay": 27,
+      "tamilMonth": "maasi"
+    },
+    {
+      "date": "2027-03-12",
+      "paksha": "krishna",
+      "tamilDay": 28,
+      "tamilMonth": "maasi"
+    },
+    {
+      "date": "2027-03-15",
+      "paksha": "krishna",
+      "tamilDay": 1,
+      "tamilMonth": "panguni"
+    },
+    {
+      "date": "2027-03-17",
+      "paksha": "shukla",
+      "tamilDay": 3,
+      "tamilMonth": "panguni"
+    },
+    {
+      "date": "2027-03-18",
+      "paksha": "shukla",
+      "tamilDay": 4,
+      "tamilMonth": "panguni"
+    },
+    {
+      "date": "2027-03-24",
+      "paksha": "shukla",
+      "tamilDay": 10,
+      "tamilMonth": "panguni"
+    },
+    {
+      "date": "2027-03-25",
+      "paksha": "shukla",
+      "tamilDay": 11,
+      "tamilMonth": "panguni"
+    },
+    {
+      "date": "2027-04-01",
+      "paksha": "krishna",
+      "tamilDay": 18,
+      "tamilMonth": "panguni"
+    },
+    {
+      "date": "2027-04-04",
+      "paksha": "krishna",
+      "tamilDay": 21,
+      "tamilMonth": "panguni"
+    },
+    {
+      "date": "2027-04-08",
+      "paksha": "krishna",
+      "tamilDay": 25,
+      "tamilMonth": "panguni"
+    },
+    {
+      "date": "2027-04-11",
+      "paksha": "shukla",
+      "tamilDay": 28,
+      "tamilMonth": "panguni"
+    },
+    {
+      "date": "2027-04-12",
+      "paksha": "shukla",
+      "tamilDay": 29,
+      "tamilMonth": "panguni"
+    },
+    {
+      "date": "2027-04-18",
+      "paksha": "shukla",
+      "tamilDay": 5,
+      "tamilMonth": "chithirai"
+    },
+    {
+      "date": "2027-04-23",
+      "paksha": "shukla",
+      "tamilDay": 10,
+      "tamilMonth": "chithirai"
+    },
+    {
+      "date": "2027-04-25",
+      "paksha": "shukla",
+      "tamilDay": 12,
+      "tamilMonth": "chithirai"
+    },
+    {
+      "date": "2027-04-26",
+      "paksha": "shukla",
+      "tamilDay": 13,
+      "tamilMonth": "chithirai"
+    },
+    {
+      "date": "2027-05-03",
+      "paksha": "krishna",
+      "tamilDay": 20,
+      "tamilMonth": "chithirai"
+    },
+    {
+      "date": "2027-05-09",
+      "paksha": "krishna",
+      "tamilDay": 26,
+      "tamilMonth": "chithirai"
+    },
+    {
+      "date": "2027-05-12",
+      "paksha": "krishna",
+      "tamilDay": 29,
+      "tamilMonth": "chithirai"
+    },
+    {
+      "date": "2027-05-16",
+      "paksha": "shukla",
+      "tamilDay": 2,
+      "tamilMonth": "vaikasi"
+    },
+    {
+      "date": "2027-05-17",
+      "paksha": "shukla",
+      "tamilDay": 3,
+      "tamilMonth": "vaikasi"
+    },
+    {
+      "date": "2027-05-23",
+      "paksha": "shukla",
+      "tamilDay": 9,
+      "tamilMonth": "vaikasi"
+    },
+    {
+      "date": "2027-05-26",
+      "paksha": "shukla",
+      "tamilDay": 12,
+      "tamilMonth": "vaikasi"
+    },
+    {
+      "date": "2027-05-27",
+      "paksha": "shukla",
+      "tamilDay": 13,
+      "tamilMonth": "vaikasi"
+    },
+    {
+      "date": "2027-05-28",
+      "paksha": "shukla",
+      "tamilDay": 14,
+      "tamilMonth": "vaikasi"
+    },
+    {
+      "date": "2027-06-07",
+      "paksha": "krishna",
+      "tamilDay": 24,
+      "tamilMonth": "vaikasi"
+    },
+    {
+      "date": "2027-06-10",
+      "paksha": "krishna",
+      "tamilDay": 27,
+      "tamilMonth": "vaikasi"
+    },
+    {
+      "date": "2027-06-13",
+      "paksha": "shukla",
+      "tamilDay": 30,
+      "tamilMonth": "vaikasi"
+    },
+    {
+      "date": "2027-06-14",
+      "paksha": "shukla",
+      "tamilDay": 31,
+      "tamilMonth": "vaikasi"
+    },
+    {
+      "date": "2027-06-23",
+      "paksha": "shukla",
+      "tamilDay": 9,
+      "tamilMonth": "aani"
+    },
+    {
+      "date": "2027-06-24",
+      "paksha": "shukla",
+      "tamilDay": 10,
+      "tamilMonth": "aani"
+    },
+    {
+      "date": "2027-06-25",
+      "paksha": "shukla",
+      "tamilDay": 11,
+      "tamilMonth": "aani"
+    },
+    {
+      "date": "2027-07-05",
+      "paksha": "krishna",
+      "tamilDay": 21,
+      "tamilMonth": "aani"
+    },
+    {
+      "date": "2027-07-07",
+      "paksha": "krishna",
+      "tamilDay": 23,
+      "tamilMonth": "aani"
+    },
+    {
+      "date": "2027-07-09",
+      "paksha": "krishna",
+      "tamilDay": 25,
+      "tamilMonth": "aani"
+    },
+    {
+      "date": "2027-07-14",
+      "paksha": "krishna",
+      "tamilDay": 30,
+      "tamilMonth": "aani"
+    },
+    {
+      "date": "2027-07-16",
+      "paksha": "krishna",
+      "tamilDay": 32,
+      "tamilMonth": "aani"
+    },
+    {
+      "date": "2027-08-20",
+      "paksha": "shukla",
+      "tamilDay": 4,
+      "tamilMonth": "aavani"
+    },
+    {
+      "date": "2027-08-22",
+      "paksha": "krishna",
+      "tamilDay": 6,
+      "tamilMonth": "aavani"
+    },
+    {
+      "date": "2027-08-23",
+      "paksha": "krishna",
+      "tamilDay": 7,
+      "tamilMonth": "aavani"
+    },
+    {
+      "date": "2027-08-27",
+      "paksha": "krishna",
+      "tamilDay": 11,
+      "tamilMonth": "aavani"
+    },
+    {
+      "date": "2027-08-29",
+      "paksha": "krishna",
+      "tamilDay": 13,
+      "tamilMonth": "aavani"
+    },
+    {
+      "date": "2027-09-03",
+      "paksha": "krishna",
+      "tamilDay": 18,
+      "tamilMonth": "aavani"
+    },
+    {
+      "date": "2027-09-05",
+      "paksha": "shukla",
+      "tamilDay": 20,
+      "tamilMonth": "aavani"
+    },
+    {
+      "date": "2027-09-12",
+      "paksha": "shukla",
+      "tamilDay": 27,
+      "tamilMonth": "aavani"
+    },
+    {
+      "date": "2027-09-13",
+      "paksha": "shukla",
+      "tamilDay": 28,
+      "tamilMonth": "aavani"
+    },
+    {
+      "date": "2027-10-20",
+      "paksha": "krishna",
+      "tamilDay": 3,
+      "tamilMonth": "aippasi"
+    },
+    {
+      "date": "2027-10-22",
+      "paksha": "krishna",
+      "tamilDay": 5,
+      "tamilMonth": "aippasi"
+    },
+    {
+      "date": "2027-10-27",
+      "paksha": "krishna",
+      "tamilDay": 10,
+      "tamilMonth": "aippasi"
+    },
+    {
+      "date": "2027-11-01",
+      "paksha": "krishna",
+      "tamilDay": 15,
+      "tamilMonth": "aippasi"
+    },
+    {
+      "date": "2027-11-05",
+      "paksha": "shukla",
+      "tamilDay": 19,
+      "tamilMonth": "aippasi"
+    },
+    {
+      "date": "2027-11-08",
+      "paksha": "shukla",
+      "tamilDay": 22,
+      "tamilMonth": "aippasi"
+    },
+    {
+      "date": "2027-11-10",
+      "paksha": "shukla",
+      "tamilDay": 24,
+      "tamilMonth": "aippasi"
+    },
+    {
+      "date": "2027-11-11",
+      "paksha": "shukla",
+      "tamilDay": 25,
+      "tamilMonth": "aippasi"
+    },
+    {
+      "date": "2027-11-12",
+      "paksha": "shukla",
+      "tamilDay": 26,
+      "tamilMonth": "aippasi"
+    },
+    {
+      "date": "2027-11-15",
+      "paksha": "krishna",
+      "tamilDay": 29,
+      "tamilMonth": "aippasi"
+    },
+    {
+      "date": "2027-11-18",
+      "paksha": "krishna",
+      "tamilDay": 2,
+      "tamilMonth": "karthigai"
+    },
+    {
+      "date": "2027-11-25",
+      "paksha": "krishna",
+      "tamilDay": 9,
+      "tamilMonth": "karthigai"
+    },
+    {
+      "date": "2027-12-02",
+      "paksha": "krishna",
+      "tamilDay": 16,
+      "tamilMonth": "karthigai"
+    },
+    {
+      "date": "2027-12-05",
+      "paksha": "krishna",
+      "tamilDay": 19,
+      "tamilMonth": "karthigai"
+    },
+    {
+      "date": "2027-12-08",
+      "paksha": "shukla",
+      "tamilDay": 22,
+      "tamilMonth": "karthigai"
+    },
+    {
+      "date": "2027-12-09",
+      "paksha": "shukla",
+      "tamilDay": 23,
+      "tamilMonth": "karthigai"
+    },
+    {
+      "date": "2027-12-10",
+      "paksha": "shukla",
+      "tamilDay": 24,
+      "tamilMonth": "karthigai"
+    }
+  ],
+  "source": {
+    "name": "tamildailycalendar.com",
+    "note": "English date, Tamil day, Tamil month, and paksha from the 2027 muhurtham tables.",
+    "retrieved": "2026-11-25",
+    "url": "https://www.tamildailycalendar.com/tamil_muhurtham_dates.php?Year=2027"
+  },
+  "year": 2027
+}

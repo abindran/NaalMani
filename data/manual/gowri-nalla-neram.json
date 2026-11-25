@@ -1,0 +1,88 @@
+{
+  "basis": "weekday-clock",
+  "source": {
+    "name": "tamildailycalendar.com",
+    "note": "Clock times read from the 10 to 16 January 2027 daily sheet images. Thursday evening Nalla Neram is printed as a blank row.",
+    "retrieved": "2026-11-25",
+    "url": "https://www.tamildailycalendar.com/tamil_monthly_calendar.php?month=01&year=2027"
+  },
+  "weekdays": [
+    {
+      "evening": {
+        "end": "14:30",
+        "start": "13:30"
+      },
+      "morning": {
+        "end": "11:30",
+        "start": "10:30"
+      },
+      "weekday": "sunday"
+    },
+    {
+      "evening": {
+        "end": "20:30",
+        "start": "19:30"
+      },
+      "morning": {
+        "end": "14:30",
+        "start": "13:30"
+      },
+      "weekday": "monday"
+    },
+    {
+      "evening": {
+        "end": "20:30",
+        "start": "19:30"
+      },
+      "morning": {
+        "end": "11:30",
+        "start": "10:30"
+      },
+      "weekday": "tuesday"
+    },
+    {
+      "evening": {
+        "end": "19:30",
+        "start": "18:30"
+      },
+      "morning": {
+        "end": "11:30",
+        "start": "10:30"
+      },
+      "weekday": "wednesday"
+    },
+    {
+      "evening": {
+        "end": "19:30",
+        "start": "18:30"
+      },
+      "morning": {
+        "end": "13:30",
+        "start": "12:30"
+      },
+      "weekday": "thursday"
+    },
+    {
+      "evening": {
+        "end": "19:30",
+        "start": "18:30"
+      },
+      "morning": {
+        "end": "13:30",
+        "start": "12:30"
+      },
+      "weekday": "friday"
+    },
+    {
+      "evening": {
+        "end": "22:30",
+        "start": "21:30"
+      },
+      "morning": {
+        "end": "11:30",
+        "start": "10:30"
+      },
+      "weekday": "saturday"
+    }
+  ]
+}
