@@ -28,10 +28,16 @@ for (const page of pages) {
   }
   for (const match of html.matchAll(/href="(\/[^"#?]*)"/g)) {
     const href = match[1];
-    if (href === undefined || href.startsWith("/cities/") || href.startsWith("/favicon")) {
+    if (
+      href === undefined ||
+      href.startsWith("/cities/") ||
+      href.startsWith("/favicon")
+    ) {
       continue;
     }
-    const target = href.endsWith("/") ? join("dist", href, "index.html") : join("dist", href);
+    const target = href.endsWith("/")
+      ? join("dist", href, "index.html")
+      : join("dist", href);
     try {
       statSync(target);
     } catch {
