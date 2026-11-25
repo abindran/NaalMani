@@ -19,7 +19,12 @@ You MUST NOT skip ahead to code.
 You MUST read this file before any action. ALWAYS follow it.
 ALWAYS start a change from an approved spec in `SDD/specs/`.
 
+The gates MUST run in this order: PRD, spec, plan, tasks, implement,
+tests, verify.
 You MUST NOT write or change code without an approved spec and REQ ID.
+Tests MUST be in the same pull request as the implementation.
+Every requirement MUST have at least one test tagged with its REQ ID.
+A pull request MUST NOT be opened until the tests pass.
 NEVER commit or push directly to `main`.
 NEVER create a branch outside `SDD/_shared/guidelines/branch-naming.md`.
 NEVER open a PR without the PR template.

@@ -6,8 +6,8 @@ The gates run in this order. Do not skip one.
 2. Spec
 3. Plan
 4. Tasks
-5. Tests first
-6. Implement
+5. Implement
+6. Tests
 7. Verify
 
 The owner approves the PRD, the spec, and the plan. Later gates do not
@@ -42,20 +42,22 @@ a requirement ID.
 The agent may not add a task with no requirement, and may not start it
 before the plan is approved.
 
-## Tests first
-
-The agent may write the tests for a requirement before the implementation.
-Each test names its requirement ID.
-
-The agent may not implement behavior that has no test, and may not weaken
-a requirement so a test passes.
-
 ## Implement
 
 The agent may change code only for an approved spec and a requirement ID.
+Implementation comes before tests.
 
 The agent may not add features, dependencies, or refactors the spec does
-not require. Comments stay minimal.
+not require. Comments stay minimal. The agent may not open a pull request
+from this gate.
+
+## Tests
+
+The agent writes the tests after the implementation, in the same change.
+Every requirement has at least one test tagged with its REQ ID.
+
+The agent may not open a pull request until those tests pass, and may not
+weaken a requirement so a test passes.
 
 ## Verify
 

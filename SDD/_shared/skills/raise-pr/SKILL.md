@@ -9,7 +9,10 @@ description: >
 
 1. Check that the branch name matches
    [branch naming](../../guidelines/branch-naming.md).
-2. Run lint and tests locally. Fix failures before you open the request.
+2. Confirm the tests were written after the implementation and are in
+   this same branch. Every requirement has at least one test tagged
+   with its REQ ID. Run lint and tests locally. Do not open the
+   request until the tests pass.
 3. Pick the template.
    - Use `bugfix.md` via `?template=bugfix.md` for `bugfix__` and
      `hotfix__` branches.
