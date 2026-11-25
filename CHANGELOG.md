@@ -7,6 +7,15 @@ and this project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 
 ## [Unreleased]
 
+## [0.6.0] - 2026-11-25
+
+### Added
+
+- Canonical, hreflang, Open Graph, and JSON-LD on every page. Titles include "Tamil Daily Calendar" and stay within 60 characters.
+- `sitemap.xml`, `robots.txt`, and a self-hosted social image.
+- About, method, privacy, and sources pages in Tamil and English.
+- The Cloudflare analytics beacon is included only when `PUBLIC_CF_BEACON_TOKEN` is set.
+
 ## [0.5.0] - 2026-11-25
 
 ### Added
@@ -50,7 +59,8 @@ The package version was still `0.0.0` when this phase merged. This entry records
 
 The package version was still `0.0.0` when this phase merged. This entry records it.
 
-[Unreleased]: https://github.com/abindran/NaalMani/compare/v0.5.0...HEAD
+[Unreleased]: https://github.com/abindran/NaalMani/compare/v0.6.0...HEAD
+[0.6.0]: https://github.com/abindran/NaalMani/compare/v0.5.0...v0.6.0
 [0.5.0]: https://github.com/abindran/NaalMani/compare/v0.4.0...v0.5.0
 [0.4.0]: https://github.com/abindran/NaalMani/compare/v0.3.0...v0.4.0
 [0.3.0]: https://github.com/abindran/NaalMani/compare/v0.2.0...v0.3.0

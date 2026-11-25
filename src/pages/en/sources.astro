@@ -1,0 +1,16 @@
+---
+import TrustArticle from "../../components/TrustArticle.astro";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { trustPages } from "../../lib/site/trust";
+
+const page = trustPages.sources.en;
+---
+
+<BaseLayout
+  locale="en"
+  path={trustPages.sources.path}
+  title={page.title}
+  description={page.description}
+>
+  <TrustArticle id="sources" locale="en" />
+</BaseLayout>

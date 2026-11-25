@@ -16,14 +16,64 @@ function files(dir) {
 
 const pages = files("dist");
 let missing = 0;
+for (const name of ["sitemap.xml", "robots.txt", "og.svg"]) {
+  try {
+    statSync(join("dist", name));
+  } catch {
+    process.stderr.write(`missing dist/${name}\n`);
+    missing += 1;
+  }
+}
+let robots;
+let sitemap;
+try {
+  robots = readFileSync("dist/robots.txt", "utf8");
+  sitemap = readFileSync("dist/sitemap.xml", "utf8");
+} catch {
+  robots = "";
+  sitemap = "";
+}
+if (!robots.includes("Sitemap: https://naalmani.uyil.org/sitemap.xml")) {
+  process.stderr.write("robots.txt has no sitemap\n");
+  missing += 1;
+}
 for (const page of pages) {
   const html = readFileSync(page, "utf8");
-  if (html.includes("Sample") || html.includes("later phase")) {
-    process.stderr.write(`placeholder text in ${page}\n`);
+  const title = /<title>([^<]*)<\/title>/.exec(html)?.[1] ?? "";
+  const description =
+    /<meta name="description" content="([^"]*)"/.exec(html)?.[1] ?? "";
+  if (
+    html.includes("Sample") ||
+    html.includes("later phase") ||
+    html.includes("cloudflareinsights")
+  ) {
+    process.stderr.write(`unexpected text in ${page}\n`);
     missing += 1;
   }
   if (!html.includes("<main") || !html.includes('lang="')) {
     process.stderr.write(`missing main or lang in ${page}\n`);
+    missing += 1;
+  }
+  if (
+    !title.includes("Tamil Daily Calendar") ||
+    title.length > 60 ||
+    description.length === 0 ||
+    description.length > 160 ||
+    !html.includes('property="og:title"') ||
+    !html.includes("application/ld+json")
+  ) {
+    process.stderr.write(
+      `meta ${page} title=${String(title.length)} description=${String(description.length)}\n`,
+    );
+    missing += 1;
+  }
+  const relative = `/${page.slice("dist/".length).replace(/index\.html$/, "")}`;
+  const loc =
+    relative === "/"
+      ? "https://naalmani.uyil.org/"
+      : `https://naalmani.uyil.org${relative}`;
+  if (!sitemap.includes(`<loc>${loc}</loc>`)) {
+    process.stderr.write(`sitemap missing ${loc}\n`);
     missing += 1;
   }
   for (const match of html.matchAll(/href="(\/[^"#?]*)"/g)) {

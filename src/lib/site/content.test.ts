@@ -18,6 +18,7 @@ import {
   requireDay,
   routeCount,
   searchDocs,
+  sitePathnames,
   weekdayNeram,
 } from "./content";
 
@@ -60,7 +61,9 @@ describe("site content", () => {
     ).toEqual({ evening: "16:30:00–17:30:00", morning: "07:30:00–08:30:00" });
     expect(observedDates("amavasai")).toHaveLength(13);
     expect(routeCount()).toBeLessThan(2000);
-    expect(routeCount()).toBe(782);
+    expect(routeCount()).toBe(790);
+    expect(sitePathnames()).toContain("/about/");
+    expect(sitePathnames()).toContain("/en/about/");
     expect(searchDocs("en").some((item) => item.title === "Thai Pongal")).toBe(
       true,
     );
