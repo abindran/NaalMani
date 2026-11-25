@@ -1,35 +1,37 @@
-#### [Spec]
+# Bug fix
 
-- Spec: (path to SDD/specs/NNN-feature/spec.md, or N/A)
-- Requirements: (REQ IDs covered, or N/A)
+## Spec
+
+- Spec: path to `SDD/specs/NNN-feature/spec.md`, or N/A
+- Requirements: requirement IDs covered, or N/A
 - Branch follows `SDD/_shared/guidelines/branch-naming.md`: [ ]
 
-#### [SUMMARY]
+## Summary
 
-(Provide a detailed description of *Why?* and *What?* is changed)
+Why this fix is needed, and what changed.
 
-__Current Behavior__ *(Bug)*
+## Current behavior
 
-(Explain about the bug. What is happening now)
+What happens now.
 
-__Expected Behavior__ *(Fix)*
+## Expected behavior
 
-(How it was fixed. What is fixed now)
+What happens after the fix.
 
-__Root Cause__ *(if applicable)*
+## Root cause
 
-(How the bug introduced ? Is it there from the beginning or any breakage ? Specify the MR ID.)
+How the bug was introduced. Name the pull request that introduced it,
+when that is known.
 
----
+## QA
 
-#### [To QA team: Use Cases]
+Use cases to test. Point at the Given/When/Then scenarios in the spec.
 
-(Provide User Case Doc link or list the use cases needs to be tested)
+- Scenario 1
+- Scenario 2
 
-#### [To Help Doc: Changes required in Help doc]
+## Help doc
 
-(What needs to be captured in Help Doc ?)
+Help-doc changes, or N/A.
 
 - Change 1
-- Change 2
-- Change 2

@@ -1,33 +1,28 @@
-#### [Spec]
+# Pull request
 
-- Spec: (path to SDD/specs/NNN-feature/spec.md, or N/A)
-- Requirements: (REQ IDs covered, or N/A)
+## Spec
+
+- Spec: path to `SDD/specs/NNN-feature/spec.md`, or N/A
+- Requirements: requirement IDs covered, or N/A
 - Branch follows `SDD/_shared/guidelines/branch-naming.md`: [ ]
 
-#### [Summary]
+## Summary
 
-(Provide a detailed description of *Why?* and *What?* is changed)
+Why this change is needed, and what changed.
 
-#### [To QA team: Use Cases]
+## QA
 
-(Provide User Case Doc link or list the use cases needs to be tested)
+Use cases to test. Point at the Given/When/Then scenarios in the spec.
 
-**Use Case Doc** : (https://workdrive.zoho.com/....)
+- Scenario 1
+- Scenario 2
 
-*[Or]*
+## Help doc
 
-- Case 1
-- Case 2
-- Case 3
-
-#### [To Help Doc: Changes required in Help doc]
-
-(What needs to be captured in Help Doc ?)
+Help-doc changes, or N/A.
 
 - Change 1
-- Change 2
-- Change 2
 
-#### [To Mobile Developers: API changes are Features to be Included]
+## Mobile
 
-- [ ] Mobile update required?
+- [ ] Mobile update required
