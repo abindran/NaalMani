@@ -1,0 +1,27 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { loadRasiPalan } from "../lib/site/content";
+
+const period = loadRasiPalan().periods[0];
+const signs = period?.signs ?? [];
+---
+
+<BaseLayout
+  locale="ta"
+  path="/rasi-palan/"
+  title="ராசி பலன் – Tamil Daily Calendar"
+  description="2027 ஆண்டு ராசி பலன்."
+>
+  <h1 class="text-4xl font-bold">ராசி பலன்</h1>
+  <p class="text-muted mt-3">
+    தினசரி மற்றும் வாராந்திர உரை வெளியிடப்படவில்லை. கீழே 2027 ஆண்டுப் பலன்.
+  </p>
+  <div class="mt-6 flex flex-col gap-6">
+    {signs.map((sign) => (
+      <section class="border-line rounded-2xl border p-4">
+        <h2 class="text-2xl font-bold">{sign.rasi}</h2>
+        <p class="mt-2 leading-relaxed">{sign.text}</p>
+      </section>
+    ))}
+  </div>
+</BaseLayout>

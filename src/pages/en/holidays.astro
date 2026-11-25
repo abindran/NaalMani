@@ -1,0 +1,14 @@
+---
+import DateList from "../../components/DateList.astro";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+---
+
+<BaseLayout
+  locale="en"
+  path="/holidays/"
+  title="Naalmani – Tamil Daily Calendar – Holidays"
+  description="Holidays in 2027."
+>
+  <h1 class="text-4xl font-bold">Holidays</h1>
+  <DateList kind="holidays" locale="en" />
+</BaseLayout>

@@ -7,6 +7,13 @@ and this project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 
 ## [Unreleased]
 
+## [0.5.0] - 2026-11-25
+
+### Added
+
+- Static Tamil and English pages for every 2027 date, the month and year grids, festival and holiday lists, Rasi Palan, search, and the today page.
+- City values for the other 15 cities load in the browser from `public/cities/2027`.
+
 ## [0.4.0] - 2026-11-25
 
 ### Added
@@ -43,7 +50,8 @@ The package version was still `0.0.0` when this phase merged. This entry records
 
 The package version was still `0.0.0` when this phase merged. This entry records it.
 
-[Unreleased]: https://github.com/abindran/NaalMani/compare/v0.4.0...HEAD
+[Unreleased]: https://github.com/abindran/NaalMani/compare/v0.5.0...HEAD
+[0.5.0]: https://github.com/abindran/NaalMani/compare/v0.4.0...v0.5.0
 [0.4.0]: https://github.com/abindran/NaalMani/compare/v0.3.0...v0.4.0
 [0.3.0]: https://github.com/abindran/NaalMani/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/abindran/NaalMani/compare/v0.1.0...v0.2.0

@@ -1,0 +1,78 @@
+---
+import BaseLayout from "../../../../../layouts/BaseLayout.astro";
+import {
+  dayByDate,
+  loadFestivals,
+  loadHolidays,
+  monthDates,
+} from "../../../../../lib/site/content";
+import { dayPath, monthPath, yearPath } from "../../../../../lib/site/paths";
+
+export function getStaticPaths() {
+  return Array.from({ length: 12 }, (_unused, index) => ({
+    params: { month: String(index + 1).padStart(2, "0"), year: "2027" },
+    props: { month: index + 1 },
+  }));
+}
+
+interface Props {
+  month: number;
+}
+
+const { month } = Astro.props;
+const locale = "en" as const;
+const dates = monthDates(month);
+const festivalDates = new Set(
+  loadFestivals().festivals.map((item) => item.date),
+);
+const holidayDates = new Set(loadHolidays().holidays.map((item) => item.date));
+const names = [
+  "January",
+  "February",
+  "March",
+  "April",
+  "May",
+  "June",
+  "July",
+  "August",
+  "September",
+  "October",
+  "November",
+  "December",
+];
+---
+
+<BaseLayout
+  locale={locale}
+  path={monthPath("ta", 2027, month)}
+  title={`Naalmani – Tamil Daily Calendar – ${names[month - 1] ?? ""} 2027`}
+  description={`${names[month - 1] ?? ""} 2027 Tamil calendar.`}
+>
+  <h1 class="text-4xl font-bold">{names[month - 1]} 2027</h1>
+  <p class="mt-3">
+    <a class="underline" href={yearPath(locale, 2027)}>
+      Year
+    </a>
+  </p>
+  <ul class="mt-6 grid grid-cols-7 gap-2 text-center">
+    {dates.map((date) => {
+      const day = dayByDate(date);
+      const mark = festivalDates.has(date)
+        ? "festival"
+        : holidayDates.has(date)
+          ? "holiday"
+          : "";
+      return (
+        <li>
+          <a
+            class="border-line inline-flex min-h-16 w-full flex-col items-center justify-center rounded-xl border"
+            href={dayPath(locale, date)}
+          >
+            <span class="font-bold">{day.tamil.day}</span>
+            <span class="text-xs">{mark}</span>
+          </a>
+        </li>
+      );
+    })}
+  </ul>
+</BaseLayout>

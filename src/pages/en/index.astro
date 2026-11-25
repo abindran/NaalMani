@@ -1,11 +1,87 @@
 ---
-import DailyIntro from "../../components/DailyIntro.astro";
-import { pageCopy } from "../../i18n/messages";
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import {
+  dayByDate,
+  loadFestivals,
+  loadRasiPalan,
+  monthDates,
+} from "../../lib/site/content";
+import { dayPath, monthPath } from "../../lib/site/paths";
 
-const copy = pageCopy.en;
+const locale = "en" as const;
+const festivals = loadFestivals().festivals.slice(0, 8);
+const signs = loadRasiPalan().periods[0]?.signs ?? [];
+const january = monthDates(1);
 ---
 
-<BaseLayout locale="en" copy={copy}>
-  <DailyIntro copy={copy} />
+<BaseLayout
+  locale={locale}
+  path="/"
+  title="Naalmani – Tamil Daily Calendar"
+  description="Tamil daily calendar and panchangam for 2027."
+>
+  <div class="flex flex-col gap-10">
+    <header>
+      <p class="text-saffron-ink text-sm font-bold">Tamil Daily Calendar</p>
+      <h1 class="mt-2 text-4xl font-bold">Naalmani</h1>
+      <p class="text-muted mt-3 text-lg">
+        The 2027 panchangam in Chennai time. Choose another city on a day page.
+      </p>
+      <p class="mt-4">
+        <a
+          class="text-maroon font-bold underline"
+          href="/en/tamil-calendar-today/"
+        >
+          Today
+        </a>
+      </p>
+    </header>
+    <section>
+      <h2 class="text-2xl font-bold">January 2027</h2>
+      <ul class="mt-4 grid grid-cols-7 gap-2 text-center text-sm">
+        {january.map((date) => {
+          const day = dayByDate(date);
+          return (
+            <li>
+              <a
+                class="border-line hover:bg-raised inline-flex min-h-11 w-full items-center justify-center rounded-xl border"
+                href={dayPath(locale, date)}
+              >
+                {day.tamil.day}
+              </a>
+            </li>
+          );
+        })}
+      </ul>
+      <p class="mt-3">
+        <a class="underline" href={monthPath(locale, 2027, 1)}>
+          Month page
+        </a>
+      </p>
+    </section>
+    <section>
+      <h2 class="text-2xl font-bold">Upcoming festivals</h2>
+      <ul class="mt-3 flex flex-col gap-2">
+        {festivals.map((item) => (
+          <li>
+            <a class="underline" href={dayPath(locale, item.date)}>
+              {item.date} · {item.nameEn}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+    <section>
+      <h2 class="text-2xl font-bold">Rasi Palan</h2>
+      <ul class="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-3">
+        {signs.map((sign) => (
+          <li class="border-line rounded-2xl border p-3">
+            <a class="font-bold underline" href="/en/rasi-palan/">
+              {sign.rasi}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  </div>
 </BaseLayout>

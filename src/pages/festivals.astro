@@ -1,0 +1,14 @@
+---
+import DateList from "../components/DateList.astro";
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+
+<BaseLayout
+  locale="ta"
+  path="/festivals/"
+  title="விழாக்கள் – Tamil Daily Calendar"
+  description="2027 தமிழ் விழாக்கள்."
+>
+  <h1 class="text-4xl font-bold">விழாக்கள்</h1>
+  <DateList kind="festivals" locale="ta" />
+</BaseLayout>

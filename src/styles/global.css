@@ -80,3 +80,17 @@ body {
     outline: 3px solid canvastext;
   }
 }
+
+@media print {
+  header,
+  footer,
+  nav,
+  [data-no-print] {
+    display: none;
+  }
+
+  body {
+    background: #fff;
+    color: #000;
+  }
+}

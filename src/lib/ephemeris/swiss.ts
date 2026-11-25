@@ -30,6 +30,7 @@ export interface EngineSettings {
 
 export interface SkyEngine {
   ayanamsaDegrees: (utcMillis: number) => number;
+  siderealLongitude: (utcMillis: number, body: number) => number;
   siderealAscendant: (
     utcMillis: number,
     latitude: number,
@@ -141,6 +142,9 @@ export async function openSkyEngine(
         { flags: Flag.Sidereal },
       );
       return normalizeDegrees(houses.ascendant);
+    },
+    siderealLongitude(utcMillis, body) {
+      return longitude(utcMillis, body, true);
     },
     siderealMoon(utcMillis) {
       return longitude(utcMillis, Body.Moon, true);

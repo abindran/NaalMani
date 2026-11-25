@@ -1,0 +1,14 @@
+---
+import DateList from "../../components/DateList.astro";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+---
+
+<BaseLayout
+  locale="en"
+  path="/pradosham/"
+  title="Naalmani – Tamil Daily Calendar – Pradosham"
+  description="Pradosham dates in 2027."
+>
+  <h1 class="text-4xl font-bold">Pradosham</h1>
+  <DateList kind="pradosham" locale="en" />
+</BaseLayout>

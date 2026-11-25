@@ -1,0 +1,65 @@
+---
+import {
+  dayByDate,
+  loadFestivals,
+  loadHolidays,
+  loadMuhurtham,
+  observedDates,
+} from "../lib/site/content";
+import { dayPath } from "../lib/site/paths";
+
+import type { LocaleCode } from "../i18n/locales";
+
+interface Props {
+  kind: string;
+  locale: LocaleCode;
+}
+
+const { kind, locale } = Astro.props;
+const ta = locale === "ta";
+
+const rows = (() => {
+  if (kind === "festivals") {
+    return loadFestivals().festivals.map((item) => ({
+      date: item.date,
+      label: ta ? item.nameTa : item.nameEn,
+    }));
+  }
+  if (kind === "holidays") {
+    return loadHolidays().holidays.map((item) => ({
+      date: item.date,
+      label: ta ? item.nameTa : item.nameEn,
+    }));
+  }
+  if (kind === "muhurtham") {
+    return loadMuhurtham().dates.map((item) => ({
+      date: item.date,
+      label: `${item.tamilMonth} ${String(item.tamilDay)}`,
+    }));
+  }
+  const dates = observedDates(
+    kind as
+      | "amavasai"
+      | "ekadashi"
+      | "karthigai"
+      | "pournami"
+      | "pradosham"
+      | "sashti",
+  );
+  return dates.map((date) => ({
+    date,
+    label: ta ? dayByDate(date).weekday.nameTa : dayByDate(date).weekday.name,
+  }));
+})();
+---
+
+<ul class="mt-6 flex flex-col gap-2">
+  {rows.map((row) => (
+    <li>
+      <a class="underline" href={dayPath(locale, row.date)}>
+        {row.date} · {row.label}
+      </a>
+    </li>
+  ))}
+</ul>
+<p class="text-muted mt-4 text-sm">{rows.length}</p>

@@ -1,0 +1,60 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { searchDocs } from "../lib/site/content";
+
+const docs = searchDocs("ta");
+---
+
+<BaseLayout
+  locale="ta"
+  path="/search/"
+  title="தேடல் – Tamil Daily Calendar"
+  description="விழா மற்றும் விடுமுறை தேடல்."
+>
+  <h1 class="text-4xl font-bold">தேடல்</h1>
+  <form class="mt-4" role="search">
+    <label class="font-bold" for="q">
+      சொல்
+    </label>
+    <input
+      id="q"
+      class="border-line mt-2 min-h-11 w-full rounded-xl border px-3"
+      type="search"
+      data-search
+    />
+  </form>
+  <ul class="mt-6 flex flex-col gap-2" data-results></ul>
+</BaseLayout>
+
+<script is:inline define:vars={{ docs }}>
+  (function () {
+    const input = document.querySelector("[data-search]");
+    const list = document.querySelector("[data-results]");
+    if (
+      !(input instanceof HTMLInputElement) ||
+      !(list instanceof HTMLElement)
+    ) {
+      return;
+    }
+    function render() {
+      const query = input.value.trim().toLowerCase();
+      list.replaceChildren();
+      docs
+        .filter(function (item) {
+          return query.length === 0 || item.title.toLowerCase().includes(query);
+        })
+        .slice(0, 40)
+        .forEach(function (item) {
+          const row = document.createElement("li");
+          const link = document.createElement("a");
+          link.href = item.href;
+          link.textContent = item.title;
+          link.className = "underline";
+          row.append(link);
+          list.append(row);
+        });
+    }
+    input.addEventListener("input", render);
+    render();
+  })();
+</script>

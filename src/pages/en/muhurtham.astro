@@ -1,0 +1,14 @@
+---
+import DateList from "../../components/DateList.astro";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+---
+
+<BaseLayout
+  locale="en"
+  path="/muhurtham/"
+  title="Naalmani – Tamil Daily Calendar – Muhurtham"
+  description="Muhurtham dates in 2027."
+>
+  <h1 class="text-4xl font-bold">Muhurtham</h1>
+  <DateList kind="muhurtham" locale="en" />
+</BaseLayout>

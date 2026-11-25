@@ -1,0 +1,49 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import { monthDates } from "../../../lib/site/content";
+import { monthPath } from "../../../lib/site/paths";
+
+export function getStaticPaths() {
+  return [{ params: { year: "2027" } }];
+}
+
+const locale = "ta" as const;
+const names = [
+  "ஜனவரி",
+  "பிப்ரவரி",
+  "மார்ச்",
+  "ஏப்ரல்",
+  "மே",
+  "ஜூன்",
+  "ஜூலை",
+  "ஆகஸ்ட்",
+  "செப்டம்பர்",
+  "அக்டோபர்",
+  "நவம்பர்",
+  "டிசம்பர்",
+];
+---
+
+<BaseLayout
+  locale={locale}
+  path="/tamil-calendar/2027/"
+  title="2027 – Tamil Daily Calendar"
+  description="2027 தமிழ் ஆண்டுக் காட்டி."
+>
+  <h1 class="text-4xl font-bold">2027</h1>
+  <ul class="mt-6 grid gap-3 sm:grid-cols-3">
+    {names.map((name, index) => (
+      <li>
+        <a
+          class="border-line block rounded-2xl border p-4 font-bold underline"
+          href={monthPath(locale, 2027, index + 1)}
+        >
+          {name}
+          <span class="text-muted block text-sm font-normal">
+            {monthDates(index + 1).length} நாட்கள்
+          </span>
+        </a>
+      </li>
+    ))}
+  </ul>
+</BaseLayout>
