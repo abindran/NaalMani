@@ -10,7 +10,8 @@ Gates, in order. Do not skip one.
 6. Tests
 7. Verify
 
-The owner approves the PRD, the spec, and the plan. The owner merges.
+The owner approves the PRD, the spec, and the plan. The owner merges
+by the squash rule in [AI_ROOT](../AI_ROOT.md).
 
 ## PRD
 

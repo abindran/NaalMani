@@ -22,3 +22,5 @@ description: >
    - QA: the spec's Given/When/Then scenarios.
 5. Target `main`.
 6. Title: `<changetype>: <summary>`.
+7. Squash-merge into `main`. The commit message is that title.
+   Follow the hard rule in [AI_ROOT](../../../AI_ROOT.md).

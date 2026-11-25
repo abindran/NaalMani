@@ -10,6 +10,7 @@ NEVER commit or push directly to `main`.
 NEVER create a branch or open a PR without the matching skill.
 NEVER open a PR without the PR template.
 NEVER merge when CI fails.
+ALWAYS squash-merge to one commit. NEVER merge-commit or rebase-merge.
 NEVER add unnecessary comments.
 
 Gates live only in [workflow](_shared/workflow.md).
