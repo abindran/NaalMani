@@ -1,0 +1,20 @@
+---
+import { trustIds, trustPages } from "../lib/site/trust";
+
+import type { LocaleCode } from "../i18n/locales";
+
+interface Props {
+  id: (typeof trustIds)[number];
+  locale: LocaleCode;
+}
+
+const { id, locale } = Astro.props;
+const page = trustPages[id][locale];
+---
+
+<article class="flex flex-col gap-4">
+  <h1 class="text-4xl font-bold">{page.heading}</h1>
+  {page.paragraphs.map((paragraph) => (
+    <p class="text-lg leading-relaxed">{paragraph}</p>
+  ))}
+</article>

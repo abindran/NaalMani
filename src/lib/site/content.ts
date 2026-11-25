@@ -16,7 +16,13 @@ import {
   type CityYearFile,
 } from "../schema/records";
 
-import { dayPath, clockRange } from "./paths";
+import {
+  clockRange,
+  dayPath,
+  localizedPath,
+  monthPath,
+  yearPath,
+} from "./paths";
 
 import type { LocaleCode } from "../../i18n/locales";
 
@@ -150,10 +156,44 @@ export function searchDocs(
   return [...festivals, ...holidays];
 }
 
+const LIST_PATHS = [
+  "/festivals/",
+  "/holidays/",
+  "/muhurtham/",
+  "/amavasai/",
+  "/pournami/",
+  "/pradosham/",
+  "/sashti/",
+  "/ekadashi/",
+  "/karthigai/",
+  "/rasi-palan/",
+  "/search/",
+  "/tamil-calendar-today/",
+  "/about/",
+  "/privacy/",
+  "/methodology/",
+  "/sources/",
+] as const;
+
+export function sitePathnames(): string[] {
+  const bare = [
+    "/",
+    yearPath("ta", 2027),
+    ...Array.from({ length: 12 }, (_unused, index) =>
+      monthPath("ta", 2027, index + 1),
+    ),
+    ...chennaiYear().days.map((day) => dayPath("ta", day.date)),
+    ...LIST_PATHS,
+  ];
+  const localized = bare.flatMap((path) => [
+    localizedPath("ta", path),
+    localizedPath("en", path),
+  ]);
+  return [...localized].sort();
+}
+
 export function routeCount(): number {
-  const days = chennaiYear().days.length;
-  const lists = 9;
-  return (days + 12 + 5 + lists) * 2;
+  return sitePathnames().length;
 }
 
 export function chennaiDayIndex(date: string): number {

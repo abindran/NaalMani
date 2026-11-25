@@ -2,7 +2,7 @@
 
 Naalmani (நாள்மணி) is a Tamil daily calendar and panchangam. Tamil is served at `/` and English at `/en/`.
 
-Tamil is `/` and English is `/en/`. Calendar pages come in a later phase. Phase 2 calculates the 2027 panchangam for 16 cities. Phase 3 locked True Chitra, apparent sunrise, and a sunset month start. The rules are in [docs/methodology.md](docs/methodology.md). The comparison is in [docs/accuracy/2027.md](docs/accuracy/2027.md). Thiyajyam offsets are still pending. Agent instructions are in [AGENTS.md](AGENTS.md).
+Tamil is `/` and English is `/en/`. The 2027 calendar pages, search, and trust pages are static. Phase 3 locked True Chitra, apparent sunrise, and a sunset month start. The rules are in [docs/methodology.md](docs/methodology.md). The comparison is in [docs/accuracy/2027.md](docs/accuracy/2027.md). Thiyajyam offsets are still pending. Agent instructions are in [AGENTS.md](AGENTS.md).
 
 ## Stack
 
@@ -138,7 +138,7 @@ Do not install `@astrojs/cloudflare`. Output stays `static`, and the build direc
 
 ### Cloudflare Web Analytics
 
-Do not add a beacon token in this phase.
+The layout loads the Cloudflare beacon only when `PUBLIC_CF_BEACON_TOKEN` is set. Leave it unset here. Do not commit the token.
 
 1. Cloudflare dashboard → **Analytics & logs → Web Analytics → Add a site**.
 2. Site: `naalmani.uyil.org`.

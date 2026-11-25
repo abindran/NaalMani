@@ -6,6 +6,7 @@ import {
   type LocaleCode,
 } from "../i18n/locales";
 import { localizedPath, yearPath } from "../lib/site/paths";
+import { assertPageMeta, beaconToken, pageJsonLd } from "../lib/site/seo";
 import { CANONICAL_TIME_ZONE } from "../lib/time-zone";
 import "../styles/global.css";
 
@@ -32,10 +33,19 @@ function absolute(pathname: string): string {
 }
 
 const { description, locale, path, title } = Astro.props;
+assertPageMeta(title, description);
+const beacon = beaconToken(import.meta.env.PUBLIC_CF_BEACON_TOKEN);
 const alternate = otherLocale(locale);
 const homeHref = localizedPath(locale, "/");
 const alternateHref = localizedPath(alternate.code, path);
 const canonical = absolute(localizedPath(locale, path));
+const jsonLd = pageJsonLd({
+  canonical,
+  description,
+  home: path === "/",
+  locale,
+  title,
+});
 const labels =
   locale === "ta"
     ? {
@@ -46,6 +56,10 @@ const labels =
         muhurtham: "முகூர்த்தம்",
         rasi: "ராசி பலன்",
         search: "தேடல்",
+        about: "பற்றி",
+        method: "முறை",
+        privacy: "தனியுரிமை",
+        sources: "மூலங்கள்",
         skip: "உள்ளடக்கத்துக்குச் செல்",
         theme: "நிறத்தை மாற்று",
         zone: "நேர மண்டலம்",
@@ -58,6 +72,10 @@ const labels =
         muhurtham: "Muhurtham",
         rasi: "Rasi Palan",
         search: "Search",
+        about: "About",
+        method: "Method",
+        privacy: "Privacy",
+        sources: "Sources",
         skip: "Skip to content",
         theme: "Toggle theme",
         zone: "Time zone",
@@ -95,6 +113,20 @@ const nav = [
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="நாள்மணி" />
+    <meta property="og:locale" content={locale === "ta" ? "ta_IN" : "en_IN"} />
+    <meta property="og:image" content={absolute("/og.svg")} />
+    <meta property="og:image:alt" content={title} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={absolute("/og.svg")} />
+    <link rel="image_src" href="/og.svg" />
+    <script type="application/ld+json" set:html={jsonLd} />
     <link
       rel="alternate"
       hreflang="ta"
@@ -178,6 +210,35 @@ const nav = [
         <slot />
       </main>
       <footer class="border-line text-muted border-t pt-4 text-sm">
+        <nav
+          aria-label={labels.about}
+          class="mb-3 flex flex-wrap gap-x-4 gap-y-2"
+        >
+          <a
+            class="inline-flex min-h-11 items-center underline"
+            href={localizedPath(locale, "/about/")}
+          >
+            {labels.about}
+          </a>
+          <a
+            class="inline-flex min-h-11 items-center underline"
+            href={localizedPath(locale, "/methodology/")}
+          >
+            {labels.method}
+          </a>
+          <a
+            class="inline-flex min-h-11 items-center underline"
+            href={localizedPath(locale, "/privacy/")}
+          >
+            {labels.privacy}
+          </a>
+          <a
+            class="inline-flex min-h-11 items-center underline"
+            href={localizedPath(locale, "/sources/")}
+          >
+            {labels.sources}
+          </a>
+        </nav>
         <p>
           {wordmark}
           <span aria-hidden="true"> · </span>
@@ -248,5 +309,12 @@ const nav = [
           });
       })();
     </script>
+    {beacon === null ? null : (
+      <script
+        defer
+        src="https://static.cloudflareinsights.com/beacon.min.js"
+        data-cf-beacon={`{"token":"${beacon}"}`}
+      />
+    )}
   </body>
 </html>
