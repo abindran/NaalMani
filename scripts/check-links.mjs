@@ -33,6 +33,26 @@ try {
   robots = "";
   sitemap = "";
 }
+let headers;
+let redirects;
+try {
+  headers = readFileSync("dist/_headers", "utf8");
+  redirects = readFileSync("dist/_redirects", "utf8");
+} catch {
+  headers = "";
+  redirects = "";
+}
+if (
+  !headers.includes("X-Content-Type-Options: nosniff") ||
+  headers.includes("unsafe-eval")
+) {
+  process.stderr.write("dist/_headers is missing the launch policy\n");
+  missing += 1;
+}
+if (!redirects.includes("/tamil-calendar /tamil-calendar/2027/ 301")) {
+  process.stderr.write("dist/_redirects is missing the year redirect\n");
+  missing += 1;
+}
 if (!robots.includes("Sitemap: https://naalmani.uyil.org/sitemap.xml")) {
   process.stderr.write("robots.txt has no sitemap\n");
   missing += 1;
