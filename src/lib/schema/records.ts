@@ -98,7 +98,7 @@ export const dayRecordSchema = z.strictObject({
   tamil: z.strictObject({
     day: z.number().int().positive(),
     month: named,
-    monthStartRule: z.enum(["civil-date", "sunrise"]),
+    monthStartRule: z.enum(["civil-date", "sunrise", "sunset"]),
     year: named,
   }),
   thithi: phase,
@@ -202,7 +202,7 @@ export const astronomySchema = z.strictObject({
   node: z.enum(["mean", "true"]),
   positions: z.literal("geocentric-apparent"),
   sunrise: z.enum(["apparent", "centre", "hindu"]),
-  tamilMonthStart: z.enum(["civil-date", "sunrise"]),
+  tamilMonthStart: z.enum(["civil-date", "sunrise", "sunset"]),
   year: z.literal(2027),
 });
 

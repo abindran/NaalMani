@@ -1,8 +1,8 @@
 {
-  "ayanamsa": "lahiri",
+  "ayanamsa": "true-chitra",
   "node": "mean",
   "positions": "geocentric-apparent",
   "sunrise": "apparent",
-  "tamilMonthStart": "sunrise",
+  "tamilMonthStart": "sunset",
   "year": 2027
 }

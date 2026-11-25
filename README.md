@@ -2,7 +2,7 @@
 
 Naalmani (நாள்மணி) is a Tamil daily calendar and panchangam. Tamil is served at `/` and English at `/en/`.
 
-The site shell is still the Phase 1 placeholder: Tamil at `/` and English at `/en/`, with no calendar page yet. Phase 2, in `src/lib` and `data/`, calculates the 2027 panchangam for 16 cities. The rules are in [docs/methodology.md](docs/methodology.md). Thiyajyam offsets are present as a pending table and are not filled in.
+Tamil is `/` and English is `/en/`. Calendar pages come in a later phase. Phase 2 calculates the 2027 panchangam for 16 cities. Phase 3 locked True Chitra, apparent sunrise, and a sunset month start. The rules are in [docs/methodology.md](docs/methodology.md). The comparison is in [docs/accuracy/2027.md](docs/accuracy/2027.md). Thiyajyam offsets are still pending. Agent instructions are in [AGENTS.md](AGENTS.md).
 
 ## Stack
 
@@ -53,6 +53,8 @@ Dependencies are pinned to exact versions. `.npmrc` sets `save-exact=true` and `
 | `pnpm check:repro`  | Build twice and fail if `dist/` is not byte-identical.                |
 | `pnpm compute`      | Write 2027 day records. `--year 2027 --city chennai` or `--city all`. |
 | `pnpm check:data`   | Compute `data/2027` again and fail on any byte difference.            |
+| `pnpm accuracy`     | Rewrite `docs/accuracy/2027.md` from the saved reference pages.       |
+| `pnpm collect`      | Fetch reference pages one at a time. Not part of the build.           |
 
 GitHub Actions runs `pnpm install --frozen-lockfile`, then the `verify` steps, then `pnpm check:data`, then `pnpm check:repro`.
 

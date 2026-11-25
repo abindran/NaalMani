@@ -1,0 +1,6 @@
+User-agent: *
+# Disallow URLs ending with //1000
+Disallow: /*//1000$
+
+# Provide the path to your sitemap
+Sitemap: https://www.dailycalendartamil.com/sitemap_index.xml

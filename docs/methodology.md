@@ -34,11 +34,11 @@ Worked example: 15 January 2027, 06:30:00 IST is 01:00:00 UTC, and that instant 
 
 | Setting           | Default             | Also implemented                   |
 | ----------------- | ------------------- | ---------------------------------- |
-| Ayanamsa          | Lahiri              | True Chitra, Krishnamurti          |
+| Ayanamsa          | True Chitra         | Lahiri, Krishnamurti               |
 | Lunar node        | mean                | true                               |
 | Sunrise           | apparent            | Hindu, disc centre with refraction |
 | Positions         | geocentric apparent | no other mode in this phase        |
-| Tamil month start | `sunrise`           | `civil-date`                       |
+| Tamil month start | `sunset`            | `sunrise`, `civil-date`            |
 | Year              | 2027 only           | the command rejects any other year |
 
 Positions come from Swiss Ephemeris 2.10.03 through the WebAssembly package `@kuntay/swisseph` 0.2.2. The planetary file `ephe/sepl_18.se1` and the lunar file `ephe/semo_18.se1` are the 1800–2399 DE441 files. Their SHA-256 sums are in `ephe/checksums.sha256`, and a test checks them. If a calculation does not actually use those files, it throws instead of silently falling back to the Moshier theory.
@@ -101,10 +101,13 @@ The Tamil month changes when the sidereal Sun enters the next rashi. Chithirai i
 
 `tamilMonthStart` decides which civil date is day 1:
 
-- `sunrise`, the default. Day 1 is the first civil date whose sunrise is at or after the sankranti. If the Sun enters the rashi before sunrise, that date is day 1. If it enters after sunrise, the next date is day 1.
+- `sunrise`. Day 1 is the first civil date whose sunrise is at or after the sankranti. If the Sun enters the rashi before sunrise, that date is day 1. If it enters after sunrise, the next date is day 1.
 - `civil-date`. Day 1 is the local civil date of the sankranti instant, whether or not sunrise has passed.
+- `sunset`, the committed choice. Day 1 is the first civil date whose sunset is at or after the sankranti. A sankranti after sunset belongs to the next date.
 
-Under the default, Chennai's Thai 1 is 15 January 2027 and Chithirai 1 is 15 April 2027. The 60-year name changes on Chithirai 1. The cycle is anchored so that the Chithirai which falls in Gregorian 1987 is Prabhava. 2024 is Krodhi, 2026–27 is Parabhava, and 2027–28 is Plavanga. January through 14 April 2027 is therefore Parabhava; from 15 April it is Plavanga.
+Phase 3 compared these with the Tamil day numbers on the muhurtham pages. Sunrise matches Thai and misses the later months. Civil date matches those later months and makes 14 January Thai 1, while the pages make 15 January Thai 1. Sunset matches every month the pages actually cross, once the ayanamsa is True Chitra. Under that pair, Chennai's Thai 1 is 15 January 2027 and Chithirai 1 is 14 April 2027. The 60-year name changes on Chithirai 1. The cycle is anchored so that the Chithirai which falls in Gregorian 1987 is Prabhava. 2024 is Krodhi, 2026–27 is Parabhava, and 2027–28 is Plavanga. January through 13 April 2027 is therefore Parabhava; from 14 April it is Plavanga.
+
+Mithuna sankranti in 2027 falls a few seconds before Chennai sunset and after sunset in Colombo, Jaffna, Singapore, and Kuala Lumpur. Aani 1 is 15 June in Chennai and 16 June in those four cities. That is the same rule, not a per-day patch.
 
 ## Special days
 
@@ -134,19 +137,21 @@ The function that will use the table measures naazhigai from the start of the na
 "thiyajyam": { "end": null, "nakshatra": null, "start": null, "status": "pending" }
 ```
 
-## What is still open
+## Choices locked in Phase 3
 
-These are not defects in the arithmetic. They are choices that should be locked by comparing 2027 with the two reference sites:
+The comparison is [docs/accuracy/2027.md](accuracy/2027.md). The records are in [docs/decisions](decisions).
 
-- Thiyajyam offsets.
-- Tamil month start: `sunrise` or `civil-date`.
-- Sunrise definition: apparent, Hindu, or disc centre.
-- Ayanamsa: Lahiri, True Chitra, or Krishnamurti.
-- Mean or true node, if a later column needs it.
-- Ekadashi's four-naazhigai arunodaya, and Pradosham's 96 minutes before sunset.
-- Tabular Hijri versus an Umm al-Qura table.
-- Geocentric positions versus topocentric Moon. Phase 2 is geocentric.
-- City coordinates are rounded city-centre points, and elevations are rounded city figures. Kanyakumari uses Nagercoil, 8.1833 N, 77.4119 E, elevation 40 m.
+- Ayanamsa is True Chitra. Lahiri nakshatra ends sit about two minutes later. True Chitra is what puts the Mithuna sankranti just before Chennai sunset, which is the month start the muhurtham pages use.
+- Sunrise stays apparent. On 15 January the sheet prints 06:34 and the engine prints 06:35:06.
+- Tamil month start is `sunset`, as above.
+- The node is still unused in the day record. It stays mean.
+- Ekadashi stays arunodaya. Pradosham stays 96 minutes before sunset. The month table matches 23 of 25 Ekadashi dates and all 25 Pradosham dates. The two Ekadashi differences are 18 January versus 19 January, and 29 July versus 30 July. The 19 January sheet is labelled Vaishnava Ekadashi, which is the date the engine marks.
+- Hijri stays tabular. The collected pages do not print a Hijri day, so there is no site column to switch to Umm al-Qura.
+- Positions stay geocentric. A topocentric Moon was not required to match the month starts.
+- Thiyajyam stays pending. The 15 January sheet prints `தியாஜ் 03.00` and does not print a start and an end. Filling 27 offsets from that one figure would be an invention.
+- City coordinates are unchanged. Kanyakumari uses Nagercoil, 8.1833 N, 77.4119 E, elevation 40 m.
+
+The daily-sheet clock for Saptami on 15 January is 09:43. The engine, and the published Lahiri panchangs that were read the same day, say 14:13. Thithi does not depend on ayanamsa. That clock was not patched.
 
 ## Regenerate
 

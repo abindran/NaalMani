@@ -12,7 +12,7 @@ export interface Sankranti {
   rashi: number;
 }
 
-export type TamilMonthRule = "civil-date" | "sunrise";
+export type TamilMonthRule = "civil-date" | "sunrise" | "sunset";
 
 export function tamilYearIndex(chithiraiGregorianYear: number): number {
   const delta = chithiraiGregorianYear - TAMIL_YEAR_ANCHOR;
@@ -24,13 +24,15 @@ function monthStart(
   rule: TamilMonthRule,
   offsetMinutes: number,
   sunriseMs: (date: CivilDate) => number,
+  sunsetMs: (date: CivilDate) => number,
 ): CivilDate {
   const instant = utcMillisToCivil(sankranti.atMs, offsetMinutes);
   const date = { day: instant.day, month: instant.month, year: instant.year };
   if (rule === "civil-date") {
     return date;
   }
-  if (sankranti.atMs <= sunriseMs(date)) {
+  const boundary = rule === "sunrise" ? sunriseMs(date) : sunsetMs(date);
+  if (sankranti.atMs <= boundary) {
     return date;
   }
   return addCivilDays(date, 1);
@@ -42,6 +44,7 @@ export function tamilDate(input: {
   rule: TamilMonthRule;
   sankrantis: readonly Sankranti[];
   sunriseMs: (date: CivilDate) => number;
+  sunsetMs: (date: CivilDate) => number;
 }): { day: number; monthIndex: number; yearGregorian: number } {
   const nextMidnight = civilToUtcMillis(
     { ...addCivilDays(input.civil, 1), hour: 0, minute: 0, second: 0 },
@@ -52,7 +55,13 @@ export function tamilDate(input: {
     .sort((left, right) => left.atMs - right.atMs);
   const starts = ordered.map((item) => ({
     monthIndex: item.rashi,
-    start: monthStart(item, input.rule, input.offsetMinutes, input.sunriseMs),
+    start: monthStart(
+      item,
+      input.rule,
+      input.offsetMinutes,
+      input.sunriseMs,
+      input.sunsetMs,
+    ),
   }));
   const eligible = starts.filter(
     (item) => daysBetween(item.start, input.civil) >= 0,

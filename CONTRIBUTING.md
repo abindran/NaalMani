@@ -4,7 +4,7 @@
 
 Use Node.js 22.23.4 and pnpm 10.33.4, then `pnpm install`.
 
-Before a pull request, run `pnpm verify`. The `verify` GitHub Actions job runs those checks and then `pnpm check:repro`.
+Before a pull request, run `pnpm verify` and `pnpm check:data`. The `verify` GitHub Actions job runs the verify steps, then `pnpm check:data`, then `pnpm check:repro`. Markdown is part of `pnpm lint`.
 
 The pre-commit hook runs ESLint and Prettier on staged files through lint-staged. A commit-msg hook is optional and is not installed. Add one locally if you want a message convention. Do not make a commit-msg check required in CI.
 
