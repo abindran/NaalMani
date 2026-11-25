@@ -24,6 +24,8 @@ When a later phase needs an instant, pass that instant in. Format it in `Asia/Ko
 
 `pnpm check:repro` must stay green. Do not embed build times, host paths, or unsorted maps in `dist/`.
 
+`pnpm check:data` regenerates `data/2027` and fails if any generated file changes. Commit the generator output. Do not hand-edit those files.
+
 ## Comments
 
 Do not add filler comments, commented-out code, or comments that restate the next line.

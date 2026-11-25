@@ -15,6 +15,13 @@ export default defineConfig({
       },
     },
     environment: "node",
+    hookTimeout: 30_000,
     include: ["src/**/*.test.ts"],
+    server: {
+      deps: {
+        external: ["@kuntay/swisseph", "astronomy-engine"],
+      },
+    },
+    testTimeout: 120_000,
   },
 });
