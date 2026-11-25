@@ -1,16 +1,16 @@
 # Merge requests
 
 - Every pull request uses this repository's pull request template.
-- `bugfix__` and `hotfix__` branches use the bug-fix template:
-  `?template=bugfix.md`.
+- `bugfix__` and `hotfix__` branches use `?template=bugfix.md`.
 - Other branches use the default template.
 - The default template has Spec, Summary, and QA.
-- The bug-fix template has Spec, Summary, Current behavior, Expected
-  behavior, Root cause, and QA.
-- QA lists the spec's Given/When/Then scenarios. It does not link out
-  to a separate use-case document.
-- Root cause names the pull request that introduced the bug, when that
-  is known.
+- The bug-fix template also has Current behavior, Expected behavior,
+  and Root cause.
 - Every pull request targets `main`.
-- The continuous integration pipeline must pass before merge.
+- Continuous integration must pass before merge.
+- The owner approves before merge, as [the workflow](../workflow.md)
+  defines.
 - Comments stay minimal.
+
+Follow [raise-pr](../skills/raise-pr/SKILL.md) for the steps.
+Do not copy those steps here.

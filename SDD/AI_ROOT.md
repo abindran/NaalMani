@@ -29,6 +29,18 @@ NEVER add unnecessary comments.
 `SDD/AI_ROOT.md` and `SDD/_shared/workflow.md` are the only source of
 workflow rules. Do not define them anywhere else.
 
+## Skills
+
+ALWAYS load `SDD/_shared/skills/create-branch/SKILL.md` before creating
+a branch.
+ALWAYS load `SDD/_shared/skills/raise-pr/SKILL.md` before opening a PR.
+NEVER create a branch or PR without following the matching skill.
+
+Available skills:
+
+- [create-branch](_shared/skills/create-branch/SKILL.md)
+- [raise-pr](_shared/skills/raise-pr/SKILL.md)
+
 ## Files
 
 - [Workflow](_shared/workflow.md)
@@ -41,6 +53,8 @@ workflow rules. Do not define them anywhere else.
 - [ADR template](_shared/templates/adr.md)
 - [Branch naming](_shared/guidelines/branch-naming.md)
 - [Merge requests](_shared/guidelines/merge-requests.md)
+- [create-branch skill](_shared/skills/create-branch/SKILL.md)
+- [raise-pr skill](_shared/skills/raise-pr/SKILL.md)
 - [Constitution](project/constitution.md)
 - [Tech stack](project/tech-stack.md)
 - [Project guidelines](project/guidelines.md)
