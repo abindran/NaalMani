@@ -1,0 +1,19 @@
+{
+  "background_color": "#fbf3e4",
+  "description": "Tamil Daily Calendar",
+  "display": "standalone",
+  "icons": [
+    {
+      "purpose": "any",
+      "sizes": "any",
+      "src": "/favicon.svg",
+      "type": "image/svg+xml"
+    }
+  ],
+  "lang": "ta",
+  "name": "நாள்மணி",
+  "scope": "/",
+  "short_name": "நாள்மணி",
+  "start_url": "/",
+  "theme_color": "#6b1d2a"
+}

@@ -16,7 +16,14 @@ function files(dir) {
 
 const pages = files("dist");
 let missing = 0;
-for (const name of ["sitemap.xml", "robots.txt", "og.svg"]) {
+for (const name of [
+  "sitemap.xml",
+  "robots.txt",
+  "og.svg",
+  "sw.js",
+  "manifest.webmanifest",
+  "naalmani-2027.ics",
+]) {
   try {
     statSync(join("dist", name));
   } catch {
@@ -47,6 +54,19 @@ if (
   headers.includes("unsafe-eval")
 ) {
   process.stderr.write("dist/_headers is missing the launch policy\n");
+  missing += 1;
+}
+let ics;
+try {
+  ics = readFileSync("dist/naalmani-2027.ics", "utf8");
+} catch {
+  ics = "";
+}
+if (
+  !ics.includes("BEGIN:VCALENDAR") ||
+  !ics.includes("DTSTAMP:20241123T000000Z")
+) {
+  process.stderr.write("calendar file is missing a fixed stamp\n");
   missing += 1;
 }
 if (!redirects.includes("/tamil-calendar /tamil-calendar/2027/ 301")) {

@@ -7,6 +7,14 @@ and this project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 
 ## [Unreleased]
 
+## [0.8.0] - 2026-11-25
+
+### Added
+
+- A service worker caches pages after they are opened, and a manifest names the installed site.
+- `naalmani-2027.ics` is a fixed calendar of the 2027 festivals and holidays.
+- Plans for accounts, D1, AdSense, and Razorpay stay in `docs/plans`. They are not built.
+
 ## [0.7.0] - 2026-11-25
 
 ### Added
@@ -66,7 +74,8 @@ The package version was still `0.0.0` when this phase merged. This entry records
 
 The package version was still `0.0.0` when this phase merged. This entry records it.
 
-[Unreleased]: https://github.com/abindran/NaalMani/compare/v0.7.0...HEAD
+[Unreleased]: https://github.com/abindran/NaalMani/compare/v0.8.0...HEAD
+[0.8.0]: https://github.com/abindran/NaalMani/compare/v0.7.0...v0.8.0
 [0.7.0]: https://github.com/abindran/NaalMani/compare/v0.6.0...v0.7.0
 [0.6.0]: https://github.com/abindran/NaalMani/compare/v0.5.0...v0.6.0
 [0.5.0]: https://github.com/abindran/NaalMani/compare/v0.4.0...v0.5.0

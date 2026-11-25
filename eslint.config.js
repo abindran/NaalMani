@@ -82,6 +82,12 @@ export default defineConfig(
   ...typechecked(tseslint.configs.strictTypeChecked),
   ...typechecked(tseslint.configs.stylisticTypeChecked),
   {
+    files: ["public/sw.js"],
+    languageOptions: {
+      globals: globals.serviceworker,
+    },
+  },
+  {
     files: ["**/*.{js,mjs}"],
     languageOptions: {
       ecmaVersion: "latest",
