@@ -136,7 +136,7 @@ Do not install `@astrojs/cloudflare`. Output stays `static`, and the build direc
 7. Save and deploy. Do not add an analytics token.
 8. On the Pages project, open **Custom domains** and add `naalmani.uyil.org`. No `www` redirect is needed.
 
-`public/_headers` and `public/_redirects` ship with the build. Handover, rollback, and why there is no nightly rebuild are in [docs/launch](docs/launch/handover.md).
+`public/_headers` and `public/_redirects` ship with the build. Handover, rollback, and why there is no nightly rebuild are in [docs/launch](docs/launch/handover.md). A service worker caches pages you have opened. Accounts, ads, and payments are not part of the site. The plan is in [docs/plans/paid-features.md](docs/plans/paid-features.md).
 
 ### Cloudflare Web Analytics
 

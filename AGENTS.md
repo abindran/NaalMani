@@ -45,7 +45,7 @@ One phase is one branch and one pull request. Run `pnpm verify`, `pnpm check:dat
 
 ## Security
 
-The site is static. It has no database and no accounts. Do not commit a Cloudflare analytics token. The layout reads `PUBLIC_CF_BEACON_TOKEN` and omits the beacon when the variable is unset. The collector is the only step that uses the network, and the build does not run it.
+The site is static. It has no database, no accounts, no ads, and no payments. Do not commit a Cloudflare analytics token. The layout reads `PUBLIC_CF_BEACON_TOKEN` and omits the beacon when the variable is unset. The collector is the only step that uses the network, and the build does not run it.
 
 ## Data sources
 

@@ -153,6 +153,7 @@ const nav = [
       media="(prefers-color-scheme: dark)"
     />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="manifest" href="/manifest.webmanifest" />
   </head>
   <body class="bg-canvas font-sans text-ink antialiased">
     <a
@@ -308,6 +309,13 @@ const nav = [
             }
           });
       })();
+    </script>
+    <script is:inline>
+      if ("serviceWorker" in navigator) {
+        navigator.serviceWorker.register("/sw.js").catch(function () {
+          return undefined;
+        });
+      }
     </script>
     {beacon === null ? null : (
       <script
