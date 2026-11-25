@@ -1,6 +1,7 @@
 # AI root
 
-Read this file first, then follow the order below. Do not skip ahead to code.
+You MUST read this file before any action. ALWAYS follow the order below.
+You MUST NOT skip ahead to code.
 
 ## Reading order
 
@@ -11,17 +12,22 @@ Read this file first, then follow the order below. Do not skip ahead to code.
 5. [Branch naming](_shared/guidelines/branch-naming.md)
 6. [Merge requests](_shared/guidelines/merge-requests.md)
 7. [Project guidelines](project/guidelines.md)
-8. The active PRD, spec, plan, and tasks for the change, when they exist
-
-Use the other files when the task needs them.
+8. The active PRD, spec, plan, and tasks for the change, if they exist
 
 ## Hard rules
 
-- No code without an approved spec and a requirement ID.
-- Follow the branch naming rule.
-- Every pull request uses the repository template.
-- Continuous integration must pass before merge.
-- Comments stay minimal.
+You MUST read this file before any action. ALWAYS follow it.
+ALWAYS start a change from an approved spec in `SDD/specs/`.
+
+You MUST NOT write or change code without an approved spec and REQ ID.
+NEVER commit or push directly to `main`.
+NEVER create a branch outside `SDD/_shared/guidelines/branch-naming.md`.
+NEVER open a PR without the PR template.
+NEVER merge when CI fails.
+NEVER add unnecessary comments.
+
+`SDD/AI_ROOT.md` and `SDD/_shared/workflow.md` are the only source of
+workflow rules. Do not define them anywhere else.
 
 ## Files
 
