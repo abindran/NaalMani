@@ -80,6 +80,7 @@ describe("Swiss Ephemeris", () => {
       const siderealGap = normalizeDegrees(
         engine.tropicalSun(utc) - engine.siderealSun(utc),
       );
+      expect(engine.siderealLongitude(utc, 0)).toBe(engine.siderealSun(utc));
       expect(siderealGap).toBeCloseTo(engine.ayanamsaDegrees(utc), 6);
     }
     const j2000 = Date.UTC(2000, 0, 1, 12, 0, 0);

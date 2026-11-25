@@ -1,0 +1,40 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+---
+
+<BaseLayout
+  locale="en"
+  path="/tamil-calendar-today/"
+  title="Naalmani – Tamil Daily Calendar – Today"
+  description="Today's Tamil calendar."
+>
+  <h1 class="text-4xl font-bold">Today</h1>
+  <p class="mt-4" id="today-status">
+    Opening the 2027 day.
+  </p>
+  <p class="mt-4">
+    <a class="underline" href="/en/tamil-calendar/2027/">
+      Year 2027
+    </a>
+  </p>
+</BaseLayout>
+
+<script is:inline>
+  (function () {
+    const status = document.getElementById("today-status");
+    const now = new Date();
+    const shifted = new Date(now.getTime() + 330 * 60 * 1000);
+    const year = shifted.getUTCFullYear();
+    const month = String(shifted.getUTCMonth() + 1).padStart(2, "0");
+    const day = String(shifted.getUTCDate()).padStart(2, "0");
+    if (year !== 2027) {
+      if (status) {
+        status.textContent = "This calendar covers 2027 only.";
+      }
+      return;
+    }
+    window.location.replace(
+      "/en/tamil-calendar/" + year + "/" + month + "/" + day + "/",
+    );
+  })();
+</script>

@@ -1,26 +1,28 @@
 ---
-import { getAbsoluteLocaleUrl, getRelativeLocaleUrl } from "astro:i18n";
-
 import {
   defaultLocale,
-  locales,
   otherLocale,
   wordmark,
   type LocaleCode,
-  type LocaleDefinition,
 } from "../i18n/locales";
+import { localizedPath, yearPath } from "../lib/site/paths";
 import { CANONICAL_TIME_ZONE } from "../lib/time-zone";
-
-import type { PageCopy } from "../i18n/messages";
 import "../styles/global.css";
 
 interface Props {
-  copy: PageCopy;
+  description: string;
   locale: LocaleCode;
+  path: string;
+  title: string;
 }
 
-function absoluteLocaleUrl(code: LocaleCode): string {
-  const href = getAbsoluteLocaleUrl(code);
+function absolute(pathname: string): string {
+  if (Astro.site === undefined) {
+    throw new Error(
+      "hreflang URLs must be absolute. Set site in astro.config.ts.",
+    );
+  }
+  const href = new URL(pathname, Astro.site).href;
   if (!href.startsWith("https://")) {
     throw new Error(
       "hreflang URLs must be absolute. Set site in astro.config.ts.",
@@ -29,11 +31,46 @@ function absoluteLocaleUrl(code: LocaleCode): string {
   return href;
 }
 
-const { copy, locale } = Astro.props;
-const alternate: LocaleDefinition = otherLocale(locale);
-const homeHref = getRelativeLocaleUrl(locale);
-const alternateHref = getRelativeLocaleUrl(alternate.code);
-const canonical = absoluteLocaleUrl(locale);
+const { description, locale, path, title } = Astro.props;
+const alternate = otherLocale(locale);
+const homeHref = localizedPath(locale, "/");
+const alternateHref = localizedPath(alternate.code, path);
+const canonical = absolute(localizedPath(locale, path));
+const labels =
+  locale === "ta"
+    ? {
+        calendar: "2027",
+        festivals: "விழாக்கள்",
+        holidays: "விடுமுறை",
+        home: "முகப்பு",
+        muhurtham: "முகூர்த்தம்",
+        rasi: "ராசி பலன்",
+        search: "தேடல்",
+        skip: "உள்ளடக்கத்துக்குச் செல்",
+        theme: "நிறத்தை மாற்று",
+        zone: "நேர மண்டலம்",
+      }
+    : {
+        calendar: "2027",
+        festivals: "Festivals",
+        holidays: "Holidays",
+        home: "Home",
+        muhurtham: "Muhurtham",
+        rasi: "Rasi Palan",
+        search: "Search",
+        skip: "Skip to content",
+        theme: "Toggle theme",
+        zone: "Time zone",
+      };
+const nav = [
+  { href: homeHref, label: labels.home },
+  { href: yearPath(locale, 2027), label: labels.calendar },
+  { href: localizedPath(locale, "/festivals/"), label: labels.festivals },
+  { href: localizedPath(locale, "/holidays/"), label: labels.holidays },
+  { href: localizedPath(locale, "/muhurtham/"), label: labels.muhurtham },
+  { href: localizedPath(locale, "/rasi-palan/"), label: labels.rasi },
+  { href: localizedPath(locale, "/search/"), label: labels.search },
+];
 ---
 
 <html lang={locale} translate="no">
@@ -55,20 +92,23 @@ const canonical = absoluteLocaleUrl(locale);
       })();
     </script>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{copy.title}</title>
-    <meta name="description" content={copy.description} />
+    <title>{title}</title>
+    <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
-    {locales.map((entry) => (
-      <link
-        rel="alternate"
-        hreflang={entry.hreflang}
-        href={absoluteLocaleUrl(entry.code)}
-      />
-    ))}
+    <link
+      rel="alternate"
+      hreflang="ta"
+      href={absolute(localizedPath("ta", path))}
+    />
+    <link
+      rel="alternate"
+      hreflang="en"
+      href={absolute(localizedPath("en", path))}
+    />
     <link
       rel="alternate"
       hreflang="x-default"
-      href={absoluteLocaleUrl(defaultLocale)}
+      href={absolute(localizedPath(defaultLocale, path))}
     />
     <meta
       name="theme-color"
@@ -87,7 +127,7 @@ const canonical = absoluteLocaleUrl(locale);
       href="#content"
       class="bg-maroon text-raised focus:not-sr-only sr-only focus:fixed focus:start-4 focus:top-4 focus:z-50 focus:inline-flex focus:min-h-11 focus:items-center focus:rounded-full focus:px-4 focus:py-3 focus:font-bold"
     >
-      {copy.skip}
+      {labels.skip}
     </a>
     <div class="mx-auto flex min-h-screen w-full max-w-3xl flex-col px-5 py-6 sm:px-8">
       <header class="border-line flex flex-wrap items-center justify-between gap-x-4 gap-y-3 border-b pb-4">
@@ -98,10 +138,7 @@ const canonical = absoluteLocaleUrl(locale);
         >
           {wordmark}
         </a>
-        <nav
-          aria-label={copy.navLabel}
-          class="flex flex-wrap items-center gap-3"
-        >
+        <nav aria-label={labels.home} class="flex flex-wrap items-center gap-3">
           <a
             href={alternateHref}
             hreflang={alternate.hreflang}
@@ -116,10 +153,23 @@ const canonical = absoluteLocaleUrl(locale);
             hidden
             class="border-maroon bg-maroon text-raised inline-flex min-h-11 items-center justify-center rounded-full border px-4 text-sm font-bold"
           >
-            {copy.themeLabel}
+            {labels.theme}
           </button>
         </nav>
       </header>
+      <nav
+        aria-label={labels.home}
+        class="flex flex-wrap gap-x-4 gap-y-2 py-4 text-sm"
+      >
+        {nav.map((item) => (
+          <a
+            class="text-maroon inline-flex min-h-11 items-center font-bold underline decoration-2 underline-offset-4"
+            href={item.href}
+          >
+            {item.label}
+          </a>
+        ))}
+      </nav>
       <main
         id="content"
         tabindex="-1"
@@ -132,7 +182,7 @@ const canonical = absoluteLocaleUrl(locale);
           {wordmark}
           <span aria-hidden="true"> · </span>
           <span class="sr-only">. </span>
-          {copy.timeZoneLabel}: <span lang="en">{CANONICAL_TIME_ZONE}</span>
+          {labels.zone}: <span lang="en">{CANONICAL_TIME_ZONE}</span>
         </p>
       </footer>
     </div>

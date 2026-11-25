@@ -1,0 +1,30 @@
+---
+import DaySheet from "../../../../components/DaySheet.astro";
+import BaseLayout from "../../../../layouts/BaseLayout.astro";
+import { chennaiYear, dayByDate } from "../../../../lib/site/content";
+import { dayPath } from "../../../../lib/site/paths";
+
+export function getStaticPaths() {
+  return chennaiYear().days.map((day) => {
+    const [year, month, date] = day.date.split("-");
+    return { params: { date, month, year }, props: { iso: day.date } };
+  });
+}
+
+interface Props {
+  iso: string;
+}
+
+const { iso } = Astro.props;
+const day = dayByDate(iso);
+const locale = "ta" as const;
+---
+
+<BaseLayout
+  locale={locale}
+  path={dayPath(locale, iso)}
+  title={`${day.date} – Tamil Daily Calendar`}
+  description={`${day.tamil.month.nameTa} ${String(day.tamil.day)}, ${day.thithi.atSunrise.nameTa}, ${day.nakshatra.atSunrise.nameTa}.`}
+>
+  <DaySheet date={iso} locale={locale} />
+</BaseLayout>

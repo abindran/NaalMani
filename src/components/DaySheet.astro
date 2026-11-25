@@ -1,0 +1,393 @@
+---
+import { entryAt } from "../lib/calendar/entry";
+import { RASHIS } from "../lib/calendar/names";
+import { CHART_CELLS, chartHouses } from "../lib/site/chart";
+import { compactDay } from "../lib/site/compact";
+import {
+  dayByDate,
+  loadCities,
+  loadGowriNeram,
+  loadNallaNeram,
+  loadParigaram,
+  loadRasiPalan,
+  neighbours,
+  weekdayNeram,
+} from "../lib/site/content";
+import { clock, dayPath, localizedPath } from "../lib/site/paths";
+import { chennaiCharts } from "../lib/site/planets";
+
+import type { LocaleCode } from "../i18n/locales";
+
+interface Props {
+  date: string;
+  locale: LocaleCode;
+}
+
+const { date, locale } = Astro.props;
+const day = dayByDate(date);
+const side = neighbours(date);
+const compact = compactDay(day);
+const charts = await chennaiCharts();
+const marks = charts.get(date);
+if (marks === undefined) {
+  throw new Error(`missing chart ${date}`);
+}
+const houses = chartHouses(marks);
+const moonSign = marks.findIndex((list) =>
+  list.some((mark) => mark.id === "moon"),
+);
+const palan = entryAt(
+  entryAt(loadRasiPalan().periods, 0).signs,
+  Math.max(moonSign, 0),
+);
+const nalla = weekdayNeram(loadNallaNeram().weekdays, day.weekday.name);
+const gowri = weekdayNeram(loadGowriNeram().weekdays, day.weekday.name);
+const remedy = loadParigaram().weekdays.find(
+  (item) => item.weekday === day.weekday.name,
+);
+const cities = loadCities();
+const ta = locale === "ta";
+const titleDate = ta
+  ? `${day.tamil.day} ${day.tamil.month.nameTa} ${day.tamil.year.nameTa}`
+  : `${day.date} ${day.weekday.name}`;
+---
+
+<article class="flex flex-col gap-8" data-date={date}>
+  <header class="flex flex-col gap-3">
+    <p class="text-saffron-ink text-sm font-bold">
+      {ta ? "தமிழ் தினசரி நாட்காட்டி" : "Tamil Daily Calendar"}
+    </p>
+    <h1 class="text-4xl font-bold sm:text-5xl">{titleDate}</h1>
+    <p class="text-muted text-lg">
+      {day.date}
+      <span aria-hidden="true"> · </span>
+      {ta ? day.weekday.nameTa : day.weekday.name}
+    </p>
+  </header>
+
+  <div class="flex flex-wrap gap-3" data-no-print>
+    <label class="inline-flex min-h-11 items-center gap-2 text-sm font-bold">
+      {ta ? "நகரம்" : "City"}
+      <select
+        data-city-select
+        class="border-line bg-raised min-h-11 rounded-full border px-3"
+      >
+        {cities.map((city) => (
+          <option value={city.id}>{ta ? city.nameTa : city.nameEn}</option>
+        ))}
+      </select>
+    </label>
+    <button
+      type="button"
+      data-details
+      class="border-maroon min-h-11 rounded-full border px-4 font-bold"
+      aria-expanded="false"
+      aria-controls="day-details"
+    >
+      {ta ? "விவரம்" : "Detailed"}
+    </button>
+    <button
+      type="button"
+      data-print
+      class="border-maroon min-h-11 rounded-full border px-4 font-bold"
+    >
+      {ta ? "அச்சு" : "Print"}
+    </button>
+    <button
+      type="button"
+      data-share
+      class="border-maroon min-h-11 rounded-full border px-4 font-bold"
+    >
+      {ta ? "படம்" : "Share as image"}
+    </button>
+  </div>
+
+  <section class="grid gap-4 sm:grid-cols-2" id="summary">
+    <p>
+      <span class="font-bold">{ta ? "திதி" : "Thithi"}: </span>
+      {ta ? day.thithi.atSunrise.nameTa : day.thithi.atSunrise.name}{" "}
+      <span data-field="noop">{clock(day.thithi.atSunrise.end)}</span>
+    </p>
+    <p>
+      <span class="font-bold">{ta ? "நட்சத்திரம்" : "Nakshatra"}: </span>
+      {ta ? day.nakshatra.atSunrise.nameTa : day.nakshatra.atSunrise.name}
+    </p>
+    <p>
+      <span class="font-bold">{ta ? "யோகம்" : "Yogam"}: </span>
+      {ta ? day.yoga.atSunrise.nameTa : day.yoga.atSunrise.name}
+    </p>
+    <p>
+      <span class="font-bold">{ta ? "சூரிய உதயம்" : "Sunrise"}: </span>
+      <span data-field="sunrise">{compact.sunrise}</span>
+    </p>
+    <p>
+      <span class="font-bold">{ta ? "சூரிய அஸ்தமனம்" : "Sunset"}: </span>
+      <span data-field="sunset">{compact.sunset}</span>
+    </p>
+    <p>
+      <span class="font-bold">{ta ? "இராகு" : "Rahu"}: </span>
+      <span data-field="rahu">{compact.rahu}</span>
+    </p>
+    <p>
+      <span class="font-bold">{ta ? "எமகண்டம்" : "Yamagandam"}: </span>
+      <span data-field="yamagandam">{compact.yamagandam}</span>
+    </p>
+    <p>
+      <span class="font-bold">{ta ? "குளிகை" : "Kuligai"}: </span>
+      <span data-field="kuligai">{compact.kuligai}</span>
+    </p>
+    <p>
+      <span class="font-bold">{ta ? "நல்ல நேரம்" : "Nalla Neram"}: </span>
+      {nalla.morning ?? (ta ? "இல்லை" : "none")}
+      {nalla.evening === null ? "" : `, ${nalla.evening}`}
+    </p>
+    <p>
+      <span class="font-bold">{ta ? "கௌரி" : "Gowri"}: </span>
+      {gowri.morning ?? ""}
+      {gowri.evening === null ? "" : `, ${gowri.evening}`}
+    </p>
+    <p>
+      <span class="font-bold">{ta ? "லக்னம்" : "Lagna"}: </span>
+      <span data-field={ta ? "lagnaTa" : "lagnaEn"}>
+        {ta ? compact.lagnaTa : compact.lagnaEn}
+      </span>{" "}
+      <span data-field="irupu">{compact.irupu}</span>
+    </p>
+    <p>
+      <span class="font-bold">{ta ? "சந்திராஷ்டமம்" : "Chandrashtamam"}: </span>
+      {ta ? day.chandrashtamam.nameTa : day.chandrashtamam.name}
+    </p>
+    <p>
+      <span class="font-bold">{ta ? "சூலம்" : "Soolam"}: </span>
+      {ta ? day.soolam.directionTa : day.soolam.direction}
+    </p>
+    <p>
+      <span class="font-bold">{ta ? "பரிகாரம்" : "Parigaram"}: </span>
+      {remedy === undefined ? "" : ta ? remedy.remedyTa : remedy.remedy}
+    </p>
+    <p>
+      <span class="font-bold">{ta ? "ஏகாதசி" : "Ekadashi"}: </span>
+      <span data-field={ta ? "ekadashiTa" : "ekadashiEn"}>
+        {ta ? compact.ekadashiTa : compact.ekadashiEn}
+      </span>
+    </p>
+  </section>
+
+  <section aria-label={ta ? "ராசி கட்டம்" : "Rasi chart"}>
+    <svg
+      viewBox="0 0 400 400"
+      class="border-line bg-raised h-auto w-full max-w-md border"
+      role="img"
+    >
+      <title>{ta ? "தென் இந்திய ராசி கட்டம்" : "South Indian rasi chart"}</title>
+      {houses.map((house, index) => {
+        const col = index % 4;
+        const row = Math.floor(index / 4);
+        const sign = CHART_CELLS[index];
+        return (
+          <g>
+            <rect
+              x={col * 100}
+              y={row * 100}
+              width="100"
+              height="100"
+              fill="none"
+              stroke="currentColor"
+            />
+            {sign !== undefined && sign !== null ? (
+              <text x={col * 100 + 8} y={row * 100 + 18} font-size="12">
+                {ta ? entryAt(RASHIS, sign).nameTa : entryAt(RASHIS, sign).name}
+              </text>
+            ) : null}
+            <text x={col * 100 + 8} y={row * 100 + 40} font-size="12">
+              {house.map((mark) => (ta ? mark.ta : mark.en)).join(" ")}
+            </text>
+          </g>
+        );
+      })}
+    </svg>
+  </section>
+
+  <section>
+    <h2 class="text-2xl font-bold">{ta ? "ராசி பலன்" : "Rasi Palan"}</h2>
+    <p class="text-muted mt-2 text-sm">
+      {ta
+        ? "2027 ஆண்டுப் பலன். தினசரி மற்றும் வாராந்திர உரை வெளியிடப்படவில்லை."
+        : "2027 yearly text. Daily and weekly text is not published."}
+    </p>
+    <p class="mt-3 leading-relaxed">
+      {palan.text.split("\n\n")[1] ?? palan.text}
+    </p>
+  </section>
+
+  <section id="day-details" hidden>
+    <h2 class="text-2xl font-bold">{ta ? "முழு விவரம்" : "Full detail"}</h2>
+    <dl class="mt-4 grid gap-2">
+      <div>
+        <dt class="font-bold">{ta ? "திதி முடிவு" : "Thithi end"}</dt>
+        <dd>{day.thithi.atSunrise.end}</dd>
+      </div>
+      <div>
+        <dt class="font-bold">{ta ? "நட்சத்திர முடிவு" : "Nakshatra end"}</dt>
+        <dd>{day.nakshatra.atSunrise.end}</dd>
+      </div>
+      <div>
+        <dt class="font-bold">{ta ? "யோக முடிவு" : "Yogam end"}</dt>
+        <dd>{day.yoga.atSunrise.end}</dd>
+      </div>
+      <div>
+        <dt class="font-bold">{ta ? "கரணம்" : "Karanam"}</dt>
+        <dd>
+          {ta ? day.karana.atSunrise.nameTa : day.karana.atSunrise.name}{" "}
+          {clock(day.karana.atSunrise.end)}
+        </dd>
+      </div>
+      <div>
+        <dt class="font-bold">{ta ? "ஹிஜ்ரி" : "Hijri"}</dt>
+        <dd>
+          {day.hijri.day} {ta ? day.hijri.monthNameTa : day.hijri.monthName}{" "}
+          {day.hijri.year}
+        </dd>
+      </div>
+    </dl>
+  </section>
+
+  <nav
+    class="flex justify-between gap-4"
+    aria-label={ta ? "அருகிலுள்ள நாட்கள்" : "Nearby days"}
+  >
+    {side.previous === null ? (
+      <span></span>
+    ) : (
+      <a
+        class="text-maroon font-bold underline"
+        href={dayPath(locale, side.previous)}
+      >
+        {ta ? "நேற்று" : "Previous"}
+      </a>
+    )}
+    {side.next === null ? (
+      <span></span>
+    ) : (
+      <a
+        class="text-maroon font-bold underline"
+        href={dayPath(locale, side.next)}
+      >
+        {ta ? "நாளை" : "Next"}
+      </a>
+    )}
+  </nav>
+  <p data-no-print>
+    <a class="underline" href={localizedPath(locale, "/tamil-calendar/2027/")}>
+      {ta ? "ஆண்டு" : "Year"}
+    </a>
+  </p>
+</article>
+
+<script is:inline define:vars={{ compact, date }}>
+  (function () {
+    const select = document.querySelector("[data-city-select]");
+    const key = "naalmani-city";
+    function fill(record) {
+      document.querySelectorAll("[data-field]").forEach(function (node) {
+        const field = node.getAttribute("data-field");
+        if (field === null || field === "noop") {
+          return;
+        }
+        const value = record[field];
+        if (typeof value === "string") {
+          node.textContent = value;
+        }
+      });
+    }
+    async function load(id) {
+      if (id === "chennai") {
+        fill(compact);
+        return;
+      }
+      const response = await fetch("/cities/2027/" + id + ".json");
+      if (!response.ok) {
+        return;
+      }
+      const year = await response.json();
+      const found = year.days.find(function (item) {
+        return item.date === date;
+      });
+      if (found) {
+        fill(found);
+      }
+    }
+    if (select instanceof HTMLSelectElement) {
+      let stored = "chennai";
+      try {
+        stored = localStorage.getItem(key) || "chennai";
+      } catch {
+        stored = "chennai";
+      }
+      if (
+        [...select.options].some(function (option) {
+          return option.value === stored;
+        })
+      ) {
+        select.value = stored;
+      }
+      load(select.value);
+      select.addEventListener("change", function () {
+        try {
+          localStorage.setItem(key, select.value);
+        } catch {
+          /* storage is optional */
+        }
+        load(select.value);
+      });
+    }
+    const details = document.querySelector("[data-details]");
+    const panel = document.getElementById("day-details");
+    if (details instanceof HTMLButtonElement && panel instanceof HTMLElement) {
+      details.addEventListener("click", function () {
+        const open = panel.hasAttribute("hidden");
+        if (open) {
+          panel.removeAttribute("hidden");
+        } else {
+          panel.setAttribute("hidden", "");
+        }
+        details.setAttribute("aria-expanded", open ? "true" : "false");
+      });
+    }
+    const printButton = document.querySelector("[data-print]");
+    if (printButton instanceof HTMLButtonElement) {
+      printButton.addEventListener("click", function () {
+        window.print();
+      });
+    }
+    const share = document.querySelector("[data-share]");
+    if (share instanceof HTMLButtonElement) {
+      share.addEventListener("click", function () {
+        const canvas = document.createElement("canvas");
+        canvas.width = 900;
+        canvas.height = 1200;
+        const context = canvas.getContext("2d");
+        if (context === null) {
+          return;
+        }
+        context.fillStyle = "#fbf3e4";
+        context.fillRect(0, 0, 900, 1200);
+        context.fillStyle = "#3f1420";
+        context.font = "32px sans-serif";
+        const lines = [
+          date,
+          compact.tamilMonthTa + " " + compact.tamilDay,
+          compact.sunrise + " / " + compact.sunset,
+          compact.rahu,
+        ];
+        lines.forEach(function (line, index) {
+          context.fillText(line, 48, 120 + index * 64);
+        });
+        const link = document.createElement("a");
+        link.href = canvas.toDataURL("image/png");
+        link.download = "naalmani-" + date + ".png";
+        link.click();
+      });
+    }
+  })();
+</script>
