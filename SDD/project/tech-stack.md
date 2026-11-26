@@ -55,6 +55,11 @@
 - MUST use eslint-plugin-astro 3.2.1, Prettier 3.10.1,
   prettier-plugin-astro 1.1.2, Stylelint 18.1.0, and
   markdownlint-cli2 0.24.2.
+- MUST use TypeDoc 0.28.20 to generate the docs.
+- MUST use eslint-plugin-jsdoc 65.5.5 to require a summary,
+  `@param`, and `@returns` on exported functions, types, and
+  components.
+- MUST ban other comments with eslint-plugin-no-comments 1.2.1.
 - MUST fail on warnings.
 - MUST run lefthook 2.2.3 on pre-commit.
 
@@ -62,7 +67,7 @@
 
 - GitHub Actions MUST run on every PR: install, lint, typecheck,
   unit tests with coverage, golden tests, Playwright, the
-  traceability check, and the build.
+  traceability check, the TypeDoc build, and the build.
 - MUST host on Cloudflare Pages at `naalmani.uyil.org`.
 - That host MUST deploy `main` after merge.
 
