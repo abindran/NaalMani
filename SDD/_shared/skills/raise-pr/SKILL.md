@@ -21,6 +21,11 @@ description: >
    - Bug fix also: Current behavior, Expected behavior, Root cause.
    - QA: the spec's Given/When/Then scenarios.
 5. Target `main`.
-6. Title: `<changetype>: <summary>`.
+6. Title: `[CHANGE_TYPE] Short description`.
+   `CHANGE_TYPE` MUST be `FEATURE`, `BUGFIX`, `BUILD`,
+   `ENHANCEMENT`, or `HOTFIX`, and MUST match the branch prefix.
+   It MUST match `^\[(FEATURE|BUGFIX|BUILD|ENHANCEMENT|HOTFIX)\] \S.*$`.
+   Example: `[BUILD] Decide tech stack`.
+   NEVER use another title format.
 7. Squash-merge into `main`. The commit message is that title.
    Follow the hard rule in [AI_ROOT](../../../AI_ROOT.md).
