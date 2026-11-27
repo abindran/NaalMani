@@ -1,3 +1,7 @@
+---
+status: Draft
+---
+
 # Spec: `<title>`
 
 ## Source PRD
@@ -10,7 +14,4 @@ Follow [requirements format](../requirements-format.md).
 
 ## Open questions
 
-## Approval
-
-- Status: draft
-- Owner approval: pending
+`status` values and transitions: [workflow](../workflow.md).

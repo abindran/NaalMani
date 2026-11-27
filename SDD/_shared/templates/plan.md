@@ -1,3 +1,7 @@
+---
+status: Draft
+---
+
 # Plan: `<title>`
 
 ## Source spec
@@ -6,7 +10,4 @@
 
 ## Risks
 
-## Approval
-
-- Status: draft
-- Owner approval: pending
+`status` values and transitions: [workflow](../workflow.md).

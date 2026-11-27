@@ -1,3 +1,7 @@
+---
+status: Draft
+---
+
 # PRD: `<title>`
 
 ## Problem
@@ -8,7 +12,4 @@
 
 ## Non-goals
 
-## Approval
-
-- Status: draft
-- Owner approval: pending
+`status` values and transitions: [workflow](../workflow.md).
