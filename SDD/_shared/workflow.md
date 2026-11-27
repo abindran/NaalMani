@@ -3,13 +3,19 @@
 Gates, in order. Do not skip one.
 
 1. PRD
-2. Spec
-3. Plan
-4. Tasks
-5. Implement
-6. Tests
-7. Verify
-8. Deliver
+2. Review the PRD
+3. Spec
+4. Review the spec
+5. Plan
+6. Review the plan
+7. Tasks
+8. Implement
+9. Tests
+10. Review the code
+11. Verify
+12. Deliver
+
+Follow [review](skills/review/SKILL.md) at each Review step.
 
 The owner approves the PRD, the spec, and the plan. The owner merges
 by the squash rule in [AI_ROOT](../AI_ROOT.md).
