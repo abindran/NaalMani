@@ -20,6 +20,8 @@ description: >
    - Summary: why, and what.
    - Bug fix also: Current behavior, Expected behavior, Root cause.
    - QA: the spec's Given/When/Then scenarios.
+   - Validation: copy the table from the feature status file.
+     Follow [status](../../templates/status.md).
 5. Target `main`.
 6. Title: `[CHANGE_TYPE] Short description`.
    `CHANGE_TYPE` MUST be `FEATURE`, `BUGFIX`, `BUILD`,

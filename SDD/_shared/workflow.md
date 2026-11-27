@@ -13,6 +13,18 @@ Gates, in order. Do not skip one.
 The owner approves the PRD, the spec, and the plan. The owner merges
 by the squash rule in [AI_ROOT](../AI_ROOT.md).
 
+`status` is `Draft`, `Ready`, `Approved`, or `Delivered`.
+
+- `Draft` to `Ready`
+- `Ready` to `Approved` or `Draft`
+- `Approved` to `Delivered`
+
+MUST read the feature [status](templates/status.md) file first when
+resuming. State lives in files. NEVER in chat.
+NEVER approve your own gate.
+MUST write an approval only in the turn that carries the owner's
+explicit approval, and MUST quote it.
+
 ## PRD
 
 Draft the PRD. Do not write a spec before approval.
