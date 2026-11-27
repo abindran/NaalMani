@@ -26,18 +26,16 @@ Current phase: Review the PRD
 - 2026-11-27. "Deploy: no preview deploys; deploy from main only."
 - 2026-11-27. "Cloudflare Pages project name: naalmani."
 - 2026-11-27. "Make the linting as strict as possible."
+- 2026-11-27. "Typescript should be stricter"
+- 2026-11-27. "Use oxlint with typescript 7"
 
 ## Findings
 
 2026-11-27 document review, paths only. Verdict: Changes needed.
 
-- Blocker. `SDD/prd/001-harness-and-ci/prd.md:61`. Sources, terms,
+- Blocker. `SDD/prd/001-harness-and-ci/prd.md:64`. Sources, terms,
   and the date range are still open, so `REQ-HRN-007` cannot be
   carried out yet.
-- Should-fix. `prd.md:102`. A preview deploy could still be created
-  outside the CI workflow.
-- Should-fix. `prd.md:93`. After a spec exists, the REQ ID source
-  is not named.
 
 ## Validation
 
