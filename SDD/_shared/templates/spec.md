@@ -4,6 +4,8 @@ status: Draft
 
 # Spec: `<title>`
 
+This file holds shipped behavior only. Follow [workflow](../workflow.md).
+
 ## Source PRD
 
 ## Requirements

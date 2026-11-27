@@ -9,6 +9,7 @@ Gates, in order. Do not skip one.
 5. Implement
 6. Tests
 7. Verify
+8. Deliver
 
 The owner approves the PRD, the spec, and the plan. The owner merges
 by the squash rule in [AI_ROOT](../AI_ROOT.md).
@@ -31,8 +32,8 @@ Draft the PRD. Do not write a spec before approval.
 
 ## Spec
 
-Draft the spec from the approved PRD. Follow
-[requirements format](requirements-format.md).
+Read the shipped spec. Follow [Shipped behavior](#shipped-behavior).
+Follow [requirements format](requirements-format.md).
 Do not write production code. Do not widen the PRD.
 
 ## Plan
@@ -61,3 +62,16 @@ Do not weaken a requirement so a test passes.
 ## Verify
 
 Open the pull request by following [raise-pr](skills/raise-pr/SKILL.md).
+
+## Deliver
+
+After the work is done and verified, update the spec and set `status`
+to `Delivered`. Follow [Shipped behavior](#shipped-behavior).
+
+## Shipped behavior
+
+Specs under `SDD/specs` describe shipped behavior only.
+Proposed behavior stays in the PRD `Changes` section until Deliver.
+A PRD whose `status` is `Delivered` MUST NEVER be edited.
+A change to shipped behavior MUST be a new PRD.
+Its `supersedes` lists the PRD paths it replaces, or is empty.
