@@ -22,6 +22,7 @@ Gates live only in [workflow](_shared/workflow.md).
 | When | Load |
 | --- | --- |
 | Running a gate | [workflow](_shared/workflow.md) |
+| Replying at the end of an SDD step | [response-format](_shared/response-format.md) |
 | Writing a requirement | [format](_shared/requirements-format.md) |
 | Adding tests | [traceability](_shared/traceability.md) |
 | Creating a branch | [create-branch](_shared/skills/create-branch/SKILL.md) |
