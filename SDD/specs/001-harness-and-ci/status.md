@@ -28,14 +28,23 @@ Current phase: Review the PRD
 - 2026-11-27. "Make the linting as strict as possible."
 - 2026-11-27. "Typescript should be stricter"
 - 2026-11-27. "Use oxlint with typescript 7"
+- 2026-11-28. "Use
+  <https://www.dailycalendartamil.com/tamil-calendar-january-2027/>
+  as data source"
+- 2026-11-28. "The images like the attached in the website is
+  the data source first"
 
 ## Findings
 
-2026-11-27 document review, paths only. Verdict: Changes needed.
+2026-11-28 document review, paths only. Verdict: Changes needed.
 
-- Blocker. `SDD/prd/001-harness-and-ci/prd.md:64`. Sources, terms,
-  and the date range are still open, so `REQ-HRN-007` cannot be
-  carried out yet.
+- Blocker. `prd.md:79`. Whether the terms allow the scrape and
+  the commit is still open.
+- Blocker. `prd.md:93`. The date range is still open.
+- Blocker. `prd.md:99`. The OCR engine is still open.
+- Blocker. `prd.md:103`. The golden schema fields are still open.
+- Blocker. `prd.md:110`. Whether the raw image bytes are
+  committed is still open.
 
 ## Validation
 
