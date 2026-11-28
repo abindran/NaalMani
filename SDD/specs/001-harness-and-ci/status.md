@@ -33,18 +33,23 @@ Current phase: Review the PRD
   as data source"
 - 2026-11-28. "The images like the attached in the website is
   the data source first"
+- 2026-11-28. "I have got the website owners permission. Proceed"
+- 2026-11-28. "Images: commit the raw images"
+- 2026-11-28. "OCR: Google Cloud Vision". Withdrawn by the
+  later words "supersedes the Google Cloud Vision answer".
+- 2026-11-28. "Fields: everything on the sheet"
+- 2026-11-28. "Range: all of 2027"
+- 2026-11-28. "No issue . I only need the data"
+- 2026-11-28. "supersedes the Google Cloud Vision answer"
 
 ## Findings
 
-2026-11-28 document review, paths only. Verdict: Changes needed.
+2026-11-28 document review. Verdict: Changes needed.
 
-- Blocker. `prd.md:79`. Whether the terms allow the scrape and
-  the commit is still open.
-- Blocker. `prd.md:93`. The date range is still open.
-- Blocker. `prd.md:99`. The OCR engine is still open.
-- Blocker. `prd.md:103`. The golden schema fields are still open.
-- Blocker. `prd.md:110`. Whether the raw image bytes are
-  committed is still open.
+- Blocker. `prd.md` thyajyam must say whether `தியா` and
+  `சேஷம்` are stored, and that a name before `மேல்` is yoga.
+- Should-fix. `REQ-HRN-009`. An implementation diff with two
+  undelivered features does not name which feature is built.
 
 ## Validation
 
