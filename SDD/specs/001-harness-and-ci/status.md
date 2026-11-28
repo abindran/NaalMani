@@ -28,14 +28,28 @@ Current phase: Review the PRD
 - 2026-11-27. "Make the linting as strict as possible."
 - 2026-11-27. "Typescript should be stricter"
 - 2026-11-27. "Use oxlint with typescript 7"
+- 2026-11-28. "Use
+  <https://www.dailycalendartamil.com/tamil-calendar-january-2027/>
+  as data source"
+- 2026-11-28. "The images like the attached in the website is
+  the data source first"
+- 2026-11-28. "I have got the website owners permission. Proceed"
+- 2026-11-28. "Images: commit the raw images"
+- 2026-11-28. "OCR: Google Cloud Vision". Withdrawn by the
+  later words "supersedes the Google Cloud Vision answer".
+- 2026-11-28. "Fields: everything on the sheet"
+- 2026-11-28. "Range: all of 2027"
+- 2026-11-28. "No issue . I only need the data"
+- 2026-11-28. "supersedes the Google Cloud Vision answer"
 
 ## Findings
 
-2026-11-27 document review, paths only. Verdict: Changes needed.
+2026-11-28 document review. Verdict: Changes needed.
 
-- Blocker. `SDD/prd/001-harness-and-ci/prd.md:64`. Sources, terms,
-  and the date range are still open, so `REQ-HRN-007` cannot be
-  carried out yet.
+- Blocker. `prd.md` thyajyam must say whether `தியா` and
+  `சேஷம்` are stored, and that a name before `மேல்` is yoga.
+- Should-fix. `REQ-HRN-009`. An implementation diff with two
+  undelivered features does not name which feature is built.
 
 ## Validation
 

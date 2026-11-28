@@ -3,7 +3,7 @@
 ## Runtime
 
 - MUST use Node.js 22.23.5 and pnpm 12.23.0.
-- MUST pin both in `packageManager` and `engines`.
+- MUST pin pnpm in `packageManager` and Node.js in `engines`.
 - MUST use exact versions. NEVER use `^` or `~`.
 - MUST commit the lockfile.
 - CI MUST install with `--frozen-lockfile`.
@@ -33,19 +33,24 @@
 
 - Feature 001 does not add the ephemeris dependency.
 - Later features MUST run Swiss Ephemeris only at build time.
-- Later features MUST use `@swisseph/node` 1.5.0. Its repository
-  was pushed on 2026-11-24. `@kuntay/swisseph` 0.2.2 still exists;
+- Later features MUST use `@swisseph/node` 1.6.0. It was
+  published on 2026-11-28. `@kuntay/swisseph` 0.2.2 still exists;
   last push 2026-08-06.
 
 ## Tests
 
 - MUST use Vitest 5.1.2 and `@vitest/coverage-v8` 5.1.2.
 - CI MUST enforce 100% of lines, branches, functions, and
-  statements.
+  statements under `src/`, including Astro pages. Files named
+  `*.test.ts` or `*.spec.ts` are excluded. A file with no
+  executable statements is not a gap.
 - MUST use fast-check 4.11.0 for property tests.
 - MUST keep golden-file tests against a reference panchangam
   dataset. Feature 001 checks the committed dataset. Comparison
   to computed output starts with the first panchangam feature.
+- An agent reads those sheet images once and writes the
+  normalized JSON. CI validates that JSON and MUST NOT call a
+  model.
 - MUST use Playwright 1.65.1, Chromium only, with the Page Object
   Model.
 - MUST keep cases in YAML under `tests/e2e/cases/`, validated by Zod.
@@ -75,26 +80,34 @@
   config, so an ESLint rule Oxlint already covers is off.
 - MUST set `linterOptions.reportUnusedDisableDirectives` to `error`.
 - MUST pass `--max-warnings 0`.
-- Gap: typescript-eslint 8.74.0 `strict-type-checked` has no rule
+- Do not install typescript-eslint. Its peer excludes
+  TypeScript 7.0.2. Its 8.74.0 `strict-type-checked` config has
+  no rule
   that Oxlint 1.95.0 leaves uncovered. tsgolint 7.0.2009 does not
   implement `naming-convention` or the type-aware
   `prefer-destructuring`. Neither is in `strict-type-checked`.
 - MUST use eslint-plugin-unicorn 80.0.0 recommended rules.
-- MUST use eslint-plugin-sonarjs 4.2.3.
+- MUST use eslint-plugin-sonarjs 4.2.3 recommended rules.
 - MUST use eslint-plugin-import-x 4.18.1 rules `no-cycle`,
   `no-default-export`, and `no-extraneous-dependencies`.
-  Astro pages, layouts, and content files may default-export.
-- MUST use eslint-plugin-promise 7.3.0, eslint-plugin-regexp 3.3.3,
-  and eslint-plugin-security 4.2.1.
+  Astro pages, layouts, content files, and the Astro, ESLint,
+  Vitest, and Playwright config files may default-export.
+- MUST use eslint-plugin-promise 7.3.0, eslint-plugin-regexp
+  3.3.3, and eslint-plugin-security 4.2.1, each on its
+  recommended rules.
 - MUST use `@eslint-community/eslint-plugin-eslint-comments` 4.8.1
   so a disable needs a description and unlimited disables fail.
 - MUST use eslint-plugin-astro 3.2.2 `flat/recommended` and
   `flat/jsx-a11y-strict`. It does not export `strict`.
-- MUST use eslint-plugin-jsx-a11y-x 0.2.0.
-  `eslint-plugin-jsx-a11y` 6.10.2 does not accept ESLint 10.
-- MUST use eslint-plugin-yml 3.10.0 and eslint-plugin-jsonc 3.4.2.
+- MUST use eslint-plugin-jsx-a11y-x 0.2.0 so the Astro
+  `flat/jsx-a11y-strict` config can load.
+  Do not install `eslint-plugin-jsx-a11y`. Version 6.10.2 does
+  not accept ESLint 10, and installing it would load that peer.
+- MUST use eslint-plugin-yml 3.10.0 and eslint-plugin-jsonc
+  3.4.2, each on its recommended rules.
 - MUST use Prettier 3.10.1 and prettier-plugin-astro 1.1.2.
-  CI MUST run `prettier --check`.
+  CI MUST run `prettier --check`. That check MUST ignore
+  `tests/golden/`.
 - MUST use Stylelint 18.1.0, stylelint-config-standard 41.1.0,
   and stylelint-declaration-strict-value 1.13.0.
 - MUST use markdownlint-cli2 0.24.2 with every rule on, except a
@@ -109,8 +122,9 @@
   An exported type requires a summary only.
 - MUST ban other comments with eslint-plugin-no-comments 1.2.1.
   Its `allow` list replaces the default, so it MUST include
-  `global`, `eslint`, and `\\*` to keep TSDoc and disable
-  comments.
+  `global`, `eslint`, and a backslash followed by a star, so
+  the expression matches a literal star. A TSDoc body starts
+  with a star. An unescaped star makes the expression invalid.
 - `complexity`, `max-depth`, and `max-lines` use Oxlint's
   pedantic defaults.
 - MUST fail on warnings.
