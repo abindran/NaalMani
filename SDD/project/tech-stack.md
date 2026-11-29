@@ -71,6 +71,11 @@
   and `stylistic-type-checked`.
 - MUST enable `explicit-function-return-type` and
   `explicit-module-boundary-types`.
+- MUST use eslint-config-prettier 10.1.9 after those configs.
+  It turns off ESLint format rules, including the format rules
+  inside `stylistic-type-checked`. Prettier checks formatting.
+  ESLint and `prettier --check` do not both judge one format
+  rule.
 - MUST set `linterOptions.reportUnusedDisableDirectives` to `error`.
 - MUST pass `--max-warnings 0`.
 - DROPPED: Oxlint 1.95.0, oxlint-tsgolint 7.0.2009, and
@@ -101,8 +106,11 @@
 - MUST use Stylelint 18.1.0, stylelint-config-standard 41.1.0,
   and stylelint-declaration-strict-value 1.13.0 for
   `color`, `background-color`, `font-family`, and `z-index`.
-- MUST use markdownlint-cli2 0.24.2 with every rule on, except a
-  rule whose conflict with Prettier is documented.
+- MUST use markdownlint-cli2 0.24.2 with every rule on.
+  No markdownlint rule is turned off. Stylelint uses
+  stylelint-config-standard in full. No Stylelint rule is
+  turned off for Prettier. Source must pass Stylelint,
+  markdownlint, and `prettier --check`.
 - DROPPED: stylelint-config-strict 5.0.0. That version was
   published on 2016-04-26.
 - MUST use TypeDoc 0.28.20. Its peer includes TypeScript 6.0.x.
@@ -135,3 +143,5 @@
 ## License
 
 - MUST use AGPL-3.0-only. The Swiss Ephemeris license requires it.
+- The repo root `LICENSE` file is that license text.
+- `package.json` `license` MUST be `AGPL-3.0-only`.
