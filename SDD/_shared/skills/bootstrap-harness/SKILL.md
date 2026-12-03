@@ -15,7 +15,8 @@ Read every tool and version from
 NEVER name a tool or version that the stack file does not list.
 
 1. MUST scaffold the app with the stack's framework and runtime pins,
-   a lockfile, and frozen installs.
+   a lockfile, and frozen installs. Design values MUST come from
+   [design source](../../../design/README.md).
 2. MUST enable the stack's strict type checking.
 3. MUST add the stack's linters and formatter, and MUST fail on any
    warning.

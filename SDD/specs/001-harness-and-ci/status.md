@@ -10,7 +10,7 @@ File: `SDD/specs/001-harness-and-ci/status.md`.
 
 ## Phase
 
-Current phase: Spec
+Current phase: Review the spec
 
 ## Approvals
 
@@ -51,11 +51,22 @@ Current phase: Spec
 - 2026-12-03. Owner selected: "Accessible roles and names
   first, data-testid as fallback"
 - 2026-12-03. Owner selected: "HTML report only"
+- 2026-12-03. "We can have design related files under SDD as
+  well. Since everything will be deterministic and everything
+  in code must comes from SDD"
 
 ## Findings
 
 2026-12-03. The Playwright automation model is decided in
 [tech stack](../../project/tech-stack.md).
+
+2026-12-03 document review of the Draft harness spec, paths
+only. Verdict: Pass.
+
+- Should-fix leftover. Whether the PRD approval covers the
+  later design-source Changes, or those need a new approval.
+- Nit. “Scripts shall cover every CI job” is not also named
+  in the PRD.
 
 2026-12-03 document review of the locked automation model,
 paths only. Verdict: Pass.

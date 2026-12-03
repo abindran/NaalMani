@@ -58,6 +58,7 @@ Do not start before the plan is approved.
 Change code only for an approved spec and a requirement ID.
 Do not add work the spec does not require.
 Do not open a pull request from this gate.
+Design values MUST come from [design source](../design/README.md).
 
 ## Tests
 
