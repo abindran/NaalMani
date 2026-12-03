@@ -1,5 +1,5 @@
 ---
-status: Draft
+status: Approved
 ---
 
 # Status
@@ -10,12 +10,13 @@ File: `SDD/specs/001-harness-and-ci/status.md`.
 
 ## Phase
 
-Current phase: Review the PRD
+Current phase: Spec
 
 ## Approvals
 
 | Date | Gate | Owner's words |
 | --- | --- | --- |
+| 2026-12-03 | PRD | Approved 001 PRD |
 
 ## Inputs
 
