@@ -103,8 +103,8 @@ This section is the only home for the `tests/` and
 - MUST use eslint-plugin-import-x 4.18.1 rules `no-cycle`,
   `no-default-export`, and `no-extraneous-dependencies`.
   Astro pages, layouts, content files, the Astro and ESLint
-  configs, the Vitest config, and
-  `automation/playwright.config.ts` may default-export.
+  configs, the Vitest config, and the Playwright config may
+  default-export.
 - MUST use eslint-plugin-promise 7.3.0, eslint-plugin-regexp
   3.3.3, and eslint-plugin-security 4.2.1, each on its
   recommended rules.

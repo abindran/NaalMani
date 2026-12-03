@@ -51,9 +51,24 @@ Current phase: Review the PRD
 will follow the owner's reference project. That reference is
 pending.
 
-2026-12-03 document review, paths only. Verdict: Pass.
+2026-12-03 document review after layout-dedupe fixes, paths
+only. Verdict: Pass.
 
-- None.
+- Nit. Goals and REQ-HRN-003 still name `tests/golden/` for
+  the format-check exclusion.
+- Nit. `REQ-HRN-005` repeats the stack's coverage
+  include/exclude wording.
+- Nit. An owner quote may wrap across a line break.
+
+2026-12-03 earlier document review, paths only. Verdict:
+Changes needed. Fixed on this branch.
+
+- Should-fix. `prd.md` restated the golden folder layout
+  already owned by the tech stack.
+- Should-fix. The prior Pass predated the tests/automation
+  split input.
+- Nit. The lint rule named the Playwright config path again.
+- Nit. Goals restated the coverage include/exclude rule.
 
 2026-11-28 document review, paths only. Verdict: Pass.
 
