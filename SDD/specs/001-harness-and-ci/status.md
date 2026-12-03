@@ -42,8 +42,18 @@ Current phase: Review the PRD
 - 2026-11-28. "Range: all of 2027"
 - 2026-11-28. "No issue . I only need the data"
 - 2026-11-28. "We can go with typescript 6 itself with eslint and typedoc"
+- 2026-12-03. "We can keep unit tests under tests folder. Other
+  playwright automation test under a separate automation folder"
 
 ## Findings
+
+2026-12-03. The Page Object Model and the YAML case format
+will follow the owner's reference project. That reference is
+pending.
+
+2026-12-03 document review, paths only. Verdict: Pass.
+
+- None.
 
 2026-11-28 document review, paths only. Verdict: Pass.
 

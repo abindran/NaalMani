@@ -26,12 +26,18 @@ Do not restate them.
 - Lint fails on any warning. The format check fails when files
   differ, except files under `tests/golden/`.
 - The stack's pre-commit hook runs lint and format.
+- Vitest unit, property, and golden tests live under `tests/`.
+  Layout: [tech stack](../../project/tech-stack.md).
 - Vitest coverage must reach 100% of lines, branches, functions,
-  and statements under `src/`, including Astro pages. Files named
-  `*.test.ts` or `*.spec.ts` are excluded. A file with no
-  executable statements is not a gap.
+  and statements under `src/`, including Astro pages. Coverage
+  includes only `src/`. Files under `tests/` and `automation/`
+  are not coverage targets. Files named `*.test.ts` or
+  `*.spec.ts` are excluded. A file with no executable
+  statements is not a gap.
 - Property tests: `REQ-HRN-006`.
 - Golden-file tests: `REQ-HRN-007`.
+- Playwright automation lives under `automation/`. Layout:
+  [tech stack](../../project/tech-stack.md).
 - End-to-end cases: `REQ-HRN-008`. Chromium only.
 - Traceability: `REQ-HRN-009`.
 - Doc generation: `REQ-HRN-010`.
@@ -81,9 +87,12 @@ None.
   files differ. The format check excludes `tests/golden/`.
 - `REQ-HRN-004` added. The pre-commit hook runs the same lint
   and format checks as CI.
-- `REQ-HRN-005` added. Vitest coverage must reach 100% of lines,
-  branches, functions, and statements under `src/`, including
-  Astro pages. Files named `*.test.ts` or `*.spec.ts` are
+- `REQ-HRN-005` added. Vitest unit, property, and golden tests
+  live under the stack's `tests/` tree. Coverage must reach
+  100% of lines, branches, functions, and statements under
+  `src/`, including Astro pages. Coverage includes only `src/`.
+  Files under `tests/` and `automation/` are not coverage
+  targets. Files named `*.test.ts` or `*.spec.ts` are
   excluded. A file with no executable statements is not a gap.
 - `REQ-HRN-006` added. Canonical JSON is UTF-8. Object keys are
   sorted at every depth by Unicode code point. Array order stays
@@ -348,14 +357,12 @@ None.
   - This feature computes no panchangam output. It ships the
     runner and the dataset pipeline. Comparison to computed
     output starts with the first panchangam feature.
-- `REQ-HRN-008` added. End-to-end YAML cases under `tests/e2e/cases/`
-  have no selectors or code. They are schema-validated. One runner
-  maps step names and check names to page-object methods. They use
-  the stack's locator limits, carry a REQ id, and fail on an
-  unknown step or an unknown check name. The runner copies
-  the case REQ id onto the Playwright test as `@` plus that
-  id. One case opens the
-  placeholder page. The browser is Chromium only.
+- `REQ-HRN-008` added. End-to-end YAML cases live under the
+  stack's `automation/` tree. The Page Object Model and the
+  YAML case format follow the owner's reference project, which
+  is pending. This requirement does not lock those models yet.
+  One case opens the placeholder page. The browser is Chromium
+  only.
 - `REQ-HRN-009` added. The traceability check follows
   [traceability](../../_shared/traceability.md). It reads every
   feature PRD under `SDD/prd/`.

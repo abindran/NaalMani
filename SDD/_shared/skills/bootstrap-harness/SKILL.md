@@ -21,8 +21,10 @@ NEVER name a tool or version that the stack file does not list.
    warning.
 4. MUST add the stack's pre-commit hook, and it MUST run lint and
    format.
-5. MUST add unit tests with the stack's enforced coverage threshold.
-6. MUST add integration tests as the stack's rules require.
+5. MUST add Vitest tests under the stack's `tests/` tree, with
+   the stack's enforced coverage threshold.
+6. MUST add Playwright automation under the stack's
+   `automation/` tree.
 7. MUST add a traceability check that fails on an untested requirement
    ID or an orphan test. Follow [traceability](../../traceability.md).
    Do not restate it.
