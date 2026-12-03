@@ -350,12 +350,11 @@ None.
   - This feature computes no panchangam output. It ships the
     runner and the dataset pipeline. Comparison to computed
     output starts with the first panchangam feature.
-- `REQ-HRN-008` added. End-to-end YAML cases live under the
-  stack's `automation/` tree. The Page Object Model and the
-  YAML case format follow the owner's reference project, which
-  is pending. This requirement does not lock those models yet.
-  One case opens the placeholder page. The browser is Chromium
-  only.
+- `REQ-HRN-008` added. End-to-end YAML cases follow the stack's
+  automation model. Layout, case fields, locators, reporting,
+  and the schema and registry unit tests:
+  [tech stack](../../project/tech-stack.md). One case opens
+  the placeholder page.
 - `REQ-HRN-009` added. The traceability check follows
   [traceability](../../_shared/traceability.md). It reads every
   feature PRD under `SDD/prd/`.

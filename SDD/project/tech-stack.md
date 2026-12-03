@@ -70,12 +70,31 @@ This section is the only home for the `tests/` and
 - All Playwright automation MUST live under `automation/`:
   - `automation/cases/` for YAML cases.
   - `automation/pages/` for page objects.
+  - `automation/components/` for shared page components.
+  - `automation/schema/` for the strict Zod case schema.
+  - `automation/registry/` for explicit step and check name
+    maps to page-object methods. NEVER use reflection.
   - `automation/runner/` for the runner.
+  - `automation/fixtures/` for fixtures.
   - `automation/playwright.config.ts` for the Playwright
     config.
-- The Page Object Model shape and the YAML case format MUST
-  follow the owner's reference project. That reference is
-  pending. This stack does not lock those models yet.
+- A YAML case MUST have `id` (the REQ id), `name`, `page`,
+  `steps` (a list), and `checks` (a list). It MAY have
+  `extends`. It MAY have `tags`. Each step and each check is
+  a name plus optional data and expected values.
+- NEVER put selectors or code in that YAML.
+- An unknown step name or unknown check name MUST fail.
+- NEVER provide a custom-code escape hatch.
+- `extends` MUST be acyclic and MUST resolve deterministically.
+- Locators MUST use accessible roles and names first.
+  `data-testid` is the fallback only.
+- One Playwright test MUST run per case.
+- The runner MUST copy each case `id` onto that test as `@`
+  plus that id.
+- The report MUST be HTML only.
+- Screenshots and traces MUST be kept on failure only.
+- Unit tests for the schema, the registry, and unknown-name
+  failures MUST live under `tests/`.
 
 ## Validation
 

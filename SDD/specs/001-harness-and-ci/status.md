@@ -44,21 +44,22 @@ Current phase: Review the PRD
 - 2026-11-28. "We can go with typescript 6 itself with eslint and typedoc"
 - 2026-12-03. "We can keep unit tests under tests folder. Other
   playwright automation test under a separate automation folder"
+- 2026-12-03. Owner selected: "Steps as a list"
+- 2026-12-03. Owner selected: "Yes, data and expected values in YAML"
+- 2026-12-03. Owner selected: "Allow extends in v1"
+- 2026-12-03. Owner selected: "Accessible roles and names
+  first, data-testid as fallback"
+- 2026-12-03. Owner selected: "HTML report only"
 
 ## Findings
 
-2026-12-03. The Page Object Model and the YAML case format
-will follow the owner's reference project. That reference is
-pending.
+2026-12-03. The Playwright automation model is decided in
+[tech stack](../../project/tech-stack.md).
 
-2026-12-03 document review after layout-dedupe fixes, paths
-only. Verdict: Pass.
+2026-12-03 document review of the locked automation model,
+paths only. Verdict: Pass.
 
-- Nit. Goals and REQ-HRN-003 still name `tests/golden/` for
-  the format-check exclusion.
-- Nit. `REQ-HRN-005` repeats the stack's coverage
-  include/exclude wording.
-- Nit. An owner quote may wrap across a line break.
+- None.
 
 2026-12-03 earlier document review, paths only. Verdict:
 Changes needed. Fixed on this branch.
