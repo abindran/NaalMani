@@ -24,4 +24,5 @@ Record each finding as Blocker, Should-fix, or Nit, with `file:line`.
 Then give a verdict: Pass or Changes needed.
 Record the findings in the feature status file. Follow
 [status](../../templates/status.md).
-A Blocker MUST be fixed before the owner gate or the pull request.
+A Blocker MUST be fixed before the owner gate.
+Opening a pull request follows [git](../git/SKILL.md).

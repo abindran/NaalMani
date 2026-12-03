@@ -17,8 +17,8 @@ Gates, in order. Do not skip one.
 
 Follow [review](skills/review/SKILL.md) at each Review step.
 
-The owner approves the PRD, the spec, and the plan. The owner merges
-by the squash rule in [AI_ROOT](../AI_ROOT.md).
+The owner approves the PRD, the spec, and the plan. The owner merges.
+Follow [git](skills/git/SKILL.md).
 
 `status` is `Draft`, `Ready`, `Approved`, or `Delivered`.
 
@@ -67,7 +67,7 @@ Do not weaken a requirement so a test passes.
 
 ## Verify
 
-Open the pull request by following [raise-pr](skills/raise-pr/SKILL.md).
+Open the pull request by following [git](skills/git/SKILL.md).
 
 ## Deliver
 
