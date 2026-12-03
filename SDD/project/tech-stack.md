@@ -86,6 +86,10 @@ This section is the only home for the `tests/` and
 - An unknown step name or unknown check name MUST fail.
 - NEVER provide a custom-code escape hatch.
 - `extends` MUST be acyclic and MUST resolve deterministically.
+  Load the base case first. The extending case overlays
+  fields. When the extender sets `steps` or `checks`, that
+  list replaces the base list. A cycle MUST fail before the
+  case runs.
 - Locators MUST use accessible roles and names first.
   `data-testid` is the fallback only.
 - One Playwright test MUST run per case.
@@ -143,6 +147,8 @@ This section is the only home for the `tests/` and
 - MUST use Stylelint 18.1.0, stylelint-config-standard 41.1.0,
   and stylelint-declaration-strict-value 1.13.0 for
   `color`, `background-color`, `font-family`, and `z-index`.
+  Those values MUST come from [design source](../design/README.md).
+  NEVER hard-code them in style or application code.
 - MUST use markdownlint-cli2 0.24.2 with every rule on.
   No markdownlint rule is turned off. Stylelint uses
   stylelint-config-standard in full. No Stylelint rule is

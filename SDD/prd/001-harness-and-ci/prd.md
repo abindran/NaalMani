@@ -435,6 +435,13 @@ None.
   in the tech stack. The root `LICENSE` file and the
   `package.json` `license` field are the artifacts that
   record it.
+- `REQ-HRN-001` changed. Design tokens, component contracts,
+  and layout contracts live under `SDD/design/`. Code MUST
+  take design values from that source. Follow
+  [design](../../design/README.md).
+- `REQ-HRN-003` changed. Stylelint `declaration-strict-value`
+  and CI MUST fail a design value that is not sourced from
+  `SDD/design/`.
 
 Status, shipped specs, and append-only PRDs:
 [workflow](../../_shared/workflow.md).

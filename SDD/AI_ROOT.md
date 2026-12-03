@@ -31,8 +31,11 @@ Gates live only in [workflow](_shared/workflow.md).
 | Recording a decision | [adr template](_shared/templates/adr.md) |
 | Checking principles | [constitution](project/constitution.md) |
 | Choosing a stack | [tech stack](project/tech-stack.md) |
+| Writing or changing design | [design source](design/README.md) |
+| Writing a design spec | [design-spec](_shared/templates/design-spec.md) |
 | Bootstrapping a project | [bootstrap-harness](_shared/skills/bootstrap-harness/SKILL.md) |
 | Using a calendar term | [glossary](project/glossary.md) |
 
 Paths: `SDD/prd/NNN-feature/`, `SDD/specs/NNN-feature/spec.md`,
-`SDD/decisions/ADR-NNNN-title.md`. Do not reuse `NNN` or `NNNN`.
+`SDD/decisions/ADR-NNNN-title.md`, `SDD/design/`. Do not reuse
+`NNN` or `NNNN`.
