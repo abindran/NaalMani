@@ -26,12 +26,13 @@ Do not restate them.
 - Lint fails on any warning. The format check fails when files
   differ, except files under `tests/golden/`.
 - The stack's pre-commit hook runs lint and format.
-- Vitest coverage must reach 100% of lines, branches, functions,
-  and statements under `src/`, including Astro pages. Files named
-  `*.test.ts` or `*.spec.ts` are excluded. A file with no
-  executable statements is not a gap.
+- Vitest unit, property, and golden tests live under `tests/`.
+  Layout: [tech stack](../../project/tech-stack.md).
+- Vitest coverage: `REQ-HRN-005`.
 - Property tests: `REQ-HRN-006`.
 - Golden-file tests: `REQ-HRN-007`.
+- Playwright automation lives under `automation/`. Layout:
+  [tech stack](../../project/tech-stack.md).
 - End-to-end cases: `REQ-HRN-008`. Chromium only.
 - Traceability: `REQ-HRN-009`.
 - Doc generation: `REQ-HRN-010`.
@@ -81,9 +82,12 @@ None.
   files differ. The format check excludes `tests/golden/`.
 - `REQ-HRN-004` added. The pre-commit hook runs the same lint
   and format checks as CI.
-- `REQ-HRN-005` added. Vitest coverage must reach 100% of lines,
-  branches, functions, and statements under `src/`, including
-  Astro pages. Files named `*.test.ts` or `*.spec.ts` are
+- `REQ-HRN-005` added. Vitest unit, property, and golden tests
+  live under the stack's `tests/` tree. Coverage must reach
+  100% of lines, branches, functions, and statements under
+  `src/`, including Astro pages. Coverage includes only `src/`.
+  Files under `tests/` and `automation/` are not coverage
+  targets. Files named `*.test.ts` or `*.spec.ts` are
   excluded. A file with no executable statements is not a gap.
 - `REQ-HRN-006` added. Canonical JSON is UTF-8. Object keys are
   sorted at every depth by Unicode code point. Array order stays
@@ -111,28 +115,26 @@ None.
   JPEG for 2027, 365 files, at
   `/wp-content/dctimages/daily/2027/{dd}-{mm}-2027.jpeg` on
   `www.dailycalendartamil.com`. `{dd}` and `{mm}` are two digits,
-  as in `01-01-2027.jpeg`. Commit the bytes at
-  `tests/golden/images/2027/{dd}-{mm}-2027.jpeg`. An agent reads
+  as in `01-01-2027.jpeg`. Commit each JPEG under the stack's
+  golden images path as `{dd}-{mm}-2027.jpeg`. An agent reads
   each image once, with multimodal vision, and writes structured
-  JSON at `tests/golden/normalized/2027/{dd}-{mm}-2027.json`.
-  That read is a one-time data task. It is not a CI step. There
-  is no OCR service and no API key.
-  `tests/golden/ATTRIBUTION.md` holds the attribution and the
-  note that the site owner granted permission to commit these
-  images in this repository. The owner
-  verifies the JSON before it is committed. The agent MUST NOT
-  commit it without that check. The committed images and the
-  committed JSON are the golden truth. CI validates each
-  committed JSON file against the schema. A missing file or a
-  schema failure fails. The committed JSON must be canonical,
-  and CI fails if it is not. Prettier MUST NOT reformat files
-  under `tests/golden/`. For each of the 365 days, both the
-  JPEG and the JSON must be present. A file in
-  `tests/golden/images/2027/` or
-  `tests/golden/normalized/2027/` whose stem is not one of
-  those 365 `{dd}-{mm}-2027` names fails. A JPEG name ends in
-  `.jpeg`. A JSON name ends in `.json`. CI does not build a second
-  extraction.
+  JSON under the stack's golden normalized path as
+  `{dd}-{mm}-2027.json`. That read is a one-time data task. It
+  is not a CI step. There is no OCR service and no API key.
+  The stack's golden attribution file holds the attribution and
+  the note that the site owner granted permission to commit
+  these images in this repository. The owner verifies the JSON
+  before it is committed. The agent MUST NOT commit it without
+  that check. The committed images and the committed JSON are
+  the golden truth. CI validates each committed JSON file
+  against the schema. A missing file or a schema failure fails.
+  The committed JSON must be canonical, and CI fails if it is
+  not. Prettier MUST NOT reformat files under the stack's
+  golden tree. For each of the 365 days, both the JPEG and the
+  JSON must be present. A file in those golden directories whose
+  stem is not one of those 365 `{dd}-{mm}-2027` names fails. A
+  JPEG name ends in `.jpeg`. A JSON name ends in `.json`. CI
+  does not build a second extraction.
   CI MUST NOT call a model and MUST NOT read the images to
   extract again.
   The JSON object has these properties. Keys are
@@ -348,14 +350,11 @@ None.
   - This feature computes no panchangam output. It ships the
     runner and the dataset pipeline. Comparison to computed
     output starts with the first panchangam feature.
-- `REQ-HRN-008` added. End-to-end YAML cases under `tests/e2e/cases/`
-  have no selectors or code. They are schema-validated. One runner
-  maps step names and check names to page-object methods. They use
-  the stack's locator limits, carry a REQ id, and fail on an
-  unknown step or an unknown check name. The runner copies
-  the case REQ id onto the Playwright test as `@` plus that
-  id. One case opens the
-  placeholder page. The browser is Chromium only.
+- `REQ-HRN-008` added. End-to-end YAML cases follow the stack's
+  automation model. Layout, case fields, locators, reporting,
+  and the schema and registry unit tests:
+  [tech stack](../../project/tech-stack.md). One case opens
+  the placeholder page.
 - `REQ-HRN-009` added. The traceability check follows
   [traceability](../../_shared/traceability.md). It reads every
   feature PRD under `SDD/prd/`.

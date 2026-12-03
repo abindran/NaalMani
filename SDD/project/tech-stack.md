@@ -39,9 +39,23 @@
 
 ## Tests
 
+This section is the only home for the `tests/` and
+`automation/` layouts.
+
 - MUST use Vitest 5.1.2 and `@vitest/coverage-v8` 5.1.2.
+- Vitest unit, property, and golden tests MUST live under
+  `tests/`:
+  - `tests/unit/` for unit tests.
+  - `tests/property/` for property tests.
+  - `tests/golden/images/2027/` for the committed sheet
+    JPEGs.
+  - `tests/golden/normalized/2027/` for the committed
+    normalized JSON.
+  - `tests/golden/ATTRIBUTION.md` for attribution.
 - CI MUST enforce 100% of lines, branches, functions, and
-  statements under `src/`, including Astro pages. Files named
+  statements under `src/`, including Astro pages. Coverage
+  MUST include only `src/`. Files under `tests/` and
+  `automation/` are not coverage targets. Files named
   `*.test.ts` or `*.spec.ts` are excluded. A file with no
   executable statements is not a gap.
 - MUST use fast-check 4.11.0 for property tests.
@@ -53,12 +67,34 @@
   model.
 - MUST use Playwright 1.65.1, Chromium only, with the Page Object
   Model.
-- MUST keep cases in YAML under `tests/e2e/cases/`, validated by Zod.
-- One runner MUST map step and check names to page-object methods.
+- All Playwright automation MUST live under `automation/`:
+  - `automation/cases/` for YAML cases.
+  - `automation/pages/` for page objects.
+  - `automation/components/` for shared page components.
+  - `automation/schema/` for the strict Zod case schema.
+  - `automation/registry/` for explicit step and check name
+    maps to page-object methods. NEVER use reflection.
+  - `automation/runner/` for the runner.
+  - `automation/fixtures/` for fixtures.
+  - `automation/playwright.config.ts` for the Playwright
+    config.
+- A YAML case MUST have `id` (the REQ id), `name`, `page`,
+  `steps` (a list), and `checks` (a list). It MAY have
+  `extends`. It MAY have `tags`. Each step and each check is
+  a name plus optional data and expected values.
 - NEVER put selectors or code in that YAML.
-- Locators MUST use `getByRole`, `getByLabel`, or `getByTestId`.
-- Each case MUST carry its REQ id.
-- Unknown step names and unknown check names MUST fail.
+- An unknown step name or unknown check name MUST fail.
+- NEVER provide a custom-code escape hatch.
+- `extends` MUST be acyclic and MUST resolve deterministically.
+- Locators MUST use accessible roles and names first.
+  `data-testid` is the fallback only.
+- One Playwright test MUST run per case.
+- The runner MUST copy each case `id` onto that test as `@`
+  plus that id.
+- The report MUST be HTML only.
+- Screenshots and traces MUST be kept on failure only.
+- Unit tests for the schema, the registry, and unknown-name
+  failures MUST live under `tests/`.
 
 ## Validation
 
@@ -85,8 +121,9 @@
 - MUST use eslint-plugin-sonarjs 4.2.3 recommended rules.
 - MUST use eslint-plugin-import-x 4.18.1 rules `no-cycle`,
   `no-default-export`, and `no-extraneous-dependencies`.
-  Astro pages, layouts, content files, and the Astro, ESLint,
-  Vitest, and Playwright config files may default-export.
+  Astro pages, layouts, content files, the Astro and ESLint
+  configs, the Vitest config, and the Playwright config may
+  default-export.
 - MUST use eslint-plugin-promise 7.3.0, eslint-plugin-regexp
   3.3.3, and eslint-plugin-security 4.2.1, each on its
   recommended rules.

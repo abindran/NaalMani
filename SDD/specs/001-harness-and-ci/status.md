@@ -42,8 +42,34 @@ Current phase: Review the PRD
 - 2026-11-28. "Range: all of 2027"
 - 2026-11-28. "No issue . I only need the data"
 - 2026-11-28. "We can go with typescript 6 itself with eslint and typedoc"
+- 2026-12-03. "We can keep unit tests under tests folder. Other
+  playwright automation test under a separate automation folder"
+- 2026-12-03. Owner selected: "Steps as a list"
+- 2026-12-03. Owner selected: "Yes, data and expected values in YAML"
+- 2026-12-03. Owner selected: "Allow extends in v1"
+- 2026-12-03. Owner selected: "Accessible roles and names
+  first, data-testid as fallback"
+- 2026-12-03. Owner selected: "HTML report only"
 
 ## Findings
+
+2026-12-03. The Playwright automation model is decided in
+[tech stack](../../project/tech-stack.md).
+
+2026-12-03 document review of the locked automation model,
+paths only. Verdict: Pass.
+
+- None.
+
+2026-12-03 earlier document review, paths only. Verdict:
+Changes needed. Fixed on this branch.
+
+- Should-fix. `prd.md` restated the golden folder layout
+  already owned by the tech stack.
+- Should-fix. The prior Pass predated the tests/automation
+  split input.
+- Nit. The lint rule named the Playwright config path again.
+- Nit. Goals restated the coverage include/exclude rule.
 
 2026-11-28 document review, paths only. Verdict: Pass.
 
