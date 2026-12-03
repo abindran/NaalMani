@@ -28,3 +28,7 @@ Use cases to test. Point at the Given/When/Then scenarios in the spec.
 
 - Scenario 1
 - Scenario 2
+
+## Validation
+
+Copy the Validation table from the feature status file.

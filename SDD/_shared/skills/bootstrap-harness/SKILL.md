@@ -28,8 +28,9 @@ NEVER name a tool or version that the stack file does not list.
    Do not restate it.
 8. MUST add doc generation when the stack defines it.
 9. MUST add a CI workflow that runs every check on each pull request.
-   That workflow MUST pass before merge.
+   That workflow MUST pass before the owner merges. Follow
+   [git](../git/SKILL.md).
 10. MUST deploy `main` to the host named in the stack.
 11. MUST list owner-only steps in the pull request, and NEVER work
-    around them: repository merge settings (squash only, title as the
-    message), connecting the host, and secrets.
+    around them: the repository merge settings named in
+    [git](../git/SKILL.md), connecting the host, and secrets.
