@@ -195,9 +195,17 @@ This section is the only home for the `tests/` and
   Stylelint, markdownlint, `prettier --check`, `tsc --noEmit`,
   the TypeDoc build, unit tests with coverage, golden tests,
   Playwright, the traceability check, and the build.
-- MUST host on Cloudflare Pages at `naalmani.uyil.org`.
-- The owner's connection on that host MUST deploy `main` after
-  merge. CI does not deploy.
+- MUST host on Cloudflare Pages project `naalmani` at
+  `naalmani.uyil.org`.
+- MUST use wrangler 4.171.0 for production deploys. That
+  version was current on npm on 2026-12-05 (published
+  2026-12-03). Tagging and version bump rules live only in
+  [git](../_shared/skills/git/SKILL.md). NEVER restate them
+  here.
+- Cloudflare Pages Git auto-deploy for `main` MUST be off.
+  There is no preview deploy.
+- Release deploys MUST use repository secrets
+  `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`.
 
 ## License
 

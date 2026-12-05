@@ -8,8 +8,8 @@ supersedes: []
 ## Problem
 
 Later features have no enforced harness. Nothing checks types, lint,
-tests, traceability, or docs before merge. Deploy of `main` is
-separate.
+tests, traceability, or docs before merge. Production deploy has no
+tagged version gate.
 
 ## Users
 
@@ -37,8 +37,9 @@ Do not restate them.
 - Traceability: `REQ-HRN-009`.
 - Doc generation: `REQ-HRN-010`.
 - CI: `REQ-HRN-011`.
-- Deploy `main` only. No preview deploy. The Cloudflare Pages
-  project name is `naalmani`.
+- Version-tagged production deploy: `REQ-HRN-012`. Version and
+  tag rules: [git](../../_shared/skills/git/SKILL.md). Host
+  pins: [tech stack](../../project/tech-stack.md).
 - A minimal placeholder page exists only to prove build and deploy.
 - The repository uses the license named in the tech stack.
 
@@ -52,11 +53,17 @@ Do not restate them.
 The agent MUST list these and MUST NEVER work around them.
 
 - Squash-only merge setting, with the title as the commit message.
-- Connecting Cloudflare Pages, including turning preview
-  deployments off.
-- Secrets.
+- Connecting Cloudflare Pages, turning preview deployments off,
+  and turning off Git auto-deploy for `main`.
+- Adding the release secrets named in the tech stack.
+- Tag protection rules so release tags stay immutable, with a
+  ruleset bypass that still lets the release workflow create
+  `v*` tags.
+- Secrets beyond those named in the tech stack.
 - Verifying extracted golden values before they are committed.
 - Branch protection that requires CI.
+- Starting a release by manual dispatch, and any major or
+  breaking version bump.
 
 ## Open questions
 
@@ -66,6 +73,8 @@ The agent MUST list these and MUST NEVER work around them.
 - The PRD was edited after approval to drop Swiss Ephemeris
   and to treat committed 2027 YAML as the site data source.
   Fresh owner approval words are required.
+- Confirm the first release version. The git skill default is
+  `v0.1.0`.
 
 ## Changes
 
@@ -445,6 +454,11 @@ The agent MUST list these and MUST NEVER work around them.
 - `REQ-HRN-006` changed. Canonical form for that site data is
   YAML per the stack's Site data rules.
 - `REQ-HRN-014` changed. AGPL-3.0-only is the owner's choice.
+- `REQ-HRN-012` changed. Replace deploy-from-main with the
+  owner-triggered version-tagged release in
+  [git](../../_shared/skills/git/SKILL.md). Host and wrangler
+  pins: [tech stack](../../project/tech-stack.md). No deploy on
+  merge to `main`. No preview deploy.
 
 Status, shipped specs, and append-only PRDs:
 [workflow](../../_shared/workflow.md).

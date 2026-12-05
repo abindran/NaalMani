@@ -339,15 +339,75 @@ is owner-only.
 
 ### REQ-HRN-012
 
-CI shall not deploy and shall not define a preview deploy.
-Deploy of `main` to project `naalmani` at
-`naalmani.uyil.org` is owner-only through Cloudflare Pages.
+WHEN the owner starts the release workflow by manual
+dispatch, the system shall follow the release rules in
+[git](../../_shared/skills/git/SKILL.md) and deploy with the
+host pins in [tech stack](../../project/tech-stack.md). A
+merge to `main` shall not deploy. There shall be no preview
+deploy. IF every change since the last tag maps to `none`,
+THEN the system shall create no tag and shall not deploy.
 
 #### Acceptance (REQ-HRN-012)
 
+- Given a merge to `main` with no release dispatch
+- When PR CI finishes
+- Then no production deploy job runs and no Cloudflare
+  production deployment is created, and no preview deploy runs
+
+- Given a hand-pushed `vMAJOR.MINOR.PATCH` tag
+- When host and workflows settle
+- Then no production deploy runs for that tag
+
+- Given the owner dispatches release on a `main`-reachable
+  commit whose CI suite is green and that has a non-`none`
+  bump since the last tag
+- When the release workflow runs
+- Then it creates an annotated `vMAJOR.MINOR.PATCH` tag and
+  deploys that tag with the stack's wrangler pin to project
+  `naalmani` in the same workflow
+
+- Given squash titles `[FEATURE] …` and `[BUGFIX] …` since
+  the last tag
+- When the release workflow computes the next version
+- Then the bump is minor
+
+- Given merged PRs since the last tag with no owner major
+  decision
+- When the release workflow computes the next version
+- Then the bump is never major
+
+- Given the owner dispatches release on a commit whose CI
+  suite has not passed
+- When the release workflow evaluates deploy
+- Then no tag is created and the deploy job does not run
+
+- Given only `docs` changes since the last tag
+- When the release workflow computes the next version
+- Then it creates no tag and does not deploy
+
+- Given no release tag exists yet and only `docs` changes on
+  `main`
+- When the owner dispatches release
+- Then it creates no tag and does not deploy
+
+- Given no release tag exists yet, a non-`none` bump, and the
+  owner accepts the default first version
+- When the first release runs on a green commit
+- Then the tag is `v0.1.0`
+
+- Given an existing release tag whose deploy failed
+- When the owner dispatches release naming that tag
+- Then the workflow redeploys that tag and does not create a
+  new tag
+
+- Given an existing release tag
+- When any job runs
+- Then that tag is not moved or deleted
+
 - Given the CI workflow file
 - When it is inspected
-- Then it defines no preview deploy job and no deploy step
+- Then it defines no preview deploy job and no deploy-on-merge
+  step
 
 ### REQ-HRN-013
 
@@ -389,6 +449,8 @@ field shall record it.
   those Changes again?
 - The PRD is Draft again after the ephemeris, YAML site-data,
   and related edits. Fresh owner approval words are required.
+- Confirm the first release version. The git skill default is
+  `v0.1.0`.
 
 `status` values and transitions:
 [workflow](../../_shared/workflow.md).
