@@ -1,5 +1,5 @@
 ---
-status: Approved
+status: Draft
 ---
 
 # Status
@@ -10,13 +10,13 @@ File: `SDD/specs/001-harness-and-ci/status.md`.
 
 ## Phase
 
-Current phase: Review the spec
+Current phase: Review the PRD
 
 ## Approvals
 
-| Date | Gate | Owner's words |
-| --- | --- | --- |
-| 2026-12-03 | PRD | Approved 001 PRD |
+| Date       | Gate | Owner's words    |
+| ---------- | ---- | ---------------- |
+| 2026-12-03 | PRD  | Approved 001 PRD |
 
 ## Inputs
 
@@ -54,8 +54,43 @@ Current phase: Review the spec
 - 2026-12-03. "We can have design related files under SDD as
   well. Since everything will be deterministic and everything
   in code must comes from SDD"
+- 2026-12-05. "There is no need for Ephemeris. Every detailed
+  should be fetched from the website for every day in 2027"
+- 2026-12-05. "Keep AGPL-3.0"
+- 2026-12-05. "At first start scrape the required data for
+  every day and put it in a structured yml file. Get all the
+  data from the daily images in the website"
 
 ## Findings
+
+2026-12-05 document review of the Draft PRD and harness
+spec after dropping Swiss Ephemeris and locking structured
+YAML site data, paths only. Verdict: Pass.
+
+- Should-fix leftover. Site data process home in
+  `tech-stack.md` still omits JPEG URL pattern, no OCR/API
+  key, and no image re-read on Build/CI that the PRD states.
+- Should-fix leftover. `prd.md` Changes restates Site data
+  canonical and process rules already owned by the stack.
+- Should-fix leftover. Workflow has no `Approved` to
+  `Draft` edge; status records that reset for fresh
+  approval.
+- Nit. Spec restates `{dd}-{mm}-2027.yml` after deferring
+  paths to the stack.
+- Nit. `REQ-HRN-006` acceptance covers only sorted keys and
+  trailing zeros among canonical rules.
+- Nit. Goals restate the `tests/golden/` format exclusion.
+
+2026-12-05. Open. The PRD was edited after approval (drop
+Swiss Ephemeris; committed 2027 YAML is the site data
+source). The workflow has no `Approved` to `Draft` edge, so
+the PRD and feature status were set back to `Draft` for
+fresh owner approval words. The 2026-12-03 approval row is
+kept as history and does not cover these edits.
+
+2026-12-05. Open. Whether the prior PRD approval covers the
+later design-source Changes on `REQ-HRN-001` and
+`REQ-HRN-003`, or those need a new approval.
 
 2026-12-03. The Playwright automation model is decided in
 [tech stack](../../project/tech-stack.md).
@@ -91,8 +126,8 @@ Changes needed. Fixed on this branch.
 
 Each check is one of `local`, `CI`, `unavailable`, or `not applicable`.
 
-| Check | Record |
-| --- | --- |
-| markdownlint | local |
+| Check        | Record |
+| ------------ | ------ |
+| markdownlint | local  |
 
 NEVER record a check as passed that did not run.

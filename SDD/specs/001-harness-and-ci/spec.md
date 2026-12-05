@@ -5,15 +5,17 @@ status: Draft
 # Spec: Harness and CI
 
 This file holds the behavior to ship for feature 001. Follow
-[workflow](../../_shared/workflow.md).
+[workflow](../../_shared/workflow.md). The source PRD is
+Draft again after post-approval edits. This spec MUST stay
+Draft until the owner gives fresh PRD approval words.
 
 ## Source PRD
 
 `SDD/prd/001-harness-and-ci/prd.md`
 
-Pins and layouts: [tech stack](../../project/tech-stack.md).
+Pins, layouts, and the 2027 site data process:
+[tech stack](../../project/tech-stack.md).
 Design source: [design](../../design/README.md).
-Automation model: [tech stack](../../project/tech-stack.md).
 
 ## Requirements
 
@@ -22,8 +24,8 @@ Automation model: [tech stack](../../project/tech-stack.md).
 The system shall scaffold the app from the tech stack with
 exact pins, a committed lockfile, and frozen installs. The
 scaffold shall include the UI toolchain for a placeholder
-page at `/`. The scaffold shall not add the ephemeris
-dependency.
+page at `/`. There is no ephemeris dependency and no
+calculation engine.
 
 `package.json` shall set `packageManager` to the stack's pnpm
 pin and `engines.node` to the stack's Node pin. Dependency
@@ -46,7 +48,8 @@ design values are forbidden.
 
 - Given a clean install from the lockfile
 - When CI runs install with `--frozen-lockfile`
-- Then the install succeeds and no ephemeris package is present
+- Then the install succeeds and no ephemeris package is
+  listed
 
 - Given `package.json`
 - When it is read
@@ -129,17 +132,17 @@ under `src/` only.
 
 ### REQ-HRN-006
 
-The system shall provide a canonical JSON writer under
-`src/`. Canonical form follows the PRD rules for key order,
-whitespace, numbers, and string escapes. Property tests under
-`tests/property/` with fast-check shall fail when a write
-breaks those rules. Two canonical writes of the same value
-shall return the same bytes. Those tests shall not call a
-model and shall not assert panchangam results.
+The system shall provide a canonical YAML writer under
+`src/` for site data. Canonical form follows the stack's
+Site data rules. A strict Zod schema validates each file.
+Property tests under `tests/property/` with fast-check shall
+fail when a write breaks those rules. Two canonical writes of
+the same value shall return the same bytes. Those tests shall
+not call a model and shall not assert panchangam results.
 
 #### Acceptance (REQ-HRN-006)
 
-- Given a JSON value whose keys are not sorted
+- Given a YAML value whose keys are not sorted
 - When the canonical writer runs twice
 - Then both outputs match and keys are sorted
 
@@ -150,52 +153,56 @@ model and shall not assert panchangam results.
 
 ### REQ-HRN-007
 
-The system shall treat the committed 2027 daily sheet JPEGs and
-their normalized JSON as the golden truth. Paths and file-name
-patterns follow the stack's golden layout and the PRD. The
-owner verifies JSON before commit. CI validates schema and
-canonical form. CI does not call a model or re-read images.
+The system shall use the committed 2027 daily sheet JPEGs and
+their normalized YAML as the site's data source for every
+daily field, and as the golden truth for tests. The site data
+process lives in [tech stack](../../project/tech-stack.md).
+Paths and file-name patterns follow that layout. Each day
+file is `{dd}-{mm}-2027.yml`. The owner verifies YAML before
+commit. CI validates schema and canonical form. Build and CI
+never fetch the website, never call a model, and never
+re-read images to extract. There is no calculation engine.
 
 Golden validation code lives under `tests/`. The golden schema
 types are:
 
-| Field | Type and rule |
-| --- | --- |
-| `gregorianDay` | JSON number |
-| `gregorianMonth` | JSON number |
-| `gregorianYear` | JSON number; file name when sheet omits year |
-| `gregorianMonthName` | string |
-| `tamilYear` | string |
-| `tamilMonth` | string |
-| `tamilDay` | JSON number |
-| `weekday` | string |
-| `islamicMonth` | string |
-| `islamicDay` | JSON number |
-| `arrow` | `horizontal`, `up`, or `down`; optional |
-| `dateMark` | `star`, `filledCircle`, or `openCircle`; optional |
-| `tithis` | array of timing objects |
-| `tithiCell` | string |
-| `nakshatras` | array of timing objects |
-| `thyajyam` | array of thyajyam objects |
-| `yoga` | array of strings |
-| `notes` | string |
-| `headerAdvice` | string; may be `""` |
-| `headerLabel` | string; optional |
-| `lowerCell` | string |
-| `sunrise` | string |
-| `lagna` | `{sign, duration}` strings |
-| `gowriNallaNeram` | `{morning, evening}` strings |
-| `nallaNeram` | `{morning, evening}` strings |
-| `rahuKalam` | string |
-| `kuligai` | string |
-| `yamagandam` | string |
-| `soolam` | string |
-| `parigaram` | string |
-| `karana` | string |
-| `rasiPalan` | twelve `{sign, note}` from மேஷம் to மீனம் |
-| `chandrashtamam` | string |
-| `planetCells` | twelve `{index, text}`; indexes 0 through 11 |
-| `transitLines` | array of strings, top to bottom |
+| Field                | Type and rule                                     |
+| -------------------- | ------------------------------------------------- |
+| `gregorianDay`       | number                                            |
+| `gregorianMonth`     | number                                            |
+| `gregorianYear`      | number; file name when sheet omits year           |
+| `gregorianMonthName` | string                                            |
+| `tamilYear`          | string                                            |
+| `tamilMonth`         | string                                            |
+| `tamilDay`           | number                                            |
+| `weekday`            | string                                            |
+| `islamicMonth`       | string                                            |
+| `islamicDay`         | number                                            |
+| `arrow`              | `horizontal`, `up`, or `down`; optional           |
+| `dateMark`           | `star`, `filledCircle`, or `openCircle`; optional |
+| `tithis`             | array of timing objects                           |
+| `tithiCell`          | string                                            |
+| `nakshatras`         | array of timing objects                           |
+| `thyajyam`           | array of thyajyam objects                         |
+| `yoga`               | array of strings                                  |
+| `notes`              | string                                            |
+| `headerAdvice`       | string; may be `""`                               |
+| `headerLabel`        | string; optional                                  |
+| `lowerCell`          | string                                            |
+| `sunrise`            | string                                            |
+| `lagna`              | `{sign, duration}` strings                        |
+| `gowriNallaNeram`    | `{morning, evening}` strings                      |
+| `nallaNeram`         | `{morning, evening}` strings                      |
+| `rahuKalam`          | string                                            |
+| `kuligai`            | string                                            |
+| `yamagandam`         | string                                            |
+| `soolam`             | string                                            |
+| `parigaram`          | string                                            |
+| `karana`             | string                                            |
+| `rasiPalan`          | twelve `{sign, note}` from மேஷம் to மீனம்            |
+| `chandrashtamam`     | string                                            |
+| `planetCells`        | twelve `{index, text}`; indexes 0 through 11      |
+| `transitLines`       | array of strings, top to bottom                   |
 
 A timing object has `name` (string), `naazhigai` (printed digit
 string), `vinadi` (printed digit string), and `clock`
@@ -212,22 +219,40 @@ A yoga token boundary is a line break before `N.N`, before
 not stored as a space inside a yoga token. All other stored
 string line breaks follow the PRD stored-string rule.
 
-This feature computes no panchangam output.
-
 #### Acceptance (REQ-HRN-007)
 
-- Given all 365 JPEG and JSON pairs present and canonical
+- Given all 365 JPEG and YAML pairs present and canonical
 - When CI runs golden tests
 - Then the job passes
 
-- Given one missing JSON for a day in 2027
+- Given one missing YAML for a day in 2027
+- When CI runs golden tests
+- Then the job fails
+
+- Given one missing JPEG for a day in 2027
+- When CI runs golden tests
+- Then the job fails
+
+- Given a YAML file with a key outside the allowed set
+- When CI runs golden tests
+- Then the job fails
+
+- Given a YAML file that is not canonical
+- When CI runs golden tests
+- Then the job fails
+
+- Given a day YAML that stores more than one `dateMark`
+- When CI runs golden tests
+- Then the job fails
+
+- Given a file whose stem is not one of the 365 day names
 - When CI runs golden tests
 - Then the job fails
 
 - Given CI golden tests
 - When those tests run
-- Then no model is called and no image is re-read for
-  extraction
+- Then the website is not fetched, no model is called, and
+  no image is re-read for extraction
 
 ### REQ-HRN-008
 
@@ -349,12 +374,12 @@ field shall record it.
 
 ## Out of scope
 
-- A panchangam engine
-- Ephemeris integration
+- A calculation engine or ephemeris
 - Owner-invented NaalMani visual designs beyond the
   design-source contract
 - OCR services and API keys
 - Preview deploys
+- Fetching dailycalendartamil.com at build or CI time
 
 ## Open questions
 
@@ -362,6 +387,8 @@ field shall record it.
   `REQ-HRN-001` and `REQ-HRN-003` design-source Changes
   added after that approval, or must the owner approve
   those Changes again?
+- The PRD is Draft again after the ephemeris, YAML site-data,
+  and related edits. Fresh owner approval words are required.
 
 `status` values and transitions:
 [workflow](../../_shared/workflow.md).

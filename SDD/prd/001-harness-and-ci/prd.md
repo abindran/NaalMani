@@ -1,5 +1,5 @@
 ---
-status: Approved
+status: Draft
 supersedes: []
 ---
 
@@ -44,8 +44,7 @@ Do not restate them.
 
 ## Non-goals
 
-- A panchangam engine.
-- Ephemeris integration.
+- A calculation engine or ephemeris.
 - Real UI design.
 
 ## Owner-only
@@ -61,13 +60,18 @@ The agent MUST list these and MUST NEVER work around them.
 
 ## Open questions
 
-None.
+- Does the existing PRD approval cover the design-source
+  Changes on `REQ-HRN-001` and `REQ-HRN-003`, or must the
+  owner approve those Changes again?
+- The PRD was edited after approval to drop Swiss Ephemeris
+  and to treat committed 2027 YAML as the site data source.
+  Fresh owner approval words are required.
 
 ## Changes
 
 - `REQ-HRN-001` added. Scaffold the app from the tech stack, with
   pins, a lockfile, and frozen installs. Include the UI toolchain
-  for the placeholder page. Do not add the ephemeris dependency.
+  for the placeholder page.
 - `REQ-HRN-002` added. CI typechecks with `tsc --noEmit`.
 - `REQ-HRN-003` added. ESLint is the one JavaScript linter.
   It uses the
@@ -89,28 +93,17 @@ None.
   Files under `tests/` and `automation/` are not coverage
   targets. Files named `*.test.ts` or `*.spec.ts` are
   excluded. A file with no executable statements is not a gap.
-- `REQ-HRN-006` added. Canonical JSON is UTF-8. Object keys are
-  sorted at every depth by Unicode code point. Array order stays
-  as written. Tamil text stays as characters, not a backslash-u
-  escape. Insignificant whitespace is omitted. A JSON number
-  is ECMA-262 `Number::toString`, rewritten as follows. A
-  leading `-` stays. An exponent is removed by moving the
-  decimal point, and the `e` portion is not written. The
-  decimal point is removed when no fractional digit remains.
-  A trailing zero in the fraction is removed. A leading `+`
-  is not written. `1e-7` is `0.0000001`. `-1e+21` is `-`
-  followed by `1` and twenty-one zeros. `1.50` is not
-  canonical. `1.5` is.
-  A canonical string escapes only `"`, `\`, and the control
-  characters U+0000 through U+001F. A solidus is not escaped.
-  Newline, carriage return, and tab are `\n`, `\r`, and
-  `\t`. Any other control character is `\u` and four
-  lowercase hex digits. Every other character, including
-  Tamil, is written as itself. A test fails when
-  a write breaks one of those rules. fast-check generates a JSON
-  value. Two canonical writes of that value return the same
-  bytes. The tests do not call a model and do not assert
-  panchangam results.
+- `REQ-HRN-006` added. Canonical YAML for site data follows
+  the stack's Site data rules: UTF-8 block style, two-space
+  indent, no blank lines, no document markers, keys sorted at
+  every depth by Unicode code point, array order kept, Tamil
+  as characters, decimal numbers with no exponent and no
+  trailing `.0`. `1.50` is not canonical. `1.5` is. A strict
+  Zod schema validates each file. A test fails when a write
+  breaks one of those rules. fast-check generates a value.
+  Two canonical writes of that value return the same bytes.
+  The tests do not call a model and do not assert panchangam
+  results.
 - `REQ-HRN-007` added. The golden source is every daily sheet
   JPEG for 2027, 365 files, at
   `/wp-content/dctimages/daily/2027/{dd}-{mm}-2027.jpeg` on
@@ -118,26 +111,28 @@ None.
   as in `01-01-2027.jpeg`. Commit each JPEG under the stack's
   golden images path as `{dd}-{mm}-2027.jpeg`. An agent reads
   each image once, with multimodal vision, and writes structured
-  JSON under the stack's golden normalized path as
-  `{dd}-{mm}-2027.json`. That read is a one-time data task. It
+  YAML under the stack's golden normalized path as
+  `{dd}-{mm}-2027.yml`. That read is a one-time data task. It
   is not a CI step. There is no OCR service and no API key.
   The stack's golden attribution file holds the attribution and
   the note that the site owner granted permission to commit
-  these images in this repository. The owner verifies the JSON
+  these images in this repository. The owner verifies the YAML
   before it is committed. The agent MUST NOT commit it without
-  that check. The committed images and the committed JSON are
-  the golden truth. CI validates each committed JSON file
-  against the schema. A missing file or a schema failure fails.
-  The committed JSON must be canonical, and CI fails if it is
-  not. Prettier MUST NOT reformat files under the stack's
-  golden tree. For each of the 365 days, both the JPEG and the
-  JSON must be present. A file in those golden directories whose
-  stem is not one of those 365 `{dd}-{mm}-2027` names fails. A
-  JPEG name ends in `.jpeg`. A JSON name ends in `.json`. CI
-  does not build a second extraction.
-  CI MUST NOT call a model and MUST NOT read the images to
-  extract again.
-  The JSON object has these properties. Keys are
+  that check. The committed images and the committed YAML are
+  the site's data source for every daily field in 2027, and
+  the golden truth for tests. CI validates each committed
+  YAML file against the schema. A missing file or a schema
+  failure fails. The committed YAML must be canonical, and CI
+  fails if it is not. Prettier MUST NOT reformat files under
+  the stack's golden tree. For each of the 365 days, both the
+  JPEG and the YAML must be present. A file in those golden
+  directories whose stem is not one of those 365
+  `{dd}-{mm}-2027` names fails. A JPEG name ends in `.jpeg`.
+  A YAML name ends in `.yml`. CI does not build a second
+  extraction. Build and CI MUST NOT fetch the website, MUST
+  NOT call a model, and MUST NOT read the images to extract
+  again. There is no calculation engine.
+  The YAML object has these properties. Keys are
   `gregorianDay`, `gregorianMonth`, `gregorianYear`,
   `gregorianMonthName`, `tamilYear`, `tamilMonth`, `tamilDay`,
   `weekday`, `islamicMonth`, `islamicDay`, `arrow`, `dateMark`,
@@ -152,9 +147,9 @@ None.
   the sheet does not print them. Every other listed key is
   required. A nested object has only the keys named for it.
   `vinadi` may be absent only for `60 (முழுவதும்)`.
-  `arrow` is the JSON string `horizontal`, `up`, or `down`.
+  `arrow` is the string `horizontal`, `up`, or `down`.
   The property is omitted when no arrow is printed. It stores
-  direction only, not a place. `dateMark` is the JSON string
+  direction only, not a place. `dateMark` is the string
   `star`, `filledCircle`, or `openCircle`. It is not an
   object. Place is not a property. A filled circle is
   `filledCircle`. An open circle is `openCircle`. The
@@ -188,7 +183,7 @@ None.
   dash stays in that string. A blank span is `""`.
   `rasiPalan` is an array of objects with `sign` and `note`,
   both strings. `planetCells` is an array of objects with
-  `index` (JSON number) and `text` (string). No marks store
+  `index` (number) and `text` (string). No marks store
   `""`. One mark stores that mark. Several marks are joined
   with one space.
   A stored string keeps no newline. Every line break in a
@@ -200,14 +195,14 @@ None.
   covers every stored string, including a yoga name and an
   Islamic month.
   - Gregorian date. `gregorianDay`, `gregorianMonth`,
-    `gregorianYear`, and `tamilDay` are JSON numbers, not
+    `gregorianYear`, and `tamilDay` are numbers, not
     zero-padded strings. If the sheet omits the year digits,
     the year comes from the file name. The Tamil name of that
     Gregorian month is its own property.
   - Tamil year, Tamil month, and Tamil day.
   - Weekday.
   - Islamic date. `islamicMonth` is a string. `islamicDay` is
-    a JSON number. A month name broken across lines follows
+    a number. A month name broken across lines follows
     the stored-string line-break rule.
   - The arrow is only a directional mark: horizontal, up, or
     down. It may sit between the month numeral and the year
@@ -321,10 +316,10 @@ None.
     Those four slots are not planet cells. They hold
     `transitLines`. The twelve outer cells are `planetCells`,
     read left to right, then the next row, skipping that
-    center. `index` is a JSON number from 0 through 11 in that
+    center. `index` is a number from 0 through 11 in that
     order. Array order is that same order. `index` is not a
     sign name and not a sign number. The sign is not printed
-    in the cell, so the JSON does not invent one. `text` is
+    in the cell, so the YAML does not invent one. `text` is
     `""` when the cell has no mark, the one mark when it has
     one, and the marks joined with one space when it has
     several. Each transit line is one string. A dash and a
@@ -346,10 +341,10 @@ None.
     stored. A blank string field is `""`. A blank lagna cell
     stays an object whose `sign` and `duration` are `""`.
     A hyphen run is copied as printed.
-  - The image file keeps any drawing. The JSON does not.
-  - This feature computes no panchangam output. It ships the
-    runner and the dataset pipeline. Comparison to computed
-    output starts with the first panchangam feature.
+  - The image file keeps any drawing. The YAML does not.
+  - This feature ships the runner and the dataset pipeline.
+    The committed YAML is the site data. There is no
+    calculation engine and no ephemeris.
 - `REQ-HRN-008` added. End-to-end YAML cases follow the stack's
   automation model. Layout, case fields, locators, reporting,
   and the schema and registry unit tests:
@@ -442,6 +437,14 @@ None.
 - `REQ-HRN-003` changed. Stylelint `declaration-strict-value`
   and CI MUST fail a design value that is not sourced from
   `SDD/design/`.
+- `REQ-HRN-001` changed. There is no ephemeris dependency.
+- `REQ-HRN-007` changed. Committed 2027 normalized YAML is
+  the site's data source for every daily field, not only a
+  test oracle. Process rules:
+  [tech stack](../../project/tech-stack.md).
+- `REQ-HRN-006` changed. Canonical form for that site data is
+  YAML per the stack's Site data rules.
+- `REQ-HRN-014` changed. AGPL-3.0-only is the owner's choice.
 
 Status, shipped specs, and append-only PRDs:
 [workflow](../../_shared/workflow.md).
