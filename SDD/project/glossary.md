@@ -28,12 +28,12 @@
   numeral and the year digits, in the year slot, or below
   the date. The stored value is that direction, not a place.
   A star or a circle beside the date is not the arrow.
-- **Star**: a date mark stored as the JSON string `star`. It
-  is not an object, and it is not the arrow.
-- **Circle**: a date mark. A filled circle is the JSON string
-  `filledCircle`. An open circle is the JSON string
-  `openCircle`. It is not an object, and it is not the arrow.
-  Place is not stored.
+- **Star**: a date mark stored as the string `star`. It is
+  not an object, and it is not the arrow.
+- **Circle**: a date mark. A filled circle is the string
+  `filledCircle`. An open circle is the string `openCircle`.
+  It is not an object, and it is not the arrow. Place is not
+  stored.
 - **Nakshatra**: a lunar mansion. The Moon crosses these 27,
   matched as an exact string, in this order: அசுவதி, பரணி,
   கார்த்திகை, ரோகிணி, மிருகசீரிடம், திருவாதிரை, புனர்பூசம்,
@@ -84,5 +84,5 @@
 - **Rasi palan**: a short note for each moon sign.
 - **Chandrashtamam**: the day the Moon is in the eighth sign
   from a birth sign, counting that birth sign as the first.
-  The sheet cell prints nakshatra names. The golden value is
-  that text.
+  The sheet cell prints nakshatra names. The site data value
+  is that text.

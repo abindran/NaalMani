@@ -29,13 +29,33 @@
 - MUST ship the Tamil and Latin subsets only.
 - NEVER request a font from another host.
 
-## Ephemeris
+## Site data
 
-- Feature 001 does not add the ephemeris dependency.
-- Later features MUST run Swiss Ephemeris only at build time.
-- Later features MUST use `@swisseph/node` 1.6.0. It was
-  published on 2026-11-28. `@kuntay/swisseph` 0.2.2 still exists;
-  last push 2026-08-06.
+This section is the only home for the 2027 site data source
+process. Field-by-field schema lives in the feature PRD and
+spec. There is no ephemeris dependency and no calculation
+engine.
+
+- Every daily field for all 365 days of 2027 MUST come from
+  the daily sheets on `www.dailycalendartamil.com`.
+- An agent reads each sheet image once with multimodal vision
+  and writes canonical YAML that matches the golden 2027
+  schema. The owner verifies that YAML before commit.
+- The committed normalized YAML under
+  `tests/golden/normalized/2027/` is the site's data source,
+  not only a test reference. Each day file is
+  `{dd}-{mm}-2027.yml`. The committed JPEGs live under
+  `tests/golden/images/2027/`. Attribution lives in
+  `tests/golden/ATTRIBUTION.md`.
+- Canonical YAML is UTF-8 block style with a two-space
+  indent, no blank lines, and no document markers. Object
+  keys are sorted at every depth by Unicode code point.
+  Array order stays as written. Tamil text stays as
+  characters. A number uses decimal form with no exponent
+  and no trailing `.0`. A strict Zod schema validates each
+  file.
+- CI MUST validate that committed YAML. Build and CI MUST
+  NEVER fetch the website and MUST NEVER call a model.
 
 ## Tests
 
@@ -50,7 +70,7 @@ This section is the only home for the `tests/` and
   - `tests/golden/images/2027/` for the committed sheet
     JPEGs.
   - `tests/golden/normalized/2027/` for the committed
-    normalized JSON.
+    normalized YAML (the site data source).
   - `tests/golden/ATTRIBUTION.md` for attribution.
 - CI MUST enforce 100% of lines, branches, functions, and
   statements under `src/`, including Astro pages. Coverage
@@ -59,12 +79,8 @@ This section is the only home for the `tests/` and
   `*.test.ts` or `*.spec.ts` are excluded. A file with no
   executable statements is not a gap.
 - MUST use fast-check 4.11.0 for property tests.
-- MUST keep golden-file tests against a reference panchangam
-  dataset. Feature 001 checks the committed dataset. Comparison
-  to computed output starts with the first panchangam feature.
-- An agent reads those sheet images once and writes the
-  normalized JSON. CI validates that JSON and MUST NOT call a
-  model.
+- Golden tests MUST validate the committed site data against
+  the golden 2027 schema and the canonical YAML rules.
 - MUST use Playwright 1.65.1, Chromium only, with the Page Object
   Model.
 - All Playwright automation MUST live under `automation/`:
@@ -185,6 +201,6 @@ This section is the only home for the `tests/` and
 
 ## License
 
-- MUST use AGPL-3.0-only. The Swiss Ephemeris license requires it.
+- MUST use AGPL-3.0-only. That license is the owner's choice.
 - The repo root `LICENSE` file is that license text.
 - `package.json` `license` MUST be `AGPL-3.0-only`.
