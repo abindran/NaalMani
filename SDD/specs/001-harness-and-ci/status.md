@@ -24,7 +24,10 @@ Current phase: Review the PRD
 - 2026-11-27. "Coverage threshold: 100% (lines, branches,
   functions, statements)."
 - 2026-11-27. "Playwright: Chromium only."
-- 2026-11-27. "Deploy: no preview deploys; deploy from main only."
+- 2026-11-27. "Deploy: no preview deploys; deploy from main
+  only.". Withdrawn by the owner's words "Every deployment
+  should be got tagged version" and Owner selected: "Deploy
+  only when a tag is pushed".
 - 2026-11-27. "Cloudflare Pages project name: naalmani."
 - 2026-11-27. "Make the linting as strict as possible."
 - 2026-11-27. "Typescript should be stricter"
@@ -60,8 +63,27 @@ Current phase: Review the PRD
 - 2026-12-05. "At first start scrape the required data for
   every day and put it in a structured yml file. Get all the
   data from the daily images in the website"
+- 2026-12-05. "Every deployment should be got tagged version"
+- 2026-12-05. Owner selected: "Deploy only when a tag is
+  pushed". Applied as: production deploys only for a version
+  tag created by the owner-triggered release workflow; a
+  merge to `main` does not deploy; a hand-pushed tag does
+  not deploy.
+- 2026-12-05. Owner selected: "Semantic versions bumped from
+  the PR type"
 
 ## Findings
+
+2026-12-05 document review of version-tagged deploy docs
+(REQ-HRN-012), paths only. Round 1 verdict: Changes needed.
+Round 2 after fixes: Pass.
+
+- None leftover.
+
+2026-12-05. Open. The PRD was edited again for
+version-tagged deploys. Fresh owner approval words are
+still required; the 2026-12-03 approval row does not cover
+these edits.
 
 2026-12-05 document review of the Draft PRD and harness
 spec after dropping Swiss Ephemeris and locking structured

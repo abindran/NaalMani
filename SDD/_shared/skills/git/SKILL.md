@@ -1,14 +1,14 @@
 ---
 name: git
 description: >
-  ALWAYS load before any branch, commit, or pull request work.
-  Single home for every git rule.
+  ALWAYS load before any branch, commit, pull request, tag, or
+  release work. Single home for every git rule.
 ---
 
 # Git
 
-This file is the only home for branch, commit, and pull request
-rules.
+This file is the only home for branch, commit, pull request,
+tag, and release rules.
 
 ## Hard rules
 
@@ -37,14 +37,14 @@ Pick one:
 
 The pull request title type MUST match the branch prefix:
 
-| Branch prefix | Title type |
-| --- | --- |
-| `feature` | `FEATURE` |
-| `bugfix` | `BUGFIX` |
-| `build` | `BUILD` |
+| Branch prefix | Title type    |
+| ------------- | ------------- |
+| `feature`     | `FEATURE`     |
+| `bugfix`      | `BUGFIX`      |
+| `build`       | `BUILD`       |
 | `enhancement` | `ENHANCEMENT` |
-| `hotfix` | `HOTFIX` |
-| `docs` | `DOCS` |
+| `hotfix`      | `HOTFIX`      |
+| `docs`        | `DOCS`        |
 
 ## Branch
 
@@ -122,6 +122,53 @@ The owner reviews the pull request and merges it.
 
 List those merge settings as owner-only when a harness pull
 request names them. NEVER work around them.
+
+## Release
+
+This section is the only home for tagging and version
+bump rules. Host and deploy pins live in
+[tech stack](../../../project/tech-stack.md).
+
+- Production deploys ONLY for a semantic version tag
+  `vMAJOR.MINOR.PATCH` created by the release workflow below.
+  A merge to `main` does NOT deploy. A tag the owner pushes
+  by hand does NOT deploy.
+- The owner starts a release by manual workflow dispatch on a
+  commit reachable from `main` (default: `main` HEAD). That
+  workflow verifies the full CI check suite has already
+  passed on that commit, computes the next version, creates
+  an annotated tag `vMAJOR.MINOR.PATCH` on that commit, and
+  deploys that tag in the same workflow. A tag pushed with
+  `GITHUB_TOKEN` does not trigger other workflows, so the
+  deploy MUST run in this workflow.
+- The next version is computed from the official change types
+  of pull requests merged since the last tag. Read each
+  change type from the squash commit title, which is the
+  pull request title. The highest bump wins. Map:
+
+  | Change type   | Bump  |
+  | ------------- | ----- |
+  | `feature`     | minor |
+  | `enhancement` | minor |
+  | `bugfix`      | patch |
+  | `hotfix`      | patch |
+  | `build`       | patch |
+  | `docs`        | none  |
+
+- A major bump or other breaking version change happens ONLY
+  by owner decision. No change type maps to major.
+- When every change since the last tag maps to `none`, there
+  is no release and no tag. That rule also applies when no
+  release tag exists yet: a `none`-only range does not create
+  the first tag.
+- When no release tag exists yet and the computed bump is not
+  `none`, the first release version is `v0.1.0` unless the
+  owner picks another.
+- IF the dispatch names an existing release tag, THEN the
+  workflow redeploys that tag without creating a new tag and
+  without recomputing the version. Otherwise it computes the
+  next version as above.
+- Tags are immutable. NEVER move or delete a tag.
 
 ## Merge before cleanup
 
