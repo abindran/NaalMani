@@ -1,5 +1,5 @@
 ---
-status: Ready
+status: Approved
 ---
 
 # Status
@@ -16,7 +16,8 @@ Current phase: Verify
 
 | Date | Gate | Owner's words |
 | --- | --- | --- |
-| | | |
+| 2026-12-18 | PRD | I approve the PRD and the spec for 001-calendar-scraper-and-sheet. |
+| 2026-12-18 | Spec | I approve the PRD and the spec for 001-calendar-scraper-and-sheet. |
 
 ## Review
 
