@@ -1,0 +1,250 @@
+---
+version: alpha
+name: NaalMani
+description: Print-quality Tamil daily calendar sheet on warm paper, with vermilion, temple green, deep indigo, and marigold.
+---
+
+# NaalMani
+
+## Overview
+
+NaalMani prints one traditional Tamil daily tear-off sheet. The sheet should feel like a press calendar on warm paper: dense, ruled, and calm, with oversized date numerals and a clear path from the quote down through the panchangam into the time boxes and the rasi sidebar. It is a print object, not a screen dashboard. Empty scraped fields stay as quiet ruled cells so a partial day still looks composed.
+
+## Colors
+
+The ground is warm paper, not stark white. Indigo carries text, rules, and the sidebar title. Vermilion, temple green, and magenta mark the date parts. Marigold replaces neon yellow for the English month, the auspicious-time boxes, and Chandirashtamam. Small text on marigold uses the deeper vermilion and the deeper green so the pairs stay above WCAG AA.
+
+- **Primary (#1B2A6B):** Deep indigo for body text, rules, the weekday, and the rasi sidebar title.
+- **On primary (#FFFFFF):** Title text on the indigo sidebar bar.
+- **Vermilion (#C4352A):** The day numeral and chart marks.
+- **Vermilion deep (#8E1E16):** Labels and the English month on marigold.
+- **Temple green (#085C34):** The month numeral, the Tamil year, Nalla Neram, and the Hijri day.
+- **Marigold (#F6C85A):** Accent fills. Not fluorescent yellow.
+- **Magenta (#A01462):** The Tamil day number and the Hijri month.
+- **Paper (#FBF4E6):** The page ground.
+- **Surface (#FFFDF8):** Cells inside the ruled frame.
+- **Hairline (#D9D3E6):** The light rule between rasi rows.
+- **Hyphen (#1A1A1A):** The marks between the Gregorian numerals.
+
+```yaml
+colors:
+  primary: "#1B2A6B"
+  on-primary: "#FFFFFF"
+  vermilion: "#C4352A"
+  vermilion-deep: "#8E1E16"
+  temple-green: "#085C34"
+  marigold: "#F6C85A"
+  magenta: "#A01462"
+  paper: "#FBF4E6"
+  surface: "#FFFDF8"
+  hairline: "#D9D3E6"
+  hyphen: "#1A1A1A"
+```
+
+## Typography
+
+Tamil is set in Noto Sans Tamil so vowel signs and ligatures shape. The Gregorian numerals and the Tamil and Hijri day numbers use Noto Sans Display. Times use tabular figures. The date line is large, then a clear gap, then the quote. Body text stays bold and compact, with line height that does not collide inside the cells.
+
+```yaml
+typography:
+  date:
+    fontFamily: Noto Sans Display
+    fontSize: 228px
+    fontWeight: 700
+    lineHeight: 0.82
+    letterSpacing: -0.04em
+  quote:
+    fontFamily: Noto Sans Tamil
+    fontSize: 26px
+    fontWeight: 700
+    lineHeight: 1.35
+  body:
+    fontFamily: Noto Sans Tamil
+    fontSize: 17px
+    fontWeight: 700
+    lineHeight: 1.45
+  label:
+    fontFamily: Noto Sans Tamil
+    fontSize: 18px
+    fontWeight: 700
+    lineHeight: 1.2
+  time:
+    fontFamily: Noto Sans Tamil
+    fontSize: 17px
+    fontWeight: 700
+    lineHeight: 1.3
+    fontFeature: "tnum"
+  sidebar:
+    fontFamily: Noto Sans Tamil
+    fontSize: 15px
+    fontWeight: 700
+    lineHeight: 1.2
+```
+
+## Layout
+
+The sheet is a fixed 1446 by 1068 print. The date and quote sit above a rounded ruled frame. Inside the frame, the main column holds the identity row, the panchangam, the sunrise bar, and the lower time grid. A 292px sidebar holds இராசி பலன் and சந்திராஷ்டமம். The lower grid is four columns: Gowri, Nalla Neram, Soolam, and the rasi chart, with Rahu under Gowri and the daily note under Nalla Neram and Soolam. Spacing follows a 4, 8, 12, 18, 28 scale. The machine values live in `@tokens/sheet.json`.
+
+```yaml
+spacing:
+  xs: 4px
+  sm: 8px
+  md: 12px
+  lg: 18px
+  xl: 28px
+  sheet-width: 1446px
+  sheet-height: 1068px
+  sidebar: 292px
+  date-gap: 20px
+  quote-gap: 14px
+```
+
+## Elevation & Depth
+
+The sheet is flat. Hierarchy comes from the indigo rule, the marigold fills, and the size of the date. There is no shadow and no stacked card.
+
+## Shapes
+
+The outer frame has a wide top radius and a smaller bottom radius, like a tear-off sheet. Inner cells are square. The chart is a 4 by 4 rule with the center 2 by 2 left open.
+
+```yaml
+rounded:
+  sheet: 18px
+  sheet-bottom: 10px
+  none: 0px
+```
+
+## Motion & Micro-interaction
+
+The sheet is a still print. Nothing moves, fades, or loops. Reduced motion does not apply because there is no animation.
+
+```yaml
+motion:
+  state-change:
+    duration: 0ms
+    delay: 0ms
+    timingFunction: linear
+```
+
+## Voice & Content Strategy
+
+- **Tone of voice:** Plain and specific. The sheet states the day. It does not add slogans when the source has none.
+- **Capitalization:** Tamil labels stay as printed on a calendar. English field names stay out of the sheet.
+- **Terminology:** Use Nalla Neram, Gowri Nalla Neram, Raahu Kaalam, Yemagandam, Kuligai, Soolam, Parigaram, Chandirashtamam, and Rasi Palan as in the glossary.
+- **Empty states:** Leave the cell. Do not print "None", a dash, or another day's panchangam.
+- **Numbers and dates:** The Gregorian date is `D-M-YYYY` with no leading zeros. Clock text keeps the source digits. Times use tabular figures.
+
+## Components
+
+- **Date numerals:** Day in vermilion, month in temple green, year in indigo, hyphens in near-black, on paper.
+- **Quote:** Indigo Tamil line under the date, with space above it even when the quote is empty.
+- **Identity row:** Tamil year and solar month, Tamil day, marigold English month, weekday, Hijri month and day.
+- **Panchangam and strip:** Indigo prose, then a vermilion sunrise, lagna, and tithi bar.
+- **Neram boxes:** Marigold fill. Titles and labels in deep vermilion or temple green. Times in indigo.
+- **Soolam, Rahu, note:** Surface cells. The note is centered.
+- **Rasi chart:** Twelve outer cells and an empty center. Planet marks in vermilion. Empty cells stay blank.
+- **Rasi palan:** Twelve rows. Sign names in vermilion, notes in indigo. A missing note leaves the row.
+- **Chandirashtamam:** Marigold footer. Title in deep vermilion, value in temple green.
+
+```yaml
+components:
+  date-day:
+    backgroundColor: "{colors.paper}"
+    textColor: "{colors.vermilion}"
+    typography: "{typography.date}"
+  date-month:
+    backgroundColor: "{colors.paper}"
+    textColor: "{colors.temple-green}"
+    typography: "{typography.date}"
+  date-year:
+    backgroundColor: "{colors.paper}"
+    textColor: "{colors.primary}"
+    typography: "{typography.date}"
+  date-hyphen:
+    backgroundColor: "{colors.paper}"
+    textColor: "{colors.hyphen}"
+    typography: "{typography.date}"
+  quote:
+    backgroundColor: "{colors.paper}"
+    textColor: "{colors.primary}"
+    typography: "{typography.quote}"
+    padding: 14px
+  english-month:
+    backgroundColor: "{colors.marigold}"
+    textColor: "{colors.vermilion-deep}"
+    typography: "{typography.label}"
+  weekday:
+    backgroundColor: "{colors.surface}"
+    textColor: "{colors.primary}"
+    typography: "{typography.label}"
+  tamil-day:
+    backgroundColor: "{colors.surface}"
+    textColor: "{colors.magenta}"
+  hijri-day:
+    backgroundColor: "{colors.surface}"
+    textColor: "{colors.temple-green}"
+  panchangam:
+    backgroundColor: "{colors.surface}"
+    textColor: "{colors.primary}"
+    typography: "{typography.body}"
+    padding: 12px
+  time-strip:
+    backgroundColor: "{colors.surface}"
+    textColor: "{colors.vermilion-deep}"
+    typography: "{typography.time}"
+  neram-label:
+    backgroundColor: "{colors.marigold}"
+    textColor: "{colors.vermilion-deep}"
+    typography: "{typography.label}"
+    padding: 10px
+  neram-time:
+    backgroundColor: "{colors.marigold}"
+    textColor: "{colors.primary}"
+    typography: "{typography.time}"
+  nalla-title:
+    backgroundColor: "{colors.marigold}"
+    textColor: "{colors.temple-green}"
+    typography: "{typography.label}"
+  note:
+    backgroundColor: "{colors.surface}"
+    textColor: "{colors.primary}"
+    typography: "{typography.body}"
+    padding: 12px
+  rasi-chart:
+    backgroundColor: "{colors.surface}"
+    textColor: "{colors.vermilion}"
+  rasi-name:
+    backgroundColor: "{colors.surface}"
+    textColor: "{colors.vermilion}"
+    typography: "{typography.sidebar}"
+  rasi-note:
+    backgroundColor: "{colors.surface}"
+    textColor: "{colors.primary}"
+    typography: "{typography.sidebar}"
+  row-rule:
+    backgroundColor: "{colors.hairline}"
+    textColor: "{colors.primary}"
+  sidebar-title:
+    backgroundColor: "{colors.primary}"
+    textColor: "{colors.on-primary}"
+    typography: "{typography.label}"
+  chandira-title:
+    backgroundColor: "{colors.marigold}"
+    textColor: "{colors.vermilion-deep}"
+    typography: "{typography.label}"
+  chandira-value:
+    backgroundColor: "{colors.marigold}"
+    textColor: "{colors.temple-green}"
+    typography: "{typography.sidebar}"
+    rounded: "{rounded.none}"
+```
+
+## Do's and Don'ts
+
+- Do keep the tear-off structure: date, quote, identity row, panchangam, time bar, neram boxes, chart, rasi palan, Chandirashtamam.
+- Do leave a visible gap between the date numerals and the quote.
+- Do use marigold, not neon yellow.
+- Do keep text on marigold at the deep vermilion, indigo, or temple green.
+- Don't invent panchangam, rasi palan, or chart marks the scrape did not provide.
+- Don't print another day's table on the requested date.
+- Don't hard-code a color or a length in the sheet stylesheet. Read `@tokens/sheet.json`.

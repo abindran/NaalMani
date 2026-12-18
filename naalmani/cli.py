@@ -14,6 +14,7 @@ from naalmani.sheet import document_to_sheet
 
 
 def main(argv: list[str] | None = None) -> int:
+    """Run the scrape, render, or sheet command."""
     parser = argparse.ArgumentParser(
         prog="naalmani",
         description="Scrape tamildailycalendar.com and render a Tamil daily sheet.",

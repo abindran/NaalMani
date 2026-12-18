@@ -9,6 +9,7 @@ so the PNG is crisp.
 from __future__ import annotations
 
 import html
+import json
 import os
 import shutil
 import subprocess
@@ -17,8 +18,13 @@ from pathlib import Path
 
 from naalmani.sheet import CHART_CELLS, RASIS
 
-WIDTH = 1446
-HEIGHT = 1068
+_TOKEN_GROUPS = (
+    ("color", "--color-"),
+    ("fontFamily", "--font-"),
+    ("fontSize", "--size-"),
+    ("spacing", "--space-"),
+    ("radius", "--radius-"),
+)
 
 _FONT_NAMES = (
     "NotoSansTamil-Regular.ttf",
@@ -63,7 +69,54 @@ def find_chrome() -> str | None:
     return None
 
 
+def design_tokens_path() -> Path:
+    """Return ``SDD/design/tokens/sheet.json`` from the repo or ``NAALMANI_TOKENS``."""
+    override = os.environ.get("NAALMANI_TOKENS")
+    if override:
+        return Path(override)
+    here = Path(__file__).resolve()
+    for parent in here.parents:
+        candidate = parent / "SDD" / "design" / "tokens" / "sheet.json"
+        if candidate.is_file():
+            return candidate
+    raise RenderError("Could not find SDD/design/tokens/sheet.json.")
+
+
+def load_tokens() -> dict:
+    """Load the sheet design tokens."""
+    path = design_tokens_path()
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as exc:
+        raise RenderError(f"Could not read design tokens: {exc}") from exc
+
+
+def token_css(tokens: dict | None = None) -> str:
+    """Turn design tokens into CSS custom properties."""
+    data = load_tokens() if tokens is None else tokens
+    lines = [":root {"]
+    for group, prefix in _TOKEN_GROUPS:
+        values = data.get(group) or {}
+        for name, value in values.items():
+            lines.append(f"  {prefix}{name}: {value};")
+    lines.append("}")
+    return "\n".join(lines) + "\n"
+
+
+def _px(value: str) -> int:
+    text = str(value).strip().removesuffix("px")
+    return int(float(text))
+
+
+def sheet_pixel_size(tokens: dict | None = None) -> tuple[int, int]:
+    """Return the sheet width and height in CSS pixels."""
+    data = load_tokens() if tokens is None else tokens
+    spacing = data["spacing"]
+    return _px(spacing["sheetWidth"]), _px(spacing["sheetHeight"])
+
+
 def resolve_fonts() -> dict[str, Path]:
+    """Return the Tamil and Latin font files the sheet embeds."""
     roots: list[Path] = []
     override = os.environ.get("NAALMANI_FONT_DIR")
     if override:
@@ -122,7 +175,12 @@ _FONT_FACE = """
 
 
 def build_html(sheet: dict) -> str:
-    css = _FONT_FACE + (Path(__file__).with_name("sheet.css")).read_text(encoding="utf-8")
+    """Build the sheet document. Colors and sizes come from the design tokens."""
+    css = (
+        token_css()
+        + _FONT_FACE
+        + (Path(__file__).with_name("sheet.css")).read_text(encoding="utf-8")
+    )
     year, month, day = _date_parts(sheet.get("date"))
     tamil = sheet.get("tamil") or {}
     hijri = sheet.get("hijri") or {}
@@ -246,6 +304,8 @@ document.fonts.ready.then(function () {{
 
 
 def render_png(sheet: dict, output: str | Path, *, scale: float = 2) -> Path:
+    """Capture the sheet as a PNG at ``scale`` device pixels."""
+    width, height = sheet_pixel_size()
     destination = Path(output)
     destination.parent.mkdir(parents=True, exist_ok=True)
     chrome = find_chrome()
@@ -278,7 +338,7 @@ def render_png(sheet: dict, output: str | Path, *, scale: float = 2) -> Path:
             "--run-all-compositor-stages-before-draw",
             f"--user-data-dir={folder / 'profile'}",
             f"--force-device-scale-factor={scale_text}",
-            f"--window-size={WIDTH},{HEIGHT}",
+            f"--window-size={width},{height}",
             "--default-background-color=FFFFFFFF",
             f"--screenshot={screenshot}",
             html_path.as_uri(),
@@ -291,11 +351,11 @@ def render_png(sheet: dict, output: str | Path, *, scale: float = 2) -> Path:
         )
         try:
             stdout, stderr = process.communicate(timeout=45)
-        except subprocess.TimeoutExpired:
+        except subprocess.TimeoutExpired as exc:
             process.kill()
             stdout, stderr = process.communicate()
             if not screenshot.is_file():
-                raise RenderError("Chrome timed out while rendering the sheet.")
+                raise RenderError("Chrome timed out while rendering the sheet.") from exc
         if not screenshot.is_file() or screenshot.stat().st_size < 1000:
             detail = (stderr or stdout or "").strip()
             tail = detail[-1200:] if detail else "no output"

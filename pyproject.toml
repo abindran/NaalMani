@@ -4,7 +4,7 @@ version = "0.1.0"
 description = "Scrape a Tamil daily calendar page and render a daily sheet image."
 readme = "README.md"
 requires-python = ">=3.11"
-license = { text = "AGPL-3.0-or-later" }
+license = { text = "AGPL-3.0-only" }
 dependencies = []
 
 [project.scripts]
@@ -15,3 +15,10 @@ include = ["naalmani*"]
 
 [tool.setuptools.package-data]
 naalmani = ["sheet.css"]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 120
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]

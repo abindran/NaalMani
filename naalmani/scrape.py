@@ -8,20 +8,17 @@ is the server's current date, including for yesterday/tomorrow navigation.
 
 from __future__ import annotations
 
-import calendar
 import re
 import urllib.error
 import urllib.parse
 import urllib.request
-from datetime import date, datetime, timezone
+from datetime import UTC, date, datetime
 from html.parser import HTMLParser
 
 SITE = "https://www.tamildailycalendar.com"
 PAGE = "tamil_daily_calendar.php"
 USER_AGENT = "NaalMani/0.1 (Tamil daily calendar research)"
 
-# Longest Tamil label first so "கௌரி நல்ல நேரம்" wins over "நல்ல நேரம்"
-# and "ஸ்ரார்த திதி" wins over "திதி".
 _TAMIL_LABELS: tuple[tuple[str, str], ...] = (
     ("சந்திராஷ்டமம்", "chandirashtamam"),
     ("கௌரி நல்ல நேரம்", "gowri_nalla_neram"),
@@ -46,7 +43,22 @@ _TIME_FIELDS = {"nalla_neram", "gowri_nalla_neram"}
 _BILINGUAL_FIELDS = {"soolam", "parigaram"}
 
 _HEADING = re.compile(r"(\d{1,2})\s+([A-Za-z]+)\s+(\d{4})(?:\s+([A-Za-z]+))?")
-_MONTHS = {name: index for index, name in enumerate(calendar.month_name) if name}
+_MONTHS_EN = (
+    "January",
+    "February",
+    "March",
+    "April",
+    "May",
+    "June",
+    "July",
+    "August",
+    "September",
+    "October",
+    "November",
+    "December",
+)
+_WEEKDAYS_EN = ("Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday")
+_MONTHS = {name: index for index, name in enumerate(_MONTHS_EN, start=1)}
 
 WEEKDAYS_TA = (
     "திங்கள்",
@@ -57,8 +69,6 @@ WEEKDAYS_TA = (
     "சனி",
     "ஞாயிறு",
 )
-# Tamil spellings of the Gregorian month names, as printed in the yellow box.
-# These are not the Tamil solar months.
 MONTHS_TA = (
     "ஜனவரி",
     "பிப்ரவரி",
@@ -118,6 +128,7 @@ def image_path(day: date) -> str:
 
 
 def page_url(day: date) -> str:
+    """Daily page URL. The form is GET with day, month, year, and Submit."""
     query = urllib.parse.urlencode(
         [
             ("day", str(day.day)),
@@ -130,19 +141,25 @@ def page_url(day: date) -> str:
 
 
 def image_url(day: date) -> str:
+    """Absolute URL of the tear-off sheet JPEG."""
     return f"{SITE}/{image_path(day)}"
 
 
 def civil_labels(day: date) -> dict[str, str]:
+    """Weekday and English month names derived from the civil date.
+
+    ``month_ta`` is the Tamil spelling of the Gregorian month, not the solar month.
+    """
     return {
-        "weekday_en": day.strftime("%A"),
+        "weekday_en": _WEEKDAYS_EN[day.weekday()],
         "weekday_ta": WEEKDAYS_TA[day.weekday()],
-        "month_en": day.strftime("%B"),
+        "month_en": _MONTHS_EN[day.month - 1],
         "month_ta": MONTHS_TA[day.month - 1],
     }
 
 
 def fetch_html(day: date, timeout: float = 30) -> str:
+    """GET the daily page for ``day``."""
     request = urllib.request.Request(
         page_url(day),
         headers={"User-Agent": USER_AGENT},
@@ -192,6 +209,7 @@ def probe_sheet_image(day: date, timeout: float = 30) -> dict:
 
 
 def parse_page(html: str, requested: date, fetched_at: str | None = None) -> dict:
+    """Parse a daily page into scrape JSON for ``requested``."""
     parser = _PageParser()
     parser.feed(html)
     parser.close()
@@ -228,7 +246,7 @@ def parse_page(html: str, requested: date, fetched_at: str | None = None) -> dic
             "page_url": page_url(requested),
             "http_method": "GET",
             "form_fields": ["day", "month", "year", "Submit"],
-            "fetched_at": fetched_at or datetime.now(timezone.utc).isoformat(timespec="seconds"),
+            "fetched_at": fetched_at or datetime.now(UTC).isoformat(timespec="seconds"),
         },
         "requested": {
             "date": requested.isoformat(),
@@ -264,8 +282,9 @@ def parse_page(html: str, requested: date, fetched_at: str | None = None) -> dic
 
 
 def scrape(day: date, *, check_image: bool = False, timeout: float = 30) -> dict:
+    """Fetch ``day`` and parse it. Optionally probe the sheet JPEG."""
     html = fetch_html(day, timeout=timeout)
-    fetched_at = datetime.now(timezone.utc).isoformat(timespec="seconds")
+    fetched_at = datetime.now(UTC).isoformat(timespec="seconds")
     document = parse_page(html, day, fetched_at=fetched_at)
     if check_image:
         document["sheet_image"]["probe"] = probe_sheet_image(day, timeout=timeout)
@@ -273,6 +292,7 @@ def scrape(day: date, *, check_image: bool = False, timeout: float = 30) -> dict
 
 
 def match_label(cell: str) -> str | None:
+    """Map a table label to a field name. Longer Tamil labels match first."""
     first = cell.split("\n", 1)[0].strip()
     if not first:
         return None

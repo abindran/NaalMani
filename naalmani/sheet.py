@@ -24,7 +24,6 @@ RASIS: tuple[tuple[str, str], ...] = (
     ("meenam", "மீனம்"),
 )
 
-# South-Indian chart: signs stay in these cells. The middle 2x2 is empty.
 CHART_CELLS: tuple[tuple[str, int, int], ...] = (
     ("meenam", 1, 1),
     ("mesham", 2, 1),
@@ -42,6 +41,7 @@ CHART_CELLS: tuple[tuple[str, int, int], ...] = (
 
 
 def document_to_sheet(data: dict) -> dict:
+    """Accept either a scrape document or a sheet document."""
     if "requested" in data and "source" in data:
         return to_sheet(data)
     if "date" not in data:
@@ -50,6 +50,7 @@ def document_to_sheet(data: dict) -> dict:
 
 
 def to_sheet(scraped: dict) -> dict:
+    """Map scrape JSON to sheet fields. A mismatched table contributes nothing."""
     requested = scraped["requested"]
     panchangam = scraped.get("panchangam") or {}
     tamil_date = panchangam.get("tamil_date") or {}

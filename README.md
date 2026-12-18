@@ -2,7 +2,7 @@
 
 Scrape a date from [tamildailycalendar.com](https://www.tamildailycalendar.com) and render a Tamil daily calendar sheet.
 
-The sheet is drawn as HTML and captured with headless Chrome, using Noto Sans Tamil so vowel signs and ligatures shape correctly.
+The sheet is drawn as HTML and captured with headless Chrome, using Noto Sans Tamil so vowel signs and ligatures shape correctly. Colors, type sizes, and spacing come from `SDD/design/tokens/sheet.json`. The visual spec is `SDD/design/DESIGN.md`.
 
 ## Setup
 
