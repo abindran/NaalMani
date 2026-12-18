@@ -1,0 +1,410 @@
+:root {
+  --ink: #3d3f94;
+  --red: #ee3135;
+  --red-deep: #e0231a;
+  --green: #00a859;
+  --magenta: #e9268e;
+  --yellow: #fff110;
+  --time: #24348f;
+  --chart: #e21834;
+  --rasi: #e23b45;
+  --line: 3px;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 1446px;
+  height: 1068px;
+  overflow: hidden;
+  background: #fff;
+}
+
+body {
+  font-family: "Noto Sans Tamil", "Noto Sans", sans-serif;
+  font-feature-settings: "liga" 1, "clig" 1, "kern" 1;
+  text-rendering: optimizeLegibility;
+  color: var(--ink);
+}
+
+.sheet {
+  width: 1446px;
+  height: 1068px;
+  padding: 0 18px 10px;
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+}
+
+.datehead {
+  height: 312px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 2px;
+}
+
+.digits {
+  font-family: "Noto Sans Display", "Noto Sans", sans-serif;
+  font-weight: 700;
+  font-size: 292px;
+  line-height: 0.72;
+  letter-spacing: -0.05em;
+  -webkit-text-stroke: 4px currentColor;
+  paint-order: stroke fill;
+}
+
+.digits.day { color: var(--red); }
+.digits.month { color: var(--green); }
+.digits.year { color: var(--ink); }
+
+.hy {
+  font-family: "Noto Sans Display", "Noto Sans", sans-serif;
+  font-weight: 700;
+  font-size: 168px;
+  line-height: 0.8;
+  color: #1a1a1a;
+  margin: 0 -2px 22px;
+  -webkit-text-stroke: 2px currentColor;
+  paint-order: stroke fill;
+}
+
+.quote {
+  min-height: 36px;
+  margin: 0 8px 6px;
+  text-align: center;
+  color: var(--ink);
+  font-weight: 700;
+  font-size: 28px;
+  line-height: 1.2;
+}
+
+.frame {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  border: var(--line) solid var(--ink);
+  border-radius: 16px 16px 8px 8px;
+  overflow: hidden;
+}
+
+.main {
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.info {
+  display: grid;
+  grid-template-columns: 1.15fr 1.12fr 1fr;
+  min-height: 118px;
+  border-bottom: var(--line) solid var(--ink);
+}
+
+.tamil-date {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-rows: 1fr 1fr;
+  align-items: center;
+  padding: 4px 12px 4px 14px;
+}
+
+.tamil-date .year {
+  grid-column: 1;
+  grid-row: 1;
+  align-self: end;
+  color: var(--green);
+  font-weight: 700;
+  font-size: 28px;
+  line-height: 1.1;
+}
+
+.tamil-date .month {
+  grid-column: 1;
+  grid-row: 2;
+  align-self: start;
+  color: var(--red-deep);
+  font-weight: 700;
+  font-size: 30px;
+  line-height: 1.1;
+}
+
+.tamil-date .day {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  font-family: "Noto Sans Display", "Noto Sans", sans-serif;
+  font-weight: 700;
+  font-size: 78px;
+  line-height: 0.8;
+  color: var(--magenta);
+  letter-spacing: -0.03em;
+  padding-left: 8px;
+  -webkit-text-stroke: 1.5px currentColor;
+  paint-order: stroke fill;
+}
+
+.eng {
+  display: grid;
+  grid-template-rows: 1fr 1fr;
+  border-left: var(--line) solid var(--ink);
+  border-right: var(--line) solid var(--ink);
+}
+
+.eng .month,
+.eng .weekday {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+}
+
+.eng .month {
+  background: var(--yellow);
+  color: var(--red-deep);
+  font-size: 40px;
+  border-bottom: var(--line) solid var(--ink);
+}
+
+.eng .weekday {
+  color: var(--ink);
+  font-size: 36px;
+}
+
+.hijri {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 16px 0 18px;
+}
+
+.hijri .month {
+  color: var(--magenta);
+  font-weight: 700;
+  font-size: 34px;
+}
+
+.hijri .day {
+  font-family: "Noto Sans Display", "Noto Sans", sans-serif;
+  font-weight: 700;
+  font-size: 86px;
+  line-height: 0.8;
+  color: var(--green);
+  letter-spacing: -0.04em;
+  -webkit-text-stroke: 1.5px currentColor;
+  paint-order: stroke fill;
+}
+
+.summary {
+  min-height: 96px;
+  padding: 7px 12px 6px;
+  border-bottom: var(--line) solid var(--ink);
+  color: var(--ink);
+  font-weight: 700;
+  font-size: 17.5px;
+  line-height: 1.38;
+}
+
+.strip {
+  min-height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 2px 12px;
+  border-bottom: var(--line) solid var(--ink);
+  color: var(--red-deep);
+  font-weight: 700;
+  font-size: 17px;
+}
+
+.strip .mid {
+  flex: 1;
+  text-align: center;
+}
+
+.lower {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 1.12fr 1.08fr 1.05fr 1.02fr;
+  grid-template-rows: 1.18fr 0.92fr;
+}
+
+.ygowri, .ynalla {
+  background: var(--yellow);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1px;
+  padding: 4px 8px 5px;
+}
+
+.ygowri { grid-column: 1; grid-row: 1; border-right: var(--line) solid var(--ink); border-bottom: var(--line) solid var(--ink); }
+.ynalla { grid-column: 2; grid-row: 1; border-right: var(--line) solid var(--ink); border-bottom: var(--line) solid var(--ink); }
+.soolam { grid-column: 3; grid-row: 1; }
+.chart { grid-column: 4; grid-row: 1 / span 2; }
+.raahu { grid-column: 1; grid-row: 2; }
+.note { grid-column: 2 / span 2; grid-row: 2; }
+
+.ytitle {
+  text-align: center;
+  font-weight: 700;
+  font-size: 20px;
+  line-height: 1.15;
+}
+
+.t-red { color: var(--red-deep); }
+.t-green { color: var(--green); }
+
+.trow, .rrow, .pair {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  padding: 0 4px;
+  font-weight: 700;
+}
+
+.trow { font-size: 18px; }
+.trow .k { color: var(--red-deep); }
+.trow .v { color: var(--time); font-size: 20px; }
+
+.soolam {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly;
+  padding: 4px 10px;
+  border-right: var(--line) solid var(--ink);
+  border-bottom: var(--line) solid var(--ink);
+  background: #fff;
+}
+
+.pair {
+  color: var(--red-deep);
+  font-size: 18px;
+}
+
+.raahu {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly;
+  padding: 4px 10px;
+  border-right: var(--line) solid var(--ink);
+  background: #fff;
+}
+
+.rrow { font-size: 18px; }
+.rrow .k { color: var(--red-deep); min-width: 4.2em; }
+.rrow .v { color: var(--time); }
+
+.note {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 6px 14px;
+  border-right: var(--line) solid var(--ink);
+  color: var(--ink);
+  font-weight: 700;
+  font-size: 16.5px;
+  line-height: 1.38;
+  background: #fff;
+}
+
+.chart {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: repeat(4, 1fr);
+  gap: 2.5px;
+  background: var(--ink);
+  min-height: 0;
+}
+
+.chart .cell,
+.chart .center {
+  background: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: var(--chart);
+  font-weight: 700;
+  font-size: 16px;
+  line-height: 1.12;
+  padding: 1px;
+  min-width: 0;
+  min-height: 0;
+}
+
+.chart .center {
+  grid-column: 2 / span 2;
+  grid-row: 2 / span 2;
+}
+
+.side {
+  min-height: 0;
+  display: grid;
+  grid-template-rows: 44px repeat(12, minmax(0, 1fr)) auto;
+  border-left: var(--line) solid var(--ink);
+  background: #fff;
+}
+
+.side-title {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--ink);
+  color: #fff;
+  font-weight: 700;
+  font-size: 24px;
+  letter-spacing: 0.01em;
+}
+
+.rasi-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 0 8px 0 10px;
+  border-bottom: 1px solid #e6e7f4;
+  min-height: 0;
+}
+
+.rasi-row .name {
+  color: var(--rasi);
+  font-weight: 700;
+  font-size: 16px;
+  white-space: nowrap;
+}
+
+.rasi-row .palan {
+  color: var(--ink);
+  font-weight: 700;
+  font-size: 16px;
+  text-align: right;
+}
+
+.chandira {
+  background: var(--yellow);
+  text-align: center;
+  padding: 5px 6px 7px;
+  border-top: var(--line) solid var(--ink);
+}
+
+.chandira .h {
+  color: var(--red-deep);
+  font-weight: 700;
+  font-size: 18px;
+  line-height: 1.2;
+}
+
+.chandira .v {
+  color: var(--green);
+  font-weight: 700;
+  font-size: 16px;
+  line-height: 1.3;
+}

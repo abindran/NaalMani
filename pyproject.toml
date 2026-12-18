@@ -1,0 +1,17 @@
+[project]
+name = "naalmani"
+version = "0.1.0"
+description = "Scrape a Tamil daily calendar page and render a daily sheet image."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "AGPL-3.0-or-later" }
+dependencies = []
+
+[project.scripts]
+naalmani = "naalmani.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["naalmani*"]
+
+[tool.setuptools.package-data]
+naalmani = ["sheet.css"]
