@@ -1,5 +1,5 @@
 ---
-status: Approved
+status: Delivered
 ---
 
 # Spec: Calendar scraper and sheet

@@ -1,5 +1,5 @@
 ---
-status: Approved
+status: Delivered
 ---
 
 # Status
@@ -10,7 +10,7 @@ File: `SDD/specs/001-calendar-scraper-and-sheet/status.md`.
 
 ## Phase
 
-Current phase: Verify
+Current phase: Deliver
 
 ## Approvals
 
