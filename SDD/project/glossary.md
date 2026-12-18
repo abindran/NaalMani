@@ -7,14 +7,10 @@
 - **Tamil month**: a solar month. The sheet prints it in Tamil,
   such as மார்கழி.
 - **Tamil day**: the day number inside that Tamil month.
-- **Planet grid**: a chart of four columns and four rows. The
-  center is the inner two columns of the inner two rows, and
-  it is a list of transit lines. Each line is one string. A
-  dash and a parenthetical note stay in that string. Each of
-  the twelve outer cells stores `index` and `text`. `index`
-  is the reading-order number from 0 through 11, not a sign.
-  `text` is empty, one planet mark, or several marks joined
-  by one space. The sign is not printed in the cell.
+- **Planet grid**: the South Indian rasi chart. Twelve signs
+  stay in the outer cells of a four-by-four rule. The center
+  two-by-two is empty. A cell's text is the planet marks for
+  that sign, or empty. The sign name is not printed in the cell.
 - **Islamic date**: the Hijri month and day printed on the sheet.
 - **Weekday**: the Tamil name of the day, such as வெள்ளி.
 - **Tithi**: a lunar day, one thirtieth of a lunar month. The
@@ -23,17 +19,9 @@
 - **Gregorian month name**: the Tamil name of the English month,
   such as ஜனவரி, printed apart from the numerals.
 - **Sunrise**: the sun-up time. The sheet label is `சூ.உ.`.
-- **Date arrow**: only a directional mark. It can point
-  horizontally, up, or down. It may sit between the month
-  numeral and the year digits, in the year slot, or below
-  the date. The stored value is that direction, not a place.
-  A star or a circle beside the date is not the arrow.
-- **Star**: a date mark stored as the string `star`. It is
-  not an object, and it is not the arrow.
-- **Circle**: a date mark. A filled circle is the string
-  `filledCircle`. An open circle is the string `openCircle`.
-  It is not an object, and it is not the arrow. Place is not
-  stored.
+- **Nakshatra field**: the Star row of the HTML table. This
+  tool stores that text. It does not store a separate date
+  arrow, star mark, or circle mark.
 - **Nakshatra**: a lunar mansion. The Moon crosses these 27,
   matched as an exact string, in this order: அசுவதி, பரணி,
   கார்த்திகை, ரோகிணி, மிருகசீரிடம், திருவாதிரை, புனர்பூசம்,
@@ -62,11 +50,9 @@
 - **Kuligai**: an inauspicious span that depends on the weekday.
 - **Nalla Neram**: an auspicious span for the weekday. The sheet
   can print a morning span and an evening span.
-- **Header advice**: the text block stored as `headerAdvice`
-  from the band above the date grid. It may be empty.
-- **Header label**: the other text blocks in that band,
-  stored as `headerLabel`. It is omitted when the band has
-  fewer than two text blocks.
+- **Quote**: the Tamil line under the Gregorian date. The
+  HTML table does not include it. The sheet prints it only
+  when the sheet document provides it.
 - **Notes paragraph**: the prose after the ending tithi,
   nakshatra, thyajyam, and yoga, including text on the yoga
   line after the yoga span.
