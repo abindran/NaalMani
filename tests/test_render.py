@@ -10,6 +10,7 @@ from naalmani.render import (
     find_chrome,
     render_png,
     resolve_fonts,
+    sheet_pixel_size,
     token_css,
 )
 from naalmani.sheet import document_to_sheet
@@ -105,8 +106,9 @@ def specimen_renders_a_high_resolution_png(self):
         render_png(sheet, output, scale=2)
         self.assertGreater(output.stat().st_size, 50_000)
         width, height = _png_size(output)
-        self.assertGreaterEqual(width, 1446)
-        self.assertGreaterEqual(height, 1068)
+        expect_w, expect_h = sheet_pixel_size()
+        self.assertGreaterEqual(width, expect_w * 2)
+        self.assertGreaterEqual(height, expect_h * 2)
 
 
 publish(PngTests, "REQ-CAL-009", specimen_renders_a_high_resolution_png)

@@ -113,7 +113,7 @@ write a PNG whose pixel size is the token sheet size times the scale.
 
 - Given the layout specimen and scale 2
 - When the PNG is rendered
-- Then the file is a PNG at least 1446 by 1068
+- Then the file is a PNG at least the token sheet size times the scale
 
 ### REQ-CAL-010
 

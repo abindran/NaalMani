@@ -49,41 +49,41 @@ Tamil is set in Noto Sans Tamil so vowel signs and ligatures shape. The Gregoria
 typography:
   date:
     fontFamily: Noto Sans Display
-    fontSize: 228px
+    fontSize: 286px
     fontWeight: 700
-    lineHeight: 0.82
-    letterSpacing: -0.04em
+    lineHeight: 0.78
+    letterSpacing: -0.03em
   quote:
     fontFamily: Noto Sans Tamil
-    fontSize: 26px
+    fontSize: 28px
     fontWeight: 700
     lineHeight: 1.35
   body:
     fontFamily: Noto Sans Tamil
-    fontSize: 17px
+    fontSize: 20px
     fontWeight: 700
-    lineHeight: 1.45
+    lineHeight: 1.35
   label:
     fontFamily: Noto Sans Tamil
-    fontSize: 18px
+    fontSize: 22px
     fontWeight: 700
     lineHeight: 1.2
   time:
     fontFamily: Noto Sans Tamil
-    fontSize: 17px
+    fontSize: 20px
     fontWeight: 700
-    lineHeight: 1.3
+    lineHeight: 1.25
     fontFeature: "tnum"
   sidebar:
     fontFamily: Noto Sans Tamil
-    fontSize: 15px
+    fontSize: 16px
     fontWeight: 700
     lineHeight: 1.2
 ```
 
 ## Layout
 
-The sheet is a fixed 1446 by 1068 print. The date and quote sit above a rounded ruled frame. Inside the frame, the main column holds the identity row, the panchangam, the sunrise bar, and the lower time grid. A 292px sidebar holds இராசி பலன் and சந்திராஷ்டமம். The lower grid is four columns: Gowri, Nalla Neram, Soolam, and the rasi chart, with Rahu under Gowri and the daily note under Nalla Neram and Soolam. Spacing follows a 4, 8, 12, 18, 28 scale. The machine values live in `@tokens/sheet.json`.
+The sheet is a fixed 1446 by 748 print. The date numerals run wide across the header, with a short gap before the quote. The lower time grid uses fixed row heights so the marigold boxes, the note, and the rasi chart stay compact and the chart cells stay near square. A 280px sidebar holds இராசி பலன் and சந்திராஷ்டமம். Spacing follows a 4, 8, 12, 18, 28 scale. The machine values live in `@tokens/sheet.json`.
 
 ```yaml
 spacing:
@@ -93,10 +93,12 @@ spacing:
   lg: 18px
   xl: 28px
   sheet-width: 1446px
-  sheet-height: 1068px
-  sidebar: 292px
-  date-gap: 20px
-  quote-gap: 14px
+  sheet-height: 748px
+  sidebar: 280px
+  date-gap: 8px
+  quote-gap: 8px
+  lower-top: 104px
+  lower-bottom: 84px
 ```
 
 ## Elevation & Depth
