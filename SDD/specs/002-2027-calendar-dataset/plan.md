@@ -1,5 +1,5 @@
 ---
-status: Ready
+status: Delivered
 ---
 
 # Plan: 2027 calendar dataset

@@ -1,11 +1,11 @@
 ---
-status: Ready
+status: Delivered
 ---
 
 # Spec: 2027 calendar dataset
 
-This file holds the proposed contract for the 2027 Tamil daily
-sheet dataset. Follow [workflow](../../_shared/workflow.md).
+This file records the behavior implemented for the 2027 Tamil
+daily sheet dataset. Follow [workflow](../../_shared/workflow.md).
 
 ## Source PRD
 
