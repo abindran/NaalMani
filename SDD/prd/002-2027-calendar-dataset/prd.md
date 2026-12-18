@@ -1,5 +1,5 @@
 ---
-status: Ready
+status: Delivered
 supersedes: []
 ---
 

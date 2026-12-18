@@ -1,5 +1,5 @@
 ---
-status: Ready
+status: Delivered
 ---
 
 # Status
@@ -10,17 +10,13 @@ File: `SDD/specs/002-2027-calendar-dataset/status.md`.
 
 ## Phase
 
-Current phase: Verify
+Current phase: Deliver
 
 ## Approvals
 
 | Date | Gate | Owner's words |
 | --- | --- | --- |
-| | | |
-
-The kickoff asked to draft this SDD and land the 2027 dataset in
-one pull request awaiting owner review and merge. Owner gate
-approval is still required before merge. NEVER self-approve.
+| 2026-12-18 | Deliver | Merged pull request #28. |
 
 ## Review
 
