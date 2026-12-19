@@ -1,6 +1,6 @@
 # 2027 rasi_chart audit and fix
 
-Generated 2026-12-18 (IST). Nothing was committed, pushed, or opened as a PR.
+Generated 2026-12-18 (IST). Chart fixes from this audit landed on `main`.
 
 ## Result
 - Days checked: **365/365**. All 365 chart crops were re-read with Claude Code vision (Opus, `claude-opus-5-5`), 4 crops per call.
@@ -10,7 +10,6 @@ Generated 2026-12-18 (IST). Nothing was committed, pushed, or opened as a PR.
 - Already correct and left byte-identical: **117**.
 - Remaining mismatches against the printed sheets: **0**. Every day now has all 8 planets (சூ செ பு வி சு சனி ரா கே), with none missing, duplicated or unknown. Rahu and Ketu are opposite on 365/365 days (99 days failed before).
 - Extractor validator (`extract.validate_record`): **365/365 valid**. All other fields are unchanged.
-- Backup of the pre-fix data: `data_backup_pre_chart_fix/`.
 
 ## Ephemeris check (Lahiri, 06:00 IST, mean node)
 | | agrees | boundary-only difference | hard disagreement |
@@ -29,5 +28,5 @@ The 221 remaining Lahiri disagreements are **not extraction errors**. The printe
 
 ## Notes
 - The Oct-Dec sheets put the chart on the left and use a different layout. The first crop cut off the bottom chart row, so those 92 days were re-cropped and re-read.
-- 16 unchanged days keep the original extractor's spacing inside a cell instead of `\n`, for example `பு\nரா சூ` and `செ\nசுபு`. The planet-to-sign mapping is correct on those days.
+- 16 days originally kept the extractor's spacing inside a cell instead of `\n` (for example `பு\nரா சூ` and `செ\nசுபு`). Those cells were subsequently normalized to newline-separated planet marks on `main`, so zero committed `data/2027/*.json` chart cells contain spaces. The planet-to-sign mapping was already correct.
 - Files: `chart_audit_report.json` (per-day before/after/re-read/ephemeris/status), working files in `chart_audit/`.

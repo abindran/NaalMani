@@ -44,6 +44,11 @@
 - Day URLs are `/YYYY-MM-DD/` for every civil day of 2027.
 - Each day page shows `/images/YYYY-MM-DD.webp` from the print
   renderer; it does not rebuild the tear-off sheet in HTML.
+- `python3 -m naalmani.web_build --skip-images` regenerates HTML
+  and assets only while keeping existing `web/images/`.
+- `python3 -m naalmani.web_build --workers N` sets the parallel
+  Chrome worker count for sheet images. Those flags are on
+  `python3 -m naalmani.web_build`, not on `naalmani build-web`.
 - Browser fonts load from Google Fonts with system fallbacks for
   the navigation chrome.
 - `wrangler.jsonc` deploys `web/` with Cloudflare Workers Static
