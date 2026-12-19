@@ -37,7 +37,18 @@
     "chart": "17px",
     "sideTitle": "20px",
     "rasi": "16px",
-    "chandira": "17px"
+    "chandira": "17px",
+    "webDate": "72px",
+    "webDateMobile": "52px",
+    "webHyphen": "40px",
+    "webQuote": "1.25rem",
+    "webBody": "17px",
+    "webLabel": "15px",
+    "webNav": "16px",
+    "webCue": "15px",
+    "webTitle": "18px",
+    "webChart": "14px",
+    "webSide": "15px"
   },
   "spacing": {
     "trackDate": "-0.03em",
@@ -70,13 +81,32 @@
     "labelMin": "4.2em",
     "palanMin": "4em",
     "hijriMin": "1.2em",
-    "chandiraMin": "1.35em"
+    "chandiraMin": "1.35em",
+    "webPad": "16px",
+    "webPadLg": "24px",
+    "webGap": "12px",
+    "webGapSm": "8px",
+    "webMax": "720px",
+    "webNavMin": "44px",
+    "webChart": "288px",
+    "webLine": "2px",
+    "webHair": "1px",
+    "webFull": "100%",
+    "webViewport": "100vh",
+    "webLineBody": "1.4",
+    "webLineDate": "0.85"
   },
   "radius": {
     "sheet": "18px",
     "sheetBottom": "10px",
-    "none": "0px"
+    "none": "0px",
+    "web": "12px",
+    "webSm": "8px"
   },
-  "breakpoint": {},
-  "zIndex": {}
+  "breakpoint": {
+    "desktop": "48rem"
+  },
+  "zIndex": {
+    "nav": "1"
+  }
 }

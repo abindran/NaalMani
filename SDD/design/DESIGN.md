@@ -79,6 +79,26 @@ typography:
     fontSize: 16px
     fontWeight: 700
     lineHeight: 1.2
+  web-date:
+    fontFamily: Noto Sans Display
+    fontSize: 72px
+    fontWeight: 700
+    lineHeight: 0.85
+  web-date-mobile:
+    fontFamily: Noto Sans Display
+    fontSize: 52px
+    fontWeight: 700
+    lineHeight: 0.85
+  web-body:
+    fontFamily: Noto Sans Tamil
+    fontSize: 17px
+    fontWeight: 700
+    lineHeight: 1.4
+  web-nav:
+    fontFamily: Noto Sans Tamil
+    fontSize: 16px
+    fontWeight: 700
+    lineHeight: 1.2
 ```
 
 ## Layout
@@ -99,7 +119,18 @@ spacing:
   quote-gap: 8px
   lower-top: 104px
   lower-bottom: 84px
+  web-pad: 16px
+  web-pad-lg: 24px
+  web-gap: 12px
+  web-max: 720px
+  web-nav-min: 44px
+  web-chart: 288px
+  web-line: 2px
 ```
+
+## Web shell
+
+The public site at `https://naalmani.uyil.org` is a reading surface for one pre-rendered day. It reuses the sheet palette and faces. Navigation sits above the sheet: previous, a compact date field, and next. A fallback cue appears only when the root page clamped an out-of-2027 local date. Breakpoints and web sizes live in `@tokens/sheet.json` under `breakpoint` and the `web*` keys. The stylesheet uses emitted custom properties only.
 
 ## Elevation & Depth
 
@@ -114,6 +145,8 @@ rounded:
   sheet: 18px
   sheet-bottom: 10px
   none: 0px
+  web: 12px
+  web-sm: 8px
 ```
 
 ## Motion & Micro-interaction
@@ -147,6 +180,8 @@ motion:
 - **Rasi chart:** Twelve outer cells and an empty center. Planet marks in vermilion. Empty cells stay blank.
 - **Rasi palan:** Twelve rows. Sign names in vermilion, notes in indigo. A missing note leaves the row.
 - **Chandirashtamam:** Marigold footer. Title in deep vermilion, value in temple green.
+- **Web nav:** Touch-sized previous and next links on paper, indigo text, temple-green when active.
+- **Web fallback cue:** Soft marigold bar, deep vermilion text, only with `?fallback=1`.
 
 ```yaml
 components:
@@ -239,6 +274,17 @@ components:
     textColor: "{colors.temple-green}"
     typography: "{typography.sidebar}"
     rounded: "{rounded.none}"
+  web-nav:
+    backgroundColor: "{colors.paper}"
+    textColor: "{colors.primary}"
+    typography: "{typography.web-nav}"
+    rounded: "{rounded.web-sm}"
+    padding: 12px
+  web-fallback-cue:
+    backgroundColor: "{colors.marigold}"
+    textColor: "{colors.vermilion-deep}"
+    typography: "{typography.web-body}"
+    padding: 12px
 ```
 
 ## Do's and Don'ts
