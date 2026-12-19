@@ -247,8 +247,16 @@ def test_css_uses_custom_properties(self):
     css = site_css()
     self.assertIn(":root {", css)
     self.assertIn("--color-paper:", css)
+    self.assertIn("--color-page:", css)
     self.assertIn("--size-webDate:", css)
     self.assertIn(".sheet-image", css)
+    self.assertIn("var(--color-page)", css)
+    self.assertIn("var(--color-paper)", css)
+    self.assertIn("var(--space-webFrameLine)", css)
+    self.assertIn("var(--space-webFramePad)", css)
+    self.assertIn("var(--space-webFramePadLg)", css)
+    self.assertIn("var(--radius-webFrame)", css)
+    self.assertIn(".sheet-frame", css)
     self.assertRegex(css, r"@media \(min-width: ")
     body = css.split("}", 1)[1] if "}" in css else css
     hard_colors = re.findall(r"#[0-9A-Fa-f]{3,8}\b", body)
@@ -261,6 +269,11 @@ def test_css_uses_custom_properties(self):
         (ROOT / "SDD" / "design" / "tokens" / "sheet.json").read_text(encoding="utf-8")
     )
     self.assertIn(f"@media (min-width: {tokens['breakpoint']['desktop']})", css)
+    self.assertEqual(tokens["color"]["page"], "#FFFFFF")
+    self.assertEqual(tokens["color"]["paper"], "#FBF4E6")
+    self.assertEqual(tokens["color"]["primary"], "#1B2A6B")
+    self.assertEqual(tokens["spacing"]["webFrameLine"], "3.5px")
+    self.assertEqual(tokens["radius"]["webFrame"], "14px")
 
 
 def test_print_tokens_unchanged(self):
@@ -270,6 +283,7 @@ def test_print_tokens_unchanged(self):
     for (group, key), value in PRINT_LOCKS.items():
         self.assertEqual(tokens[group][key], value)
     self.assertIn("webPad", tokens["spacing"])
+    self.assertIn("webFramePad", tokens["spacing"])
     self.assertIn("desktop", tokens["breakpoint"])
     self.assertEqual(tokens["spacing"]["webMax"], "1446px")
 

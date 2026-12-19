@@ -45,6 +45,15 @@ Verdict: Pass (after fixes; owner authorized full implementation)
 
 Verdict: Pass
 
+### Code review (white canvas + cream frame)
+
+| Severity | Where | Finding | Resolution |
+| --- | --- | --- | --- |
+| Should-fix | `DESIGN.md` web-sheet-frame | Desktop pad only documented as 12px | Point padding at `{spacing.web-frame-pad}`; CSS still uses pad + padLg tokens. |
+| Nit | `site.css` zero literals / `@media` | Pre-existing REQ-WEB-006 literal debt | Left; frame rules use custom properties only. |
+
+Verdict: Pass
+
 ## Validation
 
 Each check is one of `local`, `CI`, `unavailable`, or `not applicable`.

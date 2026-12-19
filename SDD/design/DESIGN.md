@@ -12,16 +12,17 @@ NaalMani prints one traditional Tamil daily tear-off sheet. The sheet should fee
 
 ## Colors
 
-The ground is warm paper, not stark white. Indigo carries text, rules, and the sidebar title. Vermilion, temple green, and magenta mark the date parts. Marigold replaces neon yellow for the English month, the auspicious-time boxes, and Chandirashtamam. Small text on marigold uses the deeper vermilion and the deeper green so the pairs stay above WCAG AA.
+The print sheet ground is warm paper. The public web canvas is pure white so the cream-framed day image reads as a tear-off sheet on a clean page. Indigo carries text, rules, and the sidebar title. Vermilion, temple green, and magenta mark the date parts. Marigold replaces neon yellow for the English month, the auspicious-time boxes, and Chandirashtamam. Small text on marigold uses the deeper vermilion and the deeper green so the pairs stay above WCAG AA.
 
-- **Primary (#1B2A6B):** Deep indigo for body text, rules, the weekday, and the rasi sidebar title.
+- **Primary (#1B2A6B):** Deep indigo for body text, rules, the weekday, the rasi sidebar title, and the web sheet frame border.
 - **On primary (#FFFFFF):** Title text on the indigo sidebar bar.
 - **Vermilion (#C4352A):** The day numeral and chart marks.
 - **Vermilion deep (#8E1E16):** Labels and the English month on marigold.
 - **Temple green (#085C34):** The month numeral, the Tamil year, Nalla Neram, and the Hijri day.
 - **Marigold (#F6C85A):** Accent fills. Not fluorescent yellow.
 - **Magenta (#A01462):** The Tamil day number and the Hijri month.
-- **Paper (#FBF4E6):** The page ground.
+- **Paper (#FBF4E6):** The print sheet ground and the web sheet frame fill.
+- **Page (#FFFFFF):** The outer web page canvas behind the nav and framed sheet.
 - **Surface (#FFFDF8):** Cells inside the ruled frame.
 - **Hairline (#D9D3E6):** The light rule between rasi rows.
 - **Hyphen (#1A1A1A):** The marks between the Gregorian numerals.
@@ -36,6 +37,7 @@ colors:
   marigold: "#F6C85A"
   magenta: "#A01462"
   paper: "#FBF4E6"
+  page: "#FFFFFF"
   surface: "#FFFDF8"
   hairline: "#D9D3E6"
   hyphen: "#1A1A1A"
@@ -121,11 +123,14 @@ spacing:
   web-nav-min: 44px
   web-chart: 288px
   web-line: 2px
+  web-frame-line: 3.5px
+  web-frame-pad: 12px
+  web-frame-pad-lg: 20px
 ```
 
 ## Web shell
 
-The public site at `https://naalmani.uyil.org` is a reading surface for one pre-rendered day. It reuses the sheet palette and faces for the navigation chrome. Navigation sits above the sheet: previous, a compact date field, and next. A fallback cue appears only when the root page clamped an out-of-2027 local date. The tear-off sheet itself is the print renderer image for that day (`/images/YYYY-MM-DD.webp`), scaled to the column width so the tightened sheet layout, compact lower grid, and rasi chart stay exact. Breakpoints and web sizes live in `@tokens/sheet.json` under `breakpoint` and the `web*` keys. The stylesheet uses emitted custom properties only.
+The public site at `https://naalmani.uyil.org` is a reading surface for one pre-rendered day. The outer page canvas is pure white. Navigation sits above the sheet on that white ground: previous, a compact date field, and next, kept indigo and legible without a cream strip behind the chrome. A fallback cue appears only when the root page clamped an out-of-2027 local date. The tear-off sheet image (`/images/YYYY-MM-DD.webp`) sits inside a warm paper frame with a crisp rounded indigo outer border and even cream padding around the image; padding tightens slightly on mobile so the column does not overflow horizontally. The image scales to the frame width so the tightened sheet layout stays exact. Breakpoints and web sizes live in `@tokens/sheet.json` under `breakpoint` and the `web*` keys. The stylesheet uses emitted custom properties only.
 
 ## Elevation & Depth
 
@@ -142,6 +147,7 @@ rounded:
   none: 0px
   web: 12px
   web-sm: 8px
+  web-frame: 14px
 ```
 
 ## Motion & Micro-interaction
@@ -175,7 +181,8 @@ motion:
 - **Rasi chart:** Twelve outer cells and an empty center. Planet marks in vermilion. Empty cells stay blank.
 - **Rasi palan:** Twelve rows. Sign names in vermilion, notes in indigo. A missing note leaves the row.
 - **Chandirashtamam:** Marigold footer. Title in deep vermilion, value in temple green.
-- **Web nav:** Touch-sized previous and next links on paper, indigo text, temple-green when active.
+- **Web nav:** Touch-sized previous and next links on the white page canvas, indigo text, temple-green when active.
+- **Web sheet frame:** Warm paper fill, indigo outer border, rounded corners, and cream padding around the day sheet image.
 - **Web fallback cue:** Soft marigold bar, deep vermilion text, only with `?fallback=1`.
 
 ```yaml
@@ -270,11 +277,16 @@ components:
     typography: "{typography.sidebar}"
     rounded: "{rounded.none}"
   web-nav:
-    backgroundColor: "{colors.paper}"
+    backgroundColor: "{colors.page}"
     textColor: "{colors.primary}"
     typography: "{typography.web-nav}"
     rounded: "{rounded.web-sm}"
     padding: 12px
+  web-sheet-frame:
+    backgroundColor: "{colors.paper}"
+    textColor: "{colors.primary}"
+    rounded: "{rounded.web-frame}"
+    padding: "{spacing.web-frame-pad}"
   web-fallback-cue:
     backgroundColor: "{colors.marigold}"
     textColor: "{colors.vermilion-deep}"

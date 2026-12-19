@@ -7,6 +7,7 @@
   --color-marigold: #F6C85A;
   --color-magenta: #A01462;
   --color-paper: #FBF4E6;
+  --color-page: #FFFFFF;
   --color-surface: #FFFDF8;
   --color-hairline: #D9D3E6;
   --color-hyphen: #1A1A1A;
@@ -83,6 +84,9 @@
   --space-webNavMin: 44px;
   --space-webChart: 288px;
   --space-webLine: 2px;
+  --space-webFrameLine: 3.5px;
+  --space-webFramePad: 12px;
+  --space-webFramePadLg: 20px;
   --space-webHair: 1px;
   --space-webFull: 100%;
   --space-webViewport: 100vh;
@@ -93,6 +97,7 @@
   --radius-none: 0px;
   --radius-web: 12px;
   --radius-webSm: 8px;
+  --radius-webFrame: 14px;
   --breakpoint-desktop: 48rem;
   --z-nav: 1;
 }
@@ -102,19 +107,20 @@
 }
 
 html {
-  background: var(--color-paper);
+  background: var(--color-page);
 }
 
 body {
   margin: 0;
   min-height: var(--space-webViewport);
-  background: var(--color-paper);
+  background: var(--color-page);
   color: var(--color-primary);
   font-family: var(--font-tamil), var(--font-latin), var(--font-generic);
   font-size: var(--size-webBody);
   font-weight: 700;
   line-height: var(--space-webLineBody);
   text-rendering: optimizeLegibility;
+  overflow-x: hidden;
 }
 
 a {
@@ -148,7 +154,7 @@ a {
   gap: var(--space-webGapSm);
   align-items: center;
   padding: var(--space-webGapSm) 0 var(--space-webGap);
-  background: var(--color-paper);
+  background: var(--color-page);
 }
 
 .nav-link,
@@ -226,8 +232,12 @@ a {
 
 .sheet-frame {
   margin: 0;
-  padding: 0;
-  border: 0;
+  max-width: var(--space-webFull);
+  padding: var(--space-webFramePad);
+  border: var(--space-webFrameLine) solid var(--color-primary);
+  border-radius: var(--radius-webFrame);
+  background: var(--color-paper);
+  overflow: hidden;
 }
 
 .sheet-image {
@@ -235,7 +245,7 @@ a {
   width: var(--space-webFull);
   max-width: var(--space-webFull);
   height: auto;
-  border-radius: var(--radius-sheet) var(--radius-sheet) var(--radius-sheetBottom) var(--radius-sheetBottom);
+  border-radius: var(--radius-none);
   background: var(--color-paper);
 }
 
@@ -258,5 +268,9 @@ a {
 @media (min-width: 48rem) {
   .page {
     padding: var(--space-webPadLg);
+  }
+
+  .sheet-frame {
+    padding: var(--space-webFramePadLg);
   }
 }

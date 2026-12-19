@@ -8,6 +8,7 @@
     "marigold": "#F6C85A",
     "magenta": "#A01462",
     "paper": "#FBF4E6",
+    "page": "#FFFFFF",
     "surface": "#FFFDF8",
     "hairline": "#D9D3E6",
     "hyphen": "#1A1A1A"
@@ -90,6 +91,9 @@
     "webNavMin": "44px",
     "webChart": "288px",
     "webLine": "2px",
+    "webFrameLine": "3.5px",
+    "webFramePad": "12px",
+    "webFramePadLg": "20px",
     "webHair": "1px",
     "webFull": "100%",
     "webViewport": "100vh",
@@ -101,7 +105,8 @@
     "sheetBottom": "10px",
     "none": "0px",
     "web": "12px",
-    "webSm": "8px"
+    "webSm": "8px",
+    "webFrame": "14px"
   },
   "breakpoint": {
     "desktop": "48rem"
