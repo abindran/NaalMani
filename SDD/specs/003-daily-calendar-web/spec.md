@@ -19,15 +19,20 @@ Follow [requirements format](../../_shared/requirements-format.md).
 
 WHEN the web site is generated, the system shall write deterministic
 static files under committed `web/`: one day page at
-`web/YYYY-MM-DD/index.html` for every civil day of 2027, shared
-assets at `web/assets/site.css` and `web/assets/site.js`, root
-`web/index.html`, and `web/404.html`. The generator is Python 3.11+
-standard library only and is invoked as `naalmani build-web`.
+`web/YYYY-MM-DD/index.html` for every civil day of 2027, one sheet
+image at `web/images/YYYY-MM-DD.webp` for every civil day of 2027,
+shared assets at `web/assets/site.css` and `web/assets/site.js`,
+root `web/index.html`, and `web/404.html`. The generator is invoked
+as `naalmani build-web`. Sheet images are produced with the print
+renderer from `data/2027/YYYY-MM-DD.json` using the tightened sheet
+layout in `SDD/design/tokens/sheet.json`.
 
 - Given `data/2027/` with 365 day JSON files
 - When `naalmani build-web` runs
 - Then `web/2027-01-01/index.html` through `web/2027-12-31/index.html`
   exist (365 day pages)
+- Then `web/images/2027-01-01.webp` through
+  `web/images/2027-12-31.webp` exist (365 sheet images)
 - Then `web/index.html`, `web/404.html`, `web/assets/site.css`, and
   `web/assets/site.js` exist
 - Given the same inputs
@@ -68,7 +73,9 @@ elements to `/YYYY-MM-DD/` neighbors. IF the day is `2027-01-01`,
 THEN Previous is not a link. IF the day is `2027-12-31`, THEN Next
 is not a link. WHEN Left or Right is pressed and focus is not in a
 form field, the system shall navigate to the previous or next day
-page when that neighbor exists.
+page when that neighbor exists. WHEN the visitor swipes horizontally
+on the day page and focus is not in a form field, the system shall
+navigate using the same Prev/Next hrefs.
 
 - Given `web/2027-06-15/index.html`
 - When the markup is read
@@ -82,7 +89,7 @@ page when that neighbor exists.
 - Then Next is not an enabled day link and Previous href is
   `/2027-12-30/`
 - Given a day page script
-- When Left/Right handlers are inspected
+- When Left/Right and swipe handlers are inspected
 - Then they navigate via the Prev/Next hrefs only when focus is
   outside form controls
 
@@ -107,37 +114,43 @@ day is `https://naalmani.uyil.org/YYYY-MM-DD/`.
 ### REQ-WEB-005
 
 WHEN a day page is built from `data/2027/YYYY-MM-DD.json`, the
-system shall set `lang="ta"`, HTML-escape text, and render Gregorian
-date parts, `weekday_ta`, `month_ta`, Tamil year/month/day, Hijri
-month/day, quote, each `summary` line, strip sunrise/lagna/thithi,
-Gowri Nalla Neram, Nalla Neram, Soolam, Parigaram, Karanam, Raahu
-Kaalam, Kuligai, Yemagandam, note, all twelve South Indian
-`rasi_chart` houses, all twelve `rasi_palan` rows, and
-Chandirashtamam. IF a field is missing or null, THEN the slot stays
-empty and the text `None` is not printed.
+system shall set `lang="ta"` and display that day's sheet image at
+`/images/YYYY-MM-DD.webp` as an `<img>` with explicit `width` and
+`height` matching the print sheet pixel size from
+`SDD/design/tokens/sheet.json`, and with descriptive Tamil and
+English `alt` text that names the civil date. The system shall not
+rebuild the tear-off sheet bands, panchangam cells, or rasi chart as
+HTML on the day page.
 
 - Given `data/2027/2027-01-01.json`
 - When `web/2027-01-01/index.html` is generated
-- Then the page contains the quote, Tamil day, Hijri day, summary
-  lines, strip values, neram times, soolam, chart planet marks,
-  each rasi palan label, and Chandirashtamam from that JSON
-- Given a null quote in a day document
-- When that day page is generated
-- Then the quote slot is empty and does not contain `None`
+- Then the page contains
+  `<img ... src="/images/2027-01-01.webp" ...>` with width and
+  height attributes and `alt` text that includes `2027-01-01`
+- Given `web/images/2027-01-01.webp`
+- When the image is read
+- Then it is a WebP whose pixel size matches the print sheet size
+  from the design tokens
+- Given the day page markup
+- When it is inspected for sheet structure
+- Then it does not contain the print sheet band classes used only
+  inside the renderer HTML (such as `ygowri`, `ynalla`, or
+  `rasi-list`)
 
 ### REQ-WEB-006
 
 WHEN the web shell is styled, the system shall use colors and type
-faces from the design source, including the full sheet palette and
-Noto Sans Tamil, Noto Sans Display, and Noto Sans via Google Fonts
-with system fallbacks. The system shall add
+faces from the design source for the navigation chrome, including
+the sheet palette and Noto Sans Tamil, Noto Sans Display, and Noto
+Sans via Google Fonts with system fallbacks. The system shall keep
 `SDD/design/layouts/web-shell.md`, extend `SDD/design/DESIGN.md`
 and `SDD/design/tokens/sheet.json` together for web/breakpoint
 tokens, and emit CSS custom properties into `web/assets/site.css`.
 The stylesheet shall use those custom properties and shall not
 hard-code a color, font family, or length. Print sheet token values
 already used by the PNG renderer shall stay unchanged. The day page
-shall remain readable at a mobile width and a desktop width.
+shall scale the sheet image to the available width on mobile and
+desktop without horizontal overflow.
 
 - Given `SDD/design/DESIGN.md` and `SDD/design/tokens/sheet.json`
 - When the web stylesheet is built
@@ -149,8 +162,8 @@ shall remain readable at a mobile width and a desktop width.
 - Then those print values are unchanged
 - Given a day page at 390 CSS pixels wide and at 1280 CSS pixels wide
 - When the layout is shown
-- Then primary content is readable without horizontal clipping of
-  the sheet body
+- Then the sheet image fits the content width without horizontal
+  clipping
 
 ### REQ-WEB-007
 
@@ -176,17 +189,19 @@ links use `https://naalmani.uyil.org`.
 
 WHEN tests for this feature run, the system shall prove under
 `tests/` that `naalmani build-web` regenerates `web/`, that
-committed `web/` contains all 365 day pages and shared assets, that
-day page content matches `data/2027/` with no drift, and that
-helpers for date clamping and neighbor hrefs are correct. Tests
-shall also assert generated markup/script for root redirect and
-`fallback=1` wiring, Prev/Next anchors, keyboard handler presence,
-and date picker bounds, with each REQ-WEB id tagged.
+committed `web/` contains all 365 day pages, all 365 sheet images,
+and shared assets, that each day page references its matching image
+path, and that helpers for date clamping and neighbor hrefs are
+correct. Tests shall also assert generated markup/script for root
+redirect and `fallback=1` wiring, Prev/Next anchors, keyboard and
+swipe handler presence, and date picker bounds, with each REQ-WEB
+id tagged.
 
 - Given the committed tree
 - When web drift tests run
 - Then every `data/2027/YYYY-MM-DD.json` has a matching
-  `web/YYYY-MM-DD/index.html` whose rendered fields match that JSON
+  `web/YYYY-MM-DD/index.html` whose image `src` is
+  `/images/YYYY-MM-DD.webp`, and that WebP file exists
 - Given Python helpers for clamp and neighbors
 - When unit tests run
 - Then dates before 2027 clamp to `2027-01-01` with fallback, dates
@@ -197,14 +212,15 @@ and date picker bounds, with each REQ-WEB id tagged.
 
 WHEN the tech stack doc is updated for this feature, the system
 shall record the static web shell under committed `web/`, the
-`naalmani build-web` command, standard-library-only generation, and
-Cloudflare Workers Static Assets deploy to
+`naalmani build-web` command (HTML plus print-renderer sheet
+images), and Cloudflare Workers Static Assets deploy to
 `https://naalmani.uyil.org` with no deploy-time page build.
 
 - Given `SDD/project/tech-stack.md`
 - When it is read after this feature
-- Then it describes `naalmani build-web`, committed `web/`, and
-  Workers Static Assets at `https://naalmani.uyil.org`
+- Then it describes `naalmani build-web`, committed `web/` with
+  sheet images, and Workers Static Assets at
+  `https://naalmani.uyil.org`
 - Then it no longer claims the tool does not deploy a site
 
 ## Out of scope
@@ -212,6 +228,7 @@ Cloudflare Workers Static Assets deploy to
 Ephemeris computation. Scraping. Changing PNG sheet layout.
 Runtime JSON fetch. Other calendar years. Playwright coverage for
 v1. A Cloudflare build that regenerates pages on deploy.
+Recreating the tear-off sheet as day-page HTML.
 
 ## Open questions
 

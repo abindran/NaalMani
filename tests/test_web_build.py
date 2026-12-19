@@ -4,18 +4,25 @@ from __future__ import annotations
 
 import json
 import re
+import struct
 import tempfile
 import unittest
 from datetime import date
 from pathlib import Path
 
+from naalmani.render import RenderError, find_chrome, resolve_fonts, sheet_pixel_size
 from naalmani.web_build import (
+    IMAGE_EXT,
     SITE_ORIGIN,
     build_web,
     clamp_local_date,
+    day_alt_text,
     day_dates,
     day_html,
+    image_href,
+    image_path,
     neighbor_href,
+    render_day_image,
     site_css,
     site_js,
 )
@@ -41,69 +48,66 @@ def _load_day(iso: str) -> dict:
     return json.loads((DATA_2027 / f"{iso}.json").read_text(encoding="utf-8"))
 
 
-def _assert_day_fields(test: unittest.TestCase, iso: str, html: str) -> None:
+def _sheet_size() -> tuple[int, int]:
+    return sheet_pixel_size()
+
+
+def _webp_size(path: Path) -> tuple[int, int]:
+    data = path.read_bytes()
+    if len(data) < 30 or data[0:4] != b"RIFF" or data[8:12] != b"WEBP":
+        raise AssertionError(f"not a webp: {path}")
+    offset = 12
+    while offset + 8 <= len(data):
+        chunk = data[offset : offset + 4]
+        size = struct.unpack("<I", data[offset + 4 : offset + 8])[0]
+        payload = offset + 8
+        if chunk == b"VP8X" and payload + 10 <= len(data):
+            width = 1 + int.from_bytes(data[payload + 4 : payload + 7], "little")
+            height = 1 + int.from_bytes(data[payload + 7 : payload + 10], "little")
+            return width, height
+        if chunk == b"VP8 " and payload + 10 <= len(data):
+            width = struct.unpack("<H", data[payload + 6 : payload + 8])[0] & 0x3FFF
+            height = struct.unpack("<H", data[payload + 8 : payload + 10])[0] & 0x3FFF
+            return width, height
+        if chunk == b"VP8L" and payload + 5 <= len(data):
+            bits = struct.unpack("<I", data[payload + 1 : payload + 5])[0]
+            width = (bits & 0x3FFF) + 1
+            height = ((bits >> 14) & 0x3FFF) + 1
+            return width, height
+        offset = payload + size + (size & 1)
+    raise AssertionError(f"could not read webp size: {path}")
+
+
+def _assert_day_image_page(test: unittest.TestCase, iso: str, html: str) -> None:
+    width, height = _sheet_size()
     document = _load_day(iso)
     test.assertIn('lang="ta"', html)
-    test.assertIn(document["date"], html)
-    if document.get("quote"):
-        test.assertIn(document["quote"], html)
-    test.assertIn(document.get("weekday_ta") or "", html)
-    test.assertIn(document.get("month_ta") or "", html)
-    tamil = document.get("tamil") or {}
-    if tamil.get("year"):
-        test.assertIn(str(tamil["year"]), html)
-    if tamil.get("month"):
-        test.assertIn(str(tamil["month"]), html)
-    if tamil.get("day") is not None:
-        test.assertIn(str(tamil["day"]), html)
-    hijri = document.get("hijri") or {}
-    if hijri.get("month"):
-        test.assertIn(str(hijri["month"]), html)
-    if hijri.get("day") is not None:
-        test.assertIn(str(hijri["day"]), html)
-    summary = document.get("summary") or []
-    for line in summary:
-        if line:
-            test.assertIn(line, html)
-    strip = document.get("strip") or {}
-    for key in ("sunrise", "lagna", "thithi"):
-        value = strip.get(key)
-        if value:
-            test.assertIn(value, html)
-    for block_name in ("gowri_nalla_neram", "nalla_neram"):
-        block = document.get(block_name) or {}
-        for key in ("morning", "evening"):
-            value = block.get(key)
-            if value:
-                test.assertIn(value, html)
-    for key in (
-        "soolam",
-        "parigaram",
-        "karanam",
-        "raahu_kaalam",
-        "kuligai",
-        "yemagandam",
-        "note",
-        "chandirashtamam",
-    ):
-        value = document.get(key)
-        if value:
-            for part in str(value).split("\n"):
-                if part:
-                    test.assertIn(part, html)
-    palan = document.get("rasi_palan") or {}
-    for label, text in palan.items():
-        test.assertIn(label, html)
-        if text:
-            test.assertIn(text, html)
-    chart = document.get("rasi_chart") or {}
-    for value in chart.values():
-        for part in str(value).split("\n"):
-            if part:
-                test.assertIn(part, html)
+    test.assertIn(f'src="{image_href(iso)}"', html)
+    test.assertIn(f'width="{width}"', html)
+    test.assertIn(f'height="{height}"', html)
+    test.assertIn(iso, html)
+    test.assertIn(day_alt_text(document).split(" / ")[0], html)
+    test.assertNotIn('class="ygowri"', html)
+    test.assertNotIn('class="ynalla"', html)
+    test.assertNotIn('class="rasi-list"', html)
+    image = WEB / "images" / f"{iso}.{IMAGE_EXT}"
+    test.assertTrue(image.is_file(), f"missing {image}")
+    test.assertGreater(image.stat().st_size, 1000)
+    test.assertEqual(_webp_size(image), (width, height))
+
+
+def _chrome_ready() -> bool:
+    if not find_chrome():
+        return False
+    try:
+        resolve_fonts()
+    except RenderError:
+        return False
+    return True
 
 
 def test_build_emits_site_files(self):
+    width, height = _sheet_size()
     with tempfile.TemporaryDirectory() as tmp:
         root = Path(tmp)
         data = root / "data" / "2027"
@@ -117,17 +121,37 @@ def test_build_emits_site_files(self):
             (ROOT / "SDD" / "design" / "tokens" / "sheet.json").read_text(encoding="utf-8"),
             encoding="utf-8",
         )
-        out = build_web(root)
+        out = build_web(root, render_images=False)
         self.assertEqual(out, root / "web")
         self.assertTrue((out / "index.html").is_file())
         self.assertTrue((out / "404.html").is_file())
         self.assertTrue((out / "assets" / "site.css").is_file())
         self.assertTrue((out / "assets" / "site.js").is_file())
+        self.assertTrue((out / "images").is_dir())
         self.assertEqual(len(list(out.glob("2027-*/index.html"))), 365)
         first = (out / "2027-01-01" / "index.html").read_bytes()
-        build_web(root)
+        self.assertIn(f'width="{width}"'.encode(), first)
+        self.assertIn(f'height="{height}"'.encode(), first)
+        self.assertIn(b"/images/2027-01-01.webp", first)
+        build_web(root, render_images=False)
         second = (out / "2027-01-01" / "index.html").read_bytes()
         self.assertEqual(first, second)
+
+
+def test_day_image_render_is_deterministic(self):
+    if not _chrome_ready():
+        self.skipTest("Chrome and Noto fonts are required to render sheet images")
+    width, height = _sheet_size()
+    document = _load_day("2027-01-01")
+    with tempfile.TemporaryDirectory() as tmp:
+        root = Path(tmp) / "web"
+        first = render_day_image(document, root, width=width, height=height)
+        second_root = Path(tmp) / "web-b"
+        second = render_day_image(document, second_root, width=width, height=height)
+        self.assertEqual(first.name, f"2027-01-01.{IMAGE_EXT}")
+        self.assertEqual(_webp_size(first), (width, height))
+        self.assertEqual(first.read_bytes(), second.read_bytes())
+        self.assertEqual(image_path(root, "2027-01-01"), first)
 
 
 def test_committed_web_has_365_days(self):
@@ -140,11 +164,23 @@ def test_committed_web_has_365_days(self):
     self.assertTrue((WEB / "assets" / "site.js").is_file())
 
 
+def test_committed_web_has_365_images(self):
+    images = sorted((WEB / "images").glob(f"2027-*.{IMAGE_EXT}"))
+    self.assertEqual(len(images), 365)
+    width, height = _sheet_size()
+    sample = WEB / "images" / f"2027-01-01.{IMAGE_EXT}"
+    self.assertTrue(sample.is_file())
+    self.assertEqual(_webp_size(sample), (width, height))
+    mid = WEB / "images" / f"2027-06-15.{IMAGE_EXT}"
+    self.assertTrue(mid.is_file())
+    self.assertEqual(_webp_size(mid), (width, height))
+
+
 def test_committed_web_matches_data(self):
     for day in day_dates():
         iso = day.isoformat()
         html = (WEB / iso / "index.html").read_text(encoding="utf-8")
-        _assert_day_fields(self, iso, html)
+        _assert_day_image_page(self, iso, html)
 
 
 def test_clamp_and_neighbors(self):
@@ -182,6 +218,8 @@ def test_nav_links_and_keyboard(self):
     self.assertIn("ArrowLeft", script)
     self.assertIn("ArrowRight", script)
     self.assertIn("INPUT", script)
+    self.assertIn("touchstart", script)
+    self.assertIn("touchend", script)
 
 
 def test_date_picker_and_canonical(self):
@@ -193,16 +231,15 @@ def test_date_picker_and_canonical(self):
     self.assertIn('window.location.href = "/" + value + "/"', site_js())
 
 
-def test_escaping_and_empty_quote(self):
+def test_image_markup_and_alt(self):
+    width, height = _sheet_size()
     document = _load_day("2027-01-01")
-    document = dict(document)
-    document["quote"] = 'A & B <C> "D"'
-    html = day_html(document)
-    self.assertIn("A &amp; B &lt;C&gt; &quot;D&quot;", html)
-    self.assertNotIn("A & B <C>", html)
-    document["quote"] = None
-    html = day_html(document)
-    self.assertIn('<p class="quote"></p>', html)
+    html = day_html(document, width=width, height=height)
+    self.assertIn('src="/images/2027-01-01.webp"', html)
+    self.assertIn(f'width="{width}"', html)
+    self.assertIn(f'height="{height}"', html)
+    self.assertIn("NaalMani daily calendar sheet for 2027-01-01", html)
+    self.assertIn("நாள்மணி நாட்காட்டி", html)
     self.assertNotIn("None", html)
 
 
@@ -211,6 +248,7 @@ def test_css_uses_custom_properties(self):
     self.assertIn(":root {", css)
     self.assertIn("--color-paper:", css)
     self.assertIn("--size-webDate:", css)
+    self.assertIn(".sheet-image", css)
     self.assertRegex(css, r"@media \(min-width: ")
     body = css.split("}", 1)[1] if "}" in css else css
     hard_colors = re.findall(r"#[0-9A-Fa-f]{3,8}\b", body)
@@ -233,6 +271,7 @@ def test_print_tokens_unchanged(self):
         self.assertEqual(tokens[group][key], value)
     self.assertIn("webPad", tokens["spacing"])
     self.assertIn("desktop", tokens["breakpoint"])
+    self.assertEqual(tokens["spacing"]["webMax"], "1446px")
 
 
 def test_wrangler_config(self):
@@ -250,17 +289,20 @@ def test_tech_stack_web(self):
     stack = (ROOT / "SDD" / "project" / "tech-stack.md").read_text(encoding="utf-8")
     self.assertIn("naalmani build-web", stack)
     self.assertIn("https://naalmani.uyil.org", stack)
+    self.assertIn("web/images/", stack)
     self.assertNotIn("This tool does not deploy a site.", stack)
 
 
 publish(WebBuildTests, "REQ-WEB-001", test_build_emits_site_files)
 publish(WebBuildTests, "REQ-WEB-001", test_committed_web_has_365_days)
+publish(WebBuildTests, "REQ-WEB-001", test_committed_web_has_365_images)
+publish(WebBuildTests, "REQ-WEB-008", test_day_image_render_is_deterministic)
 publish(WebBuildTests, "REQ-WEB-008", test_committed_web_matches_data)
 publish(WebBuildTests, "REQ-WEB-002", test_clamp_and_neighbors)
 publish(WebBuildTests, "REQ-WEB-002", test_root_and_fallback_wiring)
 publish(WebBuildTests, "REQ-WEB-003", test_nav_links_and_keyboard)
 publish(WebBuildTests, "REQ-WEB-004", test_date_picker_and_canonical)
-publish(WebBuildTests, "REQ-WEB-005", test_escaping_and_empty_quote)
+publish(WebBuildTests, "REQ-WEB-005", test_image_markup_and_alt)
 publish(WebBuildTests, "REQ-WEB-006", test_css_uses_custom_properties)
 publish(WebBuildTests, "REQ-WEB-006", test_print_tokens_unchanged)
 publish(WebBuildTests, "REQ-WEB-007", test_wrangler_config)

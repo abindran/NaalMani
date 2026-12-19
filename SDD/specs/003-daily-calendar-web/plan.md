@@ -14,10 +14,11 @@ status: Approved
    `SDD/design/layouts/web-shell.md`, extend `DESIGN.md` and
    `tokens/sheet.json` with web/breakpoint tokens only (leave
    existing print values untouched), keep `design.md` lint clean.
-2. Add `naalmani/web_build.py` (stdlib) that loads `data/2027/`,
-   emits token CSS custom properties, writes
-   `web/assets/site.css`, `web/assets/site.js`, `web/index.html`,
-   `web/404.html`, and `web/YYYY-MM-DD/index.html` for each day.
+2. Add `naalmani/web_build.py` that loads `data/2027/`, emits
+   token CSS custom properties, writes `web/assets/site.css`,
+   `web/assets/site.js`, `web/index.html`, `web/404.html`,
+   `web/YYYY-MM-DD/index.html` for each day, and renders each day
+   through `render.py` into `web/images/YYYY-MM-DD.webp`.
 3. Wire `naalmani build-web` in `cli.py`; run it and commit `web/`.
 4. Add `wrangler.jsonc` pointing at `web/` with the
    `naalmani.uyil.org` custom domain; update `tech-stack.md` and
@@ -28,9 +29,12 @@ status: Approved
 
 ## Risks
 
-- Committing 365 HTML files grows the repo; mitigated by
-  deterministic generation and drift tests.
+- Committing 365 HTML files and 365 WebP images grows the repo;
+  mitigated by WebP encoding, deterministic generation, and drift
+  tests.
 - Print token accidental mutation; mitigated by tests that lock
   known print values and by adding only new keys.
+- Chrome capture throughput for 365 days; mitigated by a small
+  worker pool during `build-web`.
 
 `status` values and transitions: [workflow](../../_shared/workflow.md).

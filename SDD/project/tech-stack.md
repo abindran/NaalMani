@@ -3,8 +3,9 @@
 ## Runtime
 
 - MUST use Python 3.11 or newer.
-- The scraper, the sheet model, and the web generator use the
-  standard library only.
+- The scraper and the sheet model use the standard library only.
+- `naalmani build-web` may use Pillow to encode committed WebP
+  sheet images after Chrome captures the print sheet.
 - MUST NOT add a web framework or a calculation engine.
 
 ## App
@@ -14,7 +15,8 @@
 - `naalmani render` draws a sheet JSON or a scrape JSON.
 - `naalmani sheet` does both.
 - `naalmani build-web` generates the committed static site under
-  `web/` from `data/2027/`.
+  `web/` from `data/2027/`, including one WebP sheet image per day
+  under `web/images/` via the print renderer.
 - The daily page is
   `https://www.tamildailycalendar.com/tamil_daily_calendar.php`.
 - The form is GET. Fields are `day`, `month`, `year`, and `Submit`.
@@ -37,10 +39,13 @@
 
 ## Web
 
-- The public site is static HTML, CSS, and a tiny script under
-  committed `web/`.
+- The public site is static HTML, CSS, a tiny script, and
+  pre-rendered sheet images under committed `web/`.
 - Day URLs are `/YYYY-MM-DD/` for every civil day of 2027.
-- Browser fonts load from Google Fonts with system fallbacks.
+- Each day page shows `/images/YYYY-MM-DD.webp` from the print
+  renderer; it does not rebuild the tear-off sheet in HTML.
+- Browser fonts load from Google Fonts with system fallbacks for
+  the navigation chrome.
 - `wrangler.jsonc` deploys `web/` with Cloudflare Workers Static
   Assets to `https://naalmani.uyil.org`.
 - Deploy uses `wrangler deploy` with no Cloudflare build that
