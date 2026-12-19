@@ -131,19 +131,20 @@ def site_css(tokens: dict | None = None) -> str:
 }}
 
 html {{
-  background: var(--color-paper);
+  background: var(--color-page);
 }}
 
 body {{
   margin: 0;
   min-height: var(--space-webViewport);
-  background: var(--color-paper);
+  background: var(--color-page);
   color: var(--color-primary);
   font-family: var(--font-tamil), var(--font-latin), var(--font-generic);
   font-size: var(--size-webBody);
   font-weight: 700;
   line-height: var(--space-webLineBody);
   text-rendering: optimizeLegibility;
+  overflow-x: hidden;
 }}
 
 a {{
@@ -177,7 +178,7 @@ a {{
   gap: var(--space-webGapSm);
   align-items: center;
   padding: var(--space-webGapSm) 0 var(--space-webGap);
-  background: var(--color-paper);
+  background: var(--color-page);
 }}
 
 .nav-link,
@@ -255,8 +256,12 @@ a {{
 
 .sheet-frame {{
   margin: 0;
-  padding: 0;
-  border: 0;
+  max-width: var(--space-webFull);
+  padding: var(--space-webFramePad);
+  border: var(--space-webFrameLine) solid var(--color-primary);
+  border-radius: var(--radius-webFrame);
+  background: var(--color-paper);
+  overflow: hidden;
 }}
 
 .sheet-image {{
@@ -264,7 +269,7 @@ a {{
   width: var(--space-webFull);
   max-width: var(--space-webFull);
   height: auto;
-  border-radius: var(--radius-sheet) var(--radius-sheet) var(--radius-sheetBottom) var(--radius-sheetBottom);
+  border-radius: var(--radius-none);
   background: var(--color-paper);
 }}
 
@@ -287,6 +292,10 @@ a {{
 @media (min-width: {desktop}) {{
   .page {{
     padding: var(--space-webPadLg);
+  }}
+
+  .sheet-frame {{
+    padding: var(--space-webFramePadLg);
   }}
 }}
 """
