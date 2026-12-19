@@ -286,7 +286,7 @@ components:
     backgroundColor: "{colors.paper}"
     textColor: "{colors.primary}"
     rounded: "{rounded.web-frame}"
-    padding: 12px
+    padding: "{spacing.web-frame-pad}"
   web-fallback-cue:
     backgroundColor: "{colors.marigold}"
     textColor: "{colors.vermilion-deep}"
