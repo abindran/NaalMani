@@ -1,10 +1,10 @@
 ---
-status: Approved
+status: Delivered
 ---
 
 # Spec: Daily calendar web
 
-This file holds the proposed contract for the 2027 daily calendar
+This file records the behavior implemented for the 2027 daily calendar
 static site. Follow [workflow](../../_shared/workflow.md).
 
 ## Source PRD
