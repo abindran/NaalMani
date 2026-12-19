@@ -11,6 +11,7 @@ from pathlib import Path
 from naalmani.render import RenderError, render_png
 from naalmani.scrape import ScrapeError, scrape
 from naalmani.sheet import document_to_sheet
+from naalmani.web_build import build_web
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -42,6 +43,15 @@ def main(argv: list[str] | None = None) -> int:
     sheet_parser.add_argument("--scale", type=float, default=2)
     sheet_parser.add_argument("--check-image", action="store_true")
 
+    web_parser = sub.add_parser(
+        "build-web",
+        help="Generate the committed static site under web/ from data/2027.",
+    )
+    web_parser.add_argument(
+        "--root",
+        help="Repository root (default: auto-detect from the package).",
+    )
+
     args = parser.parse_args(argv)
     try:
         if args.command == "scrape":
@@ -57,6 +67,10 @@ def main(argv: list[str] | None = None) -> int:
                 _write_json(document, args.json_output)
             render_png(document_to_sheet(document), args.output, scale=args.scale)
             print(args.output, file=sys.stderr)
+        elif args.command == "build-web":
+            root = Path(args.root) if args.root else None
+            path = build_web(root)
+            print(path)
     except (ScrapeError, RenderError, ValueError, OSError, json.JSONDecodeError) as exc:
         print(f"naalmani: {exc}", file=sys.stderr)
         return 1

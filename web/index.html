@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>நாள்மணி</title>
+<link rel="canonical" href="https://naalmani.uyil.org/">
+<meta name="description" content="Tamil daily calendar for 2027">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Display:wght@700&family=Noto+Sans+Tamil:wght@700&family=Noto+Sans:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+<script>
+(function () {
+  var now = new Date();
+  var y = now.getFullYear();
+  var m = String(now.getMonth() + 1).padStart(2, "0");
+  var d = String(now.getDate()).padStart(2, "0");
+  var iso = y + "-" + m + "-" + d;
+  var target = iso;
+  var fallback = false;
+  if (iso < "2027-01-01") {
+    target = "2027-01-01";
+    fallback = true;
+  } else if (iso > "2027-12-31") {
+    target = "2027-12-31";
+    fallback = true;
+  }
+  var url = "/" + target + "/";
+  if (fallback) {
+    url += "?fallback=1";
+  }
+  window.location.replace(url);
+})();
+</script>
+</head>
+<body>
+<main class="root-card">
+  <h1>நாள்மணி</h1>
+  <p>2027 தமிழ் நாட்காட்டி</p>
+  <noscript>
+    <p><a href="/2027-01-01/">2027-01-01 நாள் பக்கம்</a></p>
+  </noscript>
+  <p><a href="/2027-01-01/">தொடங்க / Open</a></p>
+</main>
+</body>
+</html>

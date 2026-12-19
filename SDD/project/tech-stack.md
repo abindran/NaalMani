@@ -3,7 +3,8 @@
 ## Runtime
 
 - MUST use Python 3.11 or newer.
-- The scraper and the sheet model use the standard library only.
+- The scraper, the sheet model, and the web generator use the
+  standard library only.
 - MUST NOT add a web framework or a calculation engine.
 
 ## App
@@ -12,6 +13,8 @@
 - `naalmani scrape` fetches one daily page and writes JSON.
 - `naalmani render` draws a sheet JSON or a scrape JSON.
 - `naalmani sheet` does both.
+- `naalmani build-web` generates the committed static site under
+  `web/` from `data/2027/`.
 - The daily page is
   `https://www.tamildailycalendar.com/tamil_daily_calendar.php`.
 - The form is GET. Fields are `day`, `month`, `year`, and `Submit`.
@@ -31,6 +34,17 @@
 - Colors, type sizes, spacing, and radii come from
   `SDD/design/tokens/sheet.json`.
   The narrative spec is `SDD/design/DESIGN.md`.
+
+## Web
+
+- The public site is static HTML, CSS, and a tiny script under
+  committed `web/`.
+- Day URLs are `/YYYY-MM-DD/` for every civil day of 2027.
+- Browser fonts load from Google Fonts with system fallbacks.
+- `wrangler.jsonc` deploys `web/` with Cloudflare Workers Static
+  Assets to `https://naalmani.uyil.org`.
+- Deploy uses `wrangler deploy` with no Cloudflare build that
+  regenerates pages.
 
 ## Tests
 
@@ -58,4 +72,6 @@
 
 Tagging and version bumps live only in
 [git](../_shared/skills/git/SKILL.md).
-This tool does not deploy a site.
+Production site deploys follow that release path for tagged
+versions. Local or manual `wrangler deploy` from `web/` is for
+operators verifying the static assets.

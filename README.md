@@ -1,6 +1,6 @@
 # நாள்மணி
 
-Scrape a date from [tamildailycalendar.com](https://www.tamildailycalendar.com) and render a Tamil daily calendar sheet.
+Scrape a date from [tamildailycalendar.com](https://www.tamildailycalendar.com) and render a Tamil daily calendar sheet. Browse the committed 2027 daily site at [https://naalmani.uyil.org](https://naalmani.uyil.org).
 
 The sheet is drawn as HTML and captured with headless Chrome, using Noto Sans Tamil so vowel signs and ligatures shape correctly. Colors, type sizes, and spacing come from `SDD/design/tokens/sheet.json`. The visual spec is `SDD/design/DESIGN.md`.
 
@@ -60,6 +60,26 @@ When it does not match, those fields stay under `server_today` and `panchangam` 
 These classic sheet regions are not in the HTML at all. They exist only inside the JPEG, when they exist: the daily quote, Hijri date, planetary longitudes, yoga, festival lines, karanam, the 12-house chart, and the twelve rasi palan lines. The rasi palan page is a set of images under `astro_images/` and is not parameterized by the requested date.
 
 Gregorian weekday and the Tamil spelling of the English month (`ஜனவரி`, not the solar month) are derived from the civil date so the header can still be labeled. The Tamil solar day, month, and year come only from the HTML table. Each scrape JSON repeats this in `limitations` and `coverage`.
+
+## Web site (2027)
+
+The static site under `web/` is pre-rendered from `data/2027/` and committed. Each day is `/YYYY-MM-DD/`. Root `/` redirects to the visitor’s local civil date when it is in 2027, otherwise the nearest 2027 day.
+
+```bash
+# Regenerate web/ after data or template changes, then commit web/.
+naalmani build-web
+
+# Or:
+python -m naalmani.web_build
+```
+
+Deploy to Cloudflare Workers Static Assets (no Cloudflare build step):
+
+```bash
+wrangler deploy
+```
+
+`wrangler.jsonc` serves `web/` as `naalmani` on `naalmani.uyil.org`.
 
 ## Tests
 

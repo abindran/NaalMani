@@ -1,0 +1,14 @@
+{
+  "name": "naalmani",
+  "compatibility_date": "2026-12-18",
+  "assets": {
+    "directory": "web",
+    "not_found_handling": "404-page"
+  },
+  "routes": [
+    {
+      "pattern": "naalmani.uyil.org",
+      "custom_domain": true
+    }
+  ]
+}
