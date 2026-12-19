@@ -20,6 +20,7 @@ Current phase: Verify
 | 2026-12-19 | PRD | PRD and Spec approved |
 | 2026-12-19 | Spec | PRD and Spec approved |
 | 2026-12-19 | Plan | proceed straight through full implementation |
+| 2026-12-19 | Spec pivot | I want to generate image with this layout and display it in the website |
 
 ## Review
 
@@ -41,6 +42,18 @@ Verdict: Pass (after fixes; owner authorized full implementation)
 | Should-fix | media query | Prefer token-backed width | Desktop breakpoint emitted from tokens at build time. |
 
 Verdict: Pass
+
+### Code review (image pivot)
+
+| Severity | Where | Finding | Resolution |
+| --- | --- | --- | --- |
+| Should-fix | `tests/test_web_build.py:112` | REQ-WEB-001 / REQ-WEB-008: `test_build_emits_site_files` calls `build_web(..., render_images=False)`, so regeneration/determinism never proves WebP emission or matching image bytes across runs. | |
+| Nit | `naalmani/web_build.py:139` | REQ-WEB-006 Then: `site.css` still hard-codes `0` lengths (`margin`/`padding`/`top`/`border`/`clip`). | |
+| Nit | `SDD/design/DESIGN.md:82` | `web-date` / `web-date-mobile` typography still describes HTML numerals after Web shell switched to a sheet `<img>`. | |
+| Nit | `SDD/design/tokens/sheet.json:41` | Unused `webDate` / `webQuote` / `webChart` / `webSide` / `webTitle` / `webLabel` / `webHyphen` tokens remain from the HTML sheet approach. | |
+| Nit | `naalmani/web_build.py:27` | REQ-WEB-006 loads Noto Sans Display via Google Fonts, but chrome CSS never references `--font-display`. | |
+
+Verdict: Changes needed
 
 ## Validation
 
