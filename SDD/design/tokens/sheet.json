@@ -49,7 +49,10 @@
     "webCue": "15px",
     "webTitle": "18px",
     "webChart": "14px",
-    "webSide": "15px"
+    "webSide": "15px",
+    "iconCaption": "17px",
+    "iconCaptionMin": "16px",
+    "iconCaptionMax": "18px"
   },
   "spacing": {
     "trackDate": "-0.03em",
@@ -98,7 +101,17 @@
     "webFull": "100%",
     "webViewport": "100vh",
     "webLineBody": "1.4",
-    "webLineDate": "0.85"
+    "webLineDate": "0.85",
+    "iconClearance": "16px",
+    "iconZoneLeft": "22px",
+    "iconZoneRight": "1424px",
+    "iconBadgeMin": "44px",
+    "iconBadgeMax": "56px",
+    "iconIllustWide": "120px",
+    "iconIllustNarrow": "96px",
+    "iconPillMax": "110px",
+    "iconStackMax": "3",
+    "iconRowMax": "2"
   },
   "radius": {
     "sheet": "18px",
@@ -106,7 +119,8 @@
     "none": "0px",
     "web": "12px",
     "webSm": "8px",
-    "webFrame": "14px"
+    "webFrame": "14px",
+    "iconPill": "8px"
   },
   "breakpoint": {
     "desktop": "48rem"
