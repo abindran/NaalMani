@@ -73,7 +73,15 @@ naalmani build-web
 
 # Or:
 python3 -m naalmani.web_build
+
+# HTML/assets only (keep existing web/images/):
+python3 -m naalmani.web_build --skip-images
+
+# Parallel Chrome workers for sheet images (default: 2):
+python3 -m naalmani.web_build --workers 4
 ```
+
+`--skip-images` and `--workers` are flags on `python3 -m naalmani.web_build`, not on `naalmani build-web`.
 
 Deploy to Cloudflare Workers Static Assets (no Cloudflare build step):
 

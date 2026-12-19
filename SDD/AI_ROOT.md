@@ -8,8 +8,11 @@ ALWAYS start a change from an approved spec in `SDD/specs/`.
 You MUST NOT write or change code without an approved spec and REQ ID.
 ALWAYS load the git skill before any branch, commit, or PR work.
 NEVER write inline or explanatory comments. MUST write TSDoc on exports only.
-When code and a spec disagree, the code is current behavior.
-MUST stop and ask the owner which changes. NEVER silently follow either.
+SDD is the single source of truth. When code and an SDD spec
+disagree, MUST stop and reconcile them: update the code to match
+the approved SDD, or update the SDD first with owner approval if
+the requirement intentionally changed. NEVER treat code as
+authoritative over SDD, and NEVER silently follow either.
 
 Gates live only in [workflow](_shared/workflow.md).
 
