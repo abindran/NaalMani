@@ -6,20 +6,27 @@ import argparse
 import html
 import json
 import shutil
+import tempfile
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import date, timedelta
 from pathlib import Path
 
-from naalmani.render import load_tokens
-from naalmani.sheet import CHART_CELLS, RASIS
+from PIL import Image
+
+from naalmani.render import load_tokens, render_png, sheet_pixel_size
+from naalmani.sheet import document_to_sheet
 
 SITE_ORIGIN = "https://naalmani.uyil.org"
 YEAR = 2027
 FIRST = date(YEAR, 1, 1)
 LAST = date(YEAR, 12, 31)
+IMAGE_EXT = "webp"
+IMAGE_QUALITY = 82
+RENDER_SCALE = 2
+RENDER_WORKERS = 2
 GOOGLE_FONTS_HREF = (
     "https://fonts.googleapis.com/css2"
-    "?family=Noto+Sans+Display:wght@700"
-    "&family=Noto+Sans+Tamil:wght@700"
+    "?family=Noto+Sans+Tamil:wght@700"
     "&family=Noto+Sans:wght@400;700"
     "&display=swap"
 )
@@ -76,22 +83,20 @@ def day_dates() -> list[date]:
     return days
 
 
+def image_href(iso: str) -> str:
+    """Return the public path for a day sheet image."""
+    return f"/images/{iso}.{IMAGE_EXT}"
+
+
+def image_path(destination: Path, iso: str) -> Path:
+    """Return the committed filesystem path for a day sheet image."""
+    return destination / "images" / f"{iso}.{IMAGE_EXT}"
+
+
 def _esc(value) -> str:
     if value is None:
         return ""
     return html.escape(str(value), quote=True)
-
-
-def _br(value) -> str:
-    if value is None:
-        return ""
-    text = str(value)
-    return "<br>".join(_esc(part) for part in text.split("\n"))
-
-
-def _date_parts(iso: str) -> tuple[str, str, str]:
-    year, month, day = iso.split("-")
-    return str(int(day)), str(int(month)), year
 
 
 def token_custom_properties(tokens: dict | None = None) -> str:
@@ -248,246 +253,19 @@ a {{
   display: block;
 }}
 
-.sheet {{
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-webGap);
-  padding: var(--space-webPad);
-  border: var(--space-webLine) solid var(--color-primary);
-  border-radius: var(--radius-web) var(--radius-web) var(--radius-sheetBottom) var(--radius-sheetBottom);
-  background: var(--color-surface);
-}}
-
-.datehead {{
-  display: flex;
-  align-items: baseline;
-  justify-content: center;
-  gap: var(--space-webGapSm);
-  flex-wrap: wrap;
-}}
-
-.digits,
-.hy {{
-  font-family: var(--font-display), var(--font-latin), var(--font-generic);
-  font-weight: 700;
-  line-height: var(--space-webLineDate);
-  letter-spacing: var(--space-trackDate);
-}}
-
-.digits {{
-  font-size: var(--size-webDateMobile);
-}}
-
-.hy {{
-  font-size: var(--size-webHyphen);
-  color: var(--color-hyphen);
-}}
-
-.digits.day {{ color: var(--color-vermilion); }}
-.digits.month {{ color: var(--color-templeGreen); }}
-.digits.year {{ color: var(--color-primary); }}
-
-.quote {{
+.sheet-frame {{
   margin: 0;
-  min-height: var(--space-webGap);
-  text-align: center;
-  font-size: var(--size-webQuote);
-  color: var(--color-primary);
+  padding: 0;
+  border: 0;
 }}
 
-.info {{
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: var(--space-webGapSm);
-}}
-
-.panel {{
-  padding: var(--space-webGap);
-  border: var(--space-webHair) solid var(--color-primary);
-  background: var(--color-surface);
-}}
-
-.tamil-date .year,
-.tamil-date .month {{
-  color: var(--color-templeGreen);
-  font-size: var(--size-webLabel);
-}}
-
-.tamil-date .day {{
-  color: var(--color-magenta);
-  font-size: var(--size-webTitle);
-}}
-
-.eng .month {{
-  display: inline-block;
-  padding: var(--space-webGapSm) var(--space-webGap);
-  background: var(--color-marigold);
-  color: var(--color-vermilionDeep);
-}}
-
-.eng .weekday {{
-  margin-top: var(--space-webGapSm);
-  color: var(--color-primary);
-}}
-
-.hijri .month {{
-  color: var(--color-magenta);
-}}
-
-.hijri .day {{
-  color: var(--color-templeGreen);
-  font-size: var(--size-webTitle);
-}}
-
-.summary,
-.note {{
-  padding: var(--space-webGap);
-  border: var(--space-webHair) solid var(--color-primary);
-  color: var(--color-primary);
-  font-size: var(--size-webBody);
-}}
-
-.note {{
-  text-align: center;
-}}
-
-.strip {{
-  display: grid;
-  gap: var(--space-webGapSm);
-  padding: var(--space-webGap);
-  border: var(--space-webHair) solid var(--color-primary);
-  color: var(--color-vermilionDeep);
-  font-size: var(--size-webLabel);
-  font-variant-numeric: tabular-nums;
-}}
-
-.neram-grid {{
-  display: grid;
-  gap: var(--space-webGap);
-}}
-
-.neram {{
-  padding: var(--space-webGap);
-  background: var(--color-marigold);
-}}
-
-.neram .title-red {{
-  color: var(--color-vermilionDeep);
-  font-size: var(--size-webTitle);
-}}
-
-.neram .title-green {{
-  color: var(--color-templeGreen);
-  font-size: var(--size-webTitle);
-}}
-
-.trow,
-.pair,
-.rrow,
-.rasi-row {{
-  display: grid;
-  grid-template-columns: minmax(var(--space-labelMin), auto) 1fr;
-  gap: var(--space-webGapSm);
-  align-items: baseline;
-}}
-
-.trow .k,
-.pair span:first-child,
-.rrow .k {{
-  color: var(--color-vermilionDeep);
-}}
-
-.trow .v,
-.rrow .v,
-.pair span:last-child {{
-  color: var(--color-primary);
-  font-variant-numeric: tabular-nums;
-}}
-
-.soolam,
-.raahu {{
-  display: grid;
-  gap: var(--space-webGapSm);
-  padding: var(--space-webGap);
-  border: var(--space-webHair) solid var(--color-primary);
-  background: var(--color-surface);
-}}
-
-.chart {{
-  width: min(var(--space-webFull), var(--space-webChart));
-  margin: 0 auto;
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  grid-template-rows: repeat(4, 1fr);
-  aspect-ratio: 1 / 1;
-  border: var(--space-webLine) solid var(--color-primary);
-  background: var(--color-surface);
-}}
-
-.chart .cell,
-.chart .center {{
-  border: var(--space-webHair) solid var(--color-primary);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  padding: var(--space-webGapSm);
-  color: var(--color-vermilion);
-  font-size: var(--size-webChart);
-  white-space: pre-line;
-}}
-
-.chart .center {{
-  grid-column: 2 / span 2;
-  grid-row: 2 / span 2;
+.sheet-image {{
+  display: block;
+  width: var(--space-webFull);
+  max-width: var(--space-webFull);
+  height: auto;
+  border-radius: var(--radius-sheet) var(--radius-sheet) var(--radius-sheetBottom) var(--radius-sheetBottom);
   background: var(--color-paper);
-}}
-
-.side-title {{
-  padding: var(--space-webGap);
-  background: var(--color-primary);
-  color: var(--color-onPrimary);
-  font-size: var(--size-webTitle);
-  text-align: center;
-}}
-
-.rasi-list {{
-  border: var(--space-webHair) solid var(--color-primary);
-  background: var(--color-surface);
-}}
-
-.rasi-row {{
-  padding: var(--space-webGapSm) var(--space-webGap);
-  border-bottom: var(--space-webHair) solid var(--color-hairline);
-  font-size: var(--size-webSide);
-}}
-
-.rasi-row:last-child {{
-  border-bottom: none;
-}}
-
-.rasi-row .name {{
-  color: var(--color-vermilion);
-}}
-
-.rasi-row .palan {{
-  color: var(--color-primary);
-}}
-
-.chandira {{
-  padding: var(--space-webGap);
-  background: var(--color-marigold);
-}}
-
-.chandira .h {{
-  color: var(--color-vermilionDeep);
-  font-size: var(--size-webTitle);
-}}
-
-.chandira .v {{
-  margin-top: var(--space-webGapSm);
-  color: var(--color-templeGreen);
-  font-size: var(--size-webSide);
 }}
 
 .root-card,
@@ -509,29 +287,6 @@ a {{
 @media (min-width: {desktop}) {{
   .page {{
     padding: var(--space-webPadLg);
-  }}
-
-  .digits {{
-    font-size: var(--size-webDate);
-  }}
-
-  .info {{
-    grid-template-columns: repeat(3, 1fr);
-  }}
-
-  .neram-grid {{
-    grid-template-columns: 1fr 1fr;
-  }}
-
-  .strip {{
-    grid-template-columns: 1fr 1.4fr 1fr;
-    align-items: center;
-  }}
-
-  .lower-grid {{
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: var(--space-webGap);
   }}
 }}
 """
@@ -562,24 +317,69 @@ def site_js() -> str:
     });
   }
 
+  function navTo(selector) {
+    var link = document.querySelector(selector);
+    if (link && link.getAttribute("href")) {
+      window.location.href = link.getAttribute("href");
+    }
+  }
+
+  function focusInField() {
+    var tag = (document.activeElement && document.activeElement.tagName) || "";
+    return tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT";
+  }
+
   document.addEventListener("keydown", function (event) {
-    var tag = (event.target && event.target.tagName) || "";
-    if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") {
+    if (focusInField()) {
       return;
     }
     if (event.key === "ArrowLeft") {
-      var prev = document.querySelector("[data-nav-prev]");
-      if (prev && prev.getAttribute("href")) {
-        window.location.href = prev.getAttribute("href");
-      }
+      navTo("[data-nav-prev]");
     }
     if (event.key === "ArrowRight") {
-      var next = document.querySelector("[data-nav-next]");
-      if (next && next.getAttribute("href")) {
-        window.location.href = next.getAttribute("href");
-      }
+      navTo("[data-nav-next]");
     }
   });
+
+  var touchStartX = null;
+  var touchStartY = null;
+  document.addEventListener(
+    "touchstart",
+    function (event) {
+      if (focusInField() || !event.changedTouches || !event.changedTouches.length) {
+        touchStartX = null;
+        touchStartY = null;
+        return;
+      }
+      touchStartX = event.changedTouches[0].clientX;
+      touchStartY = event.changedTouches[0].clientY;
+    },
+    { passive: true }
+  );
+  document.addEventListener(
+    "touchend",
+    function (event) {
+      if (touchStartX === null || touchStartY === null || focusInField()) {
+        return;
+      }
+      if (!event.changedTouches || !event.changedTouches.length) {
+        return;
+      }
+      var dx = event.changedTouches[0].clientX - touchStartX;
+      var dy = event.changedTouches[0].clientY - touchStartY;
+      touchStartX = null;
+      touchStartY = null;
+      if (Math.abs(dx) < 56 || Math.abs(dx) < Math.abs(dy) * 1.5) {
+        return;
+      }
+      if (dx > 0) {
+        navTo("[data-nav-prev]");
+      } else {
+        navTo("[data-nav-next]");
+      }
+    },
+    { passive: true }
+  );
 })();
 """
 
@@ -661,45 +461,20 @@ def not_found_html() -> str:
 """
 
 
-def day_html(document: dict) -> str:
-    """Build one day page from a sheet JSON document."""
+def day_alt_text(document: dict) -> str:
+    """Build bilingual alt text for the sheet image."""
+    iso = document["date"]
+    weekday = document.get("weekday_ta") or ""
+    month = document.get("month_ta") or ""
+    parts = [part for part in (weekday, month, iso) if part]
+    label = " ".join(parts) if parts else iso
+    return f"நாள்மணி நாட்காட்டி — {label} / NaalMani daily calendar sheet for {iso}"
+
+
+def day_html(document: dict, *, width: int, height: int) -> str:
+    """Build one day page that displays the pre-rendered sheet image."""
     iso = document["date"]
     day = parse_iso(iso)
-    day_n, month_n, year_n = _date_parts(iso)
-    tamil = document.get("tamil") or {}
-    hijri = document.get("hijri") or {}
-    strip = document.get("strip") or {}
-    gowri = document.get("gowri_nalla_neram") or {}
-    nalla = document.get("nalla_neram") or {}
-    palan = document.get("rasi_palan") or {}
-    chart = document.get("rasi_chart") or {}
-    tamil_year = tamil.get("year")
-    if tamil_year and not str(tamil_year).startswith("ஸ்ரீ"):
-        tamil_year = f"ஸ்ரீ {tamil_year}"
-
-    summary = document.get("summary") or []
-    if isinstance(summary, str):
-        summary_html = _br(summary)
-    else:
-        summary_html = "<br>".join(_esc(line) for line in summary if line)
-
-    rows = []
-    for key, label in RASIS:
-        prediction = palan.get(label) or palan.get(key) or ""
-        rows.append(
-            '<div class="rasi-row">'
-            f'<span class="name">{_esc(label)}</span>'
-            f'<span class="palan">{_esc(prediction)}</span>'
-            "</div>"
-        )
-
-    cells = []
-    for key, column, row in CHART_CELLS:
-        cells.append(
-            f'<div class="cell" style="grid-column:{column};grid-row:{row}">'
-            f"{_br(chart.get(key))}</div>"
-        )
-
     prev_href = neighbor_href(day, -1)
     next_href = neighbor_href(day, 1)
     if prev_href:
@@ -716,6 +491,8 @@ def day_html(document: dict) -> str:
         next_html = '<span class="nav-disabled nav-next" aria-disabled="true">பின்</span>'
 
     canonical = f"{SITE_ORIGIN}/{iso}/"
+    alt = _esc(day_alt_text(document))
+    src = _esc(image_href(iso))
     return f"""<!DOCTYPE html>
 <html lang="ta">
 <head>
@@ -750,74 +527,16 @@ def day_html(document: dict) -> str:
   <p class="fallback-cue" data-fallback-cue>
     உள்ளூர் தேதி 2027-க்கு வெளியே உள்ளது · அருகிலுள்ள நாள் காட்டப்படுகிறது
   </p>
-  <article class="sheet">
-    <header class="datehead">
-      <span class="digits day">{_esc(day_n)}</span>
-      <span class="hy">-</span>
-      <span class="digits month">{_esc(month_n)}</span>
-      <span class="hy">-</span>
-      <span class="digits year">{_esc(year_n)}</span>
-    </header>
-    <p class="quote">{_esc(document.get("quote"))}</p>
-    <div class="info">
-      <div class="panel tamil-date">
-        <div class="year">{_esc(tamil_year)}</div>
-        <div class="month">{_esc(tamil.get("month"))}</div>
-        <div class="day">{_esc(tamil.get("day"))}</div>
-      </div>
-      <div class="panel eng">
-        <div class="month">{_esc(document.get("month_ta"))}</div>
-        <div class="weekday">{_esc(document.get("weekday_ta"))}</div>
-      </div>
-      <div class="panel hijri">
-        <div class="month">{_esc(hijri.get("month"))}</div>
-        <div class="day">{_esc(hijri.get("day"))}</div>
-      </div>
-    </div>
-    <div class="summary">{summary_html}</div>
-    <div class="strip">
-      <span>{_esc(strip.get("sunrise"))}</span>
-      <span>{_esc(strip.get("lagna"))}</span>
-      <span>{_esc(strip.get("thithi"))}</span>
-    </div>
-    <div class="neram-grid">
-      <div class="neram">
-        <div class="title-red">கௌரி நல்ல நேரம்</div>
-        <div class="trow"><span class="k">காலை:</span><span class="v">{_esc(gowri.get("morning"))}</span></div>
-        <div class="trow"><span class="k">மாலை:</span><span class="v">{_esc(gowri.get("evening"))}</span></div>
-      </div>
-      <div class="neram">
-        <div class="title-green">நல்ல நேரம்</div>
-        <div class="trow"><span class="k">காலை:</span><span class="v">{_esc(nalla.get("morning"))}</span></div>
-        <div class="trow"><span class="k">மாலை:</span><span class="v">{_esc(nalla.get("evening"))}</span></div>
-      </div>
-    </div>
-    <div class="lower-grid">
-      <div class="soolam">
-        <div class="pair"><span>சூலம்</span><span>{_esc(document.get("soolam"))}</span></div>
-        <div class="pair"><span>பரிகாரம்</span><span>{_esc(document.get("parigaram"))}</span></div>
-        <div class="pair"><span>கரணம்</span><span>{_esc(document.get("karanam"))}</span></div>
-      </div>
-      <div class="raahu">
-        <div class="rrow"><span class="k">இராகு</span><span class="v">{_esc(document.get("raahu_kaalam"))}</span></div>
-        <div class="rrow"><span class="k">குளி</span><span class="v">{_esc(document.get("kuligai"))}</span></div>
-        <div class="rrow"><span class="k">எம</span><span class="v">{_esc(document.get("yemagandam"))}</span></div>
-      </div>
-    </div>
-    <div class="note">{_br(document.get("note"))}</div>
-    <div class="chart">
-      {"".join(cells)}
-      <div class="center"></div>
-    </div>
-    <div class="side-title">இராசி பலன்</div>
-    <div class="rasi-list">
-      {"".join(rows)}
-    </div>
-    <div class="chandira">
-      <div class="h">சந்திராஷ்டமம்</div>
-      <div class="v">{_br(document.get("chandirashtamam"))}</div>
-    </div>
-  </article>
+  <figure class="sheet-frame">
+    <img
+      class="sheet-image"
+      src="{src}"
+      width="{width}"
+      height="{height}"
+      alt="{alt}"
+      decoding="async"
+    >
+  </figure>
 </div>
 <script src="/assets/site.js"></script>
 </body>
@@ -825,7 +544,34 @@ def day_html(document: dict) -> str:
 """
 
 
-def build_web(root: Path | None = None, *, clean: bool = True) -> Path:
+def encode_sheet_webp(png_path: Path, webp_path: Path, *, width: int, height: int) -> None:
+    """Downsample a Chrome PNG capture to the sheet size and write WebP."""
+    with Image.open(png_path) as image:
+        rgb = image.convert("RGB")
+        if rgb.size != (width, height):
+            rgb = rgb.resize((width, height), Image.Resampling.LANCZOS)
+        webp_path.parent.mkdir(parents=True, exist_ok=True)
+        rgb.save(webp_path, "WEBP", quality=IMAGE_QUALITY, method=6)
+
+
+def render_day_image(document: dict, destination: Path, *, width: int, height: int) -> Path:
+    """Render one day sheet JSON to a committed WebP and return its path."""
+    iso = document["date"]
+    target = image_path(destination, iso)
+    with tempfile.TemporaryDirectory(prefix=f"naalmani-web-{iso}-") as tmp:
+        png_path = Path(tmp) / f"{iso}.png"
+        render_png(document_to_sheet(document), png_path, scale=RENDER_SCALE)
+        encode_sheet_webp(png_path, target, width=width, height=height)
+    return target
+
+
+def build_web(
+    root: Path | None = None,
+    *,
+    clean: bool = True,
+    render_images: bool = True,
+    workers: int = RENDER_WORKERS,
+) -> Path:
     """Generate the static site under ``web/`` and return that path."""
     base = root or repo_root()
     source = data_dir(base)
@@ -834,24 +580,70 @@ def build_web(root: Path | None = None, *, clean: bool = True) -> Path:
         raise FileNotFoundError(f"Missing dataset directory: {source}")
 
     if clean and destination.exists():
-        shutil.rmtree(destination)
+        if render_images:
+            shutil.rmtree(destination)
+        else:
+            for child in destination.iterdir():
+                if child.name == "images":
+                    continue
+                if child.is_dir():
+                    shutil.rmtree(child)
+                else:
+                    child.unlink()
     assets = destination / "assets"
     assets.mkdir(parents=True, exist_ok=True)
+    images = destination / "images"
+    images.mkdir(parents=True, exist_ok=True)
 
     tokens = load_tokens()
+    width, height = sheet_pixel_size(tokens)
     (assets / "site.css").write_text(site_css(tokens), encoding="utf-8", newline="\n")
     (assets / "site.js").write_text(site_js(), encoding="utf-8", newline="\n")
     (destination / "index.html").write_text(root_html(), encoding="utf-8", newline="\n")
     (destination / "404.html").write_text(not_found_html(), encoding="utf-8", newline="\n")
 
+    documents: list[dict] = []
     for day in day_dates():
         path = source / f"{day.isoformat()}.json"
         document = json.loads(path.read_text(encoding="utf-8"))
         if document.get("date") != day.isoformat():
             raise ValueError(f"{path} date field does not match file name")
+        documents.append(document)
         day_dir = destination / day.isoformat()
         day_dir.mkdir(parents=True, exist_ok=True)
-        (day_dir / "index.html").write_text(day_html(document), encoding="utf-8", newline="\n")
+        (day_dir / "index.html").write_text(
+            day_html(document, width=width, height=height),
+            encoding="utf-8",
+            newline="\n",
+        )
+
+    if render_images:
+        worker_count = max(1, workers)
+        total = len(documents)
+        done = 0
+        if worker_count == 1:
+            for document in documents:
+                render_day_image(document, destination, width=width, height=height)
+                done += 1
+                if done == 1 or done == total or done % 25 == 0:
+                    print(f"sheet images {done}/{total}", flush=True)
+        else:
+            with ThreadPoolExecutor(max_workers=worker_count) as pool:
+                futures = [
+                    pool.submit(
+                        render_day_image,
+                        document,
+                        destination,
+                        width=width,
+                        height=height,
+                    )
+                    for document in documents
+                ]
+                for future in as_completed(futures):
+                    future.result()
+                    done += 1
+                    if done == 1 or done == total or done % 25 == 0:
+                        print(f"sheet images {done}/{total}", flush=True)
 
     return destination
 
@@ -865,8 +657,23 @@ def main(argv: list[str] | None = None) -> int:
         default=None,
         help="Repository root (default: auto-detect).",
     )
+    parser.add_argument(
+        "--skip-images",
+        action="store_true",
+        help="Write HTML and assets only (no Chrome sheet captures).",
+    )
+    parser.add_argument(
+        "--workers",
+        type=int,
+        default=RENDER_WORKERS,
+        help="Parallel Chrome workers for sheet images.",
+    )
     args = parser.parse_args(argv)
-    path = build_web(args.root)
+    path = build_web(
+        args.root,
+        render_images=not args.skip_images,
+        workers=args.workers,
+    )
     print(path)
     return 0
 

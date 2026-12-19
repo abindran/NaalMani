@@ -13,3 +13,5 @@
 - [x] T5. `REQ-WEB-007` `REQ-WEB-009`. Add wrangler.jsonc; update README and tech-stack.
 - [x] T6. `REQ-WEB-008`. Add unit tests for build, drift, helpers, HTML/JS asserts.
 - [x] T7. `REQ-WEB-006`. Run ruff, unittest, design.md lint; capture desktop/mobile screenshots.
+- [x] T8. `REQ-WEB-001` `REQ-WEB-005`. Switch day pages to print-renderer WebP images under `web/images/`.
+- [x] T9. `REQ-WEB-008`. Assert 365 images, paths, and dimensions; regenerate committed `web/`.

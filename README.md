@@ -63,14 +63,16 @@ Gregorian weekday and the Tamil spelling of the English month (`ஜனவரி`
 
 ## Web site (2027)
 
-The static site under `web/` is pre-rendered from `data/2027/` and committed. Each day is `/YYYY-MM-DD/`. Root `/` redirects to the visitor’s local civil date when it is in 2027, otherwise the nearest 2027 day.
+The static site under `web/` is pre-rendered from `data/2027/` and committed. Each day is `/YYYY-MM-DD/` and shows that day's print sheet as `/images/YYYY-MM-DD.webp` (built with the same `render.py` layout as PNG output). Root `/` redirects to the visitor’s local civil date when it is in 2027, otherwise the nearest 2027 day.
+
+`naalmani build-web` needs Chrome or Chromium and the Noto fonts (same as `naalmani render`), plus Pillow for WebP encoding.
 
 ```bash
-# Regenerate web/ after data or template changes, then commit web/.
+# Regenerate web/ HTML, assets, and all 365 sheet images, then commit web/.
 naalmani build-web
 
 # Or:
-python -m naalmani.web_build
+python3 -m naalmani.web_build
 ```
 
 Deploy to Cloudflare Workers Static Assets (no Cloudflare build step):

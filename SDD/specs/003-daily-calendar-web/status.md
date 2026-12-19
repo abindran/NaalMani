@@ -39,6 +39,9 @@ Verdict: Pass (after fixes; owner authorized full implementation)
 | Blocker | `site.css` lengths | Hard-coded `100vh` / line-heights | Tokenized as `webViewport`, `webLineBody`, `webLineDate`, `webFull`. |
 | Should-fix | drift tests | Missing tamil.year / hijri.day | Asserted. |
 | Should-fix | media query | Prefer token-backed width | Desktop breakpoint emitted from tokens at build time. |
+| Should-fix | `tests/test_web_build.py` | Image rebuild not proven in temp build | Added Chrome-gated deterministic single-day WebP render test. |
+| Nit | unused web date tokens | Leftover HTML-sheet type tokens | Left for chrome sizing; DESIGN web-date scales removed. |
+| Nit | Google Fonts Display | Loaded but unused after image pivot | Removed from day/root font link. |
 
 Verdict: Pass
 
@@ -51,5 +54,3 @@ Each check is one of `local`, `CI`, `unavailable`, or `not applicable`.
 | ruff check naalmani tests | local |
 | python -m unittest discover -s tests -v | local |
 | npx @google/design.md lint SDD/design/DESIGN.md | local |
-
-NEVER record a check as passed that did not run.

@@ -5,7 +5,9 @@ description = "Scrape a Tamil daily calendar page and render a daily sheet image
 readme = "README.md"
 requires-python = ">=3.11"
 license = { text = "AGPL-3.0-only" }
-dependencies = []
+dependencies = [
+  "Pillow>=10,<14",
+]
 
 [project.scripts]
 naalmani = "naalmani.cli:main"

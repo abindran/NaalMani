@@ -79,16 +79,6 @@ typography:
     fontSize: 16px
     fontWeight: 700
     lineHeight: 1.2
-  web-date:
-    fontFamily: Noto Sans Display
-    fontSize: 72px
-    fontWeight: 700
-    lineHeight: 0.85
-  web-date-mobile:
-    fontFamily: Noto Sans Display
-    fontSize: 52px
-    fontWeight: 700
-    lineHeight: 0.85
   web-body:
     fontFamily: Noto Sans Tamil
     fontSize: 17px
@@ -97,6 +87,11 @@ typography:
   web-nav:
     fontFamily: Noto Sans Tamil
     fontSize: 16px
+    fontWeight: 700
+    lineHeight: 1.2
+  web-cue:
+    fontFamily: Noto Sans Tamil
+    fontSize: 15px
     fontWeight: 700
     lineHeight: 1.2
 ```
@@ -122,7 +117,7 @@ spacing:
   web-pad: 16px
   web-pad-lg: 24px
   web-gap: 12px
-  web-max: 720px
+  web-max: 1446px
   web-nav-min: 44px
   web-chart: 288px
   web-line: 2px
@@ -130,7 +125,7 @@ spacing:
 
 ## Web shell
 
-The public site at `https://naalmani.uyil.org` is a reading surface for one pre-rendered day. It reuses the sheet palette and faces. Navigation sits above the sheet: previous, a compact date field, and next. A fallback cue appears only when the root page clamped an out-of-2027 local date. Breakpoints and web sizes live in `@tokens/sheet.json` under `breakpoint` and the `web*` keys. The stylesheet uses emitted custom properties only.
+The public site at `https://naalmani.uyil.org` is a reading surface for one pre-rendered day. It reuses the sheet palette and faces for the navigation chrome. Navigation sits above the sheet: previous, a compact date field, and next. A fallback cue appears only when the root page clamped an out-of-2027 local date. The tear-off sheet itself is the print renderer image for that day (`/images/YYYY-MM-DD.webp`), scaled to the column width so the tightened sheet layout, compact lower grid, and rasi chart stay exact. Breakpoints and web sizes live in `@tokens/sheet.json` under `breakpoint` and the `web*` keys. The stylesheet uses emitted custom properties only.
 
 ## Elevation & Depth
 
