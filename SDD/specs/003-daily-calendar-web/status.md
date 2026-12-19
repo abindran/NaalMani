@@ -1,5 +1,5 @@
 ---
-status: Approved
+status: Delivered
 ---
 
 # Status
@@ -10,7 +10,7 @@ File: `SDD/specs/003-daily-calendar-web/status.md`.
 
 ## Phase
 
-Current phase: Verify
+Current phase: Deliver
 
 ## Approvals
 
@@ -20,6 +20,7 @@ Current phase: Verify
 | 2026-12-19 | PRD | PRD and Spec approved |
 | 2026-12-19 | Spec | PRD and Spec approved |
 | 2026-12-19 | Plan | proceed straight through full implementation |
+| 2026-12-19 | Deliver | Merged pull request #30. |
 
 ## Review
 
