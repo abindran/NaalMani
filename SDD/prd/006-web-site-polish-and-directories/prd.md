@@ -1,5 +1,5 @@
 ---
-status: Ready
+status: Approved
 supersedes: []
 ---
 
@@ -74,10 +74,10 @@ regenerate the static `web/` shell after dataset updates.
   `/monthly/YYYY-MM/`, plus filter tabs `அனைத்தும்` /
   `அரசு விடுமுறை` / `பண்டிகைகள்`.
 - `REQ-POLISH-004` added. `web/muhurtham/index.html` lists all 2027
-  Subha Muhurtham (`சுபமுகூர்த்த நாட்கள்`, from `suba_muhurtham`)
-  and key viratham dates (`அமாவாசை`, `பௌர்ணமி`, `பிரதோஷம்`,
-  `ஏகாதசி`, `சஷ்டி`, `சதுர்த்தி`, `கார்த்திகை`) derived only from
-  day JSON icons, grouped by month, with day/month sheet links and
+  Subha Muhurtham (`சுபமுகூர்த்தம்`, from `suba_muhurtham`) and key
+  viratham dates (`அமாவாசை`, `பௌர்ணமி`, `பிரதோஷம்`, `ஏகாதசி`,
+  `சஷ்டி`, `சதுர்த்தி`, `கார்த்திகை`) derived only from day JSON
+  icons, grouped by month, with day/month sheet links and
   interactive category filter pills.
 - `REQ-POLISH-005` added. Site header navigation exposes
   `தினசரி | மாதாந்திரம் | விடுமுறைகள் | முகூர்த்தம்` on daily,

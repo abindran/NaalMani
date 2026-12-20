@@ -98,6 +98,36 @@ typography:
     fontSize: 15px
     fontWeight: 700
     lineHeight: 1.2
+  web-header:
+    fontFamily: Noto Sans Tamil
+    fontSize: 15px
+    fontWeight: 700
+    lineHeight: 1.2
+  web-action:
+    fontFamily: Noto Sans Tamil
+    fontSize: 15px
+    fontWeight: 700
+    lineHeight: 1.2
+  web-filter:
+    fontFamily: Noto Sans Tamil
+    fontSize: 14px
+    fontWeight: 700
+    lineHeight: 1.2
+  web-toast:
+    fontFamily: Noto Sans Tamil
+    fontSize: 14px
+    fontWeight: 700
+    lineHeight: 1.2
+  web-dir-title:
+    fontFamily: Noto Sans Tamil
+    fontSize: 20px
+    fontWeight: 700
+    lineHeight: 1.3
+  web-dir-meta:
+    fontFamily: Noto Sans Tamil
+    fontSize: 14px
+    fontWeight: 700
+    lineHeight: 1.3
   icon-caption:
     fontFamily: Noto Sans Tamil
     fontSize: 16px
@@ -358,6 +388,21 @@ spacing:
   web-frame-line: 3.5px
   web-frame-pad: 12px
   web-frame-pad-lg: 20px
+  web-header-gap: 6px
+  web-header-pad-y: 10px
+  web-header-pad-x: 8px
+  web-header-link-pad-y: 6px
+  web-header-link-pad-x: 8px
+  web-action-gap: 8px
+  web-action-pad-y: 8px
+  web-action-pad-x: 14px
+  web-filter-gap: 8px
+  web-filter-pad-y: 6px
+  web-filter-pad-x: 12px
+  web-toast-pad-y: 10px
+  web-toast-pad-x: 14px
+  web-dir-gap: 16px
+  web-dir-entry-gap: 8px
   icon-clearance: 16px
   icon-banner-min: 520px
   icon-banner-max: 820px
@@ -432,7 +477,7 @@ spacing:
 
 ## Web shell
 
-The public site at `https://naalmani.uyil.org` is a reading surface for pre-rendered Tamil calendar sheets. The outer page canvas is pure white. A தினசரி / மாதாந்திரம் (Daily / Monthly) toggle sits with the navigation chrome. In Daily view, navigation is previous, a compact date field, and next; a fallback cue appears only when the root page clamped an out-of-2027 local date; the tear-off sheet image (`/images/YYYY-MM-DD.webp`) sits inside a warm paper frame with a crisp rounded indigo outer border and even cream padding. In Monthly view, navigation is previous month, a month picker for `2027-01`…`2027-12`, and next month, with download/print for `/monthly/2027-MM.webp` in the same cream frame pattern. Deep links may open Monthly view via `#monthly/2027-MM` or `?view=monthly&month=2027-MM`. Breakpoints and web sizes live in `@tokens/sheet.json` under `breakpoint` and the `web*` keys. The stylesheet uses emitted custom properties only.
+The public site at `https://naalmani.uyil.org` is a reading surface for pre-rendered Tamil calendar sheets. The outer page canvas is pure white. A compact site header — தினசரி | மாதாந்திரம் | விடுமுறைகள் | முகூர்த்தம் — sits above the chrome on cream-adjacent controls with navy text and temple-green active states. A தினசரி / மாதாந்திரம் (Daily / Monthly) view toggle remains on day and monthly pages for in-page monthly view and `#monthly/2027-MM` / `?view=monthly&month=2027-MM` deep links. In Daily view, navigation is previous, a compact date field, and next; a fallback cue appears only when the root page clamped an out-of-2027 local date; the tear-off sheet image (`/images/YYYY-MM-DD.webp`) sits inside a warm paper frame with a crisp rounded indigo outer border and even cream padding. In Monthly view, navigation is previous month, a month picker for `2027-01`…`2027-12`, and next month. Bare `/monthly/` redirects to the local 2027 month (or January outside 2027). A Sivakasi-themed sheet action bar — பதிவிறக்கு / அச்சிடு / பகிர் — sits with the framed sheet on every daily and monthly page (direct WebP download, print-only sheet CSS, Web Share with copy-link toast). Directory pages `/holidays/` and `/muhurtham/` list government holidays, festivals, Subha Muhurtham, and key viratham dates from day JSON with month groups and filter tabs or pills. Breakpoints and web sizes live in `@tokens/sheet.json` under `breakpoint` and the `web*` keys. The stylesheet uses emitted custom properties only.
 
 ## Elevation & Depth
 
@@ -450,6 +495,7 @@ rounded:
   web: 12px
   web-sm: 8px
   web-frame: 14px
+  web-pill: 999px
   icon-pill: 999px
   monthly-sheet: 14px
   monthly-panel: 10px
@@ -491,10 +537,14 @@ motion:
 - **Rasi chart:** Twelve outer cells and an empty center. Planet marks in vermilion. Empty cells stay blank.
 - **Rasi palan:** Twelve rows. Sign names in vermilion, notes in indigo. A missing note leaves the row.
 - **Chandirashtamam:** Marigold footer. Title in deep vermilion, value in temple green.
+- **Web site header:** Compact four-link row (தினசரி | மாதாந்திரம் | விடுமுறைகள் | முகூர்த்தம்) on the white page canvas; navy text, temple-green active, cream surface pills, no chaotic wrap on mobile.
 - **Web nav:** Touch-sized previous and next links on the white page canvas, indigo text, temple-green when active.
 - **Web view toggle:** தினசரி / மாதாந்திரம் control on the white page canvas; active view in temple green.
+- **Web sheet action bar:** பதிவிறக்கு / அச்சிடு / பகிர் controls under the local nav; cream surface, navy border, temple-green focus; share toast on marigold with deep vermilion text.
 - **Web sheet frame:** Warm paper fill, indigo outer border, rounded corners, and cream padding around the day or monthly sheet image.
 - **Web fallback cue:** Soft marigold bar, deep vermilion text, only with `?fallback=1`.
+- **Web directory filters:** Holidays tabs and muhurtham category pills; cream surface, navy border, temple-green active.
+- **Web directory entry:** Month-grouped list rows with indigo date links to day and month sheets.
 - **Monthly header:** Centered bilingual month line (Tamil indigo, English vermilion) and Tamil (temple green) / Hijri (indigo) span with `|`, marigold hairline beneath, inside a navy rounded outer frame.
 - **Monthly weekday:** Marigold band with Tamil names above English `SUN`…`SAT` sub-labels; Sunday Tamil in deep vermilion for AA contrast; English sub-labels stay indigo; other Tamil weekdays indigo.
 - **Monthly cell:** Surface fill, indigo hairline, unified 3-row grid. Top bar: English left; Tamil date + month badge top-right with leftover mini-icons under it. Plain: middle observance writing (symbol + Tamil; Tier-4 shares text column); bottom muted panchangam strip (inline when 3+ rows). Festival: same top bar; festival-body spans middle+bottom with art min-height and balanced labels; observances symbols-only. Dedupe labels Tier-3 > Tier 1–2 > Tier-4 > tithi > nakshatra.
@@ -619,6 +669,18 @@ components:
     textColor: "{colors.temple-green}"
     typography: "{typography.sidebar}"
     rounded: "{rounded.none}"
+  web-site-header:
+    backgroundColor: "{colors.page}"
+    textColor: "{colors.primary}"
+    typography: "{typography.web-header}"
+    rounded: "{rounded.web-sm}"
+    padding: "{spacing.web-header-pad-y} {spacing.web-header-pad-x}"
+  web-site-header-active:
+    backgroundColor: "{colors.paper}"
+    textColor: "{colors.temple-green}"
+    typography: "{typography.web-header}"
+    rounded: "{rounded.web-sm}"
+    padding: "{spacing.web-header-link-pad-y} {spacing.web-header-link-pad-x}"
   web-nav:
     backgroundColor: "{colors.page}"
     textColor: "{colors.primary}"
@@ -641,6 +703,35 @@ components:
     typography: "{typography.web-nav}"
     rounded: "{rounded.web-sm}"
     padding: 12px
+  web-sheet-action:
+    backgroundColor: "{colors.surface}"
+    textColor: "{colors.primary}"
+    typography: "{typography.web-action}"
+    rounded: "{rounded.web-sm}"
+    padding: "{spacing.web-action-pad-y} {spacing.web-action-pad-x}"
+  web-share-toast:
+    backgroundColor: "{colors.marigold}"
+    textColor: "{colors.vermilion-deep}"
+    typography: "{typography.web-toast}"
+    rounded: "{rounded.web-sm}"
+    padding: "{spacing.web-toast-pad-y} {spacing.web-toast-pad-x}"
+  web-dir-filter:
+    backgroundColor: "{colors.surface}"
+    textColor: "{colors.primary}"
+    typography: "{typography.web-filter}"
+    rounded: "{rounded.web-pill}"
+    padding: "{spacing.web-filter-pad-y} {spacing.web-filter-pad-x}"
+  web-dir-filter-active:
+    backgroundColor: "{colors.paper}"
+    textColor: "{colors.temple-green}"
+    typography: "{typography.web-filter}"
+    rounded: "{rounded.web-pill}"
+    padding: "{spacing.web-filter-pad-y} {spacing.web-filter-pad-x}"
+  web-dir-entry:
+    backgroundColor: "{colors.page}"
+    textColor: "{colors.primary}"
+    typography: "{typography.web-dir-meta}"
+    padding: "{spacing.web-dir-entry-gap}"
   monthly-header:
     backgroundColor: "{colors.paper}"
     textColor: "{colors.primary}"
@@ -739,3 +830,7 @@ components:
 - Don't hard-code a color or a length in the sheet stylesheet. Read `@tokens/sheet.json`.
 - Don't turn the monthly sheet into an interactive scheduler or card dashboard.
 - Don't hard-code per-month festival lists.
+- Do keep the site header additive to the Daily/Monthly view toggle.
+- Do derive holiday and muhurtham directory entries from day JSON icons only.
+- Don't hard-code holiday or muhurtham date tables in the web shell.
+- Don't hard-code web chrome colors or lengths; read `@tokens/sheet.json`.
