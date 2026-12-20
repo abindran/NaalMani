@@ -45,14 +45,44 @@
   --size-webTitle: 18px;
   --size-webChart: 14px;
   --size-webSide: 15px;
-  --size-iconCaption: 14px;
-  --size-iconCaptionMin: 12px;
-  --size-iconCaptionMax: 15px;
-  --size-iconCaptionBadge: 12px;
-  --size-iconCaptionObservance: 13px;
-  --size-iconCaptionHero: 15px;
-  --size-iconCaptionPill: 13px;
-  --size-iconCaptionNote: 14px;
+  --size-iconCaption: 16px;
+  --size-iconCaptionMin: 14px;
+  --size-iconCaptionMax: 20px;
+  --size-iconCaptionBadge: 15px;
+  --size-iconCaptionBadgeRoomy: 17px;
+  --size-iconCaptionBadgeMid: 15px;
+  --size-iconCaptionBadgeDense: 14px;
+  --size-iconCaptionObservance: 16px;
+  --size-iconCaptionObservanceRoomy: 18px;
+  --size-iconCaptionObservanceMid: 16px;
+  --size-iconCaptionObservanceDense: 15px;
+  --size-iconCaptionHero: 18px;
+  --size-iconCaptionHeroRoomy: 20px;
+  --size-iconCaptionHeroMid: 18px;
+  --size-iconCaptionHeroDense: 16px;
+  --size-iconCaptionPill: 16px;
+  --size-iconCaptionPillRoomy: 18px;
+  --size-iconCaptionPillMid: 17px;
+  --size-iconCaptionPillDense: 15px;
+  --size-iconCaptionNote: 20px;
+  --size-iconCaptionNoteRoomy: 21px;
+  --size-iconCaptionNoteMid: 20px;
+  --size-iconCaptionNoteDense: 19px;
+  --size-monthlyTitle: 44px;
+  --size-monthlySubtitle: 24px;
+  --size-monthlyWeekday: 20px;
+  --size-monthlyDay: 34px;
+  --size-monthlyDayDense: 28px;
+  --size-monthlyTamil: 18px;
+  --size-monthlyTamilDense: 15px;
+  --size-monthlyLabel: 15px;
+  --size-monthlyLabelDense: 13px;
+  --size-monthlyFooter: 15px;
+  --size-monthlyFooterDense: 13px;
+  --size-monthlyBadge: 14px;
+  --size-monthlyBadgeDense: 12px;
+  --size-monthlyPill: 12px;
+  --size-monthlyPillDense: 11px;
   --space-trackDate: -0.03em;
   --space-trackDay: -0.03em;
   --space-xs: 4px;
@@ -66,7 +96,7 @@
   --space-sheetPadX: 22px;
   --space-sheetPadBottom: 8px;
   --space-dateTop: 4px;
-  --space-dateBottom: 8px;
+  --space-dateBottom: 6px;
   --space-quoteBottom: 8px;
   --space-quoteMin: 32px;
   --space-sidebar: 280px;
@@ -101,34 +131,92 @@
   --space-webLineBody: 1.4;
   --space-webLineDate: 0.85;
   --space-iconClearance: 16px;
-  --space-iconBannerMin: 500px;
-  --space-iconBannerMax: 780px;
-  --space-iconCanvasHeight: 248px;
-  --space-iconCanvasTop: 8px;
-  --space-iconCanvasBreath: 20px;
-  --space-iconScatterGap: 16px;
-  --space-iconScatterPad: 8px;
+  --space-iconBannerMin: 520px;
+  --space-iconBannerMax: 820px;
+  --space-iconCanvasHeight: 268px;
+  --space-iconCanvasTop: 6px;
+  --space-iconCanvasBreath: 16px;
+  --space-iconScatterGap: 14px;
+  --space-iconScatterPad: 6px;
   --space-iconPairGap: 4px;
-  --space-iconItemClearance: 16px;
-  --space-iconNoteMax: 220px;
+  --space-iconItemClearance: 14px;
+  --space-iconNoteMax: 260px;
   --space-yearStack: 58px;
-  --space-iconBadgeMin: 38px;
-  --space-iconBadgeMax: 46px;
-  --space-iconObservanceMin: 60px;
-  --space-iconObservanceMax: 72px;
-  --space-iconHeroMin: 80px;
-  --space-iconHeroMax: 96px;
-  --space-iconHeroDense: 82px;
-  --space-iconIllustMin: 60px;
-  --space-iconIllustMax: 96px;
-  --space-iconIllustDense: 76px;
-  --space-iconPillMax: 240px;
-  --space-iconPillPadY: 5px;
-  --space-iconPillPadX: 12px;
-  --space-iconPillBorder: 1.5px;
+  --space-iconBadgeMin: 52px;
+  --space-iconBadgeMax: 90px;
+  --space-iconBadgeRoomy: 84px;
+  --space-iconBadgeMid: 64px;
+  --space-iconBadgeDense: 56px;
+  --space-iconObservanceMin: 76px;
+  --space-iconObservanceMax: 120px;
+  --space-iconObservanceRoomy: 112px;
+  --space-iconObservanceMid: 92px;
+  --space-iconObservanceDense: 82px;
+  --space-iconHeroMin: 98px;
+  --space-iconHeroMax: 145px;
+  --space-iconHeroRoomy: 138px;
+  --space-iconHeroMid: 128px;
+  --space-iconHeroDense: 108px;
+  --space-iconIllustMin: 82px;
+  --space-iconIllustMax: 138px;
+  --space-iconIllustDense: 105px;
+  --space-iconPillMax: 270px;
+  --space-iconPillMin: 210px;
+  --space-iconPillPadY: 8px;
+  --space-iconPillPadX: 18px;
+  --space-iconPillPadYRoomy: 10px;
+  --space-iconPillPadXRoomy: 18px;
+  --space-iconPillPadYMid: 8px;
+  --space-iconPillPadXMid: 18px;
+  --space-iconPillPadYDense: 7px;
+  --space-iconPillPadXDense: 16px;
+  --space-iconPillBorder: 2px;
   --space-iconStackMax: 3;
   --space-iconRowMax: 4;
   --space-digitAdvance: 0.55;
+  --space-monthlySheetWidth: 1800px;
+  --space-monthlySheetHeight: 1272px;
+  --space-monthlyPad: 28px;
+  --space-monthlyHeaderGap: 10px;
+  --space-monthlyHeaderRule: 2px;
+  --space-monthlySubtitleTop: 6px;
+  --space-monthlyRuleTop: 10px;
+  --space-monthlyTitleDot: 0.2em;
+  --space-monthlySepGap: 0.55em;
+  --space-monthlyWeekdayBand: 40px;
+  --space-monthlyGridGap: 2px;
+  --space-monthlyCellPad: 8px;
+  --space-monthlyCellPadDense: 5px;
+  --space-monthlyCellGap: 2px;
+  --space-monthlyMiniGap: 2px;
+  --space-monthlyTopGap: 4px;
+  --space-monthlyStackGap: 4px;
+  --space-monthlyArtTop: 2px;
+  --space-monthlyLabelTop: 1px;
+  --space-monthlyIconMax: 24px;
+  --space-monthlyIconDense: 18px;
+  --space-monthlyIconMulti: 16px;
+  --space-monthlyIconRowMax: 55%;
+  --space-monthlyFestivalArt: 56px;
+  --space-monthlyFestivalArtDense: 44px;
+  --space-monthlyFooterMin: 168px;
+  --space-monthlyFooterGap: 18px;
+  --space-monthlyFooterTitleGap: 6px;
+  --space-monthlyFooterPadTop: 8px;
+  --space-monthlyDigestGap: 3px;
+  --space-monthlyDigestItemGap: 6px;
+  --space-monthlyDigestDayMin: 1.4em;
+  --space-monthlyDigestGroupMin: 6.5em;
+  --space-monthlyPillPadY: 2px;
+  --space-monthlyPillPadX: 8px;
+  --space-monthlyPillGap: 4px;
+  --space-monthlyEmptyMin: 1em;
+  --space-monthlyIconCapPlain: 4;
+  --space-monthlyIconCapSingle: 3;
+  --space-monthlyIconCapMulti: 2;
+  --space-monthlyIconCapDensePlain: 3;
+  --space-monthlyIconCapDenseSingle: 2;
+  --space-monthlyIconCapDenseMulti: 2;
   --radius-sheet: 18px;
   --radius-sheetBottom: 10px;
   --radius-none: 0px;
@@ -183,6 +271,41 @@ a {
   padding: var(--space-webPad);
 }
 
+.view-toggle {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-webGapSm);
+  margin: 0 0 var(--space-webGap);
+}
+
+.view-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--space-webNavMin);
+  padding: var(--space-webGapSm) var(--space-webPad);
+  border: var(--space-webLine) solid var(--color-primary);
+  border-radius: var(--radius-webSm);
+  background: var(--color-surface);
+  color: var(--color-primary);
+  font-family: var(--font-tamil), var(--font-latin), var(--font-generic);
+  font-size: var(--size-webNav);
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.view-toggle-btn.is-active {
+  color: var(--color-templeGreen);
+  border-color: var(--color-templeGreen);
+  background: var(--color-paper);
+}
+
+.view-toggle-btn:focus-visible {
+  outline: var(--space-webLine) solid var(--color-templeGreen);
+  outline-offset: var(--space-webGapSm);
+}
+
 .nav {
   position: sticky;
   top: 0;
@@ -193,6 +316,47 @@ a {
   align-items: center;
   padding: var(--space-webGapSm) 0 var(--space-webGap);
   background: var(--color-page);
+}
+
+.page[data-view="monthly"] .nav-daily,
+.page[data-view="daily"] .nav-monthly,
+.page[data-view="monthly"] .fallback-cue {
+  display: none;
+}
+
+.page[data-view="daily"] .nav-monthly {
+  display: none;
+}
+
+.page[data-view="monthly"] .nav-monthly {
+  display: grid;
+}
+
+.month-actions {
+  display: none;
+  justify-content: center;
+  gap: var(--space-webGapSm);
+  margin: 0 0 var(--space-webGap);
+}
+
+.page[data-view="monthly"] .month-actions {
+  display: flex;
+}
+
+.month-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--space-webNavMin);
+  padding: var(--space-webGapSm) var(--space-webPad);
+  border: var(--space-webLine) solid var(--color-primary);
+  border-radius: var(--radius-webSm);
+  background: var(--color-surface);
+  color: var(--color-primary);
+  font-family: var(--font-tamil), var(--font-latin), var(--font-generic);
+  font-size: var(--size-webNav);
+  font-weight: 700;
+  text-decoration: none;
 }
 
 .nav-link,

@@ -213,59 +213,69 @@ typography:
     lineHeight: 1.25
   monthly-title:
     fontFamily: Noto Sans Tamil
-    fontSize: 36px
+    fontSize: 44px
     fontWeight: 700
-    lineHeight: 1.2
+    lineHeight: 1.15
   monthly-subtitle:
     fontFamily: Noto Sans Tamil
-    fontSize: 22px
+    fontSize: 24px
     fontWeight: 700
     lineHeight: 1.25
   monthly-weekday:
     fontFamily: Noto Sans Tamil
-    fontSize: 18px
+    fontSize: 20px
     fontWeight: 700
     lineHeight: 1.2
   monthly-day:
     fontFamily: Noto Sans Display
-    fontSize: 28px
+    fontSize: 34px
     fontWeight: 700
     lineHeight: 1.1
   monthly-day-dense:
     fontFamily: Noto Sans Display
-    fontSize: 24px
+    fontSize: 28px
     fontWeight: 700
     lineHeight: 1.1
   monthly-tamil:
     fontFamily: Noto Sans Tamil
-    fontSize: 16px
+    fontSize: 18px
     fontWeight: 700
     lineHeight: 1.2
   monthly-tamil-dense:
     fontFamily: Noto Sans Tamil
-    fontSize: 14px
+    fontSize: 15px
     fontWeight: 700
     lineHeight: 1.15
   monthly-label:
     fontFamily: Noto Sans Tamil
-    fontSize: 13px
+    fontSize: 15px
     fontWeight: 700
     lineHeight: 1.2
   monthly-label-dense:
     fontFamily: Noto Sans Tamil
-    fontSize: 11px
+    fontSize: 13px
     fontWeight: 700
     lineHeight: 1.15
   monthly-footer:
     fontFamily: Noto Sans Tamil
-    fontSize: 14px
+    fontSize: 15px
     fontWeight: 700
     lineHeight: 1.3
   monthly-footer-dense:
     fontFamily: Noto Sans Tamil
-    fontSize: 12px
+    fontSize: 13px
     fontWeight: 700
     lineHeight: 1.25
+  monthly-badge:
+    fontFamily: Noto Sans Tamil
+    fontSize: 14px
+    fontWeight: 700
+    lineHeight: 1.15
+  monthly-badge-dense:
+    fontFamily: Noto Sans Tamil
+    fontSize: 12px
+    fontWeight: 700
+    lineHeight: 1.15
 ```
 
 ## Layout
@@ -333,14 +343,24 @@ spacing:
   monthly-sheet-width: 1800px
   monthly-sheet-height: 1272px
   monthly-pad: 28px
-  monthly-header-gap: 12px
+  monthly-header-gap: 10px
+  monthly-header-rule: 2px
+  monthly-subtitle-top: 6px
+  monthly-rule-top: 10px
+  monthly-weekday-band: 40px
   monthly-grid-gap: 2px
   monthly-cell-pad: 8px
-  monthly-cell-pad-dense: 4px
-  monthly-icon-max: 22px
-  monthly-icon-dense: 16px
-  monthly-footer-min: 160px
-  monthly-footer-gap: 16px
+  monthly-cell-pad-dense: 5px
+  monthly-cell-gap: 2px
+  monthly-icon-max: 24px
+  monthly-icon-dense: 18px
+  monthly-icon-multi: 16px
+  monthly-festival-art: 56px
+  monthly-festival-art-dense: 44px
+  monthly-footer-min: 168px
+  monthly-footer-gap: 18px
+  monthly-pill-pad-y: 2px
+  monthly-pill-pad-x: 8px
 ```
 
 ## Web shell
@@ -405,11 +425,12 @@ motion:
 - **Web view toggle:** தினசரி / மாதாந்திரம் control on the white page canvas; active view in temple green.
 - **Web sheet frame:** Warm paper fill, indigo outer border, rounded corners, and cream padding around the day or monthly sheet image.
 - **Web fallback cue:** Soft marigold bar, deep vermilion text, only with `?fallback=1`.
-- **Monthly header:** Bilingual month line and Tamil/Hijri span line on paper, indigo ink, marigold rule beneath.
-- **Monthly weekday:** Sunday in vermilion; other weekdays in indigo.
-- **Monthly cell:** Surface fill, indigo hairline; English date; temple-green Tamil date; Tier 1–2 mini-icons; optional festival label.
+- **Monthly header:** Centered bilingual month line (Tamil indigo, English vermilion) and Tamil (temple green) / Hijri (indigo) span with `|`, marigold hairline beneath.
+- **Monthly weekday:** Marigold band; Sunday (`ஞாயிறு`) in deep vermilion for AA contrast on marigold; other weekdays in indigo.
+- **Monthly cell:** Surface fill, indigo hairline. Plain: English top-left, mini-icons top-right, Tamil bottom-right. Single festival: Tamil under English, centered Tier-3 art above one festival label. Multi festival: up to two stacked Tamil labels, no Tier-3 art, scaled mini-icons.
+- **Monthly month badge:** Temple-green Tamil month name on Gregorian day 1 and Tamil day 1 changeovers.
 - **Monthly cell holiday:** English date in vermilion on Sundays, `govt_holiday_emblem` days, and `tier_3_festival` days.
-- **Monthly footer:** Three-column digest on paper — festivals, viratham groups, symbol legend.
+- **Monthly footer:** Three Tamil-titled columns — பண்டிகைகள் & அரசு விடுமுறைகள் (with அரசு விடுமுறை pills), விரத & சுப நாட்கள், குறியீடுகள் (icons used that month only).
 
 ```yaml
 components:
@@ -555,13 +576,25 @@ components:
     textColor: "{colors.primary}"
     typography: "{typography.monthly-title}"
     padding: 12px
-  monthly-weekday:
+  monthly-header-english:
     backgroundColor: "{colors.paper}"
+    textColor: "{colors.vermilion}"
+    typography: "{typography.monthly-title}"
+  monthly-header-tamil-span:
+    backgroundColor: "{colors.paper}"
+    textColor: "{colors.temple-green}"
+    typography: "{typography.monthly-subtitle}"
+  monthly-header-hijri-span:
+    backgroundColor: "{colors.paper}"
+    textColor: "{colors.primary}"
+    typography: "{typography.monthly-subtitle}"
+  monthly-weekday:
+    backgroundColor: "{colors.marigold}"
     textColor: "{colors.primary}"
     typography: "{typography.monthly-weekday}"
   monthly-weekday-sunday:
-    backgroundColor: "{colors.paper}"
-    textColor: "{colors.vermilion}"
+    backgroundColor: "{colors.marigold}"
+    textColor: "{colors.vermilion-deep}"
     typography: "{typography.monthly-weekday}"
   monthly-cell:
     backgroundColor: "{colors.surface}"
@@ -577,11 +610,21 @@ components:
     backgroundColor: "{colors.surface}"
     textColor: "{colors.temple-green}"
     typography: "{typography.monthly-tamil}"
+  monthly-month-badge:
+    backgroundColor: "{colors.surface}"
+    textColor: "{colors.temple-green}"
+    typography: "{typography.monthly-badge}"
   monthly-footer:
     backgroundColor: "{colors.paper}"
     textColor: "{colors.primary}"
     typography: "{typography.monthly-footer}"
     padding: 12px
+  monthly-govt-pill:
+    backgroundColor: "{colors.marigold}"
+    textColor: "{colors.vermilion-deep}"
+    typography: "{typography.monthly-footer}"
+    rounded: "{rounded.icon-pill}"
+    padding: 4px
 ```
 
 ## Do's and Don'ts

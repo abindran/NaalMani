@@ -1,0 +1,380 @@
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--color-paper);
+  color: var(--color-primary);
+  width: var(--space-monthlySheetWidth);
+  height: var(--space-monthlySheetHeight);
+  overflow: hidden;
+}
+
+.monthly-sheet {
+  box-sizing: border-box;
+  width: var(--space-monthlySheetWidth);
+  height: var(--space-monthlySheetHeight);
+  padding: var(--space-monthlyPad);
+  background: var(--color-paper);
+  display: grid;
+  grid-template-rows: auto auto 1fr auto;
+  gap: var(--space-monthlyHeaderGap);
+  font-family: var(--font-tamil), var(--font-generic);
+  font-weight: 700;
+}
+
+.month-header {
+  text-align: center;
+}
+
+.month-title {
+  margin: 0;
+  font-size: var(--size-monthlyTitle);
+  line-height: 1.15;
+  font-weight: 700;
+}
+
+.title-ta {
+  color: var(--color-primary);
+  font-family: var(--font-tamil), var(--font-generic);
+}
+
+.title-dot {
+  color: var(--color-primary);
+  margin: 0 var(--space-monthlyTitleDot);
+}
+
+.title-en {
+  color: var(--color-vermilion);
+  font-family: var(--font-display), var(--font-latin), var(--font-generic);
+  letter-spacing: var(--space-trackDate);
+}
+
+.month-subtitle {
+  margin: var(--space-monthlySubtitleTop) 0 0;
+  font-size: var(--size-monthlySubtitle);
+  line-height: 1.25;
+  color: var(--color-primary);
+}
+
+.month-tamil-span {
+  color: var(--color-templeGreen);
+}
+
+.month-sep {
+  margin: 0 var(--space-monthlySepGap);
+  color: var(--color-primary);
+}
+
+.month-hijri {
+  color: var(--color-primary);
+}
+
+.month-rule {
+  height: var(--space-monthlyHeaderRule);
+  margin: var(--space-monthlyRuleTop) auto 0;
+  width: var(--space-webFull);
+  background: var(--color-marigold);
+  border-radius: var(--radius-none);
+}
+
+.weekday-band {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: var(--space-monthlyGridGap);
+  min-height: var(--space-monthlyWeekdayBand);
+  background: var(--color-marigold);
+  border: var(--space-hair) solid var(--color-primary);
+}
+
+.weekday {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--size-monthlyWeekday);
+  color: var(--color-primary);
+  border-right: var(--space-hair) solid var(--color-primary);
+}
+
+.weekday:last-child {
+  border-right: none;
+}
+
+.weekday.sunday {
+  color: var(--color-vermilionDeep);
+}
+
+.month-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  grid-auto-rows: 1fr;
+  gap: var(--space-monthlyGridGap);
+  min-height: 0;
+  border: var(--space-hair) solid var(--color-primary);
+  background: var(--color-primary);
+}
+
+.cell {
+  box-sizing: border-box;
+  background: var(--color-surface);
+  padding: var(--space-monthlyCellPad);
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-monthlyCellGap);
+  overflow: visible;
+}
+
+.cell.is-empty {
+  background: var(--color-surface);
+}
+
+.cell-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-monthlyTopGap);
+}
+
+.en-day {
+  font-family: var(--font-display), var(--font-latin), var(--font-generic);
+  font-size: var(--size-monthlyDay);
+  line-height: 1.05;
+  color: var(--color-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.en-day.vermilion,
+.cell.is-vermilion .en-day {
+  color: var(--color-vermilion);
+}
+
+.mini-icons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--space-monthlyMiniGap);
+  max-width: var(--space-monthlyIconRowMax);
+}
+
+.mini-icon {
+  display: inline-flex;
+  width: var(--space-monthlyIconMax);
+  height: var(--space-monthlyIconMax);
+}
+
+.mini-icon svg {
+  width: var(--space-webFull);
+  height: var(--space-webFull);
+  display: block;
+  overflow: visible;
+}
+
+.cell-bottom {
+  margin-top: auto;
+  display: flex;
+  align-items: baseline;
+  justify-content: flex-end;
+  gap: var(--space-monthlyStackGap);
+  color: var(--color-templeGreen);
+  font-size: var(--size-monthlyTamil);
+  line-height: 1.15;
+}
+
+.ta-stack {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-monthlyStackGap);
+  color: var(--color-templeGreen);
+  font-size: var(--size-monthlyTamil);
+  line-height: 1.15;
+}
+
+.month-badge,
+.ta-day {
+  color: var(--color-templeGreen);
+  font-size: var(--size-monthlyBadge);
+  line-height: 1.15;
+}
+
+.ta-day {
+  font-size: var(--size-monthlyTamil);
+  font-family: var(--font-display), var(--font-tamil), var(--font-generic);
+}
+
+.festival-art {
+  margin: var(--space-monthlyArtTop) auto 0;
+  width: var(--space-monthlyFestivalArt);
+  height: var(--space-monthlyFestivalArt);
+  flex: 0 0 auto;
+}
+
+.festival-art svg {
+  width: var(--space-webFull);
+  height: var(--space-webFull);
+  display: block;
+  overflow: visible;
+}
+
+.festival-label,
+.festival-stack .festival-label {
+  text-align: center;
+  color: var(--color-primary);
+  font-size: var(--size-monthlyLabel);
+  line-height: 1.15;
+  overflow: visible;
+  white-space: normal;
+}
+
+.layout-single_festival .festival-label {
+  margin-top: var(--space-monthlyLabelTop);
+}
+
+.layout-multi_festival .festival-stack {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-monthlyLabelTop);
+}
+
+.layout-multi_festival .mini-icon {
+  width: var(--space-monthlyIconMulti);
+  height: var(--space-monthlyIconMulti);
+}
+
+.layout-plain .cell-bottom .month-badge {
+  margin-right: auto;
+}
+
+.month-footer {
+  display: grid;
+  grid-template-columns: 1.35fr 1.15fr 0.95fr;
+  gap: var(--space-monthlyFooterGap);
+  min-height: var(--space-monthlyFooterMin);
+  border-top: var(--space-hair) solid var(--color-primary);
+  padding-top: var(--space-monthlyFooterPadTop);
+}
+
+.footer-panel h2 {
+  margin: 0 0 var(--space-monthlyFooterTitleGap);
+  font-size: var(--size-monthlyFooter);
+  color: var(--color-primary);
+  line-height: 1.2;
+}
+
+.digest-list,
+.legend-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-monthlyDigestGap);
+  font-size: var(--size-monthlyFooter);
+  line-height: 1.25;
+}
+
+.digest-list li,
+.legend-list li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-monthlyDigestItemGap);
+  min-width: 0;
+}
+
+.digest-day {
+  min-width: var(--space-monthlyDigestDayMin);
+  color: var(--color-vermilion);
+  font-family: var(--font-display), var(--font-latin), var(--font-generic);
+}
+
+.digest-label,
+.digest-group,
+.digest-days,
+.legend-label {
+  color: var(--color-primary);
+}
+
+.digest-group {
+  min-width: var(--space-monthlyDigestGroupMin);
+}
+
+.govt-pill {
+  display: inline-flex;
+  align-items: center;
+  margin-left: var(--space-monthlyPillGap);
+  padding: var(--space-monthlyPillPadY) var(--space-monthlyPillPadX);
+  border-radius: var(--radius-iconPill);
+  background: var(--color-marigold);
+  color: var(--color-vermilionDeep);
+  font-size: var(--size-monthlyFooter);
+  line-height: 1.1;
+  white-space: nowrap;
+}
+
+.legend-icon {
+  display: inline-flex;
+  width: var(--space-monthlyIconMax);
+  height: var(--space-monthlyIconMax);
+  flex: 0 0 auto;
+}
+
+.legend-icon svg {
+  width: var(--space-webFull);
+  height: var(--space-webFull);
+  display: block;
+  overflow: visible;
+}
+
+.digest-empty {
+  margin: 0;
+  min-height: var(--space-monthlyEmptyMin);
+}
+
+.monthly-sheet.is-dense .en-day {
+  font-size: var(--size-monthlyDayDense);
+}
+
+.monthly-sheet.is-dense .cell {
+  padding: var(--space-monthlyCellPadDense);
+}
+
+.monthly-sheet.is-dense .ta-stack,
+.monthly-sheet.is-dense .cell-bottom,
+.monthly-sheet.is-dense .ta-day {
+  font-size: var(--size-monthlyTamilDense);
+}
+
+.monthly-sheet.is-dense .month-badge {
+  font-size: var(--size-monthlyBadgeDense);
+}
+
+.monthly-sheet.is-dense .festival-label {
+  font-size: var(--size-monthlyLabelDense);
+}
+
+.monthly-sheet.is-dense .mini-icon {
+  width: var(--space-monthlyIconDense);
+  height: var(--space-monthlyIconDense);
+}
+
+.monthly-sheet.is-dense .layout-multi_festival .mini-icon {
+  width: var(--space-monthlyIconMulti);
+  height: var(--space-monthlyIconMulti);
+}
+
+.monthly-sheet.is-dense .festival-art {
+  width: var(--space-monthlyFestivalArtDense);
+  height: var(--space-monthlyFestivalArtDense);
+}
+
+.monthly-sheet.is-dense .footer-panel h2,
+.monthly-sheet.is-dense .digest-list,
+.monthly-sheet.is-dense .legend-list {
+  font-size: var(--size-monthlyFooterDense);
+}
+
+.monthly-sheet.is-dense .govt-pill {
+  font-size: var(--size-monthlyFooterDense);
+}

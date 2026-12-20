@@ -1,5 +1,5 @@
 ---
-status: Ready
+status: Approved
 ---
 
 # Spec: Monthly calendar sheets
@@ -72,26 +72,30 @@ tokens — no hard-coded lengths in the monthly stylesheet.
 ### REQ-MONTH-003
 
 WHEN a monthly sheet for Gregorian month `YYYY-MM` is rendered, the
-system shall print a header banner that includes:
+system shall print a centered header banner that includes:
 
-1. Tamil month name + year and English month name + year on one
-   line, e.g. `ஜனவரி 2027 · JANUARY 2027` (Tamil month name from
-   `month_ta` on days of that month; English from the civil month).
+1. Tamil month name + year in primary indigo (`#1B2A6B`) and English
+   month name + year in vermilion (`#C4352A`) on one line, e.g.
+   `ஜனவரி 2027 · JANUARY 2027` (Tamil month name from `month_ta` on
+   days of that month; English from the civil month).
 2. The Tamil year(s) spanned that month with the dual Tamil solar
-   months spanned, e.g. `ஸ்ரீ பராபவ · மார்கழி – தை` (or both Tamil
-   years when a Tamil new year falls inside the month, as in
-   April 2027: `பராபவ` / `பிலவங்க` with `பங்குனி – சித்திரை`).
-3. The Hijri month name(s) spanned by days that carry a non-null
-   `hijri.month` in that Gregorian month.
+   months spanned in temple green (`#085C34`), e.g.
+   `ஸ்ரீ பராபவ · மார்கழி – தை` (or both Tamil years when a Tamil new
+   year falls inside the month, as in April 2027: `பராபவ` /
+   `பிலவங்க` with `பங்குனி – சித்திரை`), then a `|` separator, then
+   the Hijri month name(s) spanned in primary indigo by days that
+   carry a non-null `hijri.month` in that Gregorian month.
+3. A marigold (`#F6C85A`) hairline rule under the banner.
 
 Header values are computed by scanning that month's day JSON only.
 
 - Given January 2027 day files
 - When the monthly header is built
-- Then it shows `ஜனவரி 2027` and `JANUARY 2027`
-- Then it shows Tamil year `பராபவ` with Tamil months `மார்கழி` and
-  `தை`
-- Then it shows Hijri months `ரஜப்` and `ஷஃபான்`
+- Then it shows centered `ஜனவரி 2027` (indigo) and `JANUARY 2027`
+  (vermilion)
+- Then it shows temple-green Tamil year `பராபவ` with Tamil months
+  `மார்கழி` and `தை`, then `|`, then indigo Hijri months `ரஜப்` and
+  `ஷஃபான்`
 - Given April 2027 day files
 - When the monthly header is built
 - Then both Tamil years `பராபவ` and `பிலவங்க` appear with Tamil
@@ -138,9 +142,9 @@ system shall show:
    summary prose for color.
 2. **Tamil date** — temple-green Tamil day number from
    `tamil.day`. On Gregorian day 1 of the month, and on every Tamil
-   day 1 changeover inside the month, the Tamil month name
-   (`tamil.month`) prints beside or above the Tamil day so the
-   changeover is readable without a separate legend.
+   day 1 changeover inside the month, a temple-green Tamil month
+   badge (`tamil.month`, e.g. `மார்கழி`, `தை`) prints with the Tamil
+   day so the changeover is readable without a separate legend.
 3. **Observance mini-icons** — compact original SVGs reused from
    `004` Tier 1–2 assets for ids present that day among:
    `amavasai_disc`, `pournami_circle`, `pradosham_nandi` /
@@ -148,21 +152,36 @@ system shall show:
    `ashtami_square`, `navami_triangle`, `suba_muhurtham`,
    `karinaal_sun`, `govt_holiday_emblem`, plus Tier-2
    `chathurthi_viratham` and `sashti_viratham` when present.
-4. **Festival / holiday label** — at most one concise Tamil label
-   from a Tier-3 festival or government-holiday icon on that day
-   (prefer `tamil_label` from the day `icons` entry). Labels MUST
-   not clip or ellipsize; IF space is insufficient on a dense
-   6-row month, THEN the label shortens by omitting secondary
-   icons first, never by cutting Tamil glyph shapes mid-character.
+4. **Cell layout by festival count** (Tier-3 festival icons only;
+   prefer each entry's `tamil_label`):
+   - **Plain** (zero Tier-3): open cell — English date top-left,
+     mini-icons top-right, Tamil date bottom-right.
+   - **Single festival** (exactly one Tier-3): Tamil date tucked
+     under the English date on the left; small Tier-3 festival
+     illustration centered above the Tamil festival label.
+   - **Multi festival** (two or more Tier-3): show up to two stacked
+     Tamil festival labels with zero clipping/overlap; omit Tier-3
+     art; slightly scale mini-icons as needed so nothing collides.
+5. Labels MUST not clip or ellipsize; IF space is insufficient on a
+   dense 6-row month, THEN omit secondary mini-icons first, never
+   cut Tamil glyph shapes mid-character.
 
-Empty `icons` days show date numerals only.
+Empty `icons` days show date numerals only (plain layout).
+
+The weekday header band is marigold with Sunday (`ஞாயிறு`) in deep
+vermilion (`#8E1E16`, AA on marigold) and other weekday names in
+indigo.
 
 - Given `2027-01-15` (Thai Pongal, govt holiday, Ashtami, Karinaal)
 - When its cell is rendered
 - Then the English date is vermilion, Tamil day `1` shows with
-  month `தை`, mini-icons include govt holiday / Ashtami / Karinaal,
-  and the festival label is `தைப்பொங்கல்` (or the catalog Tamil
-  label) without clipping
+  month badge `தை`, mini-icons include govt holiday / Ashtami /
+  Karinaal, Tier-3 art is present, and the festival label is
+  `தைப்பொங்கல்` (or the catalog Tamil label) without clipping
+- Given `2027-01-16` (Maattu Pongal + Thiruvalluvar Day)
+- When its cell is rendered
+- Then two stacked Tamil festival labels appear, Tier-3 art is
+  omitted, and nothing clips or overlaps
 - Given `2027-05-01` (May Day / govt holiday with emblem)
 - When its cell is rendered
 - Then the English date is vermilion and a government-holiday mark
@@ -177,19 +196,22 @@ Empty `icons` days show date numerals only.
 
 ### REQ-MONTH-006
 
-WHEN the monthly footer is built, the system shall auto-compute a
-**Monthly Festivals & Holidays** list for that Gregorian month:
+WHEN the monthly footer is built, the system shall auto-compute the
+**பண்டிகைகள் & அரசு விடுமுறைகள்** list for that Gregorian month:
 every civil date whose `icons` include a `tier_3_festival` entry
 and/or `govt_holiday_emblem` (or equivalent government-holiday
 mark), sorted by date ascending, each line showing the Gregorian
-day number and the Tamil label. Days with neither festival nor
-government-holiday icons are omitted. The list is derived only from
-that month's day JSON — never hand-authored per month.
+day number and the Tamil label. Days that carry
+`govt_holiday_emblem` also show an `அரசு விடுமுறை` pill tag. Days
+with neither festival nor government-holiday icons are omitted. The
+list is derived only from that month's day JSON — never
+hand-authored per month.
 
 - Given January 2027
 - When the festivals digest is computed
 - Then it includes Pongal-week and Republic Day entries present in
-  day `icons`, each with date + Tamil name
+  day `icons`, each with date + Tamil name, and government-holiday
+  days show the `அரசு விடுமுறை` pill
 - Given February 2027 (no government holidays in the dataset)
 - When the festivals digest is computed
 - Then it lists only festival icons present that month, not invented
@@ -197,10 +219,9 @@ that month's day JSON — never hand-authored per month.
 
 ### REQ-MONTH-007
 
-WHEN the monthly footer is built, the system shall auto-compute a
-**Viratham & Auspicious Dates** digest for that month from day
-`icons`, grouping dates under these labels when the matching icon
-ids appear:
+WHEN the monthly footer is built, the system shall auto-compute the
+**விரத & சுப நாட்கள்** digest for that month from day `icons`,
+grouping dates under these labels when the matching icon ids appear:
 
 | Digest label | Icon ids (any present) |
 | --- | --- |
@@ -214,9 +235,10 @@ ids appear:
 | சதுர்த்தி | `chathurthi_viratham` |
 | கரிநாள் | `karinaal_sun` |
 
-Empty groups are omitted. The footer also prints a compact **Symbol
-Legend** for the Tier 1–2 mini-icons actually used on that month's
-grid (icon + Tamil name), so a printed sheet stays self-explanatory.
+Empty groups are omitted. The footer also prints **குறியீடுகள்** —
+a compact symbol legend for the Tier 1–2 mini-icons actually used on
+that month's grid (icon + Tamil name), crisp and unclipped, so a
+printed sheet stays self-explanatory.
 
 - Given a month that contains Amavasai and Suba Muhurtham days
 - When the viratham digest is built

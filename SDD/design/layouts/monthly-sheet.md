@@ -1,5 +1,5 @@
 ---
-status: Ready
+status: Approved
 ---
 
 # Design spec: Monthly sheet
@@ -19,54 +19,82 @@ Locked landscape raster: `{spacing.monthly-sheet-width}` ×
 
 ## Structure
 
-One composition on warm paper: header banner, weekday rule, Sun–Sat
-date grid, footer digest strip. Not a dashboard. No cards in the
-grid. Hierarchy comes from vermilion Sundays/holidays, temple-green
-Tamil dates, indigo rules, and marigold accent rules.
+One composition on warm paper: header banner, marigold weekday band,
+Sun–Sat date grid, footer digest strip. Not a dashboard. No cards in
+the grid. Hierarchy comes from vermilion Sundays/holidays, temple-green
+Tamil dates and month badges, indigo rules, and marigold accents.
 
 ### ASCII wireframe
 
 ```
 +------------------------------------------------------------------+
-|  ஜனவரி 2027 · JANUARY 2027                                         |
-|  ஸ்ரீ பராபவ · மார்கழி – தை     |  ரஜப் – ஷஃபான்                      |
+|           ஜனவரி 2027 · JANUARY 2027  (centered)                    |
+|   ஸ்ரீ பராபவ · மார்கழி – தை  |  ரஜப் – ஷஃபான்   (centered)           |
+| -------------------- marigold hairline ------------------------- |
 +------------------------------------------------------------------+
-| ஞா | தி | செ | பு | வி | வெ | ச                                      |
+| ஞாயிறு | திங்கள் | செவ்வாய் | புதன் | வியாழன் | வெள்ளி | சனி |  marigold band
 +----+----+----+----+----+----+----+
 |    |    |    |    |    | 1  | 2  |   <- leading empties OK
-|    |    |    |    |    | ta | ta |
-|    |    |    |    |    |ico |    |
+|    |    |    |    |    |badge|   |
 +----+----+----+----+----+----+----+
-| ... populated cells: EN date, TA date, mini-icons, label ...     |
+| ... cells: plain / single-festival / multi-festival ...          |
 +----+----+----+----+----+----+----+
 | 31 |    |    |    |    |    |    |   <- trailing empties OK
 +----+----+----+----+----+----+----+
-| Festivals & Holidays   | Viratham & Auspicious   | Symbol Legend |
-| 1 · புத்தாண்டு …        | அமாவாசை: 7              | ● அமாவாசை    |
-| 15 · தைப்பொங்கல் …      | சுப முகூர்த்தம்: …       | ★ கார்த்திகை  |
+| பண்டிகைகள் & அரசு விடுமுறைகள் | விரத & சுப நாட்கள் | குறியீடுகள் |
+| 1 · … [அரசு விடுமுறை]         | அமாவாசை: 7           | ● அமாவாசை  |
+| 15 · தைப்பொங்கல் …            | சுப முகூர்த்தம்: …    | ★ கார்த்திகை |
 +------------------------------------------------------------------+
 ```
 
 ### Header banner
 
-- Line 1: Tamil `month_ta` + year · English MONTH + year.
-- Line 2 left: Tamil year(s) with ஸ்ரீ prefix when traditional,
-  then dual Tamil solar months spanned (`start – end`).
-- Line 2 right: Hijri month names spanned (omit nulls).
-- Marigold hairline under the banner; indigo ink on paper.
+- Line 1 centered: Tamil `month_ta` + year in primary indigo
+  (`#1B2A6B`) · English MONTH + year in vermilion (`#C4352A`), e.g.
+  `ஜனவரி 2027 · JANUARY 2027`.
+- Line 2 centered: Tamil year(s) with ஸ்ரீ when traditional, then dual
+  Tamil solar months spanned (`start – end`) in temple green
+  (`#085C34`), a `|` separator, then Hijri month names spanned in
+  primary indigo. Omit null Hijri months.
+- Marigold (`#F6C85A`) hairline under the banner.
 
 ### Weekday rule
 
-Seven equal columns, Sunday first: ஞாயிறு … சனி. Sunday label in
-vermilion; other weekdays in primary indigo.
+Seven equal columns on a marigold band, Sunday first: ஞாயிறு …
+சனி. Sunday label (`ஞாயிறு`) in deep vermilion (`#8E1E16`) for AA
+contrast on marigold; other weekdays in primary indigo.
 
 ### Grid and cell anatomy
 
+**Plain days** (no Tier-3 festival):
+
 ```
 +------------------+
-| 15          [ico]|  <- English day (bold); mini-icons top-right
-| தை 1             |  <- Tamil month name on day-1 / changeover
-| தைப்பொங்கல்       |  <- optional festival label (one line)
+| 15          [ico]|  <- English day top-left; Tier 1–2 mini-icons top-right
+|                  |
+|              ta  |  <- Tamil day bottom-right (temple green)
++------------------+
+```
+
+**Single-festival days** (exactly one Tier-3 festival):
+
+```
++------------------+
+| 15          [ico]|  <- English day; mini-icons top-right
+| தை 1             |  <- Tamil date tucked under English on the left
+|      [art]       |  <- small Tier-3 festival illustration centered
+|   தைப்பொங்கல்     |  <- Tamil festival label under the art
++------------------+
+```
+
+**Multi-festival days** (two or more Tier-3 festivals; show up to 2):
+
+```
++------------------+
+| 16        [icos] |  <- mini-icons slightly scaled to avoid collision
+| தை 2             |  <- Tamil date under English
+| மாட்டுப் பொங்கல்  |  <- stacked Tamil festival labels (no Tier-3 art)
+| திருவள்ளுவர் தினம்|
 +------------------+
 ```
 
@@ -79,22 +107,28 @@ vermilion; other weekdays in primary indigo.
   (`monthly-day-dense`, `monthly-tamil-dense`,
   `monthly-label-dense`), mini-icons at
   `{spacing.monthly-icon-dense}`. Prefer dropping secondary
-  mini-icons before clipping Tamil.
+  mini-icons before clipping Tamil; multi-festival cells omit
+  Tier-3 art and may scale mini-icons further.
 - Empty leading/trailing cells: surface fill, hairline border, no
   invented dates.
 - English dates in vermilion on Sundays, days with
   `govt_holiday_emblem`, and days with any `tier_3_festival` icon;
   otherwise primary indigo.
-- Tamil dates: temple green. Borders and body: primary indigo.
+- Tamil dates: temple green. On Gregorian day 1 and every Tamil day
+  1 changeover, a temple-green Tamil month badge (e.g. `மார்கழி`,
+  `தை`) prints with the Tamil day.
+- Borders and body: primary indigo.
 
 ### Footer digest strip
 
-Three compact columns on paper with indigo rules:
+Three compact columns on paper with indigo rules and Tamil titles:
 
-1. **Monthly Festivals & Holidays** — date + Tamil name, ascending.
-2. **Viratham & Auspicious Dates** — grouped labels from the spec
-   digest table; omit empty groups.
-3. **Symbol Legend** — only mini-icons used this month.
+1. **பண்டிகைகள் & அரசு விடுமுறைகள்** — date + Tamil name ascending;
+   government-holiday days also show an `அரசு விடுமுறை` pill tag.
+2. **விரத & சுப நாட்கள்** — grouped labels from the spec digest
+   table; omit empty groups.
+3. **குறியீடுகள்** — only mini-icons actually used this month,
+   crisp and unclipped (icon + Tamil name).
 
 Footer type uses `{typography.monthly-footer}`. On 6-row months the
 footer may compress line height but must stay legible; never overlap
@@ -116,4 +150,5 @@ panchangam bands inside cells, scraped clipart.
 
 ## Open questions
 
-None. Raster size is locked at 1800×1272 in tokens.
+None. Raster size is locked at 1800×1272 in tokens. Owner-approved
+January 2027 sample layout refinements are the visual source of truth.
