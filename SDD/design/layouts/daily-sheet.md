@@ -38,23 +38,28 @@ Used when `icons` or `banner_notes` is non-empty.
   `{spacing.icon-canvas-breath}`; right edge =
   `{spacing.icon-canvas-breath}` before the year stack; height =
   `{spacing.icon-canvas-height}` from
-  `{spacing.icon-canvas-top}` down toward the motto.
-- **Tiered editorial composition** (group by meaning; organic
-  stagger inside pockets; ISO-date seeded micro-offsets):
+  `{spacing.icon-canvas-top}` down toward the motto. Items span
+  88–95% of that width and height so no large cream void sits beside
+  `DD-M` or `2027`.
+- **Density-scaled editorial composition** (fewer items = bolder
+  scale; group by meaning; organic stagger; ISO-date seeded
+  micro-offsets). Art sizes use roomy / mid / dense tokens for
+  1–2 / 3–4 / 5+ icons:
   - Left pocket near `DD-M`: `tier_1_badge` micro-badges
-    (`{spacing.icon-badge-min}`–`{spacing.icon-badge-max}` art,
-    `{typography.icon-caption-badge}`, pair gap
-    `{spacing.icon-pair-gap}`).
-  - Central-right field: `tier_3_festival` heroes
-    (`{spacing.icon-hero-min}`–`{spacing.icon-hero-max}`, or
-    `{spacing.icon-hero-dense}` when 2+ heroes on a 2-digit date)
-    and `tier_2_observance`
-    (`{spacing.icon-observance-min}`–`{spacing.icon-observance-max}`),
-    unboxed, with matching caption sizes and
-    `{spacing.icon-pair-gap}`.
+    (`{spacing.icon-badge-roomy}` / `{spacing.icon-badge-mid}` /
+    `{spacing.icon-badge-dense}` art, matching caption tokens,
+    pair gap `{spacing.icon-pair-gap}`).
+  - Central field: `tier_3_festival` heroes
+    (`{spacing.icon-hero-roomy}` / `{spacing.icon-hero-mid}` /
+    `{spacing.icon-hero-dense}`) and `tier_2_observance`
+    (`{spacing.icon-observance-roomy}` /
+    `{spacing.icon-observance-mid}` /
+    `{spacing.icon-observance-dense}`), unboxed, tight-cropped SVG
+    viewBoxes so visible ink fills the art box.
   - Right/lower pocket: `tier_4_label_badge` pills and
-    `banner_notes` callouts (compact stacked block,
-    `{spacing.icon-note-max}` wide).
+    `banner_notes` callouts (bold stacked block,
+    `{spacing.icon-note-max}` wide) that fill the right column on
+    single-hero days.
   - Item clearance `{spacing.icon-item-clearance}` between boxes.
 - Captions stay tightly paired under their graphic. No clipping or
   ellipsis.

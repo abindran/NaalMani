@@ -357,15 +357,17 @@ def datehead_zones_use_tokens_and_clearance(self):
     self.assertEqual(tokens["fontSize"]["date"], "286px")
     self.assertEqual(tokens["fontSize"]["hyphen"], "156px")
     self.assertEqual(tokens["spacing"]["iconClearance"], "16px")
-    self.assertEqual(tokens["spacing"]["iconBannerMin"], "500px")
-    self.assertEqual(tokens["spacing"]["iconBannerMax"], "780px")
-    self.assertEqual(tokens["spacing"]["iconCanvasHeight"], "248px")
-    self.assertEqual(tokens["spacing"]["iconScatterGap"], "16px")
+    self.assertEqual(tokens["spacing"]["iconBannerMin"], "520px")
+    self.assertEqual(tokens["spacing"]["iconBannerMax"], "820px")
+    self.assertEqual(tokens["spacing"]["iconCanvasHeight"], "268px")
+    self.assertEqual(tokens["spacing"]["iconScatterGap"], "14px")
     self.assertEqual(tokens["spacing"]["iconPairGap"], "4px")
-    self.assertEqual(tokens["spacing"]["iconHeroMax"], "96px")
-    self.assertEqual(tokens["spacing"]["iconBadgeMax"], "46px")
+    self.assertEqual(tokens["spacing"]["iconHeroRoomy"], "138px")
+    self.assertEqual(tokens["spacing"]["iconHeroMid"], "128px")
+    self.assertEqual(tokens["spacing"]["iconHeroDense"], "108px")
+    self.assertEqual(tokens["spacing"]["iconBadgeMid"], "64px")
     self.assertEqual(tokens["spacing"]["yearStack"], "58px")
-    self.assertEqual(tokens["spacing"]["iconPillMax"], "240px")
+    self.assertEqual(tokens["spacing"]["iconPillMax"], "260px")
     root = token_css(tokens)
     for key in (
         "iconClearance",
@@ -376,13 +378,15 @@ def datehead_zones_use_tokens_and_clearance(self):
         "iconScatterPad",
         "iconPairGap",
         "yearStack",
-        "iconHeroMax",
-        "iconObservanceMax",
+        "iconHeroRoomy",
+        "iconHeroMid",
+        "iconHeroDense",
+        "iconObservanceMid",
+        "iconBadgeMid",
         "iconPillMax",
-        "iconBadgeMin",
         "iconPillBorder",
-        "iconPillPadY",
-        "iconPillPadX",
+        "iconPillPadYMid",
+        "iconPillPadXMid",
         "iconItemClearance",
         "iconCanvasBreath",
     ):
@@ -397,11 +401,10 @@ def datehead_zones_use_tokens_and_clearance(self):
         "iconPairGap",
         "yearStack",
         "iconPillMax",
-        "iconBadgeMin",
-        "iconBadgeMax",
+        "iconBadgeMid",
         "iconPillBorder",
-        "iconPillPadY",
-        "iconPillPadX",
+        "iconPillPadYMid",
+        "iconPillPadXMid",
     ):
         self.assertIn(f"var(--space-{key}", css)
     single = build_html(_load_day("2027-01-03"))
@@ -418,17 +421,21 @@ def datehead_zones_use_tokens_and_clearance(self):
     both = build_html(_load_day("2027-01-01"))
     self.assertIn("icon-item tier1 density-roomy scatter", both)
     self.assertIn("has-icons", both)
-    dense = build_html(_load_day("2027-10-28"))
+    mid = build_html(_load_day("2027-10-28"))
+    self.assertIn("density-mid", mid)
+    self.assertIn("அரசு விடுமுறை", mid)
+    self.assertIn("தீபாவளி", mid)
+    self.assertIn("--art-size:128px", mid)
+    self.assertIn("year-stack", mid)
+    dense = build_html(_load_day("2027-01-16"))
     self.assertIn("density-dense", dense)
-    self.assertIn("அரசு விடுமுறை", dense)
-    self.assertIn("தீபாவளி", dense)
-    self.assertIn("year-stack", dense)
+    self.assertIn("--art-size:108px", dense)
     self.assertNotIn(
         '<span class="hy">-</span><span class="digits year">2027</span>',
         dense.split("date-dm", 1)[1].split("icon-banner", 1)[0],
     )
     for ch in "2027":
-        self.assertIn(f'<span class="digits year">{ch}</span>', dense)
+        self.assertIn(f'<span class="digits year">{ch}</span>', mid)
     zero = build_html(_load_day("2027-01-02"))
     body = zero.split("<body>", 1)[1]
     self.assertNotIn('class="icon-banner', body)
@@ -458,7 +465,7 @@ def banner_notes_render_without_breaking_empty_days(self):
     self.assertIn("icon-banner scatter", page)
     self.assertIn("கரிநாள்", page)
     self.assertIn("தைப்பொங்கல்", page)
-    self.assertIn("--art-size:96px", page)
+    self.assertIn("--art-size:128px", page)
     zero = build_html(_load_day("2027-01-02"))
     body = zero.split("<body>", 1)[1]
     self.assertNotIn('class="banner-notes', body)

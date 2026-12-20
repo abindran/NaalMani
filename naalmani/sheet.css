@@ -92,34 +92,83 @@ body {
 .icon-item.tier1.scatter .icon-art,
 .icon-item.tier2.scatter .icon-art,
 .icon-item.tier3.scatter .icon-art {
-  width: var(--art-size, var(--space-iconBadgeMax));
-  height: var(--art-size, var(--space-iconBadgeMax));
+  width: var(--art-size, var(--space-iconBadgeMid));
+  height: var(--art-size, var(--space-iconBadgeMid));
   flex: none;
 }
 
+.icon-item.scatter .icon-art svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: contain;
+}
+
 .icon-item.tier1.scatter .icon-caption {
-  font-size: var(--size-iconCaptionBadge);
+  font-size: var(--size-iconCaptionBadgeMid);
   max-width: 100%;
 }
 
 .icon-item.tier2.scatter .icon-caption {
-  font-size: var(--size-iconCaptionObservance);
+  font-size: var(--size-iconCaptionObservanceMid);
   max-width: 100%;
 }
 
 .icon-item.tier3.scatter .icon-caption {
-  font-size: var(--size-iconCaptionHero);
+  font-size: var(--size-iconCaptionHeroMid);
   max-width: 100%;
 }
 
+.density-roomy .icon-item.tier1.scatter .icon-caption {
+  font-size: var(--size-iconCaptionBadgeRoomy);
+}
+
+.density-roomy .icon-item.tier2.scatter .icon-caption {
+  font-size: var(--size-iconCaptionObservanceRoomy);
+}
+
+.density-roomy .icon-item.tier3.scatter .icon-caption {
+  font-size: var(--size-iconCaptionHeroRoomy);
+}
+
+.density-dense .icon-item.tier1.scatter .icon-caption {
+  font-size: var(--size-iconCaptionBadgeDense);
+}
+
+.density-dense .icon-item.tier2.scatter .icon-caption {
+  font-size: var(--size-iconCaptionObservanceDense);
+}
+
+.density-dense .icon-item.tier3.scatter .icon-caption {
+  font-size: var(--size-iconCaptionHeroDense);
+}
+
 .icon-item.tier4.scatter .icon-pill {
-  font-size: var(--size-iconCaptionPill);
-  padding: var(--space-iconPillPadY) var(--space-iconPillPadX);
+  font-size: var(--size-iconCaptionPillMid);
+  padding: var(--space-iconPillPadYMid) var(--space-iconPillPadXMid);
+}
+
+.density-roomy .icon-item.tier4.scatter .icon-pill {
+  font-size: var(--size-iconCaptionPillRoomy);
+  padding: var(--space-iconPillPadYRoomy) var(--space-iconPillPadXRoomy);
+}
+
+.density-dense .icon-item.tier4.scatter .icon-pill {
+  font-size: var(--size-iconCaptionPillDense);
+  padding: var(--space-iconPillPadYDense) var(--space-iconPillPadXDense);
 }
 
 .banner-notes.scatter .banner-note {
-  font-size: var(--size-iconCaptionNote);
+  font-size: var(--size-iconCaptionNoteMid);
   line-height: 1.25;
+}
+
+.density-roomy .banner-notes.scatter .banner-note {
+  font-size: var(--size-iconCaptionNoteRoomy);
+}
+
+.density-dense .banner-notes.scatter .banner-note {
+  font-size: var(--size-iconCaptionNoteDense);
 }
 
 .year-stack {

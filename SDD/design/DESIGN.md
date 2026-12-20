@@ -98,49 +98,124 @@ typography:
     lineHeight: 1.2
   icon-caption:
     fontFamily: Noto Sans Tamil
-    fontSize: 14px
+    fontSize: 16px
     fontWeight: 700
     lineHeight: 1.2
   icon-caption-min:
     fontFamily: Noto Sans Tamil
-    fontSize: 12px
+    fontSize: 14px
     fontWeight: 700
     lineHeight: 1.2
   icon-caption-max:
     fontFamily: Noto Sans Tamil
-    fontSize: 15px
+    fontSize: 20px
     fontWeight: 700
     lineHeight: 1.2
   icon-caption-badge:
     fontFamily: Noto Sans Tamil
-    fontSize: 12px
+    fontSize: 15px
     fontWeight: 700
     lineHeight: 1.2
-  icon-caption-observance:
+  icon-caption-badge-roomy:
     fontFamily: Noto Sans Tamil
-    fontSize: 13px
+    fontSize: 17px
     fontWeight: 700
     lineHeight: 1.2
-  icon-caption-hero:
+  icon-caption-badge-mid:
     fontFamily: Noto Sans Tamil
     fontSize: 15px
     fontWeight: 700
     lineHeight: 1.2
+  icon-caption-badge-dense:
+    fontFamily: Noto Sans Tamil
+    fontSize: 14px
+    fontWeight: 700
+    lineHeight: 1.2
+  icon-caption-observance:
+    fontFamily: Noto Sans Tamil
+    fontSize: 16px
+    fontWeight: 700
+    lineHeight: 1.2
+  icon-caption-observance-roomy:
+    fontFamily: Noto Sans Tamil
+    fontSize: 18px
+    fontWeight: 700
+    lineHeight: 1.2
+  icon-caption-observance-mid:
+    fontFamily: Noto Sans Tamil
+    fontSize: 16px
+    fontWeight: 700
+    lineHeight: 1.2
+  icon-caption-observance-dense:
+    fontFamily: Noto Sans Tamil
+    fontSize: 15px
+    fontWeight: 700
+    lineHeight: 1.2
+  icon-caption-hero:
+    fontFamily: Noto Sans Tamil
+    fontSize: 18px
+    fontWeight: 700
+    lineHeight: 1.2
+  icon-caption-hero-roomy:
+    fontFamily: Noto Sans Tamil
+    fontSize: 20px
+    fontWeight: 700
+    lineHeight: 1.2
+  icon-caption-hero-mid:
+    fontFamily: Noto Sans Tamil
+    fontSize: 18px
+    fontWeight: 700
+    lineHeight: 1.2
+  icon-caption-hero-dense:
+    fontFamily: Noto Sans Tamil
+    fontSize: 16px
+    fontWeight: 700
+    lineHeight: 1.2
   icon-caption-pill:
     fontFamily: Noto Sans Tamil
-    fontSize: 13px
+    fontSize: 16px
+    fontWeight: 700
+    lineHeight: 1.2
+  icon-caption-pill-roomy:
+    fontFamily: Noto Sans Tamil
+    fontSize: 19px
+    fontWeight: 700
+    lineHeight: 1.2
+  icon-caption-pill-mid:
+    fontFamily: Noto Sans Tamil
+    fontSize: 17px
+    fontWeight: 700
+    lineHeight: 1.2
+  icon-caption-pill-dense:
+    fontFamily: Noto Sans Tamil
+    fontSize: 15px
     fontWeight: 700
     lineHeight: 1.2
   icon-caption-note:
     fontFamily: Noto Sans Tamil
-    fontSize: 14px
+    fontSize: 20px
+    fontWeight: 700
+    lineHeight: 1.25
+  icon-caption-note-roomy:
+    fontFamily: Noto Sans Tamil
+    fontSize: 21px
+    fontWeight: 700
+    lineHeight: 1.25
+  icon-caption-note-mid:
+    fontFamily: Noto Sans Tamil
+    fontSize: 20px
+    fontWeight: 700
+    lineHeight: 1.25
+  icon-caption-note-dense:
+    fontFamily: Noto Sans Tamil
+    fontSize: 19px
     fontWeight: 700
     lineHeight: 1.25
 ```
 
 ## Layout
 
-The sheet is a fixed 1446 by 748 print. On days with holiday icons or banner notes, the datehead uses the classic Tamil banner: left `DD-M`, an open 2D artwork canvas bound tightly after the actual `DD-M` width and before the stacked year, and a far-right stacked year. Icons use a tiered editorial composition: micro-badges tuck near `DD-M`, hero festivals command the central-right field at unmistakable scale, pills and banner notes balance in the right pocket. Placement is organic and asymmetric inside those pockets (ISO-date seeded), never one flat baseline and never corner-bunched, with tight icon-to-caption pairing. On empty-mark days, the date numerals stay centered as `D-M-YYYY`. Tamil captions print in full with no clipping. Tier-2/3 art sits unboxed on paper. A short gap follows before the quote. The lower time grid uses fixed row heights so the marigold boxes, the note, and the rasi chart stay compact and the chart cells stay near square. A 280px sidebar holds இராசி பலன் and சந்திராஷ்டமம். Spacing follows a 4, 8, 12, 18, 28 scale. The machine values live in `@tokens/sheet.json`.
+The sheet is a fixed 1446 by 748 print. On days with holiday icons or banner notes, the datehead uses the classic Tamil banner: left `DD-M`, an open 2D artwork canvas bound tightly after the actual `DD-M` width and before the stacked year, and a far-right stacked year. Icons use a bold, density-scaled editorial composition that fills 88–95% of the canvas width and height: fewer marks get larger art and captions; micro-badges tuck near `DD-M`, hero festivals command the center, and pills or banner notes fill the right column so no large cream void sits beside `2027`. SVG assets use tight-cropped viewBoxes so the visible ink fills the art box. Placement is organic and asymmetric (ISO-date seeded), never one flat baseline, with tight icon-to-caption pairing. On empty-mark days, the date numerals stay centered as `D-M-YYYY`. Tamil captions print in full with no clipping. Tier-2/3 art sits unboxed on paper. A short gap follows before the quote. The lower time grid uses fixed row heights so the marigold boxes, the note, and the rasi chart stay compact and the chart cells stay near square. A 280px sidebar holds இராசி பலன் and சந்திராஷ்டமம். Spacing follows a 4, 8, 12, 18, 28 scale. The machine values live in `@tokens/sheet.json`.
 
 ```yaml
 spacing:
@@ -167,28 +242,36 @@ spacing:
   web-frame-pad: 12px
   web-frame-pad-lg: 20px
   icon-clearance: 16px
-  icon-banner-min: 500px
-  icon-banner-max: 780px
-  icon-canvas-height: 248px
-  icon-canvas-top: 8px
-  icon-canvas-breath: 20px
-  icon-scatter-gap: 16px
-  icon-scatter-pad: 8px
+  icon-banner-min: 520px
+  icon-banner-max: 820px
+  icon-canvas-height: 268px
+  icon-canvas-top: 6px
+  icon-canvas-breath: 16px
+  icon-scatter-gap: 14px
+  icon-scatter-pad: 6px
   icon-pair-gap: 4px
-  icon-item-clearance: 16px
-  icon-note-max: 220px
+  icon-item-clearance: 14px
+  icon-note-max: 240px
   year-stack: 58px
-  icon-badge-min: 38px
-  icon-badge-max: 46px
-  icon-observance-min: 60px
-  icon-observance-max: 72px
-  icon-hero-min: 80px
-  icon-hero-max: 96px
-  icon-hero-dense: 82px
-  icon-pill-max: 240px
-  icon-pill-pad-y: 5px
-  icon-pill-pad-x: 12px
-  icon-pill-border: 1.5px
+  icon-badge-min: 52px
+  icon-badge-max: 90px
+  icon-badge-roomy: 84px
+  icon-badge-mid: 64px
+  icon-badge-dense: 56px
+  icon-observance-min: 76px
+  icon-observance-max: 120px
+  icon-observance-roomy: 112px
+  icon-observance-mid: 92px
+  icon-observance-dense: 82px
+  icon-hero-min: 98px
+  icon-hero-max: 145px
+  icon-hero-roomy: 138px
+  icon-hero-mid: 128px
+  icon-hero-dense: 108px
+  icon-pill-max: 260px
+  icon-pill-pad-y: 8px
+  icon-pill-pad-x: 18px
+  icon-pill-border: 2px
   icon-stack-max: 3
   icon-row-max: 4
   digit-advance: 0.55

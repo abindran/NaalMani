@@ -65,6 +65,16 @@ Verdict: Pass
 
 Verdict: Pass
 
+### Code review (bold fill / tight SVG crop)
+
+| Severity | Where | Finding | Resolution |
+| --- | --- | --- | --- |
+| Blocker | Empty face inside SVGs | Artwork tiny in 120×120 viewBox | Tight-cropped all 48 Tier 1–3 SVG viewBoxes to ink bbox (+3.5% margin). |
+| Blocker | Cream voids in icon banner | Under-scaled marks + pocket gulfs | Tight SVG crops; density scales; LTR spring fill with % positions across flex banner; notes pin beside `2027`. |
+| Should-fix | Timid captions/pills/notes | 12–14px type | Density caption tokens 14–21px; pill padding/border tokens raised. |
+
+Verdict: Pass
+
 ## Validation
 
 Each check is one of `local`, `CI`, `unavailable`, or `not applicable`.
