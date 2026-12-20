@@ -58,5 +58,24 @@
     "kanni": "பு\nசு",
     "thulam": "செ",
     "makaram": "ரா"
-  }
+  },
+  "icons": [
+    {
+      "id": "pournami_circle",
+      "kind": "badge",
+      "render_tier": "tier_1_badge",
+      "tamil_label": "பௌர்ணமி",
+      "english_label": "Pournami (full moon)"
+    },
+    {
+      "id": "arignar_anna_pirantha_naal",
+      "kind": "illustration",
+      "render_tier": "tier_4_label_badge",
+      "tamil_label": "அறிஞர் அண்ணா பிறந்த நாள்",
+      "english_label": "Arignar C. N. Annadurai Birthday"
+    }
+  ],
+  "banner_notes": [
+    "அறிஞர் அண்ணா பிறந்த நாள்"
+  ]
 }

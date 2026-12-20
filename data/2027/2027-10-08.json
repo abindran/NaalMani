@@ -61,5 +61,38 @@
     "viruchigam": "செ",
     "thulam": "சு",
     "kanni": "சூ\nபு"
-  }
+  },
+  "icons": [
+    {
+      "id": "govt_holiday_emblem",
+      "kind": "emblem",
+      "render_tier": "tier_1_badge",
+      "tamil_label": "அரசு விடுமுறை",
+      "english_label": "Government holiday (Ashoka emblem)"
+    },
+    {
+      "id": "navami_triangle",
+      "kind": "badge",
+      "render_tier": "tier_1_badge",
+      "tamil_label": "நவமி",
+      "english_label": "Navami"
+    },
+    {
+      "id": "saraswathi_poojai",
+      "kind": "illustration",
+      "render_tier": "tier_3_festival",
+      "tamil_label": "சரஸ்வதி பூஜை",
+      "english_label": "Saraswathi Poojai"
+    },
+    {
+      "id": "ayudha_poojai",
+      "kind": "illustration",
+      "render_tier": "tier_3_festival",
+      "tamil_label": "ஆயுத பூஜை",
+      "english_label": "Ayudha Poojai"
+    }
+  ],
+  "banner_notes": [
+    "ஆயுத பூஜை வாழ்த்துக்கள்"
+  ]
 }

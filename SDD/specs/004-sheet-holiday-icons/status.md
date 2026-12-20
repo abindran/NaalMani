@@ -1,5 +1,5 @@
 ---
-status: Ready
+status: Approved
 ---
 
 # Status
@@ -10,17 +10,19 @@ File: `SDD/specs/004-sheet-holiday-icons/status.md`.
 
 ## Phase
 
-Current phase: Review the PRD
+Current phase: Verify
 
-PRD, Spec, and Plan are Ready for owner approval together in this
-SDD-only package. Implementation must not start until those gates
-are Approved.
+PRD, Spec, and Plan are Approved. Classic Tamil banner layout
+landed for icon/`banner_notes` days. Opening/updating the pull
+request.
 
 ## Approvals
 
 | Date | Gate | Owner's words |
 | --- | --- | --- |
-| | | |
+| 2026-12-20 | PRD | Approved by owner Shankar on 2026-12-20 |
+| 2026-12-20 | Spec | Approved by owner Shankar on 2026-12-20 |
+| 2026-12-20 | Plan | Approved by owner Shankar on 2026-12-20 |
 
 ## Review
 
@@ -28,16 +30,48 @@ are Approved.
 
 | Severity | Where | Finding | Resolution |
 | --- | --- | --- | --- |
-| Should-fix | `DESIGN.md` icon-caption | Only 17px documented; Spec needs 16–18px | Added `icon-caption-min` / `icon-caption-max` typography tokens. |
-| Should-fix | `DESIGN.md` spacing vs `sheet.json` | `iconStackMax` / `iconRowMax` only in JSON | Added `icon-stack-max` / `icon-row-max` to DESIGN spacing YAML. |
-| Should-fix | `spec.md` `REQ-ICON-006` | Tier-3 ids not listed | Listed all 31 snake_case festival ids. |
-| Should-fix | `spec.md` `REQ-ICON-003` | Catalog fields underspecified | Required `id`, `kind`, `render_tier`, labels, and `asset`. |
-| Should-fix | `spec.md` / `prd.md` order | Within-zone tier order unclear | Spec/PRD: kind group then `render_tier` ascending; right zone draws 2 then 3 then 4. |
-| Should-fix | `layouts/daily-sheet.md` | Status lagged at Draft | Set to Ready with the package. |
-| Should-fix | `status.md` Validation | design.md lint not recorded | Recorded as local after lint. |
-| Should-fix | `tasks.md` T1 | Design already edited | Marked T1 complete for SDD token work. |
-| Nit | `prd.md` ordering | Omitted `emblem` | Aligned to emblem and badge before illustration. |
-| Nit | `REQ-ICON-009` | Banner placement ambiguous | Prefer under icons when present, else centered under date. |
+| Should-fix | Classic banner SDD | Owner directed left/right zones → classic banner | Updated spec REQ-ICON-008/009, PRD Changes, layouts, DESIGN, tokens. |
+| Nit | `DESIGN.md` year-stack | Bound `{typography.date}` (286px) | Bound `{typography.icon-caption}`; CSS sizes digits with `{spacing.year-stack}`. |
+
+Verdict: Pass
+
+### Code review (classic banner)
+
+| Severity | Where | Finding | Resolution |
+| --- | --- | --- | --- |
+| Blocker | `sheet.css` tier-4 pills | Long Tamil labels wrapped past 2 lines / overflowed 160px | Raised `iconPillMax` to 260px in SDD+tokens; pills use `width:auto` + wrap; longest labels fit in ≤2 lines. |
+| Should-fix | Layout tests | Token/class checks only | Assert classic banner classes, stacked year digits, full captions, no ellipsis/line-clamp. |
+| Should-fix | `sheet.css` caption line-height | Was 1.15 vs DESIGN 1.2 | Set to 1.2. |
+| Nit | `sheet.json` `iconCaptionMax` | Unused in CSS | open (caption uses min/default sizes). |
+
+Verdict: Pass
+
+### Code review (organic scatter)
+
+| Severity | Where | Finding | Resolution |
+| --- | --- | --- | --- |
+| Should-fix | REQ-ICON-008 | Owner: icons must not sit on one baseline | SDD + `scatter_banner_layout` seed from ISO date; absolute x/y with collision checks across all 271 icon days. |
+
+Verdict: Pass
+
+### Code review (tiered editorial composition)
+
+| Severity | Where | Finding | Resolution |
+| --- | --- | --- | --- |
+| Blocker | Squint test / hierarchy | v3 icons flattened at 32–48px | Tier scales: hero 80–96 (dense 76), observance 60–72, badge 38–46; `--art-size` per item. |
+| Blocker | Dead voids beside `DD-M` / `2027` | Canvas ignored actual `DD-M` width | Dynamic `_canvas_width` from digit advance + breath; pocket placement fills left/center/right. |
+| Should-fix | Grouping by meaning | Micro-badges mixed with heroes | Left pocket for `tier_1`, hero field for `tier_2`/`tier_3`, right/lower for pills + notes. |
+| Should-fix | Caption detachment | Labels floated from art | Flex column `gap: iconPairGap` (4px); box height includes caption. |
+
+Verdict: Pass
+
+### Code review (bold fill / tight SVG crop)
+
+| Severity | Where | Finding | Resolution |
+| --- | --- | --- | --- |
+| Blocker | Empty face inside SVGs | Artwork tiny in 120×120 viewBox | Tight-cropped all 48 Tier 1–3 SVG viewBoxes to ink bbox (+3.5% margin). |
+| Blocker | Cream voids in icon banner | Under-scaled marks + pocket gulfs | Tight SVG crops; density scales; LTR spring fill with % positions across flex banner; notes pin beside `2027`. |
+| Should-fix | Timid captions/pills/notes | 12–14px type | Density caption tokens 14–21px; pill padding/border tokens raised. |
 
 Verdict: Pass
 
@@ -47,8 +81,8 @@ Each check is one of `local`, `CI`, `unavailable`, or `not applicable`.
 
 | Check | Record |
 | --- | --- |
-| npx @google/design.md lint SDD/design/DESIGN.md | local |
-| ruff check naalmani tests | not applicable |
-| python -m unittest discover -s tests -v | not applicable |
+| npx @google/design.md lint SDD/design/DESIGN.md | local (0 errors, 0 warnings) |
+| python3 -m ruff check naalmani/render.py tests/test_icons_2027.py | local |
+| python3 -m unittest tests.test_icons_2027 | local (12 OK) |
 
 NEVER record a check as passed that did not run.

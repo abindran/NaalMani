@@ -60,5 +60,15 @@
     "simmam": "செ\nவி",
     "dhanusu": "சூ",
     "viruchigam": "சு"
-  }
+  },
+  "icons": [
+    {
+      "id": "chathurthi_viratham",
+      "kind": "illustration",
+      "render_tier": "tier_2_observance",
+      "tamil_label": "சதுர்த்தி விரதம்",
+      "english_label": "Chathurthi viratham"
+    }
+  ],
+  "banner_notes": []
 }

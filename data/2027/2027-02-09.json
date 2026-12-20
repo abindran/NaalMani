@@ -59,5 +59,15 @@
     "simmam": "செ\nவி",
     "dhanusu": "சு",
     "makaram": "பு\nரா\nசூ"
-  }
+  },
+  "icons": [
+    {
+      "id": "ramalan_muthal_thethi",
+      "kind": "illustration",
+      "render_tier": "tier_4_label_badge",
+      "tamil_label": "ரமலான் முதல் தேதி",
+      "english_label": "First Day of Ramzan"
+    }
+  ],
+  "banner_notes": []
 }

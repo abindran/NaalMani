@@ -59,5 +59,38 @@
     "simmam": "செ\nவி",
     "viruchigam": "சு",
     "makaram": "பு\nரா\nசூ"
-  }
+  },
+  "icons": [
+    {
+      "id": "govt_holiday_emblem",
+      "kind": "emblem",
+      "render_tier": "tier_1_badge",
+      "tamil_label": "அரசு விடுமுறை",
+      "english_label": "Government holiday (Ashoka emblem)"
+    },
+    {
+      "id": "ashtami_square",
+      "kind": "badge",
+      "render_tier": "tier_1_badge",
+      "tamil_label": "அஷ்டமி",
+      "english_label": "Ashtami"
+    },
+    {
+      "id": "karinaal_sun",
+      "kind": "badge",
+      "render_tier": "tier_1_badge",
+      "tamil_label": "கரிநாள்",
+      "english_label": "Karinaal (inauspicious day)"
+    },
+    {
+      "id": "thai_pongal",
+      "kind": "illustration",
+      "render_tier": "tier_3_festival",
+      "tamil_label": "தைப்பொங்கல்",
+      "english_label": "Thai Pongal"
+    }
+  ],
+  "banner_notes": [
+    "பொங்கல் வைக்க நல்லநேரம் காலை 09.15 – 10.15"
+  ]
 }

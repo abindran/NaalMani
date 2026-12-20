@@ -57,5 +57,15 @@
     "viruchigam": "சூ\nபு",
     "dhanusu": "செ\nசு",
     "makaram": "ரா"
-  }
+  },
+  "icons": [
+    {
+      "id": "jayalalithaa_ninaivu_naal",
+      "kind": "illustration",
+      "render_tier": "tier_4_label_badge",
+      "tamil_label": "செல்வி ஜெ. ஜெயலலிதா நினைவு நாள்",
+      "english_label": "J. Jayalalithaa Remembrance Day"
+    }
+  ],
+  "banner_notes": []
 }

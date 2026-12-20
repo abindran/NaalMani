@@ -60,5 +60,22 @@
     "katakam": "கே",
     "makaram": "ரா",
     "simmam": "வி\nசெ"
-  }
+  },
+  "icons": [
+    {
+      "id": "pournami_circle",
+      "kind": "badge",
+      "render_tier": "tier_1_badge",
+      "tamil_label": "பௌர்ணமி",
+      "english_label": "Pournami (full moon)"
+    },
+    {
+      "id": "pournami_illustration",
+      "kind": "illustration",
+      "render_tier": "tier_4_label_badge",
+      "tamil_label": "பௌர்ணமி",
+      "english_label": "Pournami"
+    }
+  ],
+  "banner_notes": []
 }

@@ -59,5 +59,22 @@
     "kanni": "வி",
     "dhanusu": "பு\nசூ",
     "makaram": "ரா\nசு\nசெ"
-  }
+  },
+  "icons": [
+    {
+      "id": "christmas",
+      "kind": "illustration",
+      "render_tier": "tier_3_festival",
+      "tamil_label": "கிறிஸ்துமஸ்",
+      "english_label": "Christmas"
+    },
+    {
+      "id": "sani_pradosham",
+      "kind": "illustration",
+      "render_tier": "tier_4_label_badge",
+      "tamil_label": "சனிப் பிரதோஷம்",
+      "english_label": "Saturday Pradosham"
+    }
+  ],
+  "banner_notes": []
 }

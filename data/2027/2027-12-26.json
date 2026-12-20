@@ -56,5 +56,15 @@
     "kanni": "வி",
     "dhanusu": "பு\nசூ",
     "makaram": "ரா\nசு\nசெ"
-  }
+  },
+  "icons": [
+    {
+      "id": "madha_sivarathiri",
+      "kind": "illustration",
+      "render_tier": "tier_4_label_badge",
+      "tamil_label": "மாத சிவராத்திரி",
+      "english_label": "Monthly Sivarathiri"
+    }
+  ],
+  "banner_notes": []
 }

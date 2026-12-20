@@ -59,5 +59,38 @@
     "katakam": "வி\nசெ\nகே",
     "makaram": "ரா",
     "kumbam": "சு"
-  }
+  },
+  "icons": [
+    {
+      "id": "govt_holiday_emblem",
+      "kind": "emblem",
+      "render_tier": "tier_1_badge",
+      "tamil_label": "அரசு விடுமுறை",
+      "english_label": "Government holiday (Ashoka emblem)"
+    },
+    {
+      "id": "ashtami_square",
+      "kind": "badge",
+      "render_tier": "tier_1_badge",
+      "tamil_label": "அஷ்டமி",
+      "english_label": "Ashtami"
+    },
+    {
+      "id": "ambedkar_birthday",
+      "kind": "illustration",
+      "render_tier": "tier_3_festival",
+      "tamil_label": "அம்பேத்கர் பிறந்தநாள்",
+      "english_label": "Dr. B. R. Ambedkar Birthday"
+    },
+    {
+      "id": "tamil_new_year",
+      "kind": "illustration",
+      "render_tier": "tier_3_festival",
+      "tamil_label": "தமிழ் புத்தாண்டு",
+      "english_label": "Tamil New Year"
+    }
+  ],
+  "banner_notes": [
+    "இனிய தமிழ் புத்தாண்டு நல்வாழ்த்துக்கள்"
+  ]
 }

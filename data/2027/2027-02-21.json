@@ -59,5 +59,15 @@
     "dhanusu": "சு",
     "makaram": "பு\nரா",
     "kumbam": "சூ"
-  }
+  },
+  "icons": [
+    {
+      "id": "masi_magam",
+      "kind": "illustration",
+      "render_tier": "tier_4_label_badge",
+      "tamil_label": "மாசி மகம்",
+      "english_label": "Masi Magam"
+    }
+  ],
+  "banner_notes": []
 }

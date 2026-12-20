@@ -56,5 +56,29 @@
     "katakam": "வி\nசெ\nகே",
     "makaram": "ரா\nசு",
     "kumbam": "பு"
-  }
+  },
+  "icons": [
+    {
+      "id": "pournami_circle",
+      "kind": "badge",
+      "render_tier": "tier_1_badge",
+      "tamil_label": "பௌர்ணமி",
+      "english_label": "Pournami (full moon)"
+    },
+    {
+      "id": "pournami_illustration",
+      "kind": "illustration",
+      "render_tier": "tier_4_label_badge",
+      "tamil_label": "பௌர்ணமி",
+      "english_label": "Pournami"
+    },
+    {
+      "id": "panguni_uthiram",
+      "kind": "illustration",
+      "render_tier": "tier_4_label_badge",
+      "tamil_label": "பங்குனி உத்திரம்",
+      "english_label": "Panguni Uthiram"
+    }
+  ],
+  "banner_notes": []
 }

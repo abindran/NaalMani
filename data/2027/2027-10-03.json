@@ -60,5 +60,22 @@
     "kanni": "சூ\nபு\nசு",
     "thulam": "செ",
     "makaram": "ரா"
-  }
+  },
+  "icons": [
+    {
+      "id": "karinaal_sun",
+      "kind": "badge",
+      "render_tier": "tier_1_badge",
+      "tamil_label": "கரிநாள்",
+      "english_label": "Karinaal (inauspicious day)"
+    },
+    {
+      "id": "chathurthi_viratham",
+      "kind": "illustration",
+      "render_tier": "tier_2_observance",
+      "tamil_label": "சதுர்த்தி விரதம்",
+      "english_label": "Chathurthi viratham"
+    }
+  ],
+  "banner_notes": []
 }

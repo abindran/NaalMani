@@ -60,5 +60,22 @@
     "kanni": "சூ\nபு\nசு",
     "thulam": "செ",
     "makaram": "ரா"
-  }
+  },
+  "icons": [
+    {
+      "id": "amavasai_disc",
+      "kind": "badge",
+      "render_tier": "tier_1_badge",
+      "tamil_label": "அமாவாசை",
+      "english_label": "Amavasai (new moon)"
+    },
+    {
+      "id": "mahalaya_amavasai",
+      "kind": "illustration",
+      "render_tier": "tier_4_label_badge",
+      "tamil_label": "மஹாளய அமாவாஸ்யை",
+      "english_label": "Mahalaya Amavasai"
+    }
+  ],
+  "banner_notes": []
 }

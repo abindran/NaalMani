@@ -1,0 +1,1164 @@
+{
+  "year": 2027,
+  "icon_count": 128,
+  "render_tier_counts": {
+    "tier_1_badge": 12,
+    "tier_2_observance": 5,
+    "tier_3_festival": 31,
+    "tier_4_label_badge": 80
+  },
+  "icons": [
+    {
+      "id": "govt_holiday_emblem",
+      "kind": "emblem",
+      "render_tier": "tier_1_badge",
+      "tamil_label": "அரசு விடுமுறை",
+      "english_label": "Government holiday (Ashoka emblem)",
+      "asset": "tier1/govt_holiday_emblem.svg",
+      "visual_description": "Ashoka Lion Capital emblem with caption அரசு விடுமுறை beneath it, usually left of / below the day numeral"
+    },
+    {
+      "id": "tamilnadu_day_emblem",
+      "kind": "emblem",
+      "render_tier": "tier_1_badge",
+      "tamil_label": "தமிழ்நாடு தினம்",
+      "english_label": "Tamil Nadu Day (state emblem)",
+      "asset": "tier1/tamilnadu_day_emblem.svg",
+      "visual_description": "Tamil Nadu government emblem with caption தமிழ்நாடு தினம்"
+    },
+    {
+      "id": "karinaal_sun",
+      "kind": "badge",
+      "render_tier": "tier_1_badge",
+      "tamil_label": "கரிநாள்",
+      "english_label": "Karinaal (inauspicious day)",
+      "asset": "tier1/karinaal_sun.svg",
+      "visual_description": "Orange/yellow sun with rays"
+    },
+    {
+      "id": "navami_triangle",
+      "kind": "badge",
+      "render_tier": "tier_1_badge",
+      "tamil_label": "நவமி",
+      "english_label": "Navami",
+      "asset": "tier1/navami_triangle.svg",
+      "visual_description": "Solid blue (gray in Oct-Dec) upward triangle"
+    },
+    {
+      "id": "ashtami_square",
+      "kind": "badge",
+      "render_tier": "tier_1_badge",
+      "tamil_label": "அஷ்டமி",
+      "english_label": "Ashtami",
+      "asset": "tier1/ashtami_square.svg",
+      "visual_description": "Solid blue square"
+    },
+    {
+      "id": "karthigai_star",
+      "kind": "badge",
+      "render_tier": "tier_1_badge",
+      "tamil_label": "கார்த்திகை விரதம்",
+      "english_label": "Karthigai viratham",
+      "asset": "tier1/karthigai_star.svg",
+      "visual_description": "Solid star"
+    },
+    {
+      "id": "amavasai_disc",
+      "kind": "badge",
+      "render_tier": "tier_1_badge",
+      "tamil_label": "அமாவாசை",
+      "english_label": "Amavasai (new moon)",
+      "asset": "tier1/amavasai_disc.svg",
+      "visual_description": "Solid dark filled circle"
+    },
+    {
+      "id": "pournami_circle",
+      "kind": "badge",
+      "render_tier": "tier_1_badge",
+      "tamil_label": "பௌர்ணமி",
+      "english_label": "Pournami (full moon)",
+      "asset": "tier1/pournami_circle.svg",
+      "visual_description": "Hollow circle outline (full-moon disc)"
+    },
+    {
+      "id": "chandra_darisanam",
+      "kind": "badge",
+      "render_tier": "tier_1_badge",
+      "tamil_label": "சந்திர தரிசனம்",
+      "english_label": "Chandra Darisanam (crescent sighting)",
+      "asset": "tier1/chandra_darisanam.svg",
+      "visual_description": "Thin crescent moon"
+    },
+    {
+      "id": "pradosham_nandi",
+      "kind": "badge",
+      "render_tier": "tier_1_badge",
+      "tamil_label": "பிரதோஷம்",
+      "english_label": "Pradosham",
+      "asset": "tier1/pradosham_nandi.svg",
+      "visual_description": "Small Nandi (bull) icon"
+    },
+    {
+      "id": "ekadashi_icon",
+      "kind": "badge",
+      "render_tier": "tier_1_badge",
+      "tamil_label": "சர்வ ஏகாதசி",
+      "english_label": "Sarva Ekadashi",
+      "asset": "tier1/ekadashi_icon.svg",
+      "visual_description": "Small Ekadashi symbol"
+    },
+    {
+      "id": "thiruvonam_icon",
+      "kind": "badge",
+      "render_tier": "tier_1_badge",
+      "tamil_label": "திருவோண விரதம்",
+      "english_label": "Thiruvonam viratham",
+      "asset": "tier1/thiruvonam_icon.svg",
+      "visual_description": "Small Thiruvonam symbol"
+    },
+    {
+      "id": "suba_muhurtham",
+      "kind": "illustration",
+      "render_tier": "tier_2_observance",
+      "tamil_label": "சுபமுகூர்த்தம்",
+      "english_label": "Suba Muhurtham (auspicious wedding day)",
+      "asset": "tier2/suba_muhurtham.svg",
+      "visual_description": "Bride and groom exchanging garlands (sometimes inside a heart frame)"
+    },
+    {
+      "id": "sarva_ekadashi",
+      "kind": "illustration",
+      "render_tier": "tier_2_observance",
+      "tamil_label": "சர்வ ஏகாதசி",
+      "english_label": "Sarva Ekadashi",
+      "asset": "tier2/sarva_ekadashi.svg",
+      "visual_description": "Temple gopuram / Lord Venkateswara motif"
+    },
+    {
+      "id": "pradosham",
+      "kind": "illustration",
+      "render_tier": "tier_2_observance",
+      "tamil_label": "பிரதோஷம்",
+      "english_label": "Pradosham",
+      "asset": "tier2/pradosham.svg",
+      "visual_description": "Nandi (bull)"
+    },
+    {
+      "id": "chathurthi_viratham",
+      "kind": "illustration",
+      "render_tier": "tier_2_observance",
+      "tamil_label": "சதுர்த்தி விரதம்",
+      "english_label": "Chathurthi viratham",
+      "asset": "tier2/chathurthi_viratham.svg",
+      "visual_description": "Lord Ganesha"
+    },
+    {
+      "id": "sashti_viratham",
+      "kind": "illustration",
+      "render_tier": "tier_2_observance",
+      "tamil_label": "ஷஷ்டி விரதம்",
+      "english_label": "Sashti viratham",
+      "asset": "tier2/sashti_viratham.svg",
+      "visual_description": "Lord Murugan (young deity with vel)"
+    },
+    {
+      "id": "bhogi",
+      "kind": "illustration",
+      "render_tier": "tier_3_festival",
+      "tamil_label": "போகிப் பண்டிகை",
+      "english_label": "Bhogi Festival",
+      "asset": "tier3/bhogi.svg",
+      "visual_description": "Illustration for போகிப் பண்டிகை (caption printed beneath)"
+    },
+    {
+      "id": "thai_pongal",
+      "kind": "illustration",
+      "render_tier": "tier_3_festival",
+      "tamil_label": "தைப்பொங்கல்",
+      "english_label": "Thai Pongal",
+      "asset": "tier3/thai_pongal.svg",
+      "visual_description": "Illustration for தைப்பொங்கல் (caption printed beneath)"
+    },
+    {
+      "id": "maattu_pongal",
+      "kind": "illustration",
+      "render_tier": "tier_3_festival",
+      "tamil_label": "மாட்டுப் பொங்கல்",
+      "english_label": "Maattu Pongal",
+      "asset": "tier3/maattu_pongal.svg",
+      "visual_description": "Illustration for மாட்டுப் பொங்கல் (caption printed beneath)"
+    },
+    {
+      "id": "thiruvalluvar_day",
+      "kind": "illustration",
+      "render_tier": "tier_3_festival",
+      "tamil_label": "திருவள்ளுவர் தினம்",
+      "english_label": "Thiruvalluvar Day",
+      "asset": "tier3/thiruvalluvar_day.svg",
+      "visual_description": "Illustration for திருவள்ளுவர் தினம் (caption printed beneath)"
+    },
+    {
+      "id": "uzhavar_thirunal",
+      "kind": "illustration",
+      "render_tier": "tier_3_festival",
+      "tamil_label": "உழவர் திருநாள்",
+      "english_label": "Uzhavar Thirunal (Farmers Day / Kaanum Pongal)",
+      "asset": "tier3/uzhavar_thirunal.svg",
+      "visual_description": "Illustration for உழவர் திருநாள் (caption printed beneath)"
+    },
+    {
+      "id": "thaipusam",
+      "kind": "illustration",
+      "render_tier": "tier_3_festival",
+      "tamil_label": "தைப்பூசம்",
+      "english_label": "Thaipusam",
+      "asset": "tier3/thaipusam.svg",
+      "visual_description": "Illustration for தைப்பூசம் (caption printed beneath)"
+    },
+    {
+      "id": "republic_day",
+      "kind": "illustration",
+      "render_tier": "tier_3_festival",
+      "tamil_label": "இந்திய குடியரசு தினம்",
+      "english_label": "Republic Day of India",
+      "asset": "tier3/republic_day.svg",
+      "visual_description": "Illustration for இந்திய குடியரசு தினம் (caption printed beneath)"
+    },
+    {
+      "id": "maha_shivaratri",
+      "kind": "illustration",
+      "render_tier": "tier_3_festival",
+      "tamil_label": "மஹா சிவராத்திரி",
+      "english_label": "Maha Shivaratri",
+      "asset": "tier3/maha_shivaratri.svg",
+      "visual_description": "Illustration for மஹா சிவராத்திரி (caption printed beneath)"
+    },
+    {
+      "id": "ramzan",
+      "kind": "illustration",
+      "render_tier": "tier_3_festival",
+      "tamil_label": "ரமலான் பண்டிகை",
+      "english_label": "Ramzan (Eid-ul-Fitr)",
+      "asset": "tier3/ramzan.svg",
+      "visual_description": "Illustration for ரமலான் பண்டிகை (caption printed beneath)"
+    },
+    {
+      "id": "holi",
+      "kind": "illustration",
+      "render_tier": "tier_3_festival",
+      "tamil_label": "ஹோலிப் பண்டிகை",
+      "english_label": "Holi",
+      "asset": "tier3/holi.svg",
+      "visual_description": "Illustration for ஹோலிப் பண்டிகை (caption printed beneath)"
+    },
+    {
+      "id": "good_friday",
+      "kind": "illustration",
+      "render_tier": "tier_3_festival",
+      "tamil_label": "புனித வெள்ளி",
+      "english_label": "Good Friday",
+      "asset": "tier3/good_friday.svg",
+      "visual_description": "Illustration for புனித வெள்ளி (caption printed beneath)"
+    },
+    {
+      "id": "easter",
+      "kind": "illustration",
+      "render_tier": "tier_3_festival",
+      "tamil_label": "ஈஸ்டர்",
+      "english_label": "Easter",
+      "asset": "tier3/easter.svg",
+      "visual_description": "Illustration for ஈஸ்டர் (caption printed beneath)"
+    },
+    {
+      "id": "ugadi",
+      "kind": "illustration",
+      "render_tier": "tier_3_festival",
+      "tamil_label": "யுகாதி தெலுங்கு வருடப் பிறப்பு",
+      "english_label": "Ugadi (Telugu New Year)",
+      "asset": "tier3/ugadi.svg",
+      "visual_description": "Illustration for யுகாதி தெலுங்கு வருடப் பிறப்பு (caption printed beneath)"
+    },
+    {
+      "id": "ambedkar_birthday",
+      "kind": "illustration",
+      "render_tier": "tier_3_festival",
+      "tamil_label": "அம்பேத்கர் பிறந்தநாள்",
+      "english_label": "Dr. B. R. Ambedkar Birthday",
+      "asset": "tier3/ambedkar_birthday.svg",
+      "visual_description": "Illustration for அம்பேத்கர் பிறந்தநாள் (caption printed beneath)"
+    },
+    {
+      "id": "tamil_new_year",
+      "kind": "illustration",
+      "render_tier": "tier_3_festival",
+      "tamil_label": "தமிழ் புத்தாண்டு",
+      "english_label": "Tamil New Year",
+      "asset": "tier3/tamil_new_year.svg",
+      "visual_description": "Illustration for தமிழ் புத்தாண்டு (caption printed beneath)"
+    },
+    {
+      "id": "mahavir_jayanti",
+      "kind": "illustration",
+      "render_tier": "tier_3_festival",
+      "tamil_label": "மஹாவீர் ஜெயந்தி",
+      "english_label": "Mahavir Jayanti",
+      "asset": "tier3/mahavir_jayanti.svg",
+      "visual_description": "Illustration for மஹாவீர் ஜெயந்தி (caption printed beneath)"
+    },
+    {
+      "id": "may_day",
+      "kind": "illustration",
+      "render_tier": "tier_3_festival",
+      "tamil_label": "மே தினம்",
+      "english_label": "May Day (Labour Day)",
+      "asset": "tier3/may_day.svg",
+      "visual_description": "Illustration for மே தினம் (caption printed beneath)"
+    },
+    {
+      "id": "bakrid",
+      "kind": "illustration",
+      "render_tier": "tier_3_festival",
+      "tamil_label": "பக்ரீத் பண்டிகை",
+      "english_label": "Bakrid (Eid-ul-Adha)",
+      "asset": "tier3/bakrid.svg",
+      "visual_description": "Illustration for பக்ரீத் பண்டிகை (caption printed beneath)"
+    },
+    {
+      "id": "muharram",
+      "kind": "illustration",
+      "render_tier": "tier_3_festival",
+      "tamil_label": "மொஹரம் பண்டிகை",
+      "english_label": "Muharram",
+      "asset": "tier3/muharram.svg",
+      "visual_description": "Illustration for மொஹரம் பண்டிகை (caption printed beneath)"
+    },
+    {
+      "id": "independence_day",
+      "kind": "illustration",
+      "render_tier": "tier_3_festival",
+      "tamil_label": "இந்திய சுதந்திர தினம்",
+      "english_label": "Independence Day of India",
+      "asset": "tier3/independence_day.svg",
+      "visual_description": "Illustration for இந்திய சுதந்திர தினம் (caption printed beneath)"
+    },
+    {
+      "id": "milad_un_nabi",
+      "kind": "illustration",
+      "render_tier": "tier_3_festival",
+      "tamil_label": "மீலாடி நபி",
+      "english_label": "Milad-un-Nabi",
+      "asset": "tier3/milad_un_nabi.svg",
+      "visual_description": "Illustration for மீலாடி நபி (caption printed beneath)"
+    },
+    {
+      "id": "gokulashtami",
+      "kind": "illustration",
+      "render_tier": "tier_3_festival",
+      "tamil_label": "கோகுலாஷ்டமி",
+      "english_label": "Gokulashtami (Krishna Jayanthi)",
+      "asset": "tier3/gokulashtami.svg",
+      "visual_description": "Illustration for கோகுலாஷ்டமி (caption printed beneath)"
+    },
+    {
+      "id": "vinayagar_chaturthi",
+      "kind": "illustration",
+      "render_tier": "tier_3_festival",
+      "tamil_label": "ஸ்ரீவிநாயகர் சதுர்த்தி",
+      "english_label": "Vinayagar Chaturthi",
+      "asset": "tier3/vinayagar_chaturthi.svg",
+      "visual_description": "Illustration for ஸ்ரீவிநாயகர் சதுர்த்தி (caption printed beneath)"
+    },
+    {
+      "id": "onam",
+      "kind": "illustration",
+      "render_tier": "tier_3_festival",
+      "tamil_label": "ஓணம் பண்டிகை",
+      "english_label": "Onam",
+      "asset": "tier3/onam.svg",
+      "visual_description": "Illustration for ஓணம் பண்டிகை (caption printed beneath)"
+    },
+    {
+      "id": "gandhi_jayanthi",
+      "kind": "illustration",
+      "render_tier": "tier_3_festival",
+      "tamil_label": "காந்தி ஜெயந்தி",
+      "english_label": "Gandhi Jayanthi",
+      "asset": "tier3/gandhi_jayanthi.svg",
+      "visual_description": "Illustration for காந்தி ஜெயந்தி (caption printed beneath)"
+    },
+    {
+      "id": "ayudha_poojai",
+      "kind": "illustration",
+      "render_tier": "tier_3_festival",
+      "tamil_label": "ஆயுத பூஜை",
+      "english_label": "Ayudha Poojai",
+      "asset": "tier3/ayudha_poojai.svg",
+      "visual_description": "Illustration for ஆயுத பூஜை (caption printed beneath)"
+    },
+    {
+      "id": "saraswathi_poojai",
+      "kind": "illustration",
+      "render_tier": "tier_3_festival",
+      "tamil_label": "சரஸ்வதி பூஜை",
+      "english_label": "Saraswathi Poojai",
+      "asset": "tier3/saraswathi_poojai.svg",
+      "visual_description": "Illustration for சரஸ்வதி பூஜை (caption printed beneath)"
+    },
+    {
+      "id": "vijayadashami",
+      "kind": "illustration",
+      "render_tier": "tier_3_festival",
+      "tamil_label": "விஜயதசமி",
+      "english_label": "Vijayadashami",
+      "asset": "tier3/vijayadashami.svg",
+      "visual_description": "Illustration for விஜயதசமி (caption printed beneath)"
+    },
+    {
+      "id": "deepavali",
+      "kind": "illustration",
+      "render_tier": "tier_3_festival",
+      "tamil_label": "தீபாவளி",
+      "english_label": "Deepavali",
+      "asset": "tier3/deepavali.svg",
+      "visual_description": "Illustration for இனிய தீபாவளி வாழ்த்துக்கள் (caption printed beneath)"
+    },
+    {
+      "id": "thiruvannamalai_karthigai_deepam",
+      "kind": "illustration",
+      "render_tier": "tier_3_festival",
+      "tamil_label": "கார்த்திகை தீபம்",
+      "english_label": "Thiruvannamalai Deepam (Karthigai Deepam)",
+      "asset": "tier3/thiruvannamalai_karthigai_deepam.svg",
+      "visual_description": "Illustration for திருவண்ணாமலை தீபம் (grayscale sheet, no caption printed; identified by motif + day summary)"
+    },
+    {
+      "id": "christmas",
+      "kind": "illustration",
+      "render_tier": "tier_3_festival",
+      "tamil_label": "கிறிஸ்துமஸ்",
+      "english_label": "Christmas",
+      "asset": "tier3/christmas.svg",
+      "visual_description": "Illustration for கிறிஸ்துமஸ் (grayscale sheet, no caption printed; identified by motif + day summary)"
+    },
+    {
+      "id": "aadi_perukku",
+      "kind": "illustration",
+      "render_tier": "tier_4_label_badge",
+      "tamil_label": "ஆடிப் பெருக்கு",
+      "english_label": "Aadi Perukku",
+      "asset": null,
+      "visual_description": "Illustration for ஆடிப் பெருக்கு (caption printed beneath)"
+    },
+    {
+      "id": "aadi_pooram",
+      "kind": "illustration",
+      "render_tier": "tier_4_label_badge",
+      "tamil_label": "ஆடிப்பூரம்",
+      "english_label": "Aadi Pooram",
+      "asset": null,
+      "visual_description": "Illustration for ஆடிப்பூரம் (caption printed beneath)"
+    },
+    {
+      "id": "aavani_avittam",
+      "kind": "illustration",
+      "render_tier": "tier_4_label_badge",
+      "tamil_label": "ஆவணி அவிட்டம்",
+      "english_label": "Aavani Avittam",
+      "asset": null,
+      "visual_description": "Illustration for ஆவணி அவிட்டம் (caption printed beneath)"
+    },
+    {
+      "id": "abdul_kalam_pirantha_naal",
+      "kind": "illustration",
+      "render_tier": "tier_4_label_badge",
+      "tamil_label": "அப்துல் கலாம் பிறந்த நாள்",
+      "english_label": "Dr. A. P. J. Abdul Kalam Birthday",
+      "asset": null,
+      "visual_description": "Illustration for அப்துல் கலாம் பிறந்த நாள் (caption printed beneath)"
+    },
+    {
+      "id": "agni_nakshathiram_mudivu",
+      "kind": "illustration",
+      "render_tier": "tier_4_label_badge",
+      "tamil_label": "அக்னி நட்சத்திரம் முடிவு",
+      "english_label": "Agni Nakshathiram ends",
+      "asset": null,
+      "visual_description": "Illustration for அக்னி நட்சத்திரம் முடிவு (caption printed beneath)"
+    },
+    {
+      "id": "agni_nakshathiram_thuvakkam",
+      "kind": "illustration",
+      "render_tier": "tier_4_label_badge",
+      "tamil_label": "அக்னி நட்சத்திரம் துவக்கம்",
+      "english_label": "Agni Nakshathiram begins",
+      "asset": null,
+      "visual_description": "Illustration for அக்னி நட்சத்திரம் துவக்கம் (caption printed beneath)"
+    },
+    {
+      "id": "akshaya_thrithiyai",
+      "kind": "illustration",
+      "render_tier": "tier_4_label_badge",
+      "tamil_label": "அட்சய திரிதியை",
+      "english_label": "Akshaya Tritiya",
+      "asset": null,
+      "visual_description": "Illustration for அட்சய திரிதியை (caption printed beneath)"
+    },
+    {
+      "id": "ambedkar_ninaivu_naal",
+      "kind": "illustration",
+      "render_tier": "tier_4_label_badge",
+      "tamil_label": "அம்பேத்கார் நினைவு நாள்",
+      "english_label": "Dr. B. R. Ambedkar Remembrance Day (Mahaparinirvan Day)",
+      "asset": null,
+      "visual_description": "Illustration for அம்பேத்கார் நினைவு நாள் (grayscale sheet, no caption printed; identified by motif + day summary)"
+    },
+    {
+      "id": "arignar_anna_pirantha_naal",
+      "kind": "illustration",
+      "render_tier": "tier_4_label_badge",
+      "tamil_label": "அறிஞர் அண்ணா பிறந்த நாள்",
+      "english_label": "Arignar C. N. Annadurai Birthday",
+      "asset": null,
+      "visual_description": "Illustration for அறிஞர் அண்ணா பிறந்த நாள் (caption printed beneath)"
+    },
+    {
+      "id": "armed_forces_flag_day",
+      "kind": "illustration",
+      "render_tier": "tier_4_label_badge",
+      "tamil_label": "இந்திய படை வீரர் கொடி நாள்",
+      "english_label": "Armed Forces Flag Day",
+      "asset": null,
+      "visual_description": "Soldiers saluting the national flag with caption ARMED FORCES FLAG DAY"
+    },
+    {
+      "id": "ayya_vaikundar_avathara_thinam",
+      "kind": "illustration",
+      "render_tier": "tier_4_label_badge",
+      "tamil_label": "அய்யா வைகுண்டர் அவதார தினம்",
+      "english_label": "Ayya Vaikundar Avatar Day",
+      "asset": null,
+      "visual_description": "Illustration for அய்யா வைகுண்டர் அவதார தினம் (caption printed beneath)"
+    },
+    {
+      "id": "ayyappan_maalai_aniyum_vizha",
+      "kind": "illustration",
+      "render_tier": "tier_4_label_badge",
+      "tamil_label": "ஐயப்ப பக்தர்கள் மாலையணியும் விழா",
+      "english_label": "Ayyappa devotees wearing the mala (Mandalakalam begins)",
+      "asset": null,
+      "visual_description": "Ayyappan seated, flanked by two lamps"
+    },
+    {
+      "id": "bharathiyar_pirantha_naal",
+      "kind": "illustration",
+      "render_tier": "tier_4_label_badge",
+      "tamil_label": "மகாகவி பாரதியார் பிறந்த நாள்",
+      "english_label": "Mahakavi Subramania Bharathiyar Birthday",
+      "asset": null,
+      "visual_description": "Illustration for மகாகவி பாரதியார் பிறந்த நாள் (grayscale sheet, no caption printed; identified by motif + day summary)"
+    },
+    {
+      "id": "buddha_poornima",
+      "kind": "illustration",
+      "render_tier": "tier_4_label_badge",
+      "tamil_label": "புத்த பூர்ணிமா",
+      "english_label": "Buddha Purnima",
+      "asset": null,
+      "visual_description": "Illustration for புத்த பூர்ணிமா (caption printed beneath)"
+    },
+    {
+      "id": "chandrasekarendra_saraswathi_thotram",
+      "kind": "illustration",
+      "render_tier": "tier_4_label_badge",
+      "tamil_label": "சந்திரசேகரேந்திர சரஸ்வதி சுவாமிகள் தோற்றம்",
+      "english_label": "Sri Chandrasekarendra Saraswathi Swamigal Jayanthi",
+      "asset": null,
+      "visual_description": "Illustration for சந்திரசேகரேந்திர சரஸ்வதி சுவாமிகள் தோற்றம் (caption printed beneath)"
+    },
+    {
+      "id": "chennai_thinam",
+      "kind": "illustration",
+      "render_tier": "tier_4_label_badge",
+      "tamil_label": "சென்னை தினம்",
+      "english_label": "Chennai Day (Madras Day)",
+      "asset": null,
+      "visual_description": "Illustration for சென்னை தினம் (caption printed beneath)"
+    },
+    {
+      "id": "chithirai_pournami",
+      "kind": "illustration",
+      "render_tier": "tier_4_label_badge",
+      "tamil_label": "சித்ரா பௌர்ணமி",
+      "english_label": "Chithirai Pournami",
+      "asset": null,
+      "visual_description": "Illustration for சித்ரா பௌர்ணமி (caption printed beneath)"
+    },
+    {
+      "id": "cm_joseph_vijay_pirantha_naal",
+      "kind": "illustration",
+      "render_tier": "tier_4_label_badge",
+      "tamil_label": "தமிழ்நாடு முதலமைச்சர் ச. ஜோசப் விஜய் பிறந்த நாள்",
+      "english_label": "Tamil Nadu Chief Minister C. Joseph Vijay Birthday",
+      "asset": null,
+      "visual_description": "Illustration for தமிழ்நாடு முதலமைச்சர் ச. ஜோசப் விஜய் பிறந்த நாள் (caption printed beneath)"
+    },
+    {
+      "id": "deva_matha_pirantha_naal",
+      "kind": "illustration",
+      "render_tier": "tier_4_label_badge",
+      "tamil_label": "தேவ மாதா பிறந்த நாள்",
+      "english_label": "Nativity of Mary",
+      "asset": null,
+      "visual_description": "Illustration for தேவ மாதா பிறந்த நாள் (caption printed beneath)"
+    },
+    {
+      "id": "devamatha_kaatchiyaruliya_thinam",
+      "kind": "illustration",
+      "render_tier": "tier_4_label_badge",
+      "tamil_label": "தேவமாதா காட்சியருளிய தினம்",
+      "english_label": "Our Lady of Apparition (Mary)",
+      "asset": null,
+      "visual_description": "Illustration for தேவமாதா காட்சியருளிய தினம் (caption printed beneath)"
+    },
+    {
+      "id": "devamatha_karuvutra_thirunaal",
+      "kind": "illustration",
+      "render_tier": "tier_4_label_badge",
+      "tamil_label": "தேவமாதா கருவுற்ற திருநாள்",
+      "english_label": "Immaculate Conception of Mary (Feast)",
+      "asset": null,
+      "visual_description": "Virgin Mary holding the infant Jesus with a star halo"
+    },
+    {
+      "id": "devamatha_parisutharana_thirunaal",
+      "kind": "illustration",
+      "render_tier": "tier_4_label_badge",
+      "tamil_label": "தேவமாதா பரிசுத்தரான திருநாள்",
+      "english_label": "Presentation of the Lord / Purification of Mary",
+      "asset": null,
+      "visual_description": "Illustration for தேவமாதா பரிசுத்தரான திருநாள் (caption printed beneath)"
+    },
+    {
+      "id": "edappadi_palaniswami_pirantha_naal",
+      "kind": "illustration",
+      "render_tier": "tier_4_label_badge",
+      "tamil_label": "எடப்பாடி க. பழனிசாமி பிறந்தநாள்",
+      "english_label": "Edappadi K. Palaniswami Birthday",
+      "asset": null,
+      "visual_description": "Illustration for எடப்பாடி க. பழனிசாமி பிறந்தநாள் (caption printed beneath)"
+    },
+    {
+      "id": "ekadashi",
+      "kind": "illustration",
+      "render_tier": "tier_4_label_badge",
+      "tamil_label": "ஏகாதசி",
+      "english_label": "Ekadashi",
+      "asset": null,
+      "visual_description": "Temple gopuram / Lord Venkateswara motif"
+    },
+    {
+      "id": "indira_gandhi_pirantha_naal",
+      "kind": "illustration",
+      "render_tier": "tier_4_label_badge",
+      "tamil_label": "இந்திரா காந்தி பிறந்த நாள்",
+      "english_label": "Indira Gandhi Birthday",
+      "asset": null,
+      "visual_description": "Illustration for இந்திரா காந்தி பிறந்த நாள் (grayscale sheet, no caption printed; identified by motif + day summary)"
+    },
+    {
+      "id": "ishti_kaalam",
+      "kind": "illustration",
+      "render_tier": "tier_4_label_badge",
+      "tamil_label": "இஷ்டி காலம்",
+      "english_label": "Ishti kaalam",
+      "asset": null,
+      "visual_description": "Illustration for இஷ்டி காலம் (caption printed beneath)"
+    },
+    {
+      "id": "jawaharlal_nehru_pirantha_naal",
+      "kind": "illustration",
+      "render_tier": "tier_4_label_badge",
+      "tamil_label": "ஜவஹர்லால் நேரு பிறந்த நாள்",
+      "english_label": "Jawaharlal Nehru Birthday (Children's Day)",
+      "asset": null,
+      "visual_description": "Illustration for ஜவஹர்லால் நேரு பிறந்த நாள் (grayscale sheet, no caption printed; identified by motif + day summary)"
+    },
+    {
+      "id": "jayalalithaa_ninaivu_naal",
+      "kind": "illustration",
+      "render_tier": "tier_4_label_badge",
+      "tamil_label": "செல்வி ஜெ. ஜெயலலிதா நினைவு நாள்",
+      "english_label": "J. Jayalalithaa Remembrance Day",
+      "asset": null,
+      "visual_description": "Illustration for செல்வி ஜெ. ஜெயலலிதா நினைவு நாள் (grayscale sheet, no caption printed; identified by motif + day summary)"
+    },
+    {
+      "id": "jayalalithaa_pirantha_naal",
+      "kind": "illustration",
+      "render_tier": "tier_4_label_badge",
+      "tamil_label": "செல்வி ஜெ. ஜெயலலிதா பிறந்த நாள்",
+      "english_label": "J. Jayalalithaa Birthday",
+      "asset": null,
+      "visual_description": "Illustration for செல்வி ஜெ. ஜெயலலிதா பிறந்த நாள் (caption printed beneath)"
+    },
+    {
+      "id": "kalaignar_karunanidhi_pirantha_naal",
+      "kind": "illustration",
+      "render_tier": "tier_4_label_badge",
+      "tamil_label": "கலைஞர் மு. கருணாநிதி பிறந்த நாள்",
+      "english_label": "Kalaignar M. Karunanidhi Birthday",
+      "asset": null,
+      "visual_description": "Illustration for கலைஞர் மு. கருணாநிதி பிறந்த நாள் (caption printed beneath)"
+    },
+    {
+      "id": "kallazhagar_vaigai_ezhuntharulal",
+      "kind": "illustration",
+      "render_tier": "tier_4_label_badge",
+      "tamil_label": "கள்ளழகர் வைகை எழுந்தருளல்",
+      "english_label": "Kallazhagar entering the Vaigai",
+      "asset": null,
+      "visual_description": "Illustration for கள்ளழகர் வைகை எழுந்தருளல் (caption printed beneath)"
+    },
+    {
+      "id": "kamarajar_pirantha_naal",
+      "kind": "illustration",
+      "render_tier": "tier_4_label_badge",
+      "tamil_label": "பெருந்தலைவர் காமராஜர் பிறந்த நாள்",
+      "english_label": "Perunthalaivar K. Kamaraj Birthday",
+      "asset": null,
+      "visual_description": "Illustration for பெருந்தலைவர் காமராஜர் பிறந்த நாள் (caption printed beneath)"
+    },
+    {
+      "id": "karthar_roobam_maariya_thinam",
+      "kind": "illustration",
+      "render_tier": "tier_4_label_badge",
+      "tamil_label": "கர்த்தர் ரூபம் மாறிய தினம்",
+      "english_label": "Transfiguration of the Lord",
+      "asset": null,
+      "visual_description": "Illustration for கர்த்தர் ரூபம் மாறிய தினம் (caption printed beneath)"
+    },
+    {
+      "id": "karthigai_viratham",
+      "kind": "illustration",
+      "render_tier": "tier_4_label_badge",
+      "tamil_label": "கார்த்திகை விரதம்",
+      "english_label": "Karthigai viratham",
+      "asset": null,
+      "visual_description": "Lord Murugan"
+    },
+    {
+      "id": "madha_sivarathiri",
+      "kind": "illustration",
+      "render_tier": "tier_4_label_badge",
+      "tamil_label": "மாத சிவராத்திரி",
+      "english_label": "Monthly Sivarathiri",
+      "asset": null,
+      "visual_description": "Lord Shiva with trident"
+    },
+    {
+      "id": "maha_sankatahara_chathurthi",
+      "kind": "illustration",
+      "render_tier": "tier_4_label_badge",
+      "tamil_label": "மஹா சங்கடஹர சதுர்த்தி",
+      "english_label": "Maha Sankatahara Chathurthi",
+      "asset": null,
+      "visual_description": "Lord Ganesha"
+    },
+    {
+      "id": "mahabharani",
+      "kind": "illustration",
+      "render_tier": "tier_4_label_badge",
+      "tamil_label": "மஹாபரணி",
+      "english_label": "Mahabharani",
+      "asset": null,
+      "visual_description": "Illustration for மஹாபரணி (caption printed beneath)"
+    },
+    {
+      "id": "mahalakshmi_viratham",
+      "kind": "illustration",
+      "render_tier": "tier_4_label_badge",
+      "tamil_label": "மஹாலெட்சுமி விரதம்",
+      "english_label": "Mahalakshmi Viratham",
+      "asset": null,
+      "visual_description": "Illustration for மஹாலெட்சுமி விரதம் (caption printed beneath)"
+    },
+    {
+      "id": "mahalaya_amavasai",
+      "kind": "illustration",
+      "render_tier": "tier_4_label_badge",
+      "tamil_label": "மஹாளய அமாவாஸ்யை",
+      "english_label": "Mahalaya Amavasai",
+      "asset": null,
+      "visual_description": "Illustration for மஹாளய அமாவாஸ்யை (caption printed beneath)"
+    },
+    {
+      "id": "makara_jothi_darisanam",
+      "kind": "illustration",
+      "render_tier": "tier_4_label_badge",
+      "tamil_label": "மகரஜோதி தரிசனம்",
+      "english_label": "Makara Jyothi Darisanam (Sabarimala)",
+      "asset": null,
+      "visual_description": "Illustration for மகரஜோதி தரிசனம் (caption printed beneath)"
+    },
+    {
+      "id": "malaysia_national_day",
+      "kind": "illustration",
+      "render_tier": "tier_4_label_badge",
+      "tamil_label": "மலேசியா சுதந்திர தினம்",
+      "english_label": "Malaysia National Day",
+      "asset": null,
+      "visual_description": "Illustration for Malaysia National Day (caption printed beneath)"
+    },
+    {
+      "id": "masi_magam",
+      "kind": "illustration",
+      "render_tier": "tier_4_label_badge",
+      "tamil_label": "மாசி மகம்",
+      "english_label": "Masi Magam",
+      "asset": null,
+      "visual_description": "Illustration for மாசி மகம் (caption printed beneath)"
+    },
+    {
+      "id": "mgr_periyar_ninaivu_naal",
+      "kind": "illustration",
+      "render_tier": "tier_4_label_badge",
+      "tamil_label": "எம்.ஜி.ஆர், பெரியார் நினைவு நாள்",
+      "english_label": "M. G. R. and Periyar Remembrance Day",
+      "asset": null,
+      "visual_description": "Illustration for எம்.ஜி.ஆர், பெரியார் நினைவு நாள் (grayscale sheet, no caption printed; identified by motif + day summary)"
+    },
+    {
+      "id": "mgr_pirantha_naal",
+      "kind": "illustration",
+      "render_tier": "tier_4_label_badge",
+      "tamil_label": "எம். ஜி. ஆர். பிறந்த நாள்",
+      "english_label": "M. G. Ramachandran (MGR) Birthday",
+      "asset": null,
+      "visual_description": "Illustration for எம். ஜி. ஆர். பிறந்த நாள் (caption printed beneath)"
+    },
+    {
+      "id": "mk_stalin_pirantha_naal",
+      "kind": "illustration",
+      "render_tier": "tier_4_label_badge",
+      "tamil_label": "மு.க.ஸ்டாலின் பிறந்தநாள்",
+      "english_label": "M. K. Stalin Birthday",
+      "asset": null,
+      "visual_description": "Illustration for மு.க.ஸ்டாலின் பிறந்தநாள் (caption printed beneath)"
+    },
+    {
+      "id": "ms_subbulakshmi_ninaivu_naal",
+      "kind": "illustration",
+      "render_tier": "tier_4_label_badge",
+      "tamil_label": "எம்.எஸ். சுப்புலெக்ஷ்மி நினைவு நாள்",
+      "english_label": "M. S. Subbulakshmi Remembrance Day",
+      "asset": null,
+      "visual_description": "Portrait of an elderly woman with bindi (M. S. Subbulakshmi)"
+    },
+    {
+      "id": "navarathiri_aarambam",
+      "kind": "illustration",
+      "render_tier": "tier_4_label_badge",
+      "tamil_label": "நவராத்திரி ஆரம்பம்",
+      "english_label": "Navaratri begins",
+      "asset": null,
+      "visual_description": "Illustration for நவராத்திரி ஆரம்பம் (caption printed beneath)"
+    },
+    {
+      "id": "panguni_uthiram",
+      "kind": "illustration",
+      "render_tier": "tier_4_label_badge",
+      "tamil_label": "பங்குனி உத்திரம்",
+      "english_label": "Panguni Uthiram",
+      "asset": null,
+      "visual_description": "Illustration for பங்குனி உத்திரம் (caption printed beneath)"
+    },
+    {
+      "id": "paramahamsa_yoganandar_pirantha_naal",
+      "kind": "illustration",
+      "render_tier": "tier_4_label_badge",
+      "tamil_label": "பரமஹம்ச யோகானந்தர் பிறந்த நாள்",
+      "english_label": "Paramahamsa Yogananda Birthday",
+      "asset": null,
+      "visual_description": "Illustration for பரமஹம்ச யோகானந்தர் பிறந்த நாள் (caption printed beneath)"
+    },
+    {
+      "id": "pasumpon_muthuramalinga_thevar_jayanthi",
+      "kind": "illustration",
+      "render_tier": "tier_4_label_badge",
+      "tamil_label": "பசும்பொன் முத்துராமலிங்க தேவர் ஜயந்தி",
+      "english_label": "Pasumpon Muthuramalinga Thevar Jayanthi",
+      "asset": null,
+      "visual_description": "Illustration for பசும்பொன் முத்துராமலிங்க தேவர் ஜயந்தி (caption printed beneath)"
+    },
+    {
+      "id": "pm_narendra_modi_pirantha_naal",
+      "kind": "illustration",
+      "render_tier": "tier_4_label_badge",
+      "tamil_label": "பிரதமர் நரேந்திர மோடி பிறந்த நாள்",
+      "english_label": "Prime Minister Narendra Modi Birthday",
+      "asset": null,
+      "visual_description": "Illustration for பிரதமர் நரேந்திர மோடி பிறந்த நாள் (caption printed beneath)"
+    },
+    {
+      "id": "pournami_illustration",
+      "kind": "illustration",
+      "render_tier": "tier_4_label_badge",
+      "tamil_label": "பௌர்ணமி",
+      "english_label": "Pournami",
+      "asset": null,
+      "visual_description": "Illustration for பௌர்ணமி (caption printed beneath)"
+    },
+    {
+      "id": "rajiv_gandhi_pirantha_naal",
+      "kind": "illustration",
+      "render_tier": "tier_4_label_badge",
+      "tamil_label": "ராஜீவ் காந்தி பிறந்தநாள்",
+      "english_label": "Rajiv Gandhi Birthday",
+      "asset": null,
+      "visual_description": "Illustration for ராஜீவ் காந்தி பிறந்தநாள் (caption printed beneath)"
+    },
+    {
+      "id": "ramakrishna_paramahamsar_thotram",
+      "kind": "illustration",
+      "render_tier": "tier_4_label_badge",
+      "tamil_label": "ராமகிருஷ்ண பரமஹம்சர் தோற்றம்",
+      "english_label": "Sri Ramakrishna Paramahamsa Birthday",
+      "asset": null,
+      "visual_description": "Illustration for ராமகிருஷ்ண பரமஹம்சர் தோற்றம் (caption printed beneath)"
+    },
+    {
+      "id": "ramalan_muthal_thethi",
+      "kind": "illustration",
+      "render_tier": "tier_4_label_badge",
+      "tamil_label": "ரமலான் முதல் தேதி",
+      "english_label": "First Day of Ramzan",
+      "asset": null,
+      "visual_description": "Illustration for ரமலான் முதல் தேதி (caption printed beneath)"
+    },
+    {
+      "id": "ramanujar_pirantha_naal",
+      "kind": "illustration",
+      "render_tier": "tier_4_label_badge",
+      "tamil_label": "கணிதமேதை ராமானுஜர் பிறந்த நாள்",
+      "english_label": "Srinivasa Ramanujan Birthday",
+      "asset": null,
+      "visual_description": "Portrait of a young man in a jacket (Srinivasa Ramanujan)"
+    },
+    {
+      "id": "ratha_sapthami",
+      "kind": "illustration",
+      "render_tier": "tier_4_label_badge",
+      "tamil_label": "ரத சப்தமி",
+      "english_label": "Ratha Sapthami",
+      "asset": null,
+      "visual_description": "Illustration for ரத சப்தமி (caption printed beneath)"
+    },
+    {
+      "id": "sani_pradosham",
+      "kind": "illustration",
+      "render_tier": "tier_4_label_badge",
+      "tamil_label": "சனிப் பிரதோஷம்",
+      "english_label": "Saturday Pradosham",
+      "asset": null,
+      "visual_description": "Nandi (bull)"
+    },
+    {
+      "id": "sankatahara_chathurthi",
+      "kind": "illustration",
+      "render_tier": "tier_4_label_badge",
+      "tamil_label": "சங்கடஹர சதுர்த்தி",
+      "english_label": "Sankatahara Chathurthi",
+      "asset": null,
+      "visual_description": "Lord Ganesha"
+    },
+    {
+      "id": "sarva_amavasai",
+      "kind": "illustration",
+      "render_tier": "tier_4_label_badge",
+      "tamil_label": "சர்வ அமாவாசை",
+      "english_label": "Sarva Amavasai",
+      "asset": null,
+      "visual_description": "Illustration for சர்வ அமாவாசை (caption printed beneath)"
+    },
+    {
+      "id": "smartha_ekadashi",
+      "kind": "illustration",
+      "render_tier": "tier_4_label_badge",
+      "tamil_label": "ஸ்மார்த்த ஏகாதசி",
+      "english_label": "Smartha Ekadashi",
+      "asset": null,
+      "visual_description": "Temple gopuram / Lord Venkateswara motif"
+    },
+    {
+      "id": "sri_anumaan_jayanthi",
+      "kind": "illustration",
+      "render_tier": "tier_4_label_badge",
+      "tamil_label": "ஸ்ரீ அனுமந் ஜெயந்தி",
+      "english_label": "Sri Hanuman Jayanthi",
+      "asset": null,
+      "visual_description": "Illustration for ஸ்ரீ அனுமந் ஜெயந்தி (caption printed beneath)"
+    },
+    {
+      "id": "sri_lanka_independence_day",
+      "kind": "illustration",
+      "render_tier": "tier_4_label_badge",
+      "tamil_label": "இலங்கை சுதந்திர தினம்",
+      "english_label": "Sri Lanka Independence Day",
+      "asset": null,
+      "visual_description": "Illustration for இலங்கை சுதந்திர தினம் (caption printed beneath)"
+    },
+    {
+      "id": "sri_rama_navami",
+      "kind": "illustration",
+      "render_tier": "tier_4_label_badge",
+      "tamil_label": "ஸ்ரீராமநவமி",
+      "english_label": "Sri Rama Navami",
+      "asset": null,
+      "visual_description": "Illustration for ஸ்ரீராமநவமி (caption printed beneath)"
+    },
+    {
+      "id": "srimath_sankara_jayanthi",
+      "kind": "illustration",
+      "render_tier": "tier_4_label_badge",
+      "tamil_label": "ஸ்ரீமத் சங்கர ஜெயந்தி",
+      "english_label": "Sri Adi Sankara Jayanthi",
+      "asset": null,
+      "visual_description": "Illustration for ஸ்ரீமத் சங்கர ஜெயந்தி (caption printed beneath)"
+    },
+    {
+      "id": "swami_vivekanandar_pirantha_naal",
+      "kind": "illustration",
+      "render_tier": "tier_4_label_badge",
+      "tamil_label": "சுவாமி விவேகானந்தர் பிறந்த நாள்",
+      "english_label": "Swami Vivekananda Birthday",
+      "asset": null,
+      "visual_description": "Illustration for சுவாமி விவேகானந்தர் பிறந்த நாள் (caption printed beneath)"
+    },
+    {
+      "id": "thai_amavasai",
+      "kind": "illustration",
+      "render_tier": "tier_4_label_badge",
+      "tamil_label": "தை அமாவாசை",
+      "english_label": "Thai Amavasai",
+      "asset": null,
+      "visual_description": "Illustration for தை அமாவாசை (caption printed beneath)"
+    },
+    {
+      "id": "thandhai_periyar_pirantha_naal",
+      "kind": "illustration",
+      "render_tier": "tier_4_label_badge",
+      "tamil_label": "தந்தை பெரியார் பிறந்த நாள்",
+      "english_label": "Thanthai Periyar Birthday",
+      "asset": null,
+      "visual_description": "Illustration for தந்தை பெரியார் பிறந்த நாள் (caption printed beneath)"
+    },
+    {
+      "id": "theipirai_sashti_viratham",
+      "kind": "illustration",
+      "render_tier": "tier_4_label_badge",
+      "tamil_label": "தேய்பிறை ஷஷ்டி விரதம்",
+      "english_label": "Waning-moon Sashti viratham",
+      "asset": null,
+      "visual_description": "Lord Murugan (young deity with vel)"
+    },
+    {
+      "id": "thiruvonam_viratham",
+      "kind": "illustration",
+      "render_tier": "tier_4_label_badge",
+      "tamil_label": "திருவோண விரதம்",
+      "english_label": "Thiruvonam viratham",
+      "asset": null,
+      "visual_description": "Illustration for திருவோண விரதம் (caption printed beneath)"
+    },
+    {
+      "id": "vadalur_arutperunjothi_darisanam",
+      "kind": "illustration",
+      "render_tier": "tier_4_label_badge",
+      "tamil_label": "வடலூர் அருட்பெருஞ்ஜோதி தரிசனம்",
+      "english_label": "Vadalur Arutperunjothi Darisanam",
+      "asset": null,
+      "visual_description": "Illustration for வடலூர் அருட்பெருஞ்ஜோதி தரிசனம் (caption printed beneath)"
+    },
+    {
+      "id": "vaikasi_visakam",
+      "kind": "illustration",
+      "render_tier": "tier_4_label_badge",
+      "tamil_label": "வைகாசி விசாகம்",
+      "english_label": "Vaikasi Visakam",
+      "asset": null,
+      "visual_description": "Illustration for வைகாசி விசாகம் (caption printed beneath)"
+    },
+    {
+      "id": "vaishnava_ekadashi",
+      "kind": "illustration",
+      "render_tier": "tier_4_label_badge",
+      "tamil_label": "வைஷ்ணவ ஏகாதசி",
+      "english_label": "Vaishnava Ekadashi",
+      "asset": null,
+      "visual_description": "Temple gopuram / Lord Venkateswara motif"
+    },
+    {
+      "id": "vallalar_pirantha_naal",
+      "kind": "illustration",
+      "render_tier": "tier_4_label_badge",
+      "tamil_label": "வள்ளலார் பிறந்த நாள்",
+      "english_label": "Vallalar Birthday",
+      "asset": null,
+      "visual_description": "Illustration for வள்ளலார் பிறந்த நாள் (caption printed beneath)"
+    },
+    {
+      "id": "varalakshmi_viratham",
+      "kind": "illustration",
+      "render_tier": "tier_4_label_badge",
+      "tamil_label": "வரலெட்சுமி விரதம்",
+      "english_label": "Varalakshmi Viratham",
+      "asset": null,
+      "visual_description": "Illustration for வரலெட்சுமி விரதம் (caption printed beneath)"
+    },
+    {
+      "id": "variyar_swamigal_thotram",
+      "kind": "illustration",
+      "render_tier": "tier_4_label_badge",
+      "tamil_label": "வாரியார் சுவாமிகள் தோற்றம்",
+      "english_label": "Kirupananda Variyar Swamigal Day",
+      "asset": null,
+      "visual_description": "Illustration for வாரியார் சுவாமிகள் தோற்றம் (caption printed beneath)"
+    },
+    {
+      "id": "vasantha_panchami",
+      "kind": "illustration",
+      "render_tier": "tier_4_label_badge",
+      "tamil_label": "வசந்த பஞ்சமி",
+      "english_label": "Vasantha Panchami",
+      "asset": null,
+      "visual_description": "Illustration for வசந்த பஞ்சமி (caption printed beneath)"
+    },
+    {
+      "id": "vasthu_naal",
+      "kind": "illustration",
+      "render_tier": "tier_4_label_badge",
+      "tamil_label": "வாஸ்து நாள்",
+      "english_label": "Vasthu day",
+      "asset": null,
+      "visual_description": "House / building drawing"
+    },
+    {
+      "id": "voc_ninaivu_naal",
+      "kind": "illustration",
+      "render_tier": "tier_4_label_badge",
+      "tamil_label": "வ.உ.சி. நினைவு நாள்",
+      "english_label": "V. O. Chidambaram (V.O.C.) Remembrance Day",
+      "asset": null,
+      "visual_description": "Illustration for வ.உ.சி. நினைவு நாள் (grayscale sheet, no caption printed; identified by motif + day summary)"
+    },
+    {
+      "id": "world_valentines_day",
+      "kind": "illustration",
+      "render_tier": "tier_4_label_badge",
+      "tamil_label": "உலக காதலர் தினம்",
+      "english_label": "World Valentine's Day",
+      "asset": null,
+      "visual_description": "Illustration for உலக காதலர் தினம் (caption printed beneath)"
+    }
+  ]
+}

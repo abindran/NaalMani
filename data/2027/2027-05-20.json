@@ -60,5 +60,36 @@
     "katakam": "வி\nகே",
     "simmam": "செ",
     "makaram": "ரா"
-  }
+  },
+  "icons": [
+    {
+      "id": "pournami_circle",
+      "kind": "badge",
+      "render_tier": "tier_1_badge",
+      "tamil_label": "பௌர்ணமி",
+      "english_label": "Pournami (full moon)"
+    },
+    {
+      "id": "buddha_poornima",
+      "kind": "illustration",
+      "render_tier": "tier_4_label_badge",
+      "tamil_label": "புத்த பூர்ணிமா",
+      "english_label": "Buddha Purnima"
+    },
+    {
+      "id": "vaikasi_visakam",
+      "kind": "illustration",
+      "render_tier": "tier_4_label_badge",
+      "tamil_label": "வைகாசி விசாகம்",
+      "english_label": "Vaikasi Visakam"
+    },
+    {
+      "id": "chandrasekarendra_saraswathi_thotram",
+      "kind": "illustration",
+      "render_tier": "tier_4_label_badge",
+      "tamil_label": "சந்திரசேகரேந்திர சரஸ்வதி சுவாமிகள் தோற்றம்",
+      "english_label": "Sri Chandrasekarendra Saraswathi Swamigal Jayanthi"
+    }
+  ],
+  "banner_notes": []
 }

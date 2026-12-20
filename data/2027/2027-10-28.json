@@ -60,5 +60,38 @@
     "viruchigam": "செ",
     "thulam": "சூ\nசு",
     "kanni": "பு"
-  }
+  },
+  "icons": [
+    {
+      "id": "govt_holiday_emblem",
+      "kind": "emblem",
+      "render_tier": "tier_1_badge",
+      "tamil_label": "அரசு விடுமுறை",
+      "english_label": "Government holiday (Ashoka emblem)"
+    },
+    {
+      "id": "suba_muhurtham",
+      "kind": "illustration",
+      "render_tier": "tier_2_observance",
+      "tamil_label": "சுபமுகூர்த்தம்",
+      "english_label": "Suba Muhurtham (auspicious wedding day)"
+    },
+    {
+      "id": "deepavali",
+      "kind": "illustration",
+      "render_tier": "tier_3_festival",
+      "tamil_label": "தீபாவளி",
+      "english_label": "Deepavali"
+    },
+    {
+      "id": "vasthu_naal",
+      "kind": "illustration",
+      "render_tier": "tier_4_label_badge",
+      "tamil_label": "வாஸ்து நாள்",
+      "english_label": "Vasthu day"
+    }
+  ],
+  "banner_notes": [
+    "இனிய தீபாவளி வாழ்த்துக்கள்"
+  ]
 }

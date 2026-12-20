@@ -58,5 +58,22 @@
     "katakam": "வி\nசெ\nகே",
     "makaram": "ரா",
     "kumbam": "சு"
-  }
+  },
+  "icons": [
+    {
+      "id": "karinaal_sun",
+      "kind": "badge",
+      "render_tier": "tier_1_badge",
+      "tamil_label": "கரிநாள்",
+      "english_label": "Karinaal (inauspicious day)"
+    },
+    {
+      "id": "ekadashi",
+      "kind": "illustration",
+      "render_tier": "tier_4_label_badge",
+      "tamil_label": "ஏகாதசி",
+      "english_label": "Ekadashi"
+    }
+  ],
+  "banner_notes": []
 }

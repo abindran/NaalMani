@@ -58,5 +58,24 @@
     "katakam": "வி\nசெ\nகே",
     "makaram": "ரா",
     "kumbam": "பு\nசு"
-  }
+  },
+  "icons": [
+    {
+      "id": "govt_holiday_emblem",
+      "kind": "emblem",
+      "render_tier": "tier_1_badge",
+      "tamil_label": "அரசு விடுமுறை",
+      "english_label": "Government holiday (Ashoka emblem)"
+    },
+    {
+      "id": "good_friday",
+      "kind": "illustration",
+      "render_tier": "tier_3_festival",
+      "tamil_label": "புனித வெள்ளி",
+      "english_label": "Good Friday"
+    }
+  ],
+  "banner_notes": [
+    "GOOD FRIDAY"
+  ]
 }

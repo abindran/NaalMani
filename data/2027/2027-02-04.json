@@ -59,5 +59,22 @@
     "simmam": "செ\nவி",
     "dhanusu": "சு",
     "makaram": "சூ\nபு\nரா"
-  }
+  },
+  "icons": [
+    {
+      "id": "sri_lanka_independence_day",
+      "kind": "illustration",
+      "render_tier": "tier_4_label_badge",
+      "tamil_label": "இலங்கை சுதந்திர தினம்",
+      "english_label": "Sri Lanka Independence Day"
+    },
+    {
+      "id": "madha_sivarathiri",
+      "kind": "illustration",
+      "render_tier": "tier_4_label_badge",
+      "tamil_label": "மாத சிவராத்திரி",
+      "english_label": "Monthly Sivarathiri"
+    }
+  ],
+  "banner_notes": []
 }

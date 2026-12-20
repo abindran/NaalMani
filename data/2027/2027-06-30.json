@@ -60,5 +60,15 @@
     "katakam": "கே",
     "simmam": "வி\nசெ",
     "makaram": "ரா"
-  }
+  },
+  "icons": [
+    {
+      "id": "sarva_ekadashi",
+      "kind": "illustration",
+      "render_tier": "tier_2_observance",
+      "tamil_label": "சர்வ ஏகாதசி",
+      "english_label": "Sarva Ekadashi"
+    }
+  ],
+  "banner_notes": []
 }

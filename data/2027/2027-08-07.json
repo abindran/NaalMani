@@ -58,5 +58,15 @@
     "simmam": "வி",
     "kanni": "செ",
     "makaram": "ரா"
-  }
+  },
+  "icons": [
+    {
+      "id": "sashti_viratham",
+      "kind": "illustration",
+      "render_tier": "tier_2_observance",
+      "tamil_label": "ஷஷ்டி விரதம்",
+      "english_label": "Sashti viratham"
+    }
+  ],
+  "banner_notes": []
 }

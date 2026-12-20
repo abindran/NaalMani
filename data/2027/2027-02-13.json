@@ -60,5 +60,15 @@
     "makaram": "பு\nரா",
     "simmam": "செ",
     "dhanusu": "சு"
-  }
+  },
+  "icons": [
+    {
+      "id": "ratha_sapthami",
+      "kind": "illustration",
+      "render_tier": "tier_4_label_badge",
+      "tamil_label": "ரத சப்தமி",
+      "english_label": "Ratha Sapthami"
+    }
+  ],
+  "banner_notes": []
 }

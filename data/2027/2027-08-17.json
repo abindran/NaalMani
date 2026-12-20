@@ -59,5 +59,15 @@
     "makaram": "ரா",
     "simmam": "பு\nசு\nவி",
     "kanni": "செ"
-  }
+  },
+  "icons": [
+    {
+      "id": "aavani_avittam",
+      "kind": "illustration",
+      "render_tier": "tier_4_label_badge",
+      "tamil_label": "ஆவணி அவிட்டம்",
+      "english_label": "Aavani Avittam"
+    }
+  ],
+  "banner_notes": []
 }

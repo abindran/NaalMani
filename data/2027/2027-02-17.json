@@ -57,5 +57,15 @@
     "dhanusu": "சு",
     "makaram": "பு\nரா",
     "kumbam": "சூ"
-  }
+  },
+  "icons": [
+    {
+      "id": "sarva_ekadashi",
+      "kind": "illustration",
+      "render_tier": "tier_2_observance",
+      "tamil_label": "சர்வ ஏகாதசி",
+      "english_label": "Sarva Ekadashi"
+    }
+  ],
+  "banner_notes": []
 }

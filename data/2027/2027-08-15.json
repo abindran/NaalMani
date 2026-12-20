@@ -59,5 +59,29 @@
     "simmam": "பு\nவி",
     "kanni": "செ",
     "makaram": "ரா"
-  }
+  },
+  "icons": [
+    {
+      "id": "govt_holiday_emblem",
+      "kind": "emblem",
+      "render_tier": "tier_1_badge",
+      "tamil_label": "அரசு விடுமுறை",
+      "english_label": "Government holiday (Ashoka emblem)"
+    },
+    {
+      "id": "independence_day",
+      "kind": "illustration",
+      "render_tier": "tier_3_festival",
+      "tamil_label": "இந்திய சுதந்திர தினம்",
+      "english_label": "Independence Day of India"
+    },
+    {
+      "id": "milad_un_nabi",
+      "kind": "illustration",
+      "render_tier": "tier_3_festival",
+      "tamil_label": "மீலாடி நபி",
+      "english_label": "Milad-un-Nabi"
+    }
+  ],
+  "banner_notes": []
 }

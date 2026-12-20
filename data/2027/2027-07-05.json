@@ -59,5 +59,22 @@
     "katakam": "கே",
     "simmam": "வி\nசெ",
     "makaram": "ரா"
-  }
+  },
+  "icons": [
+    {
+      "id": "chandra_darisanam",
+      "kind": "badge",
+      "render_tier": "tier_1_badge",
+      "tamil_label": "சந்திர தரிசனம்",
+      "english_label": "Chandra Darisanam (crescent sighting)"
+    },
+    {
+      "id": "suba_muhurtham",
+      "kind": "illustration",
+      "render_tier": "tier_2_observance",
+      "tamil_label": "சுபமுகூர்த்தம்",
+      "english_label": "Suba Muhurtham (auspicious wedding day)"
+    }
+  ],
+  "banner_notes": []
 }

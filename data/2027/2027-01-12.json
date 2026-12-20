@@ -60,5 +60,15 @@
     "simmam": "செ\nவி",
     "dhanusu": "சூ",
     "viruchigam": "சு"
-  }
+  },
+  "icons": [
+    {
+      "id": "swami_vivekanandar_pirantha_naal",
+      "kind": "illustration",
+      "render_tier": "tier_4_label_badge",
+      "tamil_label": "சுவாமி விவேகானந்தர் பிறந்த நாள்",
+      "english_label": "Swami Vivekananda Birthday"
+    }
+  ],
+  "banner_notes": []
 }

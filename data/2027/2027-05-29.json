@@ -61,5 +61,22 @@
     "katakam": "வி\nகே",
     "makaram": "ரா",
     "simmam": "செ"
-  }
+  },
+  "icons": [
+    {
+      "id": "navami_triangle",
+      "kind": "badge",
+      "render_tier": "tier_1_badge",
+      "tamil_label": "நவமி",
+      "english_label": "Navami"
+    },
+    {
+      "id": "agni_nakshathiram_mudivu",
+      "kind": "illustration",
+      "render_tier": "tier_4_label_badge",
+      "tamil_label": "அக்னி நட்சத்திரம் முடிவு",
+      "english_label": "Agni Nakshathiram ends"
+    }
+  ],
+  "banner_notes": []
 }

@@ -59,5 +59,15 @@
     "katakam": "கே",
     "simmam": "வி\nசெ",
     "makaram": "ரா"
-  }
+  },
+  "icons": [
+    {
+      "id": "vaishnava_ekadashi",
+      "kind": "illustration",
+      "render_tier": "tier_4_label_badge",
+      "tamil_label": "வைஷ்ணவ ஏகாதசி",
+      "english_label": "Vaishnava Ekadashi"
+    }
+  ],
+  "banner_notes": []
 }

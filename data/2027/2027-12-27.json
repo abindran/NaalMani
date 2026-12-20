@@ -59,5 +59,15 @@
     "kanni": "வி",
     "dhanusu": "பு\nசூ",
     "makaram": "ரா\nசு\nசெ"
-  }
+  },
+  "icons": [
+    {
+      "id": "sri_anumaan_jayanthi",
+      "kind": "illustration",
+      "render_tier": "tier_4_label_badge",
+      "tamil_label": "ஸ்ரீ அனுமந் ஜெயந்தி",
+      "english_label": "Sri Hanuman Jayanthi"
+    }
+  ],
+  "banner_notes": []
 }

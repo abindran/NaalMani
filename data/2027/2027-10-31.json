@@ -61,5 +61,15 @@
     "thulam": "சூ",
     "viruchigam": "செ\nசு",
     "makaram": "ரா"
-  }
+  },
+  "icons": [
+    {
+      "id": "chandra_darisanam",
+      "kind": "badge",
+      "render_tier": "tier_1_badge",
+      "tamil_label": "சந்திர தரிசனம்",
+      "english_label": "Chandra Darisanam (crescent sighting)"
+    }
+  ],
+  "banner_notes": []
 }

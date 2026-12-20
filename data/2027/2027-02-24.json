@@ -59,5 +59,22 @@
     "dhanusu": "சு",
     "makaram": "பு\nரா",
     "kumbam": "சூ"
-  }
+  },
+  "icons": [
+    {
+      "id": "jayalalithaa_pirantha_naal",
+      "kind": "illustration",
+      "render_tier": "tier_4_label_badge",
+      "tamil_label": "செல்வி ஜெ. ஜெயலலிதா பிறந்த நாள்",
+      "english_label": "J. Jayalalithaa Birthday"
+    },
+    {
+      "id": "sankatahara_chathurthi",
+      "kind": "illustration",
+      "render_tier": "tier_4_label_badge",
+      "tamil_label": "சங்கடஹர சதுர்த்தி",
+      "english_label": "Sankatahara Chathurthi"
+    }
+  ],
+  "banner_notes": []
 }

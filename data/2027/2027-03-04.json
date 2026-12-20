@@ -57,5 +57,29 @@
     "katakam": "வி\nசெ\nகே",
     "makaram": "பு\nரா\nசு",
     "kumbam": "சூ"
-  }
+  },
+  "icons": [
+    {
+      "id": "ekadashi_icon",
+      "kind": "badge",
+      "render_tier": "tier_1_badge",
+      "tamil_label": "சர்வ ஏகாதசி",
+      "english_label": "Sarva Ekadashi"
+    },
+    {
+      "id": "suba_muhurtham",
+      "kind": "illustration",
+      "render_tier": "tier_2_observance",
+      "tamil_label": "சுபமுகூர்த்தம்",
+      "english_label": "Suba Muhurtham (auspicious wedding day)"
+    },
+    {
+      "id": "ayya_vaikundar_avathara_thinam",
+      "kind": "illustration",
+      "render_tier": "tier_4_label_badge",
+      "tamil_label": "அய்யா வைகுண்டர் அவதார தினம்",
+      "english_label": "Ayya Vaikundar Avatar Day"
+    }
+  ],
+  "banner_notes": []
 }

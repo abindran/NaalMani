@@ -59,5 +59,15 @@
     "kanni": "வி",
     "dhanusu": "பு\nசூ",
     "makaram": "ரா\nசு\nசெ"
-  }
+  },
+  "icons": [
+    {
+      "id": "mgr_periyar_ninaivu_naal",
+      "kind": "illustration",
+      "render_tier": "tier_4_label_badge",
+      "tamil_label": "எம்.ஜி.ஆர், பெரியார் நினைவு நாள்",
+      "english_label": "M. G. R. and Periyar Remembrance Day"
+    }
+  ],
+  "banner_notes": []
 }

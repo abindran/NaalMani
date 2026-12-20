@@ -56,5 +56,22 @@
     "katakam": "வி\nசெ\nகே",
     "makaram": "பு\nரா\nசு",
     "kumbam": "சூ"
-  }
+  },
+  "icons": [
+    {
+      "id": "pradosham",
+      "kind": "illustration",
+      "render_tier": "tier_2_observance",
+      "tamil_label": "பிரதோஷம்",
+      "english_label": "Pradosham"
+    },
+    {
+      "id": "thiruvonam_viratham",
+      "kind": "illustration",
+      "render_tier": "tier_4_label_badge",
+      "tamil_label": "திருவோண விரதம்",
+      "english_label": "Thiruvonam viratham"
+    }
+  ],
+  "banner_notes": []
 }

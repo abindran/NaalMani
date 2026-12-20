@@ -60,5 +60,29 @@
     "kanni": "பு",
     "thulam": "செ",
     "makaram": "ரா"
-  }
+  },
+  "icons": [
+    {
+      "id": "govt_holiday_emblem",
+      "kind": "emblem",
+      "render_tier": "tier_1_badge",
+      "tamil_label": "அரசு விடுமுறை",
+      "english_label": "Government holiday (Ashoka emblem)"
+    },
+    {
+      "id": "chathurthi_viratham",
+      "kind": "illustration",
+      "render_tier": "tier_2_observance",
+      "tamil_label": "சதுர்த்தி விரதம்",
+      "english_label": "Chathurthi viratham"
+    },
+    {
+      "id": "vinayagar_chaturthi",
+      "kind": "illustration",
+      "render_tier": "tier_3_festival",
+      "tamil_label": "ஸ்ரீவிநாயகர் சதுர்த்தி",
+      "english_label": "Vinayagar Chaturthi"
+    }
+  ],
+  "banner_notes": []
 }

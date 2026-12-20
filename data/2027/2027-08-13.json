@@ -59,5 +59,22 @@
     "simmam": "பு\nவி",
     "kanni": "செ",
     "makaram": "ரா"
-  }
+  },
+  "icons": [
+    {
+      "id": "ekadashi",
+      "kind": "illustration",
+      "render_tier": "tier_4_label_badge",
+      "tamil_label": "ஏகாதசி",
+      "english_label": "Ekadashi"
+    },
+    {
+      "id": "varalakshmi_viratham",
+      "kind": "illustration",
+      "render_tier": "tier_4_label_badge",
+      "tamil_label": "வரலெட்சுமி விரதம்",
+      "english_label": "Varalakshmi Viratham"
+    }
+  ],
+  "banner_notes": []
 }

@@ -59,5 +59,15 @@
     "viruchigam": "செ",
     "thulam": "சு",
     "kanni": "சூ\nபு"
-  }
+  },
+  "icons": [
+    {
+      "id": "pradosham",
+      "kind": "illustration",
+      "render_tier": "tier_2_observance",
+      "tamil_label": "பிரதோஷம்",
+      "english_label": "Pradosham"
+    }
+  ],
+  "banner_notes": []
 }

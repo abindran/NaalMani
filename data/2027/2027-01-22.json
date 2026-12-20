@@ -59,5 +59,36 @@
     "simmam": "செ\nவி",
     "viruchigam": "சு",
     "makaram": "பு\nரா\nசூ"
-  }
+  },
+  "icons": [
+    {
+      "id": "govt_holiday_emblem",
+      "kind": "emblem",
+      "render_tier": "tier_1_badge",
+      "tamil_label": "அரசு விடுமுறை",
+      "english_label": "Government holiday (Ashoka emblem)"
+    },
+    {
+      "id": "pournami_circle",
+      "kind": "badge",
+      "render_tier": "tier_1_badge",
+      "tamil_label": "பௌர்ணமி",
+      "english_label": "Pournami (full moon)"
+    },
+    {
+      "id": "thaipusam",
+      "kind": "illustration",
+      "render_tier": "tier_3_festival",
+      "tamil_label": "தைப்பூசம்",
+      "english_label": "Thaipusam"
+    },
+    {
+      "id": "vadalur_arutperunjothi_darisanam",
+      "kind": "illustration",
+      "render_tier": "tier_4_label_badge",
+      "tamil_label": "வடலூர் அருட்பெருஞ்ஜோதி தரிசனம்",
+      "english_label": "Vadalur Arutperunjothi Darisanam"
+    }
+  ],
+  "banner_notes": []
 }

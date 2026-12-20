@@ -61,5 +61,22 @@
     "viruchigam": "சு\nசூ",
     "thulam": "பு",
     "kanni": "வி"
-  }
+  },
+  "icons": [
+    {
+      "id": "indira_gandhi_pirantha_naal",
+      "kind": "illustration",
+      "render_tier": "tier_4_label_badge",
+      "tamil_label": "இந்திரா காந்தி பிறந்த நாள்",
+      "english_label": "Indira Gandhi Birthday"
+    },
+    {
+      "id": "theipirai_sashti_viratham",
+      "kind": "illustration",
+      "render_tier": "tier_4_label_badge",
+      "tamil_label": "தேய்பிறை ஷஷ்டி விரதம்",
+      "english_label": "Waning-moon Sashti viratham"
+    }
+  ],
+  "banner_notes": []
 }

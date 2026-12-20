@@ -58,5 +58,15 @@
     "katakam": "வி\nசெ\nகே",
     "makaram": "ரா\nசு",
     "kumbam": "பு"
-  }
+  },
+  "icons": [
+    {
+      "id": "holi",
+      "kind": "illustration",
+      "render_tier": "tier_3_festival",
+      "tamil_label": "ஹோலிப் பண்டிகை",
+      "english_label": "Holi"
+    }
+  ],
+  "banner_notes": []
 }

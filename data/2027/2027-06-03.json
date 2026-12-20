@@ -59,5 +59,36 @@
     "katakam": "வி\nகே",
     "makaram": "ரா",
     "simmam": "செ"
-  }
+  },
+  "icons": [
+    {
+      "id": "karthigai_star",
+      "kind": "badge",
+      "render_tier": "tier_1_badge",
+      "tamil_label": "கார்த்திகை விரதம்",
+      "english_label": "Karthigai viratham"
+    },
+    {
+      "id": "madha_sivarathiri",
+      "kind": "illustration",
+      "render_tier": "tier_4_label_badge",
+      "tamil_label": "மாத சிவராத்திரி",
+      "english_label": "Monthly Sivarathiri"
+    },
+    {
+      "id": "kalaignar_karunanidhi_pirantha_naal",
+      "kind": "illustration",
+      "render_tier": "tier_4_label_badge",
+      "tamil_label": "கலைஞர் மு. கருணாநிதி பிறந்த நாள்",
+      "english_label": "Kalaignar M. Karunanidhi Birthday"
+    },
+    {
+      "id": "karthigai_viratham",
+      "kind": "illustration",
+      "render_tier": "tier_4_label_badge",
+      "tamil_label": "கார்த்திகை விரதம்",
+      "english_label": "Karthigai viratham"
+    }
+  ],
+  "banner_notes": []
 }
