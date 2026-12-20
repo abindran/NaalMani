@@ -465,6 +465,16 @@ a {
   outline-offset: var(--space-webGapSm);
 }
 
+.sheet-action-pdf {
+  border-left-color: var(--color-vermilion);
+}
+
+.pdf-download-cta {
+  display: flex;
+  justify-content: center;
+  margin: 0 0 var(--space-webDirGap);
+}
+
 .share-toast {
   display: none;
   position: fixed;
@@ -730,6 +740,7 @@ a {
   .view-toggle,
   .nav,
   .sheet-actions,
+  .pdf-download-cta,
   .fallback-cue,
   .dir-filters,
   .share-toast,

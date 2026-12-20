@@ -41,9 +41,16 @@ and `?view=monthly&month=2027-MM` deep links from `005`).
 
 Below the header: view toggle (day/month pages), local nav
 (prev / picker / next), optional fallback cue, sheet action bar
-(Download / Print / Share), then the framed sheet image. Max
-content width uses `--space-webMax`. Frame padding is even on
-desktop and slightly tighter on mobile with no horizontal overflow.
+(Download / Print / Share, plus **2027 PDF பதிவிறக்கு (12 மாதங்கள்)**
+on monthly pages), then the framed sheet image. Max content width
+uses `--space-webMax`. Frame padding is even on desktop and
+slightly tighter on mobile with no horizontal overflow. The
+`/monthly/` landing fallback and `/holidays/` / `/muhurtham/`
+directory pages expose the same PDF download CTA
+(`href="/downloads/naalmani-2027-monthly.pdf"`,
+`download="naalmani-2027-monthly.pdf"`) as a banner or footer
+link so visitors can fetch the twelve-page A4 landscape bundle
+without opening each month.
 
 In Daily view, local nav is previous / date picker / next for civil
 days. The image is `/images/YYYY-MM-DD.webp`. Day bands live inside

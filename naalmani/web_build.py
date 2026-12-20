@@ -305,6 +305,16 @@ a {{
   outline-offset: var(--space-webGapSm);
 }}
 
+.sheet-action-pdf {{
+  border-left-color: var(--color-vermilion);
+}}
+
+.pdf-download-cta {{
+  display: flex;
+  justify-content: center;
+  margin: 0 0 var(--space-webDirGap);
+}}
+
 .share-toast {{
   display: none;
   position: fixed;
@@ -570,6 +580,7 @@ a {{
   .view-toggle,
   .nav,
   .sheet-actions,
+  .pdf-download-cta,
   .fallback-cue,
   .dir-filters,
   .share-toast,
@@ -755,6 +766,11 @@ def site_js() -> str:
     if (params.get("view") === "monthly") {
       var qMonth = params.get("month") || monthFromDate(page && page.getAttribute("data-date"));
       setView("monthly", qMonth);
+      return;
+    }
+    var initialView = page ? page.getAttribute("data-view") : "";
+    if (initialView === "monthly") {
+      setView("monthly", page.getAttribute("data-month"));
       return;
     }
     setView("daily");
@@ -968,12 +984,36 @@ def site_header_html(
     )
 
 
-def sheet_actions_html(*, href: str, download_name: str) -> str:
+PDF_HREF = "/downloads/naalmani-2027-monthly.pdf"
+PDF_DOWNLOAD_NAME = "naalmani-2027-monthly.pdf"
+PDF_LABEL = "2027 PDF பதிவிறக்கு (12 மாதங்கள்)"
+
+
+def pdf_download_anchor(*, class_name: str = "sheet-action sheet-action-pdf") -> str:
+    """Build the committed 2027 monthly PDF download anchor."""
+    return (
+        f'<a class="{_esc(class_name)}" data-pdf-download '
+        f'href="{_esc(PDF_HREF)}" download="{_esc(PDF_DOWNLOAD_NAME)}">'
+        f"{_esc(PDF_LABEL)}</a>"
+    )
+
+
+def pdf_download_cta_html() -> str:
+    """Build a banner CTA for the twelve-month PDF download."""
+    return (
+        f'  <div class="pdf-download-cta">'
+        f"{pdf_download_anchor(class_name='sheet-action sheet-action-pdf')}"
+        f"</div>\n"
+    )
+
+
+def sheet_actions_html(*, href: str, download_name: str, include_pdf: bool = False) -> str:
     """Build Download / Print / Share controls for a sheet page."""
+    pdf_control = f"\n    {pdf_download_anchor()}" if include_pdf else ""
     return f"""  <div class="sheet-actions">
     <a class="sheet-action" data-sheet-download href="{_esc(href)}" download="{_esc(download_name)}">பதிவிறக்கு</a>
     <button type="button" class="sheet-action" data-sheet-print>அச்சிடு</button>
-    <button type="button" class="sheet-action" data-sheet-share>பகிர்</button>
+    <button type="button" class="sheet-action" data-sheet-share>பகிர்</button>{pdf_control}
   </div>
   <div class="share-toast" data-share-toast role="status" aria-live="polite">இணைப்பு நகலெடுக்கப்பட்டது</div>
 """
@@ -1105,7 +1145,7 @@ def monthly_landing_html() -> str:
 <main class="monthly-landing">
   <h1>மாதாந்திர தாள்கள் · 2027</h1>
   <p>உங்கள் மாதத்திற்கு அனுப்பப்படுகிறது…</p>
-  <noscript>
+{pdf_download_cta_html()}  <noscript>
     <p>JavaScript இல்லாமல் ஒரு மாதத்தைத் தேர்ந்தெடுக்கவும்:</p>
   </noscript>
   <ul class="monthly-landing-list">
@@ -1184,6 +1224,7 @@ def month_html(
     actions = sheet_actions_html(
         href=monthly_image_href(month_key),
         download_name=f"naalmani-{month_key}.webp",
+        include_pdf=True,
     )
     head = shell_head(
         title=f"நாள்மணி — {month_key}",
@@ -1389,10 +1430,16 @@ def build_web(
 
     if clean and destination.exists():
         if render_images:
-            shutil.rmtree(destination)
+            for child in destination.iterdir():
+                if child.name == "downloads":
+                    continue
+                if child.is_dir():
+                    shutil.rmtree(child)
+                else:
+                    child.unlink()
         else:
             for child in destination.iterdir():
-                if child.name in {"images", "monthly"}:
+                if child.name in {"images", "monthly", "downloads"}:
                     continue
                 if child.is_dir():
                     shutil.rmtree(child)
@@ -1404,6 +1451,7 @@ def build_web(
     images.mkdir(parents=True, exist_ok=True)
     monthly = destination / "monthly"
     monthly.mkdir(parents=True, exist_ok=True)
+    (destination / "downloads").mkdir(parents=True, exist_ok=True)
 
     tokens = load_tokens()
     width, height = sheet_pixel_size(tokens)
@@ -1461,7 +1509,7 @@ def build_web(
             canonical_path="/holidays/",
             description=f"Tamil Nadu holidays and festivals {YEAR}",
             active="holidays",
-            body=holidays_body_html(holiday_entries),
+            body=holidays_body_html(holiday_entries, pdf_cta=pdf_download_cta_html()),
         ),
         encoding="utf-8",
         newline="\n",
@@ -1476,7 +1524,7 @@ def build_web(
             canonical_path="/muhurtham/",
             description=f"Subha muhurtham and viratham dates {YEAR}",
             active="muhurtham",
-            body=muhurtham_body_html(muhurtham_entries),
+            body=muhurtham_body_html(muhurtham_entries, pdf_cta=pdf_download_cta_html()),
         ),
         encoding="utf-8",
         newline="\n",
