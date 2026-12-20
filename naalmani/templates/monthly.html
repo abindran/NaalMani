@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+<meta charset="utf-8">
+<title>நாள்மணி மாதாந்திர தாள்</title>
+<style>{{CSS}}</style>
+</head>
+<body>
+<article class="monthly-sheet{{DENSE_CLASS}}" data-week-rows="{{WEEK_ROWS}}">
+  <header class="month-header">
+    <h1 class="month-title">
+      <span class="title-ta">{{TITLE_TA}}</span>
+      <span class="title-dot">·</span>
+      <span class="title-en">{{TITLE_EN}}</span>
+    </h1>
+    <p class="month-subtitle">{{SUBTITLE}}</p>
+    <div class="month-rule" aria-hidden="true"></div>
+  </header>
+  <div class="weekday-band" role="row">{{WEEKDAYS}}</div>
+  <div class="month-grid" role="grid">{{GRID}}</div>
+  <footer class="month-footer">
+    <section class="footer-panel festivals">
+      <h2>பண்டிகைகள் &amp; அரசு விடுமுறைகள்</h2>
+      {{FESTIVAL_BODY}}
+    </section>
+    <section class="footer-panel viratham">
+      <h2>விரத &amp; சுப நாட்கள்</h2>
+      {{VIRATHAM_BODY}}
+    </section>
+    <section class="footer-panel legend">
+      <h2>குறியீடுகள்</h2>
+      {{LEGEND_BODY}}
+    </section>
+  </footer>
+</article>
+</body>
+</html>

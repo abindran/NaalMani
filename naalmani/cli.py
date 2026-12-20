@@ -52,6 +52,17 @@ def main(argv: list[str] | None = None) -> int:
         help="Repository root (default: auto-detect from the package).",
     )
 
+    month_parser = sub.add_parser(
+        "render-monthly",
+        help="Render 2027 monthly sheets to PNG and web/monthly WebP.",
+    )
+    month_parser.add_argument(
+        "--month",
+        help="Single month as YYYY-MM (default: all twelve).",
+    )
+    month_parser.add_argument("--scale", type=float, default=2)
+    month_parser.add_argument("--root", help="Repository root override.")
+
     args = parser.parse_args(argv)
     try:
         if args.command == "scrape":
@@ -71,6 +82,16 @@ def main(argv: list[str] | None = None) -> int:
             root = Path(args.root) if args.root else None
             path = build_web(root)
             print(path)
+        elif args.command == "render-monthly":
+            from naalmani.monthly_render import main as monthly_main
+
+            monthly_argv: list[str] = []
+            if args.month:
+                monthly_argv.extend(["--month", args.month])
+            if args.root:
+                monthly_argv.extend(["--root", args.root])
+            monthly_argv.extend(["--scale", str(args.scale)])
+            return monthly_main(monthly_argv)
     except (ScrapeError, RenderError, ValueError, OSError, json.JSONDecodeError) as exc:
         print(f"naalmani: {exc}", file=sys.stderr)
         return 1

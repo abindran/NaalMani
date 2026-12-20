@@ -16,7 +16,7 @@ naalmani = "naalmani.cli:main"
 include = ["naalmani*"]
 
 [tool.setuptools.package-data]
-naalmani = ["sheet.css"]
+naalmani = ["sheet.css", "monthly.css", "templates/monthly.html"]
 
 [tool.ruff]
 target-version = "py311"

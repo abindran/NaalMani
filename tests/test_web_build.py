@@ -232,14 +232,25 @@ def test_date_picker_and_canonical(self):
 
 
 def test_image_markup_and_alt(self):
+    from naalmani.monthly import monthly_pixel_size
+
     width, height = _sheet_size()
+    monthly_width, monthly_height = monthly_pixel_size()
     document = _load_day("2027-01-01")
-    html = day_html(document, width=width, height=height)
+    html = day_html(
+        document,
+        width=width,
+        height=height,
+        monthly_width=monthly_width,
+        monthly_height=monthly_height,
+    )
     self.assertIn('src="/images/2027-01-01.webp"', html)
     self.assertIn(f'width="{width}"', html)
     self.assertIn(f'height="{height}"', html)
     self.assertIn("NaalMani daily calendar sheet for 2027-01-01", html)
     self.assertIn("நாள்மணி நாட்காட்டி", html)
+    self.assertIn("தினசரி", html)
+    self.assertIn("மாதாந்திரம்", html)
     self.assertNotIn("None", html)
 
 

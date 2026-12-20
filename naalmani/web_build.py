@@ -169,6 +169,41 @@ a {{
   padding: var(--space-webPad);
 }}
 
+.view-toggle {{
+  display: flex;
+  justify-content: center;
+  gap: var(--space-webGapSm);
+  margin: 0 0 var(--space-webGap);
+}}
+
+.view-toggle-btn {{
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--space-webNavMin);
+  padding: var(--space-webGapSm) var(--space-webPad);
+  border: var(--space-webLine) solid var(--color-primary);
+  border-radius: var(--radius-webSm);
+  background: var(--color-surface);
+  color: var(--color-primary);
+  font-family: var(--font-tamil), var(--font-latin), var(--font-generic);
+  font-size: var(--size-webNav);
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+}}
+
+.view-toggle-btn.is-active {{
+  color: var(--color-templeGreen);
+  border-color: var(--color-templeGreen);
+  background: var(--color-paper);
+}}
+
+.view-toggle-btn:focus-visible {{
+  outline: var(--space-webLine) solid var(--color-templeGreen);
+  outline-offset: var(--space-webGapSm);
+}}
+
 .nav {{
   position: sticky;
   top: 0;
@@ -179,6 +214,47 @@ a {{
   align-items: center;
   padding: var(--space-webGapSm) 0 var(--space-webGap);
   background: var(--color-page);
+}}
+
+.page[data-view="monthly"] .nav-daily,
+.page[data-view="daily"] .nav-monthly,
+.page[data-view="monthly"] .fallback-cue {{
+  display: none;
+}}
+
+.page[data-view="daily"] .nav-monthly {{
+  display: none;
+}}
+
+.page[data-view="monthly"] .nav-monthly {{
+  display: grid;
+}}
+
+.month-actions {{
+  display: none;
+  justify-content: center;
+  gap: var(--space-webGapSm);
+  margin: 0 0 var(--space-webGap);
+}}
+
+.page[data-view="monthly"] .month-actions {{
+  display: flex;
+}}
+
+.month-action {{
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--space-webNavMin);
+  padding: var(--space-webGapSm) var(--space-webPad);
+  border: var(--space-webLine) solid var(--color-primary);
+  border-radius: var(--radius-webSm);
+  background: var(--color-surface);
+  color: var(--color-primary);
+  font-family: var(--font-tamil), var(--font-latin), var(--font-generic);
+  font-size: var(--size-webNav);
+  font-weight: 700;
+  text-decoration: none;
 }}
 
 .nav-link,
@@ -302,27 +378,165 @@ a {{
 
 
 def site_js() -> str:
-    """Build the shared day-page script."""
+    """Build the shared day/month page script."""
     return """(function () {
+  var page = document.querySelector("[data-page]");
   var cue = document.querySelector("[data-fallback-cue]");
-  if (cue) {
-    var params = new URLSearchParams(window.location.search);
-    if (params.get("fallback") === "1") {
-      cue.classList.add("is-visible");
+  var params = new URLSearchParams(window.location.search);
+  if (cue && params.get("fallback") === "1") {
+    cue.classList.add("is-visible");
+  }
+
+  var MONTHS = [
+    "2027-01","2027-02","2027-03","2027-04","2027-05","2027-06",
+    "2027-07","2027-08","2027-09","2027-10","2027-11","2027-12"
+  ];
+
+  function monthFromDate(iso) {
+    return iso && iso.length >= 7 ? iso.slice(0, 7) : "2027-01";
+  }
+
+  function setDailyImage() {
+    if (!page) return;
+    var img = page.querySelector("[data-sheet-image]");
+    if (!img) return;
+    img.setAttribute("src", page.getAttribute("data-daily-src") || "");
+    img.setAttribute("width", page.getAttribute("data-daily-width") || "");
+    img.setAttribute("height", page.getAttribute("data-daily-height") || "");
+    img.setAttribute("alt", page.getAttribute("data-daily-alt") || "");
+  }
+
+  function setMonthlyImage(month) {
+    if (!page) return;
+    var img = page.querySelector("[data-sheet-image]");
+    if (!img) return;
+    img.setAttribute("src", "/monthly/" + month + ".webp");
+    img.setAttribute("width", page.getAttribute("data-monthly-width") || "");
+    img.setAttribute("height", page.getAttribute("data-monthly-height") || "");
+    img.setAttribute("alt", "நாள்மணி மாதாந்திர தாள் — " + month);
+  }
+
+  function syncMonthControls(month) {
+    var picker = document.querySelector("[data-month-picker]");
+    if (picker) picker.value = month;
+    var idx = MONTHS.indexOf(month);
+    var prev = document.querySelector("[data-month-prev]");
+    var next = document.querySelector("[data-month-next]");
+    if (prev) {
+      if (idx > 0) {
+        prev.setAttribute("href", "#monthly/" + MONTHS[idx - 1]);
+        prev.removeAttribute("aria-disabled");
+        prev.classList.remove("nav-disabled");
+        prev.classList.add("nav-link");
+      } else {
+        prev.removeAttribute("href");
+        prev.setAttribute("aria-disabled", "true");
+        prev.classList.add("nav-disabled");
+        prev.classList.remove("nav-link");
+      }
+    }
+    if (next) {
+      if (idx >= 0 && idx < MONTHS.length - 1) {
+        next.setAttribute("href", "#monthly/" + MONTHS[idx + 1]);
+        next.removeAttribute("aria-disabled");
+        next.classList.remove("nav-disabled");
+        next.classList.add("nav-link");
+      } else {
+        next.removeAttribute("href");
+        next.setAttribute("aria-disabled", "true");
+        next.classList.add("nav-disabled");
+        next.classList.remove("nav-link");
+      }
+    }
+    var download = document.querySelector("[data-month-download]");
+    if (download) download.setAttribute("href", "/monthly/" + month + ".webp");
+  }
+
+  function setView(view, month) {
+    if (!page) return;
+    var nextView = view === "monthly" ? "monthly" : "daily";
+    var nextMonth = month || page.getAttribute("data-month") || monthFromDate(page.getAttribute("data-date"));
+    if (MONTHS.indexOf(nextMonth) < 0) nextMonth = "2027-01";
+    page.setAttribute("data-view", nextView);
+    page.setAttribute("data-month", nextMonth);
+    var dailyBtn = document.querySelector('[data-view-btn="daily"]');
+    var monthlyBtn = document.querySelector('[data-view-btn="monthly"]');
+    if (dailyBtn) dailyBtn.classList.toggle("is-active", nextView === "daily");
+    if (monthlyBtn) monthlyBtn.classList.toggle("is-active", nextView === "monthly");
+    if (nextView === "monthly") {
+      setMonthlyImage(nextMonth);
+      syncMonthControls(nextMonth);
+    } else {
+      setDailyImage();
     }
   }
+
+  function applyLocation() {
+    var hash = window.location.hash || "";
+    var match = hash.match(/^#monthly\\/(2027-(?:0[1-9]|1[0-2]))$/);
+    if (match) {
+      setView("monthly", match[1]);
+      return;
+    }
+    if (params.get("view") === "monthly") {
+      var qMonth = params.get("month") || monthFromDate(page && page.getAttribute("data-date"));
+      setView("monthly", qMonth);
+      return;
+    }
+    setView("daily");
+  }
+
+  document.querySelectorAll("[data-view-btn]").forEach(function (btn) {
+    btn.addEventListener("click", function (event) {
+      event.preventDefault();
+      var view = btn.getAttribute("data-view-btn");
+      if (view === "monthly") {
+        var month = page.getAttribute("data-month") || monthFromDate(page.getAttribute("data-date"));
+        history.replaceState(null, "", "#monthly/" + month);
+        setView("monthly", month);
+      } else {
+        history.replaceState(null, "", window.location.pathname + window.location.search);
+        setView("daily");
+      }
+    });
+  });
 
   var picker = document.querySelector("[data-date-picker]");
   if (picker) {
     picker.addEventListener("change", function () {
       var value = picker.value;
-      if (!value) {
-        return;
-      }
-      if (value < picker.min || value > picker.max) {
-        return;
-      }
+      if (!value) return;
+      if (value < picker.min || value > picker.max) return;
       window.location.href = "/" + value + "/";
+    });
+  }
+
+  var monthPicker = document.querySelector("[data-month-picker]");
+  if (monthPicker) {
+    monthPicker.addEventListener("change", function () {
+      var value = monthPicker.value;
+      if (MONTHS.indexOf(value) < 0) return;
+      history.replaceState(null, "", "#monthly/" + value);
+      setView("monthly", value);
+    });
+  }
+
+  document.querySelectorAll("[data-month-prev], [data-month-next]").forEach(function (link) {
+    link.addEventListener("click", function (event) {
+      var href = link.getAttribute("href") || "";
+      var match = href.match(/^#monthly\\/(2027-(?:0[1-9]|1[0-2]))$/);
+      if (!match) return;
+      event.preventDefault();
+      history.replaceState(null, "", href);
+      setView("monthly", match[1]);
+    });
+  });
+
+  var printBtn = document.querySelector("[data-month-print]");
+  if (printBtn) {
+    printBtn.addEventListener("click", function (event) {
+      event.preventDefault();
+      window.print();
     });
   }
 
@@ -339,14 +553,15 @@ def site_js() -> str:
   }
 
   document.addEventListener("keydown", function (event) {
-    if (focusInField()) {
-      return;
-    }
+    if (focusInField() || !page) return;
+    var view = page.getAttribute("data-view");
     if (event.key === "ArrowLeft") {
-      navTo("[data-nav-prev]");
+      if (view === "monthly") navTo("[data-month-prev]");
+      else navTo("[data-nav-prev]");
     }
     if (event.key === "ArrowRight") {
-      navTo("[data-nav-next]");
+      if (view === "monthly") navTo("[data-month-next]");
+      else navTo("[data-nav-next]");
     }
   });
 
@@ -368,27 +583,27 @@ def site_js() -> str:
   document.addEventListener(
     "touchend",
     function (event) {
-      if (touchStartX === null || touchStartY === null || focusInField()) {
-        return;
-      }
-      if (!event.changedTouches || !event.changedTouches.length) {
-        return;
-      }
+      if (touchStartX === null || touchStartY === null || focusInField() || !page) return;
+      if (!event.changedTouches || !event.changedTouches.length) return;
       var dx = event.changedTouches[0].clientX - touchStartX;
       var dy = event.changedTouches[0].clientY - touchStartY;
       touchStartX = null;
       touchStartY = null;
-      if (Math.abs(dx) < 56 || Math.abs(dx) < Math.abs(dy) * 1.5) {
-        return;
-      }
+      if (Math.abs(dx) < 56 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
+      var view = page.getAttribute("data-view");
       if (dx > 0) {
-        navTo("[data-nav-prev]");
+        if (view === "monthly") navTo("[data-month-prev]");
+        else navTo("[data-nav-prev]");
       } else {
-        navTo("[data-nav-next]");
+        if (view === "monthly") navTo("[data-month-next]");
+        else navTo("[data-nav-next]");
       }
     },
     { passive: true }
   );
+
+  window.addEventListener("hashchange", applyLocation);
+  applyLocation();
 })();
 """
 
@@ -480,10 +695,109 @@ def day_alt_text(document: dict) -> str:
     return f"நாள்மணி நாட்காட்டி — {label} / NaalMani daily calendar sheet for {iso}"
 
 
-def day_html(document: dict, *, width: int, height: int) -> str:
+def month_keys() -> list[str]:
+    """Return ``2027-01`` … ``2027-12``."""
+    return [f"{YEAR}-{month:02d}" for month in range(1, 13)]
+
+
+def monthly_image_href(month_key: str) -> str:
+    """Return the public path for a monthly sheet image."""
+    return f"/monthly/{month_key}.{IMAGE_EXT}"
+
+
+def month_html(
+    month_key: str,
+    *,
+    daily_width: int,
+    daily_height: int,
+    monthly_width: int,
+    monthly_height: int,
+) -> str:
+    """Build a static monthly page that can toggle back to Daily view."""
+    year_s, month_s = month_key.split("-")
+    first_iso = f"{year_s}-{month_s}-01"
+    canonical = f"{SITE_ORIGIN}/monthly/{month_key}/"
+    src = _esc(monthly_image_href(month_key))
+    alt = _esc(f"நாள்மணி மாதாந்திர தாள் — {month_key}")
+    options = "".join(
+        f'<option value="{key}"{" selected" if key == month_key else ""}>{key}</option>'
+        for key in month_keys()
+    )
+    return f"""<!DOCTYPE html>
+<html lang="ta">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>நாள்மணி — {_esc(month_key)}</title>
+<link rel="canonical" href="{canonical}">
+<meta name="description" content="Tamil monthly calendar {_esc(month_key)}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="{GOOGLE_FONTS_HREF}" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+<div
+  class="page"
+  data-page
+  data-view="monthly"
+  data-date="{_esc(first_iso)}"
+  data-month="{_esc(month_key)}"
+  data-daily-src="{_esc(image_href(first_iso))}"
+  data-daily-width="{daily_width}"
+  data-daily-height="{daily_height}"
+  data-daily-alt="{_esc(f"நாள்மணி நாட்காட்டி — {first_iso}")}"
+  data-monthly-width="{monthly_width}"
+  data-monthly-height="{monthly_height}"
+>
+  <div class="view-toggle" role="tablist" aria-label="காட்சி">
+    <a class="view-toggle-btn" data-view-btn="daily" href="/{_esc(first_iso)}/">தினசரி</a>
+    <button type="button" class="view-toggle-btn is-active" data-view-btn="monthly">மாதாந்திரம்</button>
+  </div>
+  <nav class="nav nav-monthly" aria-label="மாத வழிசெலுத்தல்">
+    <a class="nav-link nav-prev" data-month-prev href="#">முன்</a>
+    <div class="nav-date">
+      <label class="visually-hidden" for="month-picker-{_esc(month_key)}">மாதம்</label>
+      <select class="date-picker" id="month-picker-{_esc(month_key)}" data-month-picker>
+        {options}
+      </select>
+    </div>
+    <a class="nav-link nav-next" data-month-next href="#">பின்</a>
+  </nav>
+  <div class="month-actions">
+    <a class="month-action" data-month-download href="{src}" download>பதிவிறக்கம்</a>
+    <button type="button" class="month-action" data-month-print>அச்சிடு</button>
+  </div>
+  <figure class="sheet-frame">
+    <img
+      class="sheet-image"
+      data-sheet-image
+      src="{src}"
+      width="{monthly_width}"
+      height="{monthly_height}"
+      alt="{alt}"
+      decoding="async"
+    >
+  </figure>
+</div>
+<script src="/assets/site.js"></script>
+</body>
+</html>
+"""
+
+
+def day_html(
+    document: dict,
+    *,
+    width: int,
+    height: int,
+    monthly_width: int,
+    monthly_height: int,
+) -> str:
     """Build one day page that displays the pre-rendered sheet image."""
     iso = document["date"]
     day = parse_iso(iso)
+    month_key = iso[:7]
     prev_href = neighbor_href(day, -1)
     next_href = neighbor_href(day, 1)
     if prev_href:
@@ -502,6 +816,10 @@ def day_html(document: dict, *, width: int, height: int) -> str:
     canonical = f"{SITE_ORIGIN}/{iso}/"
     alt = _esc(day_alt_text(document))
     src = _esc(image_href(iso))
+    options = "".join(
+        f'<option value="{key}"{" selected" if key == month_key else ""}>{key}</option>'
+        for key in month_keys()
+    )
     return f"""<!DOCTYPE html>
 <html lang="ta">
 <head>
@@ -516,8 +834,24 @@ def day_html(document: dict, *, width: int, height: int) -> str:
 <link rel="stylesheet" href="/assets/site.css">
 </head>
 <body>
-<div class="page" data-date="{_esc(iso)}">
-  <nav class="nav" aria-label="நாள் வழிசெலுத்தல்">
+<div
+  class="page"
+  data-page
+  data-view="daily"
+  data-date="{_esc(iso)}"
+  data-month="{_esc(month_key)}"
+  data-daily-src="{src}"
+  data-daily-width="{width}"
+  data-daily-height="{height}"
+  data-daily-alt="{alt}"
+  data-monthly-width="{monthly_width}"
+  data-monthly-height="{monthly_height}"
+>
+  <div class="view-toggle" role="tablist" aria-label="காட்சி">
+    <button type="button" class="view-toggle-btn is-active" data-view-btn="daily">தினசரி</button>
+    <button type="button" class="view-toggle-btn" data-view-btn="monthly">மாதாந்திரம்</button>
+  </div>
+  <nav class="nav nav-daily" aria-label="நாள் வழிசெலுத்தல்">
     {prev_html}
     <div class="nav-date">
       <label class="visually-hidden" for="day-picker">தேதி</label>
@@ -533,12 +867,27 @@ def day_html(document: dict, *, width: int, height: int) -> str:
     </div>
     {next_html}
   </nav>
+  <nav class="nav nav-monthly" aria-label="மாத வழிசெலுத்தல்">
+    <a class="nav-link nav-prev" data-month-prev href="#">முன்</a>
+    <div class="nav-date">
+      <label class="visually-hidden" for="month-picker">மாதம்</label>
+      <select class="date-picker" id="month-picker" data-month-picker>
+        {options}
+      </select>
+    </div>
+    <a class="nav-link nav-next" data-month-next href="#">பின்</a>
+  </nav>
+  <div class="month-actions">
+    <a class="month-action" data-month-download href="{_esc(monthly_image_href(month_key))}" download>பதிவிறக்கம்</a>
+    <button type="button" class="month-action" data-month-print>அச்சிடு</button>
+  </div>
   <p class="fallback-cue" data-fallback-cue>
     உள்ளூர் தேதி 2027-க்கு வெளியே உள்ளது · அருகிலுள்ள நாள் காட்டப்படுகிறது
   </p>
   <figure class="sheet-frame">
     <img
       class="sheet-image"
+      data-sheet-image
       src="{src}"
       width="{width}"
       height="{height}"
@@ -582,6 +931,8 @@ def build_web(
     workers: int = RENDER_WORKERS,
 ) -> Path:
     """Generate the static site under ``web/`` and return that path."""
+    from naalmani.monthly import monthly_pixel_size
+
     base = root or repo_root()
     source = data_dir(base)
     destination = web_dir(base)
@@ -593,7 +944,7 @@ def build_web(
             shutil.rmtree(destination)
         else:
             for child in destination.iterdir():
-                if child.name == "images":
+                if child.name in {"images", "monthly"}:
                     continue
                 if child.is_dir():
                     shutil.rmtree(child)
@@ -603,9 +954,12 @@ def build_web(
     assets.mkdir(parents=True, exist_ok=True)
     images = destination / "images"
     images.mkdir(parents=True, exist_ok=True)
+    monthly = destination / "monthly"
+    monthly.mkdir(parents=True, exist_ok=True)
 
     tokens = load_tokens()
     width, height = sheet_pixel_size(tokens)
+    monthly_width, monthly_height = monthly_pixel_size(tokens)
     (assets / "site.css").write_text(site_css(tokens), encoding="utf-8", newline="\n")
     (assets / "site.js").write_text(site_js(), encoding="utf-8", newline="\n")
     (destination / "index.html").write_text(root_html(), encoding="utf-8", newline="\n")
@@ -621,7 +975,28 @@ def build_web(
         day_dir = destination / day.isoformat()
         day_dir.mkdir(parents=True, exist_ok=True)
         (day_dir / "index.html").write_text(
-            day_html(document, width=width, height=height),
+            day_html(
+                document,
+                width=width,
+                height=height,
+                monthly_width=monthly_width,
+                monthly_height=monthly_height,
+            ),
+            encoding="utf-8",
+            newline="\n",
+        )
+
+    for month_key in month_keys():
+        month_dir = monthly / month_key
+        month_dir.mkdir(parents=True, exist_ok=True)
+        (month_dir / "index.html").write_text(
+            month_html(
+                month_key,
+                daily_width=width,
+                daily_height=height,
+                monthly_width=monthly_width,
+                monthly_height=monthly_height,
+            ),
             encoding="utf-8",
             newline="\n",
         )

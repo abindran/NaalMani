@@ -12,8 +12,24 @@
 <link rel="stylesheet" href="/assets/site.css">
 </head>
 <body>
-<div class="page" data-date="2027-04-05">
-  <nav class="nav" aria-label="நாள் வழிசெலுத்தல்">
+<div
+  class="page"
+  data-page
+  data-view="daily"
+  data-date="2027-04-05"
+  data-month="2027-04"
+  data-daily-src="/images/2027-04-05.webp"
+  data-daily-width="1446"
+  data-daily-height="748"
+  data-daily-alt="நாள்மணி நாட்காட்டி — திங்கள் ஏப்ரல் 2027-04-05 / NaalMani daily calendar sheet for 2027-04-05"
+  data-monthly-width="1800"
+  data-monthly-height="1272"
+>
+  <div class="view-toggle" role="tablist" aria-label="காட்சி">
+    <button type="button" class="view-toggle-btn is-active" data-view-btn="daily">தினசரி</button>
+    <button type="button" class="view-toggle-btn" data-view-btn="monthly">மாதாந்திரம்</button>
+  </div>
+  <nav class="nav nav-daily" aria-label="நாள் வழிசெலுத்தல்">
     <a class="nav-link nav-prev" data-nav-prev href="/2027-04-04/">முன்</a>
     <div class="nav-date">
       <label class="visually-hidden" for="day-picker">தேதி</label>
@@ -29,12 +45,27 @@
     </div>
     <a class="nav-link nav-next" data-nav-next href="/2027-04-06/">பின்</a>
   </nav>
+  <nav class="nav nav-monthly" aria-label="மாத வழிசெலுத்தல்">
+    <a class="nav-link nav-prev" data-month-prev href="#">முன்</a>
+    <div class="nav-date">
+      <label class="visually-hidden" for="month-picker">மாதம்</label>
+      <select class="date-picker" id="month-picker" data-month-picker>
+        <option value="2027-01">2027-01</option><option value="2027-02">2027-02</option><option value="2027-03">2027-03</option><option value="2027-04" selected>2027-04</option><option value="2027-05">2027-05</option><option value="2027-06">2027-06</option><option value="2027-07">2027-07</option><option value="2027-08">2027-08</option><option value="2027-09">2027-09</option><option value="2027-10">2027-10</option><option value="2027-11">2027-11</option><option value="2027-12">2027-12</option>
+      </select>
+    </div>
+    <a class="nav-link nav-next" data-month-next href="#">பின்</a>
+  </nav>
+  <div class="month-actions">
+    <a class="month-action" data-month-download href="/monthly/2027-04.webp" download>பதிவிறக்கம்</a>
+    <button type="button" class="month-action" data-month-print>அச்சிடு</button>
+  </div>
   <p class="fallback-cue" data-fallback-cue>
     உள்ளூர் தேதி 2027-க்கு வெளியே உள்ளது · அருகிலுள்ள நாள் காட்டப்படுகிறது
   </p>
   <figure class="sheet-frame">
     <img
       class="sheet-image"
+      data-sheet-image
       src="/images/2027-04-05.webp"
       width="1446"
       height="748"
