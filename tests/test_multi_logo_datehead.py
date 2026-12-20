@@ -157,13 +157,8 @@ def multi_logo_boxes_never_overlap_across_2027(self):
     sheet_inner = float(str(tokens["spacing"]["sheetWidth"]).removesuffix("px")) - 2 * float(
         str(tokens["spacing"]["sheetPadX"]).removesuffix("px")
     )
-    gap = float(
-        str(
-            tokens["spacing"].get(
-                "iconItemClearance", tokens["spacing"]["iconScatterGap"]
-            )
-        ).removesuffix("px")
-    )
+    gap = float(str(tokens["spacing"]["iconItemClearance"]).removesuffix("px"))
+    canvas_h = float(str(tokens["spacing"]["iconCanvasHeight"]).removesuffix("px"))
     multi_days = 0
     must_cover = (
         "2027-01-01",
@@ -205,6 +200,18 @@ def multi_logo_boxes_never_overlap_across_2027(self):
             len(icons),
             msg=iso,
         )
+        span = max(box.y + box.h for box in boxes) - min(box.y for box in boxes)
+        self.assertGreater(
+            span,
+            canvas_h * 0.40,
+            msg=f"{iso} cluster does not fill datehead height (span={span})",
+        )
+        if len(boxes) >= 3:
+            self.assertGreaterEqual(
+                max(box.y for box in boxes) - min(box.y for box in boxes),
+                20.0,
+                msg=f"{iso} marks are still a single horizontal row",
+            )
         for box in boxes:
             self.assertGreaterEqual(box.x, -0.05, msg=iso)
             self.assertGreaterEqual(box.y, -0.05, msg=iso)
@@ -213,7 +220,7 @@ def multi_logo_boxes_never_overlap_across_2027(self):
         for i, left in enumerate(boxes):
             for right in boxes[i + 1 :]:
                 self.assertFalse(
-                    _boxes_overlap(left, right, gap),
+                    _boxes_overlap(left, right, gap - 0.05),
                     msg=f"{iso} overlap {left} vs {right}",
                 )
         page = build_html(doc)

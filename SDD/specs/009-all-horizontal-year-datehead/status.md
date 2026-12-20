@@ -19,6 +19,7 @@ Current phase: Verify
 | 2026-12-20 | PRD | Can we do the same for more than one logo too — approved end-to-end; do NOT stop at intermediate PRD/Spec gates; keep SDD & code strictly in sync and open a clean PR against `main`, do not merge |
 | 2026-12-20 | Spec | (same end-to-end approval) |
 | 2026-12-20 | Plan | (same end-to-end approval) |
+| 2026-12-20 | Visual follow-up on PR #45 | Cover the empty space . Don’t list the icons in single line |
 
 ## Review
 
@@ -50,3 +51,4 @@ Verdict: Pass
 | `python3 -m ruff check naalmani tests` | local |
 | `npx @google/design.md lint SDD/design/DESIGN.md` | local (0 errors / 0 warnings) |
 | Re-render 132 multi-logo 2027 WebPs; 233 control (0+1 logo) SHA-256 unchanged | local |
+| Visual follow-up: 2-row / stacked cluster; samples `01-01` `01-14` `01-15` `10-28` `11-19` `12-11` | local |

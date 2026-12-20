@@ -56,24 +56,24 @@ Used when logo count is 2 or more.
   `{spacing.icon-single-gap}` from the date. The datehead group is
   centered; the cluster is `flex: 0 0 auto` (no space-between
   cream gulf).
-- **2 logos:** place both marks side-by-side (or icon + pill) with
-  item clearance `{spacing.icon-item-clearance}` and even outer
-  breathing room.
-- **3–5+ logos:** density-scaled editorial composition (roomy /
-  mid / dense for 2 / 3–4 / 5+ icons on multi-logo days):
-  - Left pocket: `tier_1_badge` micro-badges
-    (`{spacing.icon-badge-roomy}` / `{spacing.icon-badge-mid}` /
-    `{spacing.icon-badge-dense}` art, matching caption tokens,
-    pair gap `{spacing.icon-pair-gap}`; 2-column grid when three
-    or more badges stack).
-  - Central field: `tier_3_festival` heroes and
-    `tier_2_observance` marks at matching density art sizes,
-    unboxed, tight-cropped SVG viewBoxes.
-  - Right/lower pocket: `tier_4_label_badge` pills and
-    `banner_notes` callouts in a bold stacked column
-    (`{spacing.icon-note-max}` wide).
+- Never list all marks in one single horizontal row with empty
+  cream under them. The cluster spans `{spacing.icon-canvas-height}`
+  top-to-bottom beside the date numerals.
+- **2 logos:** stack both marks in one vertical column (two icons,
+  icon+pill, or two pills) with item clearance
+  `{spacing.icon-item-clearance}`, vertically distributed across
+  the cluster height so there is zero dead void underneath.
+- **3–5+ logos:** balanced **2-row grid / cluster** (about 2×2 for
+  3–4 logos, 2×2–3 for 5 logos), density-scaled roomy / mid /
+  dense for 2 / 3–4 / 5+ icons:
+  - Art marks (`tier_1_badge`, `tier_2_observance`,
+    `tier_3_festival`) fill the 2-row grid cells with matching
+    density art sizes and `{spacing.icon-pair-gap}` captions.
+  - `tier_4_label_badge` pills and `banner_notes` form a stacked
+    right column spanning both rows (`{spacing.icon-note-max}`
+    wide) when present.
   - Item clearance `{spacing.icon-item-clearance}` between boxes.
-  - Cluster height `{spacing.icon-canvas-height}`.
+  - The narrower 2-row cluster keeps `D-M-YYYY` larger / bolder.
 - WHEN natural date width plus gap plus cluster width exceeds the
   sheet inner width, THEN apply a uniform layout scale floored at
   `{spacing.icon-multi-scale-min}`. IF still too wide at that

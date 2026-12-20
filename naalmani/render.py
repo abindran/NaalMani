@@ -796,8 +796,8 @@ def _pack_multi_logo_cluster(
     month: str,
     max_width: float,
 ) -> dict:
-    """Pack multi-logo units into a content-sized canvas ≤ max_width."""
-    del day, month
+    """Pack multi-logo marks in a height-filling 2-row / stacked cluster."""
+    del day, month, iso
     tokens = load_tokens()
     spacing = tokens["spacing"]
     sizes = tokens["fontSize"]
@@ -808,26 +808,16 @@ def _pack_multi_logo_cluster(
     density = (
         "roomy" if len(icons) <= 2 else "dense" if len(icons) >= 5 else "mid"
     )
-    rng = _iso_rng(iso)
-    clearance = gap
+    multi_hero = (
+        sum(1 for item in icons if item.get("render_tier") == "tier_3_festival") >= 2
+    )
+    logo_count = len(icons) + len(notes)
 
-    tier1 = [item for item in icons if item.get("render_tier") == _TIER1]
-    tier2 = [item for item in icons if item.get("render_tier") == "tier_2_observance"]
-    tier3 = [item for item in icons if item.get("render_tier") == "tier_3_festival"]
-    tier4 = [item for item in icons if item.get("render_tier") == _TIER4]
-    hero_field = tier3 + tier2
-    multi_hero = len(tier3) >= 2
-    has_heroes = bool(hero_field)
-    note_column = bool(notes) and len(tier3) <= 1 and len(icons) <= 4
-    badge_density = "dense" if (has_heroes and len(tier1) >= 3) else density
-
-    units: list[list[ScatterBox]] = []
-
-    def _icon_unit(item: dict, *, dens: str) -> ScatterBox:
+    def _icon_box(item: dict) -> ScatterBox:
         width, height, art = _estimate_icon_box(
             item,
             tokens,
-            density=dens,
+            density=density,
             multi_hero=multi_hero,
             pair=pair,
         )
@@ -837,29 +827,24 @@ def _pack_multi_logo_cluster(
             y=0.0,
             w=_round1(width),
             h=_round1(height),
-            density=dens,
+            density=density,
             art_size=art,
             item=item,
         )
 
-    def _note_box(canvas_cap: float) -> ScatterBox:
+    def _note_box() -> ScatterBox:
         note_text = _stack_banner_note(notes[0] if len(notes) == 1 else " ".join(notes))
         note_key = {
             "roomy": "iconCaptionNoteRoomy",
             "mid": "iconCaptionNoteMid",
             "dense": "iconCaptionNoteDense",
         }[density]
-        font = float(
-            str(sizes.get(note_key, sizes.get("iconCaptionNote", "20px"))).removesuffix(
-                "px"
-            )
-        )
+        font = float(str(sizes[note_key]).removesuffix("px"))
         lines = note_text.split("\n")
         longest = max((len(line) for line in lines), default=8)
         note_w = min(
-            float(_px(spacing.get("iconNoteMax", "260px"))),
+            float(_px(spacing["iconNoteMax"])),
             max(150.0, longest * font * 0.72 + 16.0),
-            max(120.0, canvas_cap * 0.42),
         )
         note_h = len(lines) * font * 1.25 + 10.0
         return ScatterBox(
@@ -873,106 +858,310 @@ def _pack_multi_logo_cluster(
             note=note_text,
         )
 
-    stack_badges = bool(tier1) and has_heroes and density != "dense"
-    if stack_badges:
-        units.append([_icon_unit(item, dens=badge_density) for item in tier1])
+    art_boxes = [
+        _icon_box(item)
+        for item in icons
+        if item.get("render_tier") != _TIER4
+    ]
+    pill_boxes = [
+        _icon_box(item)
+        for item in icons
+        if item.get("render_tier") == _TIER4
+    ]
+    if notes:
+        pill_boxes.insert(0, _note_box())
+    if len(pill_boxes) >= 2:
+        pill_boxes = _normalize_pill_stack(pill_boxes, tokens, density=density)
+
+    if logo_count == 2:
+        stack = art_boxes + pill_boxes
+        boxes, canvas_w = _stack_column_fill_height(
+            stack, canvas_h=canvas_h, pad=pad, gap=gap, max_width=max_width
+        )
     else:
-        for item in tier1:
-            units.append([_icon_unit(item, dens=badge_density)])
-    for item in hero_field:
-        units.append([_icon_unit(item, dens=density)])
-
-    right_stack: list[ScatterBox] = []
-    if notes and note_column:
-        right_stack.append(_note_box(max_width))
-    for item in tier4:
-        right_stack.append(_icon_unit(item, dens=density))
-    if notes and not note_column:
-        if right_stack:
-            right_stack.insert(0, _note_box(max_width))
-        else:
-            units.append([_note_box(max_width)])
-    if right_stack:
-        units.append(_normalize_pill_stack(right_stack, tokens, density=density))
-
-    def _unit_width(unit: list[ScatterBox]) -> float:
-        if not unit:
-            return 0.0
-        max_w = max(box.w for box in unit)
-        if len(unit) >= 3 and all(
-            (box.item or {}).get("render_tier") == _TIER1 for box in unit
-        ):
-            return _round1(max_w * 2 + clearance)
-        return max_w
-
-    widths = [_unit_width(unit) for unit in units]
-    n = len(units)
-    content_need = sum(widths) + clearance * max(0, n - 1) + 2 * pad
-    canvas_w = _round1(min(max(40.0, max_width), max(content_need, 40.0)))
-
-    boxes = _layout_units_ltr(
-        units,
-        tokens=tokens,
-        canvas_w=canvas_w,
-        canvas_h=canvas_h,
-        pad=pad,
-        min_gap=clearance,
-        rng=rng,
-        compact=True,
-    )
-
-    placed_ids = {
-        (box.item or {}).get("id") for box in boxes if box.kind == "icon" and box.item
-    }
-    leftovers = [item for item in icons if item.get("id") not in placed_ids]
-    if leftovers:
-        boxes.extend(
-            _place_pocket(
-                rng,
-                items=leftovers,
-                x0=pad,
-                x1=canvas_w - pad,
-                y0=pad,
-                y1=canvas_h - pad,
-                gap=clearance,
-                pair=pair,
-                tokens=tokens,
-                density=density,
-                multi_hero=multi_hero,
-                mode="balance",
-                existing=boxes,
-                allow_shrink=True,
-            )
+        boxes, canvas_w = _two_row_cluster_layout(
+            art_boxes,
+            pill_boxes,
+            canvas_h=canvas_h,
+            pad=pad,
+            gap=gap,
+            max_width=max_width,
         )
 
-    if boxes:
-        min_x = min(box.x for box in boxes)
-        max_r = max(box.x + box.w for box in boxes)
-        dx = pad - min_x
-        if abs(dx) > 0.05:
-            boxes = [
+    if canvas_w > max_width + 0.55 and max_width >= 80.0:
+        shrink = max_width / canvas_w
+        boxes = [
+            ScatterBox(
+                kind=box.kind,
+                x=_round1(box.x * shrink),
+                y=box.y,
+                w=_round1(
+                    max(
+                        float(_px(spacing["iconPillMin"]))
+                        if box.kind == "note"
+                        or (box.item or {}).get("render_tier") == _TIER4
+                        else 40.0,
+                        box.w * shrink,
+                    )
+                ),
+                h=box.h,
+                density=box.density,
+                art_size=box.art_size,
+                item=box.item,
+                note=box.note,
+            )
+            for box in boxes
+        ]
+        if boxes:
+            canvas_w = _round1(max(box.x + box.w for box in boxes) + pad)
+
+    return {
+        "canvas_w": _round1(min(canvas_w, max(40.0, max_width))),
+        "canvas_h": canvas_h,
+        "density": density,
+        "boxes": boxes,
+    }
+
+
+def _stack_column_fill_height(
+    stack: list[ScatterBox],
+    *,
+    canvas_h: float,
+    pad: float,
+    gap: float,
+    max_width: float,
+) -> tuple[list[ScatterBox], float]:
+    """Stack marks in one column and distribute them across canvas height."""
+    if not stack:
+        return [], pad * 2
+    col_w = min(max(box.w for box in stack), max(40.0, max_width - 2 * pad))
+    heights = [float(box.h) for box in stack]
+    gap_space = gap * max(0, len(stack) - 1)
+    total_h = sum(heights) + gap_space
+    avail = max(40.0, canvas_h - 2 * pad)
+    if total_h > avail + 1e-9 and len(stack) > 1:
+        shrink = max(0.65, (avail - gap_space) / max(1.0, sum(heights)))
+        heights = [max(28.0, h * shrink) for h in heights]
+        total_h = sum(heights) + gap_space
+    if total_h > avail + 1e-9 and len(stack) > 1:
+        shrink = avail / total_h
+        heights = [max(24.0, h * shrink) for h in heights]
+        total_h = sum(heights) + gap_space
+    elif total_h + 1e-9 < avail and len(stack) >= 1:
+        grow = (avail - gap_space) / max(1.0, sum(heights))
+        heights = [h * grow for h in heights]
+        total_h = sum(heights) + gap_space
+    y = pad
+    out: list[ScatterBox] = []
+    for box, height in zip(stack, heights, strict=True):
+        fill_col = box.kind == "note" or (box.item or {}).get("render_tier") == _TIER4
+        out_w = col_w if fill_col else min(col_w, box.w)
+        y_i = _round1(y)
+        h_i = _round1(height)
+        if y_i + h_i > canvas_h - pad:
+            h_i = _round1(max(24.0, canvas_h - pad - y_i))
+        out.append(
+            ScatterBox(
+                kind=box.kind,
+                x=_round1(pad),
+                y=y_i,
+                w=_round1(out_w),
+                h=h_i,
+                density=box.density,
+                art_size=box.art_size,
+                item=box.item,
+                note=box.note,
+            )
+        )
+        y = y_i + h_i + gap
+    return out, _round1(pad + col_w + pad)
+
+
+def _two_row_cluster_layout(
+    art_boxes: list[ScatterBox],
+    pill_boxes: list[ScatterBox],
+    *,
+    canvas_h: float,
+    pad: float,
+    gap: float,
+    max_width: float,
+) -> tuple[list[ScatterBox], float]:
+    """Place art marks in a 2-row grid with an optional stacked pill column."""
+    avail_h = max(40.0, canvas_h - 2 * pad)
+    if not art_boxes:
+        grid = _place_two_row_grid(
+            pill_boxes,
+            x0=pad,
+            y0=pad,
+            avail_w=max(40.0, max_width - 2 * pad),
+            avail_h=avail_h,
+            gap=gap,
+        )
+        if not grid:
+            return [], pad * 2
+        return grid, _round1(max(box.x + box.w for box in grid) + pad)
+
+    right_w = 0.0
+    right_boxes: list[ScatterBox] = []
+    if pill_boxes:
+        right_w = min(
+            max(box.w for box in pill_boxes),
+            max(40.0, max_width * 0.42),
+        )
+        heights = [float(box.h) for box in pill_boxes]
+        gap_space = gap * max(0, len(pill_boxes) - 1)
+        total_h = sum(heights) + gap_space
+        if total_h > avail_h + 1e-9 and len(pill_boxes) > 1:
+            shrink = max(0.65, (avail_h - gap_space) / max(1.0, sum(heights)))
+            heights = [max(28.0, h * shrink) for h in heights]
+            total_h = sum(heights) + gap_space
+        elif total_h + 1e-9 < avail_h and len(pill_boxes) >= 1:
+            # Grow pills to span the datehead so cream under badges is covered.
+            grow = (avail_h - gap_space) / max(1.0, sum(heights))
+            heights = [h * grow for h in heights]
+            total_h = sum(heights) + gap_space
+        y = pad
+        for box, height in zip(pill_boxes, heights, strict=True):
+            y_i = _round1(y)
+            h_i = _round1(height)
+            if y_i + h_i > canvas_h - pad:
+                h_i = _round1(max(24.0, canvas_h - pad - y_i))
+            right_boxes.append(
                 ScatterBox(
                     kind=box.kind,
-                    x=_round1(box.x + dx),
-                    y=box.y,
-                    w=box.w,
-                    h=box.h,
+                    x=0.0,
+                    y=y_i,
+                    w=_round1(right_w),
+                    h=h_i,
                     density=box.density,
                     art_size=box.art_size,
                     item=box.item,
                     note=box.note,
                 )
-                for box in boxes
-            ]
-            max_r = max(box.x + box.w for box in boxes)
-        canvas_w = _round1(max(max_r + pad, pad * 2))
+            )
+            y = y_i + h_i + gap
 
-    return {
-        "canvas_w": canvas_w,
-        "canvas_h": canvas_h,
-        "density": density,
-        "boxes": boxes,
-    }
+    left_budget = max(
+        80.0,
+        max_width - 2 * pad - (right_w + gap if right_boxes else 0.0),
+    )
+    grid_boxes = _place_two_row_grid(
+        art_boxes,
+        x0=pad,
+        y0=pad,
+        avail_w=left_budget,
+        avail_h=avail_h,
+        gap=gap,
+    )
+    left_right = (
+        max((box.x + box.w for box in grid_boxes), default=pad)
+        if grid_boxes
+        else pad
+    )
+    right_x = _round1(left_right + (gap if grid_boxes and right_boxes else 0.0))
+    placed_right = [
+        ScatterBox(
+            kind=box.kind,
+            x=right_x,
+            y=box.y,
+            w=box.w,
+            h=box.h,
+            density=box.density,
+            art_size=box.art_size,
+            item=box.item,
+            note=box.note,
+        )
+        for box in right_boxes
+    ]
+    boxes = grid_boxes + placed_right
+    if not boxes:
+        return [], pad * 2
+    canvas_w = _round1(max(box.x + box.w for box in boxes) + pad)
+    return boxes, canvas_w
+
+
+def _place_two_row_grid(
+    items: list[ScatterBox],
+    *,
+    x0: float,
+    y0: float,
+    avail_w: float,
+    avail_h: float,
+    gap: float,
+) -> list[ScatterBox]:
+    """Pack items into two balanced left-aligned rows inside the bounds."""
+    if not items:
+        return []
+    n = len(items)
+    if n == 1:
+        box = items[0]
+        h_i = _round1(min(box.h, avail_h))
+        return [
+            ScatterBox(
+                kind=box.kind,
+                x=_round1(x0),
+                y=_round1(y0 + max(0.0, (avail_h - h_i) * 0.5)),
+                w=_round1(min(box.w, avail_w)),
+                h=h_i,
+                density=box.density,
+                art_size=box.art_size,
+                item=box.item,
+                note=box.note,
+            )
+        ]
+
+    top_count = math.ceil(n / 2)
+    rows = [items[:top_count], items[top_count:]]
+    row_heights = [max(box.h for box in row) if row else 0.0 for row in rows]
+    live = [h for h in row_heights if h > 0]
+    gap_space = gap * max(0, len(live) - 1)
+    total_h = sum(row_heights) + gap_space
+    if total_h > avail_h + 1e-9 and total_h > 0:
+        shrink = max(0.65, avail_h / total_h)
+        row_heights = [h * shrink for h in row_heights]
+        live = [h for h in row_heights if h > 0]
+        gap_space = gap * max(0, len(live) - 1)
+        total_h = sum(row_heights) + gap_space
+    elif total_h + 1e-9 < avail_h and sum(row_heights) > 0:
+        # Stretch both rows so the grid covers the full datehead height.
+        grow = (avail_h - gap_space) / max(1.0, sum(row_heights))
+        row_heights = [h * grow for h in row_heights]
+        total_h = sum(row_heights) + gap_space
+    y = y0
+    out: list[ScatterBox] = []
+    for row, row_h in zip(rows, row_heights, strict=True):
+        if not row:
+            continue
+        widths = [box.w for box in row]
+        row_w = sum(widths) + gap * max(0, len(row) - 1)
+        if row_w > avail_w + 1e-9 and row_w > 0:
+            scale = max(0.65, avail_w / row_w)
+            widths = [max(40.0, w * scale) for w in widths]
+        x = x0
+        y_i = _round1(y)
+        h_row = _round1(row_h)
+        if y_i + h_row > y0 + avail_h:
+            h_row = _round1(max(24.0, y0 + avail_h - y_i))
+        for box, width in zip(row, widths, strict=True):
+            # Fill the row cell height so art marks cover empty cream.
+            h_i = h_row
+            out.append(
+                ScatterBox(
+                    kind=box.kind,
+                    x=_round1(x),
+                    y=y_i,
+                    w=_round1(width),
+                    h=h_i,
+                    density=box.density,
+                    art_size=box.art_size,
+                    item=box.item,
+                    note=box.note,
+                )
+            )
+            x += width + gap
+        y = y_i + h_row + gap
+    return out
+
 
 
 def _multi_logo_datehead_html(

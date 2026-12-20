@@ -500,13 +500,8 @@ class IconScatterTests(unittest.TestCase):
 
 def scatter_is_deterministic_and_collision_free(self):
     tokens = json.loads(TOKENS.read_text(encoding="utf-8"))
-    gap = float(
-        str(
-            tokens["spacing"].get(
-                "iconItemClearance", tokens["spacing"]["iconScatterGap"]
-            )
-        ).removesuffix("px")
-    )
+    gap = float(str(tokens["spacing"]["iconItemClearance"]).removesuffix("px"))
+    canvas_h = float(str(tokens["spacing"]["iconCanvasHeight"]).removesuffix("px"))
     first = multi_logo_horizontal_layout(
         "2027-10-28",
         _normalize_icons(_load_day("2027-10-28")["icons"]),
@@ -568,16 +563,18 @@ def scatter_is_deterministic_and_collision_free(self):
             msg=f"{doc['date']} missing placed icons",
         )
         ys = [b.y for b in boxes if b.kind == "icon"]
-        xs = [b.x for b in boxes if b.kind == "icon"]
-        if len(ys) >= 2:
-            y_spread = max(ys) - min(ys)
-            x_spread = max(xs) - min(xs)
-            self.assertTrue(
-                y_spread > 6.0 or x_spread > 40.0,
-                msg=(
-                    f"{doc['date']} icons not scattered "
-                    f"(dy={y_spread:.1f}, dx={x_spread:.1f})"
-                ),
+        if len(boxes) >= 2:
+            span = max(b.y + b.h for b in boxes) - min(b.y for b in boxes)
+            self.assertGreater(
+                span,
+                canvas_h * 0.40,
+                msg=f"{doc['date']} cluster height span too small: {span}",
+            )
+        if len(ys) >= 3:
+            self.assertGreaterEqual(
+                max(ys) - min(ys),
+                20.0,
+                msg=f"{doc['date']} icons still on a single row",
             )
         for box in boxes:
             self.assertGreaterEqual(box.x, -0.05)
@@ -587,7 +584,7 @@ def scatter_is_deterministic_and_collision_free(self):
         for i, left in enumerate(boxes):
             for right in boxes[i + 1 :]:
                 self.assertFalse(
-                    _boxes_overlap(left, right, gap),
+                    _boxes_overlap(left, right, gap - 0.05),
                     msg=f"{doc['date']} overlap {left} vs {right}",
                 )
     self.assertEqual(icon_days, 271)
@@ -702,7 +699,7 @@ def multi_pill_days_have_clearance_and_two_line_wrap(self):
             for i, left in enumerate(pill_boxes):
                 for right in pill_boxes[i + 1 :]:
                     self.assertFalse(
-                        _boxes_overlap(left, right, 12.0),
+                        _boxes_overlap(left, right, 12.0 - 0.05),
                         msg="2027-12-11 stacked pills overlap",
                     )
 

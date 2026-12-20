@@ -64,45 +64,57 @@ the system shall:
    content-sized right cluster (flex `0 0 auto`, not a
    space-between gulf). Gap between date and cluster is
    `{spacing.icon-single-gap}`.
-2. For **2 logos**, keep both marks in one tight group with even
-   item clearance and balanced outer margins — no giant empty
-   cream canal between the two marks or between date and marks.
-3. For **3–5+ logos** (including `2027-12-11` with three art icons
-   and two pills), keep editorial tier order (badges → heroes /
-   observances → stacked pills / notes). Prefer side-by-side icons
-   with a stacked right pill/note column, or a tidy 2-row badge
-   pocket when needed. Density stays roomy / mid / dense for
-   2 / 3–4 / 5+ icons.
-4. Scale the whole date+cluster group uniformly when natural width
+2. Do **not** list all marks in one single horizontal row that
+   leaves a large empty cream void under the icons. The cluster
+   MUST span the vertical height of the datehead (top-to-bottom
+   of the date numerals / `{spacing.icon-canvas-height}`) with
+   clean breathing room above the motto and table border.
+3. For **2 logos**, stack the two marks in one vertical column
+   (or size and vertically distribute them across the full
+   datehead height) so there is zero dead vertical void under
+   them. Two pills stack; icon+pill stacks; two icons stack or
+   fill height with balanced clearance.
+4. For **3–5+ logos** (including `2027-12-11` and `2027-10-28`),
+   arrange marks in a **balanced 2-row grid / cluster** (about
+   2×2 for 3–4 logos, 2×2–3 for 5 logos). Keep editorial order:
+   badges and heroes/observances fill the grid cells; pills and
+   banner notes form a stacked right column spanning both rows
+   when present. Density stays roomy / mid / dense for
+   2 / 3–4 / 5+ icons. Because the 2-row cluster is narrower,
+   `D-M-YYYY` stays larger and closer to full Sivakasi scale.
+5. Scale the whole date+cluster group uniformly when natural width
    exceeds the sheet inner width, floored at
    `{spacing.icon-multi-scale-min}`, so date numerals stay
    prominent and readable. IF a day still cannot fit at that floor
    with natural mark sizes, THEN shrink shrinkable pills/notes
    inside the cluster until the group fits — never clip numerals,
    marks, or the Tamil motto, and never overlap axis-aligned boxes.
-5. Guarantee for every 2027 day: zero vertical-year elements; zero
+6. Guarantee for every 2027 day: zero vertical-year elements; zero
    overlap among the date box, every icon/pill/note box, and the
    sheet side margins; every mark fully in-bounds inside the
-   cluster canvas height `{spacing.icon-canvas-height}`.
+   cluster canvas height `{spacing.icon-canvas-height}`; no
+   single-line-only packing for logo count ≥ 2.
 
 - Given `2027-01-01` (narrow `1-1-2027` + two micro-badges)
 - When the multi-logo datehead is measured
-- Then horizontal year is used, both badges sit in a tight right
-  cluster, and there is no `year-stack`
+- Then horizontal year is used, both badges stack or fill the
+  cluster height (not a top-pinned single row), and there is no
+  `year-stack`
 - Given `2027-01-14` (`14-1-2027` + festival + pill)
 - When the multi-logo datehead is measured
-- Then horizontal `14-1-2027` sits beside the two marks with even
-  clearance and no middle gulf
-- Given `2027-12-11` and the widest two-digit `DD-MM-2027`
-  multi-logo days (for example `2027-10-28`, `2027-11-19`)
-- When layout boxes are checked
-- Then date and every mark fit in-bounds with no overlap and scale
-  ≥ `{spacing.icon-multi-scale-min}`
+- Then the two marks stack vertically beside the date with no
+  empty void under them
+- Given `2027-10-28` and `2027-12-11`
+- When the multi-logo datehead is measured
+- Then marks use a 2-row cluster (not one horizontal row), date
+  scale is ≥ `{spacing.icon-multi-scale-min}`, and boxes do not
+  overlap
 - Given every 2027 day whose logo count is 2 or more
 - When layout boxes are checked
 - Then the date box does not overlap any mark box, mark boxes do
-  not overlap each other (item clearance), and HTML has no
-  `year-stack`
+  not overlap each other (item clearance), the cluster height
+  span is > 40% of `{spacing.icon-canvas-height}`, and HTML has
+  no `year-stack`
 
 ## Out of scope
 

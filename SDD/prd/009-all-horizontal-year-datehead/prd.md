@@ -27,8 +27,9 @@ and operators who maintain the renderer, design tokens, tests, and
   every multi-logo day (2, 3, 4, and 5+ logos) — with zero vertical
   stacked year.
 - Arrange multi-logo marks in a crisp right-side cluster beside the
-  date (even spacing, no giant middle gulf; icons side-by-side with
-  stacked pills or a tidy 2-row cluster when needed).
+  date that fills the datehead height (no single-line icon row with
+  empty cream underneath; 2 logos stack vertically; 3–5+ use a
+  balanced 2-row grid so `D-M-YYYY` stays larger).
 - Preserve 0-logo and 1-logo datehead layouts byte-identical
   (SHA-256 unchanged for those WebPs when inputs are unchanged).
 - Keep SDD design, tokens, spec, and renderer strictly in sync;
