@@ -35,6 +35,16 @@ _WEEKDAYS_TA = (
     "சனி",
 )
 
+_WEEKDAYS_EN = (
+    "SUN",
+    "MON",
+    "TUE",
+    "WED",
+    "THU",
+    "FRI",
+    "SAT",
+)
+
 _ENGLISH_MONTHS = (
     "",
     "JANUARY",
@@ -303,7 +313,12 @@ def build_monthly_html(model: MonthModel) -> str:
     weekday_cells = []
     for index, name in enumerate(_WEEKDAYS_TA):
         cls = "weekday sunday" if index == 0 else "weekday"
-        weekday_cells.append(f'<div class="{cls}">{_esc(name)}</div>')
+        weekday_cells.append(
+            f'<div class="{cls}">'
+            f'<span class="weekday-ta">{_esc(name)}</span>'
+            f'<span class="weekday-en">{_WEEKDAYS_EN[index]}</span>'
+            f"</div>"
+        )
 
     grid_cells = [_cell_html(cell) for cell in model.cells]
 
@@ -317,22 +332,26 @@ def build_monthly_html(model: MonthModel) -> str:
             f'<span class="digest-label">{_esc(line.label)}</span>{pill}</li>'
         )
     festival_body = (
-        "<ul class=\"digest-list\">" + "".join(festival_rows) + "</ul>"
+        '<div class="footer-body"><ul class="digest-list">'
+        + "".join(festival_rows)
+        + "</ul></div>"
         if festival_rows
-        else '<p class="digest-empty"></p>'
+        else '<div class="footer-body"><p class="digest-empty"></p></div>'
     )
 
     viratham_rows = []
     for group in model.viratham:
         days = ", ".join(str(day) for day in group.days)
         viratham_rows.append(
-            f"<li><span class=\"digest-group\">{_esc(group.label)}</span>"
+            f'<li><span class="digest-group">{_esc(group.label)}</span>'
             f'<span class="digest-days">{days}</span></li>'
         )
     viratham_body = (
-        "<ul class=\"digest-list\">" + "".join(viratham_rows) + "</ul>"
+        '<div class="footer-body"><ul class="digest-list two-col">'
+        + "".join(viratham_rows)
+        + "</ul></div>"
         if viratham_rows
-        else '<p class="digest-empty"></p>'
+        else '<div class="footer-body"><p class="digest-empty"></p></div>'
     )
 
     legend_rows = []
@@ -342,9 +361,11 @@ def build_monthly_html(model: MonthModel) -> str:
             f'<span class="legend-label">{_esc(icon.tamil_label)}</span></li>'
         )
     legend_body = (
-        "<ul class=\"legend-list\">" + "".join(legend_rows) + "</ul>"
+        '<div class="footer-body"><ul class="legend-list">'
+        + "".join(legend_rows)
+        + "</ul></div>"
         if legend_rows
-        else '<p class="digest-empty"></p>'
+        else '<div class="footer-body"><p class="digest-empty"></p></div>'
     )
 
     return (
@@ -360,6 +381,71 @@ def build_monthly_html(model: MonthModel) -> str:
         .replace("{{LEGEND_BODY}}", legend_body)
         .replace("{{WEEK_ROWS}}", str(model.week_rows))
     )
+
+
+def festival_label_clearance_violations(
+    *,
+    root: Path | None = None,
+    clearance_px: float | None = None,
+) -> list[str]:
+    """Return festival-label bottom overflow findings for all twelve months.
+
+    Each label bottom must stay at least ``clearance_px`` above its cell bottom.
+    """
+    try:
+        from playwright.sync_api import sync_playwright
+    except ImportError as exc:
+        raise RenderError(
+            "Playwright is required for festival-label clearance checks."
+        ) from exc
+
+    tokens = load_tokens()
+    if clearance_px is None:
+        clearance_px = float(tokens["spacing"]["monthlyLabelClearance"])
+    width, height = monthly_pixel_size(tokens)
+    fonts = resolve_fonts()
+    findings: list[str] = []
+    with tempfile.TemporaryDirectory(prefix="naalmani-month-qa-") as tmp:
+        folder = Path(tmp)
+        for name, source in fonts.items():
+            (folder / name).symlink_to(source)
+        with sync_playwright() as playwright:
+            browser = playwright.chromium.launch(headless=True)
+            page = browser.new_page(viewport={"width": width, "height": height})
+            for month in range(1, 13):
+                model = build_month_model(2027, month, root=root)
+                html_path = folder / f"{model.month_key}.html"
+                html_path.write_text(build_monthly_html(model), encoding="utf-8")
+                page.goto(html_path.as_uri(), wait_until="networkidle")
+                rows = page.evaluate(
+                    """(clearance) => {
+                      const hits = [];
+                      for (const label of document.querySelectorAll('[data-festival-label]')) {
+                        const cell = label.closest('.cell');
+                        if (!cell) continue;
+                        const labelBox = label.getBoundingClientRect();
+                        const cellBox = cell.getBoundingClientRect();
+                        const room = cellBox.bottom - labelBox.bottom;
+                        if (room < clearance) {
+                          hits.push({
+                            iso: cell.getAttribute('data-iso') || '',
+                            room: room,
+                            text: (label.textContent || '').trim(),
+                          });
+                        }
+                      }
+                      return hits;
+                    }""",
+                    clearance_px,
+                )
+                for hit in rows:
+                    findings.append(
+                        f"{hit['iso'] or model.month_key}: "
+                        f"label {hit['text']!r} clearance {hit['room']:.2f}px "
+                        f"< {clearance_px}px"
+                    )
+            browser.close()
+    return findings
 
 
 def render_monthly_png(
@@ -607,7 +693,7 @@ def _svg_markup(asset: str) -> str:
 
 def _cell_html(cell: DayCell) -> str:
     if cell.empty:
-        return '<div class="cell is-empty"></div>'
+        return '<div class="cell is-empty" data-empty="1"></div>'
     classes = ["cell", f"layout-{cell.layout}"]
     if cell.english_vermilion:
         classes.append("is-vermilion")
@@ -622,31 +708,38 @@ def _cell_html(cell: DayCell) -> str:
         else ""
     )
     tamil = f'<span class="ta-day">{_esc(cell.tamil_day or "")}</span>' if cell.tamil_day else ""
+    iso_attr = f' data-iso="{_esc(cell.iso)}"' if cell.iso else ""
     if cell.layout == "single_festival" and cell.festivals:
         festival = cell.festivals[0]
         art = f'<div class="festival-art">{festival.svg}</div>' if festival.svg else ""
-        labels = f'<div class="festival-label">{_esc(festival.tamil_label)}</div>'
+        labels = (
+            f'<div class="festival-label" data-festival-label="1">'
+            f"{_esc(festival.tamil_label)}</div>"
+        )
         tamil_block = f'<div class="ta-stack">{badge}{tamil}</div>'
         return (
-            f'<div class="{" ".join(classes)}">'
+            f'<div class="{" ".join(classes)}"{iso_attr}>'
             f'<div class="cell-top"><span class="{day_cls}">{cell.day}</span>'
             f'<div class="mini-icons">{icons_html}</div></div>'
-            f"{tamil_block}{art}{labels}</div>"
+            f"{tamil_block}"
+            f'<div class="festival-body">{art}{labels}</div></div>'
         )
     if cell.layout == "multi_festival":
         labels = "".join(
-            f'<div class="festival-label">{_esc(festival.tamil_label)}</div>'
+            f'<div class="festival-label" data-festival-label="1">'
+            f"{_esc(festival.tamil_label)}</div>"
             for festival in cell.festivals
         )
         tamil_block = f'<div class="ta-stack">{badge}{tamil}</div>'
         return (
-            f'<div class="{" ".join(classes)}">'
+            f'<div class="{" ".join(classes)}"{iso_attr}>'
             f'<div class="cell-top"><span class="{day_cls}">{cell.day}</span>'
             f'<div class="mini-icons">{icons_html}</div></div>'
-            f"{tamil_block}<div class=\"festival-stack\">{labels}</div></div>"
+            f"{tamil_block}"
+            f'<div class="festival-body"><div class="festival-stack">{labels}</div></div></div>'
         )
     return (
-        f'<div class="{" ".join(classes)}">'
+        f'<div class="{" ".join(classes)}"{iso_attr}>'
         f'<div class="cell-top"><span class="{day_cls}">{cell.day}</span>'
         f'<div class="mini-icons">{icons_html}</div></div>'
         f'<div class="cell-bottom">{badge}{tamil}</div></div>'

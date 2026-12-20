@@ -92,6 +92,13 @@ def january_header_spans(self):
     self.assertIn("title-en", html)
     self.assertIn("month-tamil-span", html)
     self.assertIn("month-hijri", html)
+    self.assertIn("weekday-en", html)
+    self.assertIn(">SUN<", html)
+    self.assertIn(">SAT<", html)
+    self.assertIn("footer-panel", html)
+    self.assertIn("festival-body", html)
+    self.assertIn("--radius-monthlySheet", html)
+    self.assertIn("month-badge", html)
 
 
 def april_dual_tamil_years(self):
@@ -229,10 +236,36 @@ def monthly_html_uses_token_custom_properties(self):
     self.assertNotRegex(css, r"(?<![\w-])\d+(?:\.\d+)?px")
     self.assertNotIn("text-overflow", css)
     self.assertNotIn("ellipsis", css.lower())
+    self.assertIn("overflow: visible", css)
+    self.assertIn("minmax(0, 1fr)", css)
+    self.assertIn("--space-monthlyLabelBreath", css)
+    self.assertIn("--space-monthlyFestivalArtDense", css)
+    self.assertIn("--space-monthlyFrameLine", css)
+    self.assertIn(".footer-panel", css)
+    self.assertIn("--color-templeGreen", css)
+    self.assertIn("--color-onPrimary", css)
+    self.assertIn("weekday-en", html)
+    self.assertIn("footer-panel", html)
+    self.assertIn("month-badge", html)
     for month in (1, 5, 10, 12):
         text = build_monthly_html(build_month_model(2027, month, root=ROOT))
         self.assertNotIn("text-overflow", text)
         self.assertNotIn("ellipsis", text.lower())
+
+
+def festival_labels_keep_bottom_clearance(self):
+    try:
+        import playwright  # noqa: F401
+    except ImportError:
+        self.skipTest("Playwright required for festival-label clearance QA")
+    from naalmani.monthly import festival_label_clearance_violations
+
+    clearance = float(load_tokens()["spacing"]["monthlyLabelClearance"])
+    findings = festival_label_clearance_violations(
+        root=ROOT,
+        clearance_px=clearance,
+    )
+    self.assertEqual(findings, [], findings)
 
 
 def site_js_supports_monthly_deep_links(self):
@@ -319,3 +352,4 @@ publish(Monthly2027Tests, "REQ-MONTH-007", viratham_and_legend_omit_unused)
 publish(Monthly2027Tests, "REQ-MONTH-008", monthly_png_and_webp_outputs)
 publish(Monthly2027Tests, "REQ-MONTH-009", site_js_supports_monthly_deep_links)
 publish(Monthly2027Tests, "REQ-MONTH-010", monthly_html_uses_token_custom_properties)
+publish(Monthly2027Tests, "REQ-MONTH-010", festival_labels_keep_bottom_clearance)

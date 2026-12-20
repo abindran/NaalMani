@@ -12,14 +12,15 @@ File: `SDD/specs/005-monthly-calendar-sheets/status.md`.
 
 Current phase: Verify
 
-Implementation complete for `REQ-MONTH-001`–`010`. Fresh-context code
-review Pass. Ready for pull request.
+Visual QA follow-up for `REQ-MONTH-001`–`010` after PR #39 merge.
+Fresh-context code review Pass. Ready for pull request.
 
 ## Approvals
 
 | Date | Gate | Owner's words |
 | --- | --- | --- |
 | 2026-12-20 | PRD, Spec, Plan, Design | "The owner visually reviewed and approved a January 2027 sample (`1800×1272` landscape A4) with these exact layout refinements—sync the SDD docs … so SDD and implementation match 100%" and "Implement feature `005-monthly-calendar-sheets` on `abindran/NaalMani` from `main`" |
+| 2026-12-20 | Visual QA follow-up | "PR #39 … was just merged into `main` … put all of your visual fixes … onto a fresh branch off `origin/main`, and open a new follow-up PR against `main` (do not merge)." |
 
 ## Review
 
@@ -42,7 +43,7 @@ Owner visual approval synced into `monthly-sheet.md`, `sheet.json`,
 `spec.md`, and `DESIGN.md` (header colors, marigold weekday band,
 plain/single/multi cell anatomy, Tamil footer titles, type scale).
 
-### Code review
+### Code review (PR #39 implementation)
 
 | Severity | Where | Finding | Resolution |
 | --- | --- | --- | --- |
@@ -54,6 +55,22 @@ plain/single/multi cell anatomy, Tamil footer titles, type scale).
 
 Verdict: Pass
 
+### Code review (visual QA follow-up)
+
+| Severity | Where | Finding | Resolution |
+| --- | --- | --- | --- |
+| Blocker | `month-grid` rows | `1fr` with `min-size:auto` let festival min-content overflow and clip labels | `grid-auto-rows: minmax(0, 1fr)`; denser art; label breath tokens. |
+| Blocker | `web/monthly/*.webp` | Accidental delete during full `web_build` | Re-rendered all twelve months; daily images left untouched. |
+| Should-fix | `layouts/monthly-sheet.md` | Dense art range lagged `32px` token | Wireframe now cites `monthlyFestivalArt` / dense token values. |
+| Should-fix | `test_monthly_2027.py` | Clearance gate hardcoded `4` | Reads `monthlyLabelClearance` from tokens. |
+| Should-fix | `web/assets/site.css` | Token dump lagged monthly QA values | Regenerated via `web_build --skip-images`. |
+| Nit | `monthly.css` Sunday EN | Forced `vermilionDeep` on `SUN` | English stays primary; Tamil only deep vermilion. |
+| Nit | `DESIGN.md` badge padding | Literal `4px` | Uses `monthly-badge-pad-*` tokens. |
+| Should-fix | `layouts/monthly-sheet.md` | Dense 5/6-row rules dropped in rewrite | Restored density rules + `minmax(0,1fr)` note. |
+| Should-fix | `DESIGN.md` govt pill | Footer type + literal pad | Uses `monthly-pill` type + pill pad tokens. |
+
+Verdict: Pass
+
 ## Validation
 
 Each check is one of `local`, `CI`, `unavailable`, or `not applicable`.
@@ -62,6 +79,7 @@ Each check is one of `local`, `CI`, `unavailable`, or `not applicable`.
 | --- | --- |
 | npx @google/design.md lint SDD/design/DESIGN.md | local (0 errors, 0 warnings) |
 | ruff check naalmani tests | local |
-| python -m unittest discover -s tests -v | local (63 tests OK) |
+| python -m unittest discover -s tests -v | local (64 tests OK) |
+| festival_label_clearance_violations (≥4px) | local (0 violations across 12 months) |
 
 NEVER record a check as passed that did not run.
