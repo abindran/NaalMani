@@ -460,10 +460,22 @@ def _datehead_html(sheet: dict, year: str, month: str, day: str) -> str:
         f'<span class="hy">-</span>'
         f'<span class="digits year">{_esc(year)}</span>'
     )
-    if not icons and not notes:
+    logos = len(icons) + len(notes)
+    if logos == 0:
         return f'<header class="datehead">{full_digits}</header>'
 
     iso = str(sheet.get("date") or "")
+    if logos == 1:
+        return _single_logo_datehead_html(
+            iso,
+            icons,
+            notes,
+            day=str(day),
+            month=str(month),
+            year=str(year),
+            full_digits=full_digits,
+        )
+
     layout = scatter_banner_layout(iso, icons, notes, day=str(day), month=str(month))
     dm = (
         f'<span class="digits day">{_esc(day)}</span>'
@@ -484,6 +496,195 @@ def _datehead_html(sheet: dict, year: str, month: str, day: str) -> str:
         f'<div class="year-stack" aria-label="{_esc(year)}">{year_stack}</div>'
         f"</header>"
     )
+
+
+def _hyphen_optical_width(tokens: dict) -> float:
+    spacing = tokens["spacing"]
+    sizes = tokens["fontSize"]
+    return float(_px(sizes["hyphen"])) * 0.38 + 2 * float(_px(spacing["xs"]))
+
+
+def _date_numeral_width(day: str, month: str, year: str, tokens: dict) -> float:
+    """Optical width of a horizontal D-M-YYYY numeral run."""
+    spacing = tokens["spacing"]
+    sizes = tokens["fontSize"]
+    advance = float(spacing.get("digitAdvance", "0.55"))
+    date_size = float(_px(sizes["date"]))
+    hyphen = _hyphen_optical_width(tokens)
+    return (
+        len(str(day)) * date_size * advance
+        + hyphen
+        + len(str(month)) * date_size * advance
+        + hyphen
+        + len(str(year)) * date_size * advance
+    )
+
+
+def _single_note_box(note: str, tokens: dict, *, density: str) -> ScatterBox:
+    spacing = tokens["spacing"]
+    sizes = tokens["fontSize"]
+    note_text = _stack_banner_note(note)
+    note_key = {
+        "roomy": "iconCaptionNoteRoomy",
+        "mid": "iconCaptionNoteMid",
+        "dense": "iconCaptionNoteDense",
+    }[density]
+    font = float(
+        str(sizes.get(note_key, sizes.get("iconCaptionNote", "20px"))).removesuffix(
+            "px"
+        )
+    )
+    lines = note_text.split("\n")
+    longest = max((len(line) for line in lines), default=8)
+    note_w = min(
+        float(_px(spacing.get("iconNoteMax", "260px"))),
+        max(150.0, longest * font * 0.72 + 16.0),
+    )
+    note_h = len(lines) * font * 1.25 + 10.0
+    return ScatterBox(
+        kind="note",
+        x=0.0,
+        y=0.0,
+        w=_round1(note_w),
+        h=_round1(note_h),
+        density=density,
+        art_size=0.0,
+        note=note_text,
+    )
+
+
+def single_logo_layout(
+    iso: str,
+    icons: list[dict],
+    notes: list[str],
+    *,
+    day: str,
+    month: str,
+    year: str,
+) -> dict:
+    """Place one mark beside horizontal D-M-YYYY (deterministic sizes)."""
+    del iso  # reserved for future micro-offsets; sizes are deterministic
+    if len(icons) + len(notes) != 1:
+        raise RenderError("single_logo_layout requires exactly one logo")
+    tokens = load_tokens()
+    spacing = tokens["spacing"]
+    sizes = tokens["fontSize"]
+    density = "roomy"
+    pair = float(_px(spacing.get("iconPairGap", spacing["xs"])))
+    gap = float(_px(spacing["iconSingleGap"]))
+    scale_min = float(str(spacing["iconSingleScaleMin"]))
+    sheet_inner = float(_px(spacing["sheetWidth"])) - 2 * float(
+        _px(spacing["sheetPadX"])
+    )
+    date_w = _date_numeral_width(day, month, year, tokens)
+    date_h = float(_px(sizes["date"]))
+
+    if icons:
+        width, height, art = _estimate_icon_box(
+            icons[0],
+            tokens,
+            density=density,
+            multi_hero=False,
+            pair=pair,
+        )
+        mark = ScatterBox(
+            kind="icon",
+            x=0.0,
+            y=0.0,
+            w=_round1(width),
+            h=_round1(height),
+            density=density,
+            art_size=art,
+            item=icons[0],
+        )
+    else:
+        mark = _single_note_box(notes[0], tokens, density=density)
+
+    natural = date_w + gap + mark.w
+    scale = 1.0 if natural <= sheet_inner else max(scale_min, sheet_inner / natural)
+    date_w_s = _round1(date_w * scale)
+    date_h_s = _round1(date_h * scale)
+    gap_s = _round1(gap * scale)
+    mark_w_s = _round1(mark.w * scale)
+    mark_h_s = _round1(mark.h * scale)
+    art_s = _round1(mark.art_size * scale) if mark.art_size else 0.0
+    mark_x = _round1(date_w_s + gap_s)
+    mark_y = _round1(max(0.0, (date_h_s - mark_h_s) / 2.0))
+    date_y = _round1(max(0.0, (mark_h_s - date_h_s) / 2.0))
+    scaled_mark = ScatterBox(
+        kind=mark.kind,
+        x=mark_x,
+        y=mark_y,
+        w=mark_w_s,
+        h=mark_h_s,
+        density=density,
+        art_size=art_s,
+        item=mark.item,
+        note=mark.note,
+    )
+    date_box = ScatterBox(
+        kind="date",
+        x=0.0,
+        y=date_y,
+        w=date_w_s,
+        h=date_h_s,
+        density=density,
+    )
+    return {
+        "scale": _round1(scale),
+        "gap": gap_s,
+        "density": density,
+        "date_box": date_box,
+        "mark": scaled_mark,
+        "mark_natural": mark,
+        "content_w": _round1(date_w_s + gap_s + mark_w_s),
+        "content_h": _round1(max(date_h_s, mark_h_s)),
+    }
+
+
+def _single_logo_datehead_html(
+    iso: str,
+    icons: list[dict],
+    notes: list[str],
+    *,
+    day: str,
+    month: str,
+    year: str,
+    full_digits: str,
+) -> str:
+    layout = single_logo_layout(
+        iso, icons, notes, day=day, month=month, year=year
+    )
+    natural = layout["mark_natural"]
+    density = layout["density"]
+    scale = layout["scale"]
+    mark_html = _single_mark_html(natural, density)
+    mode = "has-icons" if icons else "has-banner"
+    return (
+        f'<header class="datehead single-logo {mode} icon-count-{len(icons)} '
+        f'density-{density}" style="--datehead-scale:{scale}">'
+        f'<div class="date-block date-full">{full_digits}</div>'
+        f'<div class="icon-banner single" '
+        f'style="width:calc({natural.w}px * var(--datehead-scale));'
+        f'height:calc({natural.h}px * var(--datehead-scale))">'
+        f"{mark_html}</div>"
+        f"</header>"
+    )
+
+
+def _single_mark_html(box: ScatterBox, density: str) -> str:
+    if box.kind == "note":
+        blocks = "".join(
+            f'<div class="banner-note">{_esc(line)}</div>'
+            for line in str(box.note or "").split("\n")
+            if line
+        )
+        return (
+            f'<div class="banner-notes single" '
+            f'style="width:calc({box.w}px * var(--datehead-scale))">'
+            f"{blocks}</div>"
+        )
+    return _icon_html(box.item or {}, density, box=box, single=True)
 
 
 def scatter_banner_layout(
@@ -1444,12 +1645,13 @@ def _icon_html(
     *,
     box: ScatterBox | None = None,
     canvas_w: float | None = None,
+    single: bool = False,
 ) -> str:
     tier = str(item.get("render_tier") or "")
     label = _esc(item.get("tamil_label"))
     title = _esc(item.get("english_label"))
     style = ""
-    scatter_class = ""
+    place_class = ""
     tier_class = "tier1"
     if tier == _TIER4:
         tier_class = "tier4"
@@ -1459,26 +1661,38 @@ def _icon_html(
         tier_class = "tier3"
     if box is not None:
         art = box.art_size or 0.0
-        art_css = f";--art-size:{int(round(art))}px" if art else ""
-        if canvas_w and canvas_w > 0:
+        if single:
+            art_css = (
+                f";--art-size:calc({int(round(art))}px * var(--datehead-scale))"
+                if art
+                else ""
+            )
+            style = (
+                f' style="width:calc({box.w}px * var(--datehead-scale)){art_css}"'
+            )
+            place_class = " single"
+        elif canvas_w and canvas_w > 0:
+            art_css = f";--art-size:{int(round(art))}px" if art else ""
             left, width = _box_pct(box, canvas_w)
             style = (
                 f' style="left:{left}%;top:{box.y}px;width:{width}%{art_css}"'
             )
+            place_class = " scatter"
         else:
+            art_css = f";--art-size:{int(round(art))}px" if art else ""
             style = (
                 f' style="left:{box.x}px;top:{box.y}px;width:{box.w}px{art_css}"'
             )
-        scatter_class = " scatter"
+            place_class = " scatter"
     if tier == _TIER4:
         return (
-            f'<div class="icon-item {tier_class}{scatter_class}" title="{title}"{style}>'
+            f'<div class="icon-item {tier_class}{place_class}" title="{title}"{style}>'
             f'<div class="icon-pill">{label}</div>'
             f"</div>"
         )
     art = _svg_markup(item)
     return (
-        f'<div class="icon-item {tier_class} density-{density}{scatter_class}" '
+        f'<div class="icon-item {tier_class} density-{density}{place_class}" '
         f'title="{title}"{style}>'
         f'<div class="icon-art">{art}</div>'
         f'<div class="icon-caption">{label}</div>'
