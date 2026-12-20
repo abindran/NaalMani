@@ -98,6 +98,9 @@
   --space-iconClearance: 16px;
   --space-iconBannerMin: 500px;
   --space-iconBannerMax: 650px;
+  --space-iconCanvasHeight: 240px;
+  --space-iconScatterGap: 10px;
+  --space-iconScatterPad: 8px;
   --space-yearStack: 58px;
   --space-iconBadgeMin: 44px;
   --space-iconBadgeMax: 56px;

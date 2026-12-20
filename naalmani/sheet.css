@@ -54,25 +54,26 @@ body {
 }
 
 .icon-banner {
-  display: flex;
-  flex-direction: column;
+  position: relative;
   flex: 1 1 auto;
-  align-items: center;
-  justify-content: center;
-  gap: var(--space-xs);
   min-width: var(--space-iconBannerMin);
   max-width: var(--space-iconBannerMax);
-  padding: 0 var(--space-iconClearance);
+  height: var(--space-iconCanvasHeight);
+  margin: 0 var(--space-iconClearance);
   box-sizing: border-box;
+  overflow: visible;
 }
 
-.icon-row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  justify-content: center;
-  gap: var(--space-sm) var(--space-md);
-  width: 100%;
+.icon-banner.scatter {
+  flex: 0 0 auto;
+  --scatter-gap: var(--space-iconScatterGap);
+  --scatter-pad: var(--space-iconScatterPad);
+}
+
+.icon-item.scatter,
+.banner-notes.scatter {
+  position: absolute;
+  z-index: 1;
 }
 
 .year-stack {
@@ -199,13 +200,12 @@ body {
   align-items: center;
   justify-content: center;
   gap: var(--space-xs);
-  width: 100%;
   max-width: 100%;
+  box-sizing: border-box;
 }
 
-.banner-notes.notes-only {
-  flex: 1 1 auto;
-  justify-content: center;
+.banner-notes.scatter {
+  width: auto;
 }
 
 .banner-note {

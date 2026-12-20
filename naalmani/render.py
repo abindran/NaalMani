@@ -8,12 +8,16 @@ so the PNG is crisp.
 
 from __future__ import annotations
 
+import hashlib
 import html
 import json
+import math
 import os
+import random
 import shutil
 import subprocess
 import tempfile
+from dataclasses import dataclass
 from pathlib import Path
 
 from naalmani.sheet import CHART_CELLS, RASIS
@@ -423,6 +427,20 @@ def _normalize_banner_notes(raw) -> list[str]:
     return [str(note) for note in raw if str(note).strip()]
 
 
+@dataclass(frozen=True)
+class ScatterBox:
+    """Axis-aligned box placed on the classic banner canvas."""
+
+    kind: str
+    x: float
+    y: float
+    w: float
+    h: float
+    density: str
+    item: dict | None = None
+    note: str | None = None
+
+
 def _datehead_html(sheet: dict, year: str, month: str, day: str) -> str:
     icons = _normalize_icons(sheet.get("icons"))
     notes = _normalize_banner_notes(sheet.get("banner_notes"))
@@ -436,6 +454,8 @@ def _datehead_html(sheet: dict, year: str, month: str, day: str) -> str:
     if not icons and not notes:
         return f'<header class="datehead">{full_digits}</header>'
 
+    iso = str(sheet.get("date") or "")
+    layout = scatter_banner_layout(iso, icons, notes, day_digits=len(str(day)))
     dm = (
         f'<span class="digits day">{_esc(day)}</span>'
         f'<span class="hy">-</span>'
@@ -445,53 +465,397 @@ def _datehead_html(sheet: dict, year: str, month: str, day: str) -> str:
         f'<span class="digits year">{_esc(ch)}</span>' for ch in str(year)
     )
     count = len(icons)
-    density = "dense" if count >= 4 else "roomy" if count <= 2 else "mid"
-    banner = _banner_center_html(icons, notes, density)
+    density = layout["density"]
+    banner = _banner_scatter_html(layout)
     mode = "has-icons" if icons else "has-banner"
     return (
         f'<header class="datehead {mode} icon-count-{count} density-{density}">'
         f'<div class="date-block date-dm">{dm}</div>'
-        f'<div class="icon-banner">{banner}</div>'
+        f"{banner}"
         f'<div class="year-stack" aria-label="{_esc(year)}">{year_stack}</div>'
         f"</header>"
     )
 
 
-def _banner_center_html(icons: list[dict], notes: list[str], density: str) -> str:
-    parts: list[str] = []
-    if icons:
-        cells = "".join(_icon_html(item, density) for item in icons)
-        parts.append(f'<div class="icon-row">{cells}</div>')
+def scatter_banner_layout(
+    iso: str,
+    icons: list[dict],
+    notes: list[str],
+    *,
+    day_digits: int,
+) -> dict:
+    """Place icons and notes on the open canvas (deterministic per ISO date)."""
+    tokens = load_tokens()
+    spacing = tokens["spacing"]
+    canvas_h = float(_px(spacing["iconCanvasHeight"]))
+    canvas_w = float(
+        _px(spacing["iconBannerMax"] if day_digits <= 1 else spacing["iconBannerMin"])
+    )
+    gap = float(_px(spacing["iconScatterGap"]))
+    pad = float(_px(spacing["iconScatterPad"]))
+    density = "dense" if len(icons) >= 4 else "roomy" if len(icons) <= 2 else "mid"
+    rng = _iso_rng(iso)
+
+    reserved: list[ScatterBox] = []
+    usable_bottom = canvas_h - pad
     if notes:
-        blocks = "".join(
-            f'<div class="banner-note">{_esc(note)}</div>' for note in notes
+        note_h = 34.0 * max(1, len(notes))
+        note_w = min(canvas_w - 2 * pad, max(300.0, canvas_w * 0.72))
+        note_x = _round1(pad + rng.random() * max(0.0, canvas_w - 2 * pad - note_w))
+        note_y = _round1(canvas_h - pad - note_h)
+        reserved.append(
+            ScatterBox(
+                kind="note",
+                x=note_x,
+                y=note_y,
+                w=_round1(note_w),
+                h=_round1(note_h),
+                density=density,
+                note="\n".join(notes),
+            )
         )
-        place = "with-icons" if icons else "notes-only"
-        parts.append(f'<div class="banner-notes {place}">{blocks}</div>')
-    return "".join(parts)
+        usable_bottom = note_y - gap
+
+    sized: list[tuple[dict, float, float]] = []
+    for item in icons:
+        width, height = _estimate_icon_box(item, density, tokens)
+        sized.append((item, width, height))
+    sized.sort(key=lambda row: row[1] * row[2], reverse=True)
+
+    boxes: list[ScatterBox] = []
+    for index, (item, width, height) in enumerate(sized):
+        box = _place_box(
+            rng,
+            width=width,
+            height=height,
+            canvas_w=canvas_w,
+            usable_bottom=usable_bottom,
+            pad=pad,
+            gap=gap,
+            existing=boxes + reserved,
+            band_index=index,
+            band_count=max(3, len(icons)),
+            density=density,
+            item=item,
+        )
+        boxes.append(box)
+
+    return {
+        "canvas_w": canvas_w,
+        "canvas_h": canvas_h,
+        "density": density,
+        "boxes": boxes + reserved,
+    }
 
 
-def _icon_html(item: dict, density: str) -> str:
+def _iso_rng(iso: str) -> random.Random:
+    digest = hashlib.sha256(str(iso).encode("utf-8")).hexdigest()
+    return random.Random(int(digest[:16], 16))
+
+
+def _round1(value: float) -> float:
+    return round(float(value), 1)
+
+
+def _estimate_icon_box(item: dict, density: str, tokens: dict) -> tuple[float, float]:
+    spacing = tokens["spacing"]
+    tier = str(item.get("render_tier") or "")
+    label = str(item.get("tamil_label") or "")
+    if tier == _TIER1:
+        art = float(_px(spacing["iconBadgeMin"]))
+        max_w = float(_px(spacing["iconBadgeMax"])) + 2 * float(_px(spacing["xl"]))
+        text_w, text_h = _estimate_text(label, max_w, font=16.0, max_lines=3)
+        return _round1(max(art, text_w)), _round1(art + 4.0 + text_h)
+    if tier == _TIER4:
+        max_w = float(_px(spacing["iconPillMax"]))
+        text_w, text_h = _estimate_text(label, max_w - 16.0, font=17.0, max_lines=2)
+        width = min(max_w, max(120.0, text_w + 16.0))
+        return _round1(width), _round1(text_h + 12.0)
+    if density == "roomy":
+        art = float(_px(spacing["iconIllustMax"]))
+    elif density == "dense":
+        art = float(_px(spacing["iconIllustDense"]))
+    else:
+        art = float(_px(spacing["iconIllustMin"]))
+    max_w = art + float(_px(spacing["xl"]))
+    text_w, text_h = _estimate_text(label, max_w, font=17.0, max_lines=3)
+    return _round1(max(art, text_w)), _round1(art + 4.0 + text_h)
+
+
+def _estimate_text(
+    label: str, max_w: float, *, font: float, max_lines: int
+) -> tuple[float, float]:
+    if not label:
+        return 40.0, font * 1.2
+    char_w = font * 0.9
+    lines = max(1, min(max_lines, math.ceil((len(label) * char_w) / max(1.0, max_w))))
+    width = min(max_w, max(char_w * 4, len(label) * char_w / lines))
+    height = lines * font * 1.2
+    return width, height
+
+
+def _boxes_overlap(a: ScatterBox, b: ScatterBox, gap: float) -> bool:
+    return not (
+        a.x + a.w + gap <= b.x
+        or b.x + b.w + gap <= a.x
+        or a.y + a.h + gap <= b.y
+        or b.y + b.h + gap <= a.y
+    )
+
+
+def _place_box(
+    rng: random.Random,
+    *,
+    width: float,
+    height: float,
+    canvas_w: float,
+    usable_bottom: float,
+    pad: float,
+    gap: float,
+    existing: list[ScatterBox],
+    band_index: int,
+    band_count: int,
+    density: str,
+    item: dict,
+) -> ScatterBox:
+    scale = 1.0
+    while scale >= 0.62:
+        w = _round1(width * scale)
+        h = _round1(height * scale)
+        found = _try_place(
+            rng,
+            width=w,
+            height=h,
+            canvas_w=canvas_w,
+            usable_bottom=usable_bottom,
+            pad=pad,
+            gap=gap,
+            existing=existing,
+            band_index=band_index,
+            band_count=band_count,
+            density=density,
+            item=item,
+        )
+        if found is not None:
+            return found
+        scale -= 0.08
+    return _forced_slot_place(
+        width=_round1(width * 0.62),
+        height=_round1(height * 0.62),
+        canvas_w=canvas_w,
+        usable_bottom=usable_bottom,
+        pad=pad,
+        gap=gap,
+        existing=existing,
+        density=density,
+        item=item,
+        band_index=band_index,
+    )
+
+
+def _try_place(
+    rng: random.Random,
+    *,
+    width: float,
+    height: float,
+    canvas_w: float,
+    usable_bottom: float,
+    pad: float,
+    gap: float,
+    existing: list[ScatterBox],
+    band_index: int,
+    band_count: int,
+    density: str,
+    item: dict,
+) -> ScatterBox | None:
+    if usable_bottom - pad < height:
+        return None
+    usable_h = usable_bottom - pad
+    bands = max(3, band_count)
+    band = band_index % bands
+    band_span = usable_h / bands
+    band_top = pad + band * band_span
+    band_bot = pad + (band + 1) * band_span
+    x_hi = max(pad, canvas_w - pad - width)
+
+    y_room = max(0.0, usable_bottom - pad - height)
+    x_room = max(0.0, canvas_w - 2 * pad - width)
+    prefer_y = pad + (
+        y_room * (band_index / max(1, band_count - 1)) if band_count > 1 else y_room * 0.35
+    )
+    prefer_x = pad + (
+        x_room * ((band_index * 2 + 1) % max(1, band_count) / max(1, band_count))
+        if band_count > 1
+        else x_room * 0.4
+    )
+
+    for attempt in range(140):
+        if attempt < 40:
+            jitter_y = min(28.0, max(6.0, y_room * 0.25))
+            jitter_x = min(36.0, max(8.0, x_room * 0.2))
+            y = prefer_y + rng.uniform(-jitter_y, jitter_y)
+            y = min(max(pad, y), max(pad, usable_bottom - height))
+            x = prefer_x + rng.uniform(-jitter_x, jitter_x)
+            x = min(max(pad, x), max(pad, canvas_w - pad - width))
+        elif attempt < 90:
+            y_lo = band_top
+            y_hi = max(y_lo, min(band_bot, usable_bottom) - height)
+            if y_hi < y_lo:
+                y_hi = y_lo
+            x = pad if x_hi <= pad else rng.uniform(pad, x_hi)
+            y = y_lo if y_hi <= y_lo else rng.uniform(y_lo, y_hi)
+        else:
+            y_lo = pad
+            y_hi = max(pad, usable_bottom - height)
+            if y_hi < y_lo:
+                y_hi = y_lo
+            x = pad if x_hi <= pad else rng.uniform(pad, x_hi)
+            y = y_lo if y_hi <= y_lo else rng.uniform(y_lo, y_hi)
+        candidate = ScatterBox(
+            kind="icon",
+            x=_round1(x),
+            y=_round1(y),
+            w=width,
+            h=height,
+            density=density,
+            item=item,
+        )
+        if candidate.y + candidate.h > usable_bottom + 0.05:
+            continue
+        if any(_boxes_overlap(candidate, other, gap) for other in existing):
+            continue
+        return candidate
+
+    step_x = max(8.0, width * 0.35)
+    step_y = max(8.0, height * 0.35)
+    y = pad
+    while y + height <= usable_bottom + 0.05:
+        x = pad
+        while x + width <= canvas_w - pad + 0.05:
+            candidate = ScatterBox(
+                kind="icon",
+                x=_round1(x),
+                y=_round1(y),
+                w=width,
+                h=height,
+                density=density,
+                item=item,
+            )
+            if not any(_boxes_overlap(candidate, other, gap) for other in existing):
+                return candidate
+            x += step_x
+        y += step_y
+    return None
+
+
+def _forced_slot_place(
+    *,
+    width: float,
+    height: float,
+    canvas_w: float,
+    usable_bottom: float,
+    pad: float,
+    gap: float,
+    existing: list[ScatterBox],
+    density: str,
+    item: dict,
+    band_index: int,
+) -> ScatterBox:
+    cols = max(2, min(5, int((canvas_w - 2 * pad) // max(width, 1.0))))
+    col_w = (canvas_w - 2 * pad) / cols
+    for row in range(8):
+        for col in range(cols):
+            x = pad + col * col_w + max(0.0, (col_w - width) * ((band_index + col) % 3) / 4)
+            y = pad + row * (height + gap)
+            if y + height > usable_bottom + 0.05:
+                continue
+            x = min(max(pad, x), max(pad, canvas_w - pad - width))
+            candidate = ScatterBox(
+                kind="icon",
+                x=_round1(x),
+                y=_round1(y),
+                w=width,
+                h=height,
+                density=density,
+                item=item,
+            )
+            if not any(_boxes_overlap(candidate, other, gap) for other in existing):
+                return candidate
+    tiny_w = min(width, max(48.0, (canvas_w - 2 * pad) / 5))
+    tiny_h = min(height, max(40.0, (usable_bottom - pad) / 5))
+    y = pad
+    while y + tiny_h <= usable_bottom + 0.05:
+        x = pad
+        while x + tiny_w <= canvas_w - pad + 0.05:
+            candidate = ScatterBox(
+                kind="icon",
+                x=_round1(x),
+                y=_round1(y),
+                w=_round1(tiny_w),
+                h=_round1(tiny_h),
+                density=density,
+                item=item,
+            )
+            if not any(_boxes_overlap(candidate, other, gap) for other in existing):
+                return candidate
+            x += tiny_w + gap
+        y += tiny_h + gap
+    raise RenderError(f"Could not place icon {item.get('id')!r} on banner canvas")
+
+
+def _banner_scatter_html(layout: dict) -> str:
+    canvas_w = layout["canvas_w"]
+    canvas_h = layout["canvas_h"]
+    parts: list[str] = []
+    for box in layout["boxes"]:
+        if box.kind == "note":
+            blocks = "".join(
+                f'<div class="banner-note">{_esc(line)}</div>'
+                for line in str(box.note or "").split("\n")
+                if line
+            )
+            place = "with-icons"
+            parts.append(
+                f'<div class="banner-notes {place} scatter" '
+                f'style="left:{box.x}px;top:{box.y}px;width:{box.w}px">'
+                f"{blocks}</div>"
+            )
+            continue
+        parts.append(_icon_html(box.item or {}, box.density, box=box))
+    return (
+        f'<div class="icon-banner scatter" '
+        f'style="width:{canvas_w}px;height:{canvas_h}px">'
+        f"{''.join(parts)}</div>"
+    )
+
+
+def _icon_html(item: dict, density: str, *, box: ScatterBox | None = None) -> str:
     tier = str(item.get("render_tier") or "")
     label = _esc(item.get("tamil_label"))
     title = _esc(item.get("english_label"))
+    style = ""
+    scatter_class = ""
+    if box is not None:
+        style = f' style="left:{box.x}px;top:{box.y}px;width:{box.w}px"'
+        scatter_class = " scatter"
     if tier == _TIER1:
         art = _svg_markup(item)
         return (
-            f'<div class="icon-item tier1" title="{title}">'
+            f'<div class="icon-item tier1{scatter_class}" title="{title}"{style}>'
             f'<div class="icon-art">{art}</div>'
             f'<div class="icon-caption">{label}</div>'
             f"</div>"
         )
     if tier == _TIER4:
         return (
-            f'<div class="icon-item tier4" title="{title}">'
+            f'<div class="icon-item tier4{scatter_class}" title="{title}"{style}>'
             f'<div class="icon-pill">{label}</div>'
             f"</div>"
         )
     art = _svg_markup(item)
     return (
-        f'<div class="icon-item tier23 density-{density}" title="{title}">'
+        f'<div class="icon-item tier23 density-{density}{scatter_class}" '
+        f'title="{title}"{style}>'
         f'<div class="icon-art">{art}</div>'
         f'<div class="icon-caption">{label}</div>'
         f"</div>"

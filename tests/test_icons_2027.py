@@ -6,7 +6,14 @@ from collections import Counter
 from datetime import date, timedelta
 from pathlib import Path
 
-from naalmani.render import build_html, token_css
+from naalmani.render import (
+    _boxes_overlap,
+    _normalize_banner_notes,
+    _normalize_icons,
+    build_html,
+    scatter_banner_layout,
+    token_css,
+)
 from tests.tags import publish
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -324,7 +331,7 @@ def tier4_renders_as_labelled_pill(self):
     self.assertIsNotNone(day)
     page = build_html(_load_day(day))
     self.assertIn('class="icon-pill"', page)
-    self.assertIn('class="icon-item tier4"', page)
+    self.assertIn("icon-item tier4", page)
     self.assertNotIn('class="icon-item tier1"', page)
 
 
@@ -352,6 +359,8 @@ def datehead_zones_use_tokens_and_clearance(self):
     self.assertEqual(tokens["spacing"]["iconClearance"], "16px")
     self.assertEqual(tokens["spacing"]["iconBannerMin"], "500px")
     self.assertEqual(tokens["spacing"]["iconBannerMax"], "650px")
+    self.assertEqual(tokens["spacing"]["iconCanvasHeight"], "240px")
+    self.assertEqual(tokens["spacing"]["iconScatterGap"], "10px")
     self.assertEqual(tokens["spacing"]["yearStack"], "58px")
     self.assertEqual(tokens["spacing"]["iconPillMax"], "260px")
     root = token_css(tokens)
@@ -359,6 +368,9 @@ def datehead_zones_use_tokens_and_clearance(self):
         "iconClearance",
         "iconBannerMin",
         "iconBannerMax",
+        "iconCanvasHeight",
+        "iconScatterGap",
+        "iconScatterPad",
         "yearStack",
         "iconIllustMin",
         "iconIllustMax",
@@ -369,14 +381,14 @@ def datehead_zones_use_tokens_and_clearance(self):
         self.assertIn(f"--space-{key}", root)
         self.assertIn(f"var(--space-{key}", css)
     single = build_html(_load_day("2027-01-03"))
-    self.assertIn('class="icon-banner"', single)
+    self.assertIn('class="icon-banner scatter"', single)
     self.assertIn("year-stack", single)
     self.assertIn("date-dm", single)
-    self.assertIn("tier23 density-roomy", single)
-    self.assertIn("density-roomy", single)
+    self.assertIn("tier23 density-roomy scatter", single)
+    self.assertIn("left:", single)
+    self.assertIn("top:", single)
     both = build_html(_load_day("2027-01-01"))
-    self.assertIn('class="icon-row"', both)
-    self.assertIn("icon-item tier1", both)
+    self.assertIn("icon-item tier1 scatter", both)
     self.assertIn("has-icons", both)
     dense = build_html(_load_day("2027-10-28"))
     self.assertIn("density-dense", dense)
@@ -391,7 +403,7 @@ def datehead_zones_use_tokens_and_clearance(self):
         self.assertIn(f'<span class="digits year">{ch}</span>', dense)
     zero = build_html(_load_day("2027-01-02"))
     body = zero.split("<body>", 1)[1]
-    self.assertNotIn('class="icon-banner"', body)
+    self.assertNotIn('class="icon-banner', body)
     self.assertNotIn("has-icons", body)
     self.assertNotIn("year-stack", body)
     self.assertIn('<header class="datehead">', body)
@@ -410,11 +422,10 @@ class IconBannerTests(unittest.TestCase):
 
 def banner_notes_render_without_breaking_empty_days(self):
     page = build_html(_load_day("2027-01-15"))
-    self.assertIn('class="banner-notes with-icons"', page)
+    self.assertIn('class="banner-notes with-icons scatter"', page)
     self.assertIn("பொங்கல் வைக்க நல்லநேரம் காலை 09.15 – 10.15", page)
     self.assertIn("year-stack", page)
-    self.assertIn("icon-banner", page)
-    self.assertIn('class="icon-row"', page)
+    self.assertIn("icon-banner scatter", page)
     self.assertIn("கரிநாள்", page)
     self.assertIn("தைப்பொங்கல்", page)
     zero = build_html(_load_day("2027-01-02"))
@@ -424,6 +435,96 @@ def banner_notes_render_without_breaking_empty_days(self):
 
 
 publish(IconBannerTests, "REQ-ICON-009", banner_notes_render_without_breaking_empty_days)
+
+
+class IconScatterTests(unittest.TestCase):
+    pass
+
+
+def scatter_is_deterministic_and_collision_free(self):
+    tokens = json.loads(TOKENS.read_text(encoding="utf-8"))
+    gap = float(str(tokens["spacing"]["iconScatterGap"]).removesuffix("px"))
+    pad = float(str(tokens["spacing"]["iconScatterPad"]).removesuffix("px"))
+    first = scatter_banner_layout(
+        "2027-10-28",
+        _normalize_icons(_load_day("2027-10-28")["icons"]),
+        _normalize_banner_notes(_load_day("2027-10-28")["banner_notes"]),
+        day_digits=2,
+    )
+    second = scatter_banner_layout(
+        "2027-10-28",
+        _normalize_icons(_load_day("2027-10-28")["icons"]),
+        _normalize_banner_notes(_load_day("2027-10-28")["banner_notes"]),
+        day_digits=2,
+    )
+    self.assertEqual(
+        [(b.x, b.y, b.w, b.h, b.kind) for b in first["boxes"]],
+        [(b.x, b.y, b.w, b.h, b.kind) for b in second["boxes"]],
+    )
+    other = scatter_banner_layout(
+        "2027-01-16",
+        _normalize_icons(_load_day("2027-01-16")["icons"]),
+        [],
+        day_digits=2,
+    )
+    self.assertNotEqual(
+        [(b.x, b.y) for b in first["boxes"] if b.kind == "icon"],
+        [(b.x, b.y) for b in other["boxes"] if b.kind == "icon"],
+    )
+
+    icon_days = 0
+    for path in sorted(DATA_2027.glob("2027-*.json")):
+        doc = json.loads(path.read_text(encoding="utf-8"))
+        icons = _normalize_icons(doc.get("icons"))
+        notes = _normalize_banner_notes(doc.get("banner_notes"))
+        if not icons and not notes:
+            continue
+        icon_days += 1
+        day_num = int(str(doc["date"]).split("-")[2])
+        layout = scatter_banner_layout(
+            doc["date"], icons, notes, day_digits=1 if day_num < 10 else 2
+        )
+        canvas_w = layout["canvas_w"]
+        canvas_h = layout["canvas_h"]
+        boxes = layout["boxes"]
+        ys = [b.y for b in boxes if b.kind == "icon"]
+        xs = [b.x for b in boxes if b.kind == "icon"]
+        if len(ys) >= 2:
+            y_spread = max(ys) - min(ys)
+            x_spread = max(xs) - min(xs)
+            self.assertTrue(
+                y_spread > 8.0 or x_spread > 48.0,
+                msg=(
+                    f"{doc['date']} icons not scattered "
+                    f"(dy={y_spread:.1f}, dx={x_spread:.1f})"
+                ),
+            )
+            if len(ys) >= 3:
+                self.assertGreater(
+                    y_spread,
+                    8.0,
+                    msg=f"{doc['date']} multi-icon day sits on one baseline",
+                )
+                self.assertGreater(
+                    x_spread,
+                    8.0,
+                    msg=f"{doc['date']} multi-icon day clustered on one x",
+                )
+        for box in boxes:
+            self.assertGreaterEqual(box.x, pad - 0.05)
+            self.assertGreaterEqual(box.y, pad - 0.05)
+            self.assertLessEqual(box.x + box.w, canvas_w + 0.05)
+            self.assertLessEqual(box.y + box.h, canvas_h + 0.05)
+        for i, left in enumerate(boxes):
+            for right in boxes[i + 1 :]:
+                self.assertFalse(
+                    _boxes_overlap(left, right, gap),
+                    msg=f"{doc['date']} overlap {left} vs {right}",
+                )
+    self.assertEqual(icon_days, 271)
+
+
+publish(IconScatterTests, "REQ-ICON-008", scatter_is_deterministic_and_collision_free)
 
 
 class IconVerifySmokeTests(unittest.TestCase):
@@ -450,13 +551,15 @@ def dense_and_edge_days_smoke_render(self):
             doc = _load_day(day)
             body = page.split("<body>", 1)[1]
             if doc["icons"] or doc["banner_notes"]:
-                self.assertIn('class="icon-banner"', body)
+                self.assertIn("icon-banner scatter", body)
                 self.assertIn("year-stack", body)
+                self.assertIn("left:", body)
+                self.assertIn("top:", body)
                 self.assertTrue(
                     all(item["tamil_label"] in body for item in doc["icons"])
                 )
             else:
-                self.assertNotIn('class="icon-banner"', body)
+                self.assertNotIn("icon-banner", body)
                 self.assertNotIn("year-stack", body)
             shot = Path("/opt/cursor/artifacts") / f"{day}.png"
             if shot.is_file():

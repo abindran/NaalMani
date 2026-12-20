@@ -192,32 +192,44 @@ WHEN `icons` or `banner_notes` is non-empty, the system shall render
 Left: bold `DD-M` numerals (day vermilion, hyphen near-black, month
 temple green) with no trailing hyphen after the month. Far right:
 the four year digits stacked vertically top-to-bottom in primary
-navy, spanning the banner height. Center: a wide artwork band
-(~500–650px) between the month numeral and the stacked year. Icons
-and Tamil captions live only in that center band, ordered tier 1
-then tier 2 then tier 3 then tier 4, with at least 16px clearance
-from both the `DD-M` block and the stacked year. Tier-1 badges are
-44–56px with full Tamil captions. Tier-2/3 illustrations are
-unboxed on paper (no white framed card), 95–135px (larger on 1–2
-icon days, scaled down on dense 4–5 icon days) with 16–18px Tamil
-captions. Tier-4 pills are up to 260px wide with full Tamil text
-(at most two wrapped lines, never clipped or ellipsized). Captions
-MUST NOT use `overflow: hidden`, `text-overflow: ellipsis`, or
-line-clamp clipping. Icons MUST NOT enter the quote line or ruled
-frame. Numeral size tokens stay 286px (day/month) and the stacked
-year uses the year-stack token. Zone and size values MUST come
-from `SDD/design/tokens/sheet.json` and `SDD/design/DESIGN.md`.
+navy, spanning the banner height. Center: an open 2D artwork
+canvas (~500–650px wide by the canvas-height token) between the
+month numeral and the stacked year, with at least 16px clearance
+from both numeral groups. Icons and Tamil captions live only on
+that canvas. Placement is **organic and scattered** across the
+canvas width and height (varied `x` and `y`), not a single
+horizontal baseline; it MUST be deterministically seeded from the
+ISO civil date (`YYYY-MM-DD`, e.g. via `hashlib.sha256`) so rebuilds
+are reproducible while each day looks natural. Every icon box
+(artwork + full caption) MUST stay in-bounds with padding and MUST
+NOT overlap any other icon box, any `banner_note`, the `DD-M`
+block, the stacked year, the motto/quote, or the ruled frame.
+Canvas width accounts for narrower 1-digit vs wider 2-digit
+`DD-M` dates. Tier order for drawing/stacking remains 1 then 2 then
+3 then 4. Tier-1 badges are 44–56px with full Tamil captions.
+Tier-2/3 illustrations are unboxed on paper (no white framed card),
+95–135px (larger on 1–2 icon days, scaled down on dense 4–5 icon
+days) with 16–18px Tamil captions. Tier-4 pills are up to 260px
+wide with full Tamil text (at most two wrapped lines, never
+clipped or ellipsized). Captions MUST NOT use `overflow: hidden`,
+`text-overflow: ellipsis`, or line-clamp clipping. Numeral size
+tokens stay 286px (day/month) and the stacked year uses the
+year-stack token. Zone and size values MUST come from
+`SDD/design/tokens/sheet.json` and `SDD/design/DESIGN.md`.
 
 - Given a day with icons such as `2027-10-28`
 - When the datehead is shown
-- Then the layout is left `DD-M`, center artwork, right stacked
-  `2027`
-- Then no icon or caption overlaps any numeral
+- Then the layout is left `DD-M`, center scattered artwork, right
+  stacked `2027`
+- Then no icon or caption overlaps any numeral or another icon
 - Then every Tamil caption prints in full without clipping
+- Given the same ISO date rendered twice
+- When icon positions are compared
+- Then left/top coordinates match exactly
 - Given `2027-01-16` with five icons
-- When the center band is shown
-- Then all five icons and captions fit in the center band with
-  clearance from both numeral groups
+- When the center canvas is shown
+- Then all five icons and captions fit in-bounds with clearance
+  from both numeral groups and without mutual overlap
 - Given a tier-2 or tier-3 illustration
 - When it is drawn
 - Then it has no white rectangular frame/card behind the art
@@ -225,23 +237,23 @@ from `SDD/design/tokens/sheet.json` and `SDD/design/DESIGN.md`.
 ### REQ-ICON-009
 
 WHEN `banner_notes` is non-empty on a classic-banner day, the
-system shall render each note in the right portion of the center
-artwork band or centered under the icon group above the quote,
-without touching numerals or icons. IF both `icons` and
-`banner_notes` are empty, THEN the datehead SHALL keep the
-pre-feature centered horizontal `D-M-YYYY` layout and the rendered
-sheet SHALL be visually unchanged versus the same day inputs before
-this feature (byte-for-byte for identical capture settings where
-the pipeline is deterministic).
+system shall place each note on the open artwork canvas in a
+reserved collision-free band (deterministically seeded with the
+same ISO date), without touching numerals or icons. IF both
+`icons` and `banner_notes` are empty, THEN the datehead SHALL keep
+the pre-feature centered horizontal `D-M-YYYY` layout and the
+rendered sheet SHALL be visually unchanged versus the same day
+inputs before this feature (byte-for-byte for identical capture
+settings where the pipeline is deterministic).
 
 - Given `2027-01-15` with icons and its Pongal banner note
 - When the sheet is rendered
-- Then the banner text sits in the center band without covering
+- Then the banner text sits on the canvas without covering
   numerals or icons
 - Given a day with `banner_notes` and `icons: []`
 - When the sheet is rendered
-- Then the classic banner layout is used and the note sits in the
-  center band without covering numerals
+- Then the classic banner layout is used and the note sits on the
+  canvas without covering numerals
 - Given a day with `icons: []` and `banner_notes: []`
 - When the sheet is rendered with the same capture settings as
   before this feature

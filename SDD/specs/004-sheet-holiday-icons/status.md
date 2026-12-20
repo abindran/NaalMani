@@ -46,6 +46,14 @@ Verdict: Pass
 
 Verdict: Pass
 
+### Code review (organic scatter)
+
+| Severity | Where | Finding | Resolution |
+| --- | --- | --- | --- |
+| Should-fix | REQ-ICON-008 | Owner: icons must not sit on one baseline | SDD + `scatter_banner_layout` seed from ISO date; absolute x/y with collision checks across all 271 icon days. |
+
+Verdict: Pass
+
 ## Validation
 
 Each check is one of `local`, `CI`, `unavailable`, or `not applicable`.
@@ -54,6 +62,6 @@ Each check is one of `local`, `CI`, `unavailable`, or `not applicable`.
 | --- | --- |
 | npx @google/design.md lint SDD/design/DESIGN.md | local (0 errors, 0 warnings) |
 | python3 -m ruff check naalmani tests | local |
-| python3 -m unittest discover -s tests | local (45 OK) |
+| python3 -m unittest discover -s tests | local (46 OK) |
 
 NEVER record a check as passed that did not run.

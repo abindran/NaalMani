@@ -84,16 +84,18 @@ redeploy of `https://naalmani.uyil.org`.
   upgradeable to custom art later without a schema change.
 - `REQ-ICON-008` added. On days with icons or banner notes,
   `header.datehead` uses the classic Tamil banner: left `DD-M`
-  (286px day/month), far-right stacked year digits, and a wide
-  center artwork band with >=16px clearance from both numeral
-  groups. Tier 1 badges 44–56px; tier 2/3 unboxed illustrations
-  95–135px with full Tamil captions; tier 4 pills up to 260px
-  with full (non-clipped) Tamil text at most two wrapped lines.
-  Zero clipping or ellipsis on labels. Tokens live in `SDD/design/`.
-- `REQ-ICON-009` added. `banner_notes` sit in the center band
-  without covering numerals or icons. Days with empty `icons` and
-  empty `banner_notes` keep the pre-feature centered `D-M-YYYY`
-  datehead unchanged.
+  (286px day/month), far-right stacked year digits, and an open
+  2D center artwork canvas with >=16px clearance from both numeral
+  groups. Icons scatter organically across canvas `x`/`y`
+  (not one baseline), seeded deterministically from the ISO date,
+  with zero mutual/numeral/motto overlaps. Tier 1 badges 44–56px;
+  tier 2/3 unboxed illustrations 95–135px with full Tamil
+  captions; tier 4 pills up to 260px with full (non-clipped) Tamil
+  text at most two wrapped lines. Tokens live in `SDD/design/`.
+- `REQ-ICON-009` added. `banner_notes` sit on the canvas in a
+  reserved collision-free band without covering numerals or icons.
+  Days with empty `icons` and empty `banner_notes` keep the
+  pre-feature centered `D-M-YYYY` datehead unchanged.
 - `REQ-ICON-010` added. Implementation verifies densest days
   (`2027-01-15`, `2027-01-16`, `2027-01-17`, `2027-12-11`,
   `2027-04-14`, `2027-10-28`), a single-digit date (`2027-01-01`),

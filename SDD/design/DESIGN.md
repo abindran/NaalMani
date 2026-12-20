@@ -115,7 +115,7 @@ typography:
 
 ## Layout
 
-The sheet is a fixed 1446 by 748 print. On days with holiday icons or banner notes, the datehead uses the classic Tamil banner: left `DD-M` numerals, a wide center artwork band, and a far-right stacked year. On empty-mark days, the date numerals stay centered as `D-M-YYYY`. Icons and captions live only in the center band with at least 16px clearance from both numeral groups, never covering the quote or the ruled frame. Tamil captions print in full with no clipping. Tier-2/3 art sits unboxed on paper. A short gap follows before the quote. The lower time grid uses fixed row heights so the marigold boxes, the note, and the rasi chart stay compact and the chart cells stay near square. A 280px sidebar holds இராசி பலன் and சந்திராஷ்டமம். Spacing follows a 4, 8, 12, 18, 28 scale. The machine values live in `@tokens/sheet.json`.
+The sheet is a fixed 1446 by 748 print. On days with holiday icons or banner notes, the datehead uses the classic Tamil banner: left `DD-M` numerals, an open 2D center artwork canvas, and a far-right stacked year. Icons scatter organically across that canvas (varied x and y, seeded from the ISO date) with collision-free padding, never covering numerals, the quote, or the ruled frame. On empty-mark days, the date numerals stay centered as `D-M-YYYY`. Tamil captions print in full with no clipping. Tier-2/3 art sits unboxed on paper. A short gap follows before the quote. The lower time grid uses fixed row heights so the marigold boxes, the note, and the rasi chart stay compact and the chart cells stay near square. A 280px sidebar holds இராசி பலன் and சந்திராஷ்டமம். Spacing follows a 4, 8, 12, 18, 28 scale. The machine values live in `@tokens/sheet.json`.
 
 ```yaml
 spacing:
@@ -144,6 +144,9 @@ spacing:
   icon-clearance: 16px
   icon-banner-min: 500px
   icon-banner-max: 650px
+  icon-canvas-height: 240px
+  icon-scatter-gap: 10px
+  icon-scatter-pad: 8px
   year-stack: 58px
   icon-badge-min: 44px
   icon-badge-max: 56px
@@ -201,10 +204,10 @@ motion:
 ## Components
 
 - **Date numerals:** Day in vermilion, month in temple green, year in indigo, hyphens in near-black, on paper.
-- **Icon badge:** Tier-1 original vector emblem in the classic banner center band, 44–56px, indigo and vermilion on paper, with a full Tamil caption.
-- **Icon illustration:** Tier-2 and tier-3 original unboxed artwork in the center band, 95–135px, with a full Tamil caption.
+- **Icon badge:** Tier-1 original vector emblem scattered on the classic banner canvas, 44–56px, indigo and vermilion on paper, with a full Tamil caption.
+- **Icon illustration:** Tier-2 and tier-3 original unboxed artwork scattered on the canvas, 95–135px, with a full Tamil caption.
 - **Icon label badge:** Tier-4 Tamil pill for minor observances, paper fill, indigo text, soft pill radius, full caption text.
-- **Banner note:** Short Tamil or English callout in the center band, never on the numerals.
+- **Banner note:** Short Tamil or English callout in a reserved canvas strip, never on the numerals.
 - **Quote:** Indigo Tamil line under the date, with space above it even when the quote is empty.
 - **Identity row:** Tamil year and solar month, Tamil day, marigold English month, weekday, Hijri month and day.
 - **Panchangam and strip:** Indigo prose, then a vermilion sunrise, lagna, and tithi bar.
@@ -356,7 +359,8 @@ components:
 
 - Do keep the tear-off structure: date, quote, identity row, panchangam, time bar, neram boxes, chart, rasi palan, Chandirashtamam.
 - Do leave a visible gap between the date numerals and the quote.
-- Do keep holiday icons in the classic banner center band, clear of both numeral groups, the quote, and the ruled frame.
+- Do scatter holiday icons across the classic banner canvas with deterministic ISO-date seeding and zero overlaps.
+- Do keep icons clear of both numeral groups, the quote, and the ruled frame.
 - Do print every Tamil icon caption in full with no clipping or ellipsis.
 - Do draw tier-2/3 festival art unboxed on paper.
 - Do use original badge and festival artwork only.
