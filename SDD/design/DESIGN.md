@@ -362,7 +362,7 @@ typography:
 
 ## Layout
 
-The daily sheet is a fixed 1446 by 748 print. The monthly sheet is a fixed landscape 1800 by 1272 print (A4 landscape proportion). See `@layouts/monthly-sheet.md` for the monthly wireframe, cell anatomy, and 5-row vs 6-row density rules. The datehead layout follows logo count (`icons` length plus `banner_notes` length). On empty-mark days (0 logos), the date numerals stay centered as `D-M-YYYY`. On exactly-one-logo days, the full horizontal `D-M-YYYY` stays beside that single icon or pill — no vertical stacked year and no wide multi-logo canvas gulf; gap `{spacing.icon-single-gap}`, with uniform scale down to `{spacing.icon-single-scale-min}` when the widest `DD-MM-YYYY` plus mark would overflow. On days with two or more logos, the datehead uses the classic Tamil banner: left `DD-M`, an open 2D artwork canvas bound tightly after the actual `DD-M` width and before the stacked year, and a far-right stacked year. Multi-logo icons use a bold, density-scaled editorial composition that fills 88–95% of the canvas width and height: fewer marks get larger art and captions; micro-badges tuck near `DD-M`, hero festivals command the center, and pills or banner notes fill the right column so no large cream void sits beside `2027`. SVG assets use tight-cropped viewBoxes so the visible ink fills the art box. Placement is organic and asymmetric (ISO-date seeded), never one flat baseline, with tight icon-to-caption pairing. Tamil captions print in full with no clipping. Tier-2/3 art sits unboxed on paper. A short gap follows before the quote. The lower time grid uses fixed row heights so the marigold boxes, the note, and the rasi chart stay compact and the chart cells stay near square. A 280px sidebar holds இராசி பலன் and சந்திராஷ்டமம். Spacing follows a 4, 8, 12, 18, 28 scale. The machine values live in `@tokens/sheet.json`.
+The daily sheet is a fixed 1446 by 748 print. The monthly sheet is a fixed landscape 1800 by 1272 print (A4 landscape proportion). See `@layouts/monthly-sheet.md` for the monthly wireframe, cell anatomy, and 5-row vs 6-row density rules. The datehead layout follows logo count (`icons` length plus `banner_notes` length). On empty-mark days (0 logos), the date numerals stay centered as `D-M-YYYY`. On every day with one or more logos, the full horizontal `D-M-YYYY` stays beside the mark cluster — no vertical stacked year. Exactly-one-logo days place a single icon or pill with gap `{spacing.icon-single-gap}` and uniform scale down to `{spacing.icon-single-scale-min}`. Multi-logo days (2+) keep the same horizontal year beside a content-sized right cluster (not a flex-grown gulf): two logos pack tightly with even clearance; three to five-plus use density-scaled editorial composition (roomy / mid / dense for 2 / 3–4 / 5+ icons) with badges, heroes, and stacked pills/notes, scaling the whole date+cluster group down to `{spacing.icon-multi-scale-min}` and shrinking pills/notes when needed so numerals stay prominent. SVG assets use tight-cropped viewBoxes so the visible ink fills the art box. Placement is organic and asymmetric (ISO-date seeded), never one flat baseline, with tight icon-to-caption pairing. Tamil captions print in full with no clipping. Tier-2/3 art sits unboxed on paper. A short gap follows before the quote. The lower time grid uses fixed row heights so the marigold boxes, the note, and the rasi chart stay compact and the chart cells stay near square. A 280px sidebar holds இராசி பலன் and சந்திராஷ்டமம். Spacing follows a 4, 8, 12, 18, 28 scale. The machine values live in `@tokens/sheet.json`.
 
 ```yaml
 spacing:
@@ -411,12 +411,12 @@ spacing:
   icon-canvas-breath: 16px
   icon-single-gap: 24px
   icon-single-scale-min: 0.72
+  icon-multi-scale-min: 0.68
   icon-scatter-gap: 14px
   icon-scatter-pad: 6px
   icon-pair-gap: 4px
   icon-item-clearance: 14px
   icon-note-max: 240px
-  year-stack: 58px
   icon-badge-min: 52px
   icon-badge-max: 90px
   icon-badge-roomy: 84px
@@ -526,11 +526,11 @@ motion:
 
 ## Components
 
-- **Date numerals:** Day in vermilion, month in temple green, year in indigo, hyphens in near-black, on paper.
-- **Icon badge:** Tier-1 micro-badge tucked near `DD-M`, 38–46px, indigo and vermilion on paper, 12–13px Tamil caption with a 4px pair gap.
-- **Icon illustration:** Tier-2 observance (60–72px) and tier-3 hero festival (80–96px) unboxed art commanding the central-right field, with tightly paired captions.
+- **Date numerals:** Day in vermilion, month in temple green, year in indigo, hyphens in near-black, on paper. One or more logos keep the year as a horizontal span beside the mark cluster — never a vertical year stack.
+- **Icon badge:** Tier-1 micro-badge in the left pocket of the logo cluster, 38–46px, indigo and vermilion on paper, 12–13px Tamil caption with a 4px pair gap.
+- **Icon illustration:** Tier-2 observance (60–72px) and tier-3 hero festival (80–96px) unboxed art commanding the cluster field, with tightly paired captions.
 - **Icon label badge:** Tier-4 Tamil pill, parchment fill, indigo text, pill radius, 13px caption, full unclipped text.
-- **Banner note:** Compact stacked maroon callout in the right pocket (or centered strip when dense), never on the numerals.
+- **Banner note:** Compact stacked maroon callout in the cluster right pocket (or stacked with pills when dense), never on the numerals.
 - **Quote:** Indigo Tamil line under the date, with space above it even when the quote is empty.
 - **Identity row:** Tamil year and solar month, Tamil day, marigold English month, weekday, Hijri month and day.
 - **Panchangam and strip:** Indigo prose, then a vermilion sunrise, lagna, and tithi bar.
@@ -594,11 +594,6 @@ components:
     textColor: "{colors.vermilion-deep}"
     typography: "{typography.icon-caption}"
     padding: 4px
-  year-stack:
-    backgroundColor: "{colors.paper}"
-    textColor: "{colors.primary}"
-    typography: "{typography.icon-caption}"
-    padding: 0px
   quote:
     backgroundColor: "{colors.paper}"
     textColor: "{colors.primary}"

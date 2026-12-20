@@ -44,18 +44,12 @@ body {
   padding-right: 0;
 }
 
-.datehead.has-icons .date-block.date-dm,
-.datehead.has-banner .date-block.date-dm {
-  display: flex;
-  align-items: center;
-  justify-content: flex-start;
-  flex: 0 0 auto;
-  white-space: nowrap;
-}
-
 .datehead.single-logo,
 .datehead.single-logo.has-icons,
-.datehead.single-logo.has-banner {
+.datehead.single-logo.has-banner,
+.datehead.multi-logo,
+.datehead.multi-logo.has-icons,
+.datehead.multi-logo.has-banner {
   justify-content: center;
   align-items: center;
   gap: calc(var(--space-iconSingleGap) * var(--datehead-scale, 1));
@@ -64,7 +58,8 @@ body {
   --datehead-scale: 1;
 }
 
-.datehead.single-logo .date-block.date-full {
+.datehead.single-logo .date-block.date-full,
+.datehead.multi-logo .date-block.date-full {
   display: flex;
   align-items: center;
   justify-content: flex-start;
@@ -72,11 +67,13 @@ body {
   white-space: nowrap;
 }
 
-.datehead.single-logo .digits {
+.datehead.single-logo .digits,
+.datehead.multi-logo .digits {
   font-size: calc(var(--size-date) * var(--datehead-scale, 1));
 }
 
-.datehead.single-logo .hy {
+.datehead.single-logo .hy,
+.datehead.multi-logo .hy {
   font-size: calc(var(--size-hyphen) * var(--datehead-scale, 1));
 }
 
@@ -101,7 +98,8 @@ body {
   --pair-gap: var(--space-iconPairGap);
 }
 
-.icon-banner.single {
+.icon-banner.single,
+.icon-banner.scatter.multi {
   position: relative;
   flex: 0 0 auto;
   width: auto;
@@ -109,6 +107,82 @@ body {
   max-width: none;
   height: auto;
   overflow: visible;
+}
+
+.datehead.multi-logo .icon-item.scatter .icon-caption {
+  font-size: calc(var(--size-iconCaptionBadgeMid) * var(--datehead-scale, 1));
+}
+
+.datehead.multi-logo .icon-item.tier2.scatter .icon-caption {
+  font-size: calc(
+    var(--size-iconCaptionObservanceMid) * var(--datehead-scale, 1)
+  );
+}
+
+.datehead.multi-logo .icon-item.tier3.scatter .icon-caption {
+  font-size: calc(var(--size-iconCaptionHeroMid) * var(--datehead-scale, 1));
+}
+
+.datehead.multi-logo.density-roomy .icon-item.tier1.scatter .icon-caption {
+  font-size: calc(var(--size-iconCaptionBadgeRoomy) * var(--datehead-scale, 1));
+}
+
+.datehead.multi-logo.density-roomy .icon-item.tier2.scatter .icon-caption {
+  font-size: calc(
+    var(--size-iconCaptionObservanceRoomy) * var(--datehead-scale, 1)
+  );
+}
+
+.datehead.multi-logo.density-roomy .icon-item.tier3.scatter .icon-caption {
+  font-size: calc(var(--size-iconCaptionHeroRoomy) * var(--datehead-scale, 1));
+}
+
+.datehead.multi-logo.density-dense .icon-item.tier1.scatter .icon-caption {
+  font-size: calc(var(--size-iconCaptionBadgeDense) * var(--datehead-scale, 1));
+}
+
+.datehead.multi-logo.density-dense .icon-item.tier2.scatter .icon-caption {
+  font-size: calc(
+    var(--size-iconCaptionObservanceDense) * var(--datehead-scale, 1)
+  );
+}
+
+.datehead.multi-logo.density-dense .icon-item.tier3.scatter .icon-caption {
+  font-size: calc(var(--size-iconCaptionHeroDense) * var(--datehead-scale, 1));
+}
+
+.datehead.multi-logo .icon-item.tier4.scatter .icon-pill {
+  font-size: calc(var(--size-iconCaptionPillMid) * var(--datehead-scale, 1));
+  padding: calc(var(--space-iconPillPadYMid) * var(--datehead-scale, 1))
+    calc(var(--space-iconPillPadXMid) * var(--datehead-scale, 1));
+}
+
+.datehead.multi-logo.density-roomy .icon-item.tier4.scatter .icon-pill {
+  font-size: calc(var(--size-iconCaptionPillRoomy) * var(--datehead-scale, 1));
+  padding: calc(var(--space-iconPillPadYRoomy) * var(--datehead-scale, 1))
+    calc(var(--space-iconPillPadXRoomy) * var(--datehead-scale, 1));
+}
+
+.datehead.multi-logo.density-dense .icon-item.tier4.scatter .icon-pill {
+  font-size: calc(var(--size-iconCaptionPillDense) * var(--datehead-scale, 1));
+  padding: calc(var(--space-iconPillPadYDense) * var(--datehead-scale, 1))
+    calc(var(--space-iconPillPadXDense) * var(--datehead-scale, 1));
+}
+
+.datehead.multi-logo .banner-notes.scatter .banner-note {
+  font-size: calc(var(--size-iconCaptionNoteMid) * var(--datehead-scale, 1));
+}
+
+.datehead.multi-logo.density-roomy .banner-notes.scatter .banner-note {
+  font-size: calc(var(--size-iconCaptionNoteRoomy) * var(--datehead-scale, 1));
+}
+
+.datehead.multi-logo.density-dense .banner-notes.scatter .banner-note {
+  font-size: calc(var(--size-iconCaptionNoteDense) * var(--datehead-scale, 1));
+}
+
+.datehead.multi-logo .icon-item.scatter {
+  gap: calc(var(--space-iconPairGap) * var(--datehead-scale, 1));
 }
 
 .icon-item.single,
@@ -282,24 +356,6 @@ body {
 
 .density-dense .banner-notes.scatter .banner-note {
   font-size: var(--size-iconCaptionNoteDense);
-}
-
-.year-stack {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: space-between;
-  flex: 0 0 var(--space-yearStack);
-  width: var(--space-yearStack);
-  align-self: stretch;
-  padding: var(--space-xs) 0;
-  box-sizing: border-box;
-}
-
-.year-stack .digits.year {
-  font-size: var(--space-yearStack);
-  line-height: 1;
-  letter-spacing: 0;
 }
 
 .icon-item {

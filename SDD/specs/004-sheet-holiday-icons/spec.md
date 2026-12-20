@@ -191,24 +191,19 @@ Logo count is `len(icons) + len(banner_notes)`. WHEN logo count is
 exactly 1, the system shall keep horizontal `D-M-YYYY` beside the
 single mark per `SDD/specs/008-single-logo-horizontal-year/spec.md`
 (`REQ-HEAD-001`, `REQ-HEAD-002`) — no vertical year stack. WHEN
-logo count is 2 or more, the system shall render
-`header.datehead` in the classic Tamil daily calendar banner layout.
-Left: bold `DD-M` numerals (day vermilion, hyphen near-black, month
-temple green) with no trailing hyphen after the month. Far right:
-the four year digits stacked vertically top-to-bottom in primary
-navy. Center: an open 2D artwork canvas whose left edge sits
-tightly after the actual `DD-M` character width plus ~20px breath,
-and whose right edge sits ~20px before the stacked year, spanning
-the full available banner height above the motto. Icons live only
-on that canvas in a **tiered editorial composition** (not one
-baseline, not corner-bunched):
+logo count is 2 or more, the system shall keep horizontal
+`D-M-YYYY` beside a content-sized multi-logo cluster per
+`SDD/specs/009-all-horizontal-year-datehead/spec.md`
+(`REQ-HEAD-001`, `REQ-HEAD-003`) — no vertical year stack. Icons
+live only in that cluster in a **tiered editorial composition**
+(not one baseline, not corner-bunched):
 
 - **Density scale** (on multi-logo days: 2 icons = roomy, 3–4 =
   mid, 5+ = dense): art and captions grow when a day has fewer
-  marks so the canvas stays visually full.
+  marks so the cluster stays visually full without a cream gulf.
 - **Micro-badges** (`tier_1_badge`): roomy 78–90px / mid 58–68px /
   dense 52–60px art + matching 14–17px bold Tamil caption, 4px
-  pair gap; tuck into the left optical pocket near `DD-M` when
+  pair gap; tuck into the left optical pocket of the cluster when
   heroes are also present.
 - **Observance** (`tier_2_observance`): unboxed roomy 105–120px /
   mid 85–98px / dense 76–88px art + 15–18px caption, 4px pair gap;
@@ -219,44 +214,43 @@ baseline, not corner-bunched):
   tight-cropped so visible ink fills the art box.
 - **Label pills** (`tier_4_label_badge`): 15–20px bold Tamil,
   parchment fill, 2px navy border, generous padding, up to 260px /
-  two lines; balance in the right/lower pocket near the year.
-- Items MUST span roughly 88–95% of the canvas width and use the
-  full banner height so no empty gulf larger than ~80px sits beside
-  `DD-M` or `2027`. Item-to-item clearance 14–22px. Placement is
-  seeded from the ISO date (`sha256`) for organic micro-offsets
-  inside each pocket. Every icon+caption box MUST stay in-bounds
-  and MUST NOT overlap any other icon, `banner_note`, `DD-M`,
-  stacked year, motto, or ruled frame. Captions MUST NOT use
+  two lines; balance in the right/lower pocket of the cluster.
+- Item-to-item clearance 14–22px. Placement is seeded from the ISO
+  date (`sha256`) for organic micro-offsets inside each pocket.
+  Every icon+caption box MUST stay in-bounds and MUST NOT overlap
+  any other icon, `banner_note`, the horizontal date numerals,
+  motto, or ruled frame. Captions MUST NOT use
   `overflow: hidden`, `text-overflow: ellipsis`, or line-clamp.
   Tokens come from `SDD/design/tokens/sheet.json` and
   `SDD/design/DESIGN.md`.
 
 - Given `2027-01-15` with micro-badges, a hero festival, and a note
 - When the datehead is shown
-- Then micro-badges sit near `DD-M`, the hero commands the center,
-  and the note balances on the right without overlaps
+- Then horizontal `D-M-YYYY` is used, micro-badges sit near the
+  date, the hero commands the cluster center, and the note
+  balances on the right without overlaps or a year stack
 - Given the same ISO date rendered twice
 - When icon positions are compared
 - Then left/top coordinates match exactly
 - Given `2027-01-16` with five icons
-- When the canvas is shown
-- Then items span width and height with tiered scale and zero
-  mutual overlap
+- When the cluster is shown
+- Then items use tiered scale with zero mutual overlap and
+  horizontal year
 - Given a tier-2 or tier-3 illustration
 - When it is drawn
 - Then it has no white rectangular frame/card behind the art
 
 ### REQ-ICON-009
 
-WHEN `banner_notes` is non-empty on a classic-banner day, the
-system shall place each note as a bold stacked editorial callout
-(maroon/crimson, 19–21px, line-height ~1.25, max-width
-190–240px, 2–4 centered lines) filling the open right column
-beside the hero artwork on single-hero days, or as a lower strip
-when four or more icons already span the upper canvas. Placement
-is seeded with the same ISO date and MUST NOT touch numerals or
-icons. IF both `icons` and `banner_notes` are empty, THEN the
-datehead SHALL keep the pre-feature centered horizontal
+WHEN `banner_notes` is non-empty on a multi-logo horizontal-year
+day, the system shall place each note as a bold stacked editorial
+callout (maroon/crimson, 19–21px, line-height ~1.25, max-width
+190–240px, 2–4 centered lines) in the right/lower pocket of the
+logo cluster beside hero artwork on single-hero days, or stacked
+with pills when four or more icons already span the cluster.
+Placement is seeded with the same ISO date and MUST NOT touch
+numerals or icons. IF both `icons` and `banner_notes` are empty,
+THEN the datehead SHALL keep the pre-feature centered horizontal
 `D-M-YYYY` layout and the rendered sheet SHALL be visually
 unchanged versus the same day inputs before this feature
 (byte-for-byte for identical capture settings where the pipeline
@@ -265,7 +259,7 @@ is deterministic).
 - Given `2027-01-15` with icons and its Pongal banner note
 - When the sheet is rendered
 - Then the note sits as a compact stacked callout without covering
-  numerals or icons
+  numerals or icons and without a year stack
 - Given a day with exactly one `banner_notes` entry and `icons: []`
 - When the sheet is rendered
 - Then the single-logo horizontal `D-M-YYYY` datehead is used (see
