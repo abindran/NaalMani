@@ -8,7 +8,7 @@ description: Print-quality Tamil daily calendar sheet on warm paper, with vermil
 
 ## Overview
 
-NaalMani prints one traditional Tamil daily tear-off sheet. The sheet should feel like a press calendar on warm paper: dense, ruled, and calm, with oversized date numerals and a clear path from the quote down through the panchangam into the time boxes and the rasi sidebar. It is a print object, not a screen dashboard. Empty scraped fields stay as quiet ruled cells so a partial day still looks composed.
+NaalMani prints one traditional Tamil daily tear-off sheet. The sheet should feel like a press calendar on warm paper: dense, ruled, and calm, with oversized date numerals, optional original holiday and observance marks in the date head, and a clear path from the quote down through the panchangam into the time boxes and the rasi sidebar. It is a print object, not a screen dashboard. Empty scraped fields stay as quiet ruled cells so a partial day still looks composed.
 
 ## Colors
 
@@ -96,11 +96,26 @@ typography:
     fontSize: 15px
     fontWeight: 700
     lineHeight: 1.2
+  icon-caption:
+    fontFamily: Noto Sans Tamil
+    fontSize: 17px
+    fontWeight: 700
+    lineHeight: 1.2
+  icon-caption-min:
+    fontFamily: Noto Sans Tamil
+    fontSize: 16px
+    fontWeight: 700
+    lineHeight: 1.2
+  icon-caption-max:
+    fontFamily: Noto Sans Tamil
+    fontSize: 18px
+    fontWeight: 700
+    lineHeight: 1.2
 ```
 
 ## Layout
 
-The sheet is a fixed 1446 by 748 print. The date numerals run wide across the header, with a short gap before the quote. The lower time grid uses fixed row heights so the marigold boxes, the note, and the rasi chart stay compact and the chart cells stay near square. A 280px sidebar holds இராசி பலன் and சந்திராஷ்டமம். Spacing follows a 4, 8, 12, 18, 28 scale. The machine values live in `@tokens/sheet.json`.
+The sheet is a fixed 1446 by 748 print. The date numerals run wide and centered across the header. Holiday and observance marks sit in two side zones inside `header.datehead`: left from 22px to the date block minus a 16px clearance, right from the date block plus 16px to 1424px. Tier-1 badges fill the left zone first; tiers 2–4 fill the right zone first; overflow spills to the opposite side. Icons never cover the numerals, the quote, or the ruled frame. A short gap follows before the quote. The lower time grid uses fixed row heights so the marigold boxes, the note, and the rasi chart stay compact and the chart cells stay near square. A 280px sidebar holds இராசி பலன் and சந்திராஷ்டமம். Spacing follows a 4, 8, 12, 18, 28 scale. The machine values live in `@tokens/sheet.json`.
 
 ```yaml
 spacing:
@@ -126,6 +141,16 @@ spacing:
   web-frame-line: 3.5px
   web-frame-pad: 12px
   web-frame-pad-lg: 20px
+  icon-clearance: 16px
+  icon-zone-left: 22px
+  icon-zone-right: 1424px
+  icon-badge-min: 44px
+  icon-badge-max: 56px
+  icon-illust-wide: 120px
+  icon-illust-narrow: 96px
+  icon-pill-max: 110px
+  icon-stack-max: 3
+  icon-row-max: 2
 ```
 
 ## Web shell
@@ -148,6 +173,7 @@ rounded:
   web: 12px
   web-sm: 8px
   web-frame: 14px
+  icon-pill: 8px
 ```
 
 ## Motion & Micro-interaction
@@ -173,6 +199,10 @@ motion:
 ## Components
 
 - **Date numerals:** Day in vermilion, month in temple green, year in indigo, hyphens in near-black, on paper.
+- **Icon badge:** Tier-1 original vector emblem in the datehead left zone, 44–56px, indigo and vermilion on paper.
+- **Icon illustration:** Tier-2 and tier-3 original artwork in the datehead right zone first, with a Tamil caption.
+- **Icon label badge:** Tier-4 Tamil pill for minor observances, paper fill, indigo text, soft pill radius.
+- **Banner note:** Short Tamil or English callout under the icon group or centered under the date, never on the numerals.
 - **Quote:** Indigo Tamil line under the date, with space above it even when the quote is empty.
 - **Identity row:** Tamil year and solar month, Tamil day, marigold English month, weekday, Hijri month and day.
 - **Panchangam and strip:** Indigo prose, then a vermilion sunrise, lagna, and tithi bar.
@@ -203,6 +233,27 @@ components:
     backgroundColor: "{colors.paper}"
     textColor: "{colors.hyphen}"
     typography: "{typography.date}"
+  icon-badge:
+    backgroundColor: "{colors.paper}"
+    textColor: "{colors.primary}"
+    typography: "{typography.icon-caption}"
+    padding: 4px
+  icon-illustration:
+    backgroundColor: "{colors.paper}"
+    textColor: "{colors.primary}"
+    typography: "{typography.icon-caption}"
+    padding: 4px
+  icon-label-badge:
+    backgroundColor: "{colors.surface}"
+    textColor: "{colors.primary}"
+    typography: "{typography.icon-caption}"
+    rounded: "{rounded.icon-pill}"
+    padding: 8px
+  banner-note:
+    backgroundColor: "{colors.paper}"
+    textColor: "{colors.vermilion-deep}"
+    typography: "{typography.icon-caption}"
+    padding: 4px
   quote:
     backgroundColor: "{colors.paper}"
     textColor: "{colors.primary}"
@@ -298,8 +349,11 @@ components:
 
 - Do keep the tear-off structure: date, quote, identity row, panchangam, time bar, neram boxes, chart, rasi palan, Chandirashtamam.
 - Do leave a visible gap between the date numerals and the quote.
+- Do keep holiday icons clear of the date numerals, quote, and ruled frame.
+- Do use original badge and festival artwork only.
 - Do use marigold, not neon yellow.
 - Do keep text on marigold at the deep vermilion, indigo, or temple green.
 - Don't invent panchangam, rasi palan, or chart marks the scrape did not provide.
 - Don't print another day's table on the requested date.
+- Don't scrape or paste copyrighted clipart into the datehead.
 - Don't hard-code a color or a length in the sheet stylesheet. Read `@tokens/sheet.json`.
