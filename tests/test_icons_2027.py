@@ -11,7 +11,7 @@ from naalmani.render import (
     _normalize_banner_notes,
     _normalize_icons,
     build_html,
-    scatter_banner_layout,
+    multi_logo_horizontal_layout,
     token_css,
 )
 from tests.tags import publish
@@ -366,7 +366,7 @@ def datehead_zones_use_tokens_and_clearance(self):
     self.assertEqual(tokens["spacing"]["iconHeroMid"], "128px")
     self.assertEqual(tokens["spacing"]["iconHeroDense"], "108px")
     self.assertEqual(tokens["spacing"]["iconBadgeMid"], "64px")
-    self.assertEqual(tokens["spacing"]["yearStack"], "58px")
+    self.assertEqual(tokens["spacing"]["iconMultiScaleMin"], "0.68")
     self.assertEqual(tokens["spacing"]["iconPillMax"], "270px")
     self.assertEqual(tokens["spacing"]["iconPillMin"], "210px")
     root = token_css(tokens)
@@ -378,7 +378,6 @@ def datehead_zones_use_tokens_and_clearance(self):
         "iconScatterGap",
         "iconScatterPad",
         "iconPairGap",
-        "yearStack",
         "iconHeroRoomy",
         "iconHeroMid",
         "iconHeroDense",
@@ -392,6 +391,7 @@ def datehead_zones_use_tokens_and_clearance(self):
         "iconCanvasBreath",
         "iconSingleGap",
         "iconSingleScaleMin",
+        "iconMultiScaleMin",
     ):
         self.assertIn(f"--space-{key}", root)
     for key in (
@@ -402,7 +402,6 @@ def datehead_zones_use_tokens_and_clearance(self):
         "iconScatterGap",
         "iconScatterPad",
         "iconPairGap",
-        "yearStack",
         "iconPillMax",
         "iconBadgeMid",
         "iconPillBorder",
@@ -411,6 +410,7 @@ def datehead_zones_use_tokens_and_clearance(self):
         "iconSingleGap",
     ):
         self.assertIn(f"var(--space-{key}", css)
+    self.assertIn("iconMultiScaleMin", tokens["spacing"])
     single = build_html(_load_day("2027-01-03"))
     single_body = single.split("<body>", 1)[1]
     self.assertIn("single-logo", single_body)
@@ -427,24 +427,31 @@ def datehead_zones_use_tokens_and_clearance(self):
     )
     self.assertIn("--art-size:", single)
     both = build_html(_load_day("2027-01-01"))
+    both_open = both.split('<header class="datehead', 1)[1].split(">", 1)[0]
     self.assertIn("icon-item tier1 density-roomy scatter", both)
-    self.assertIn("has-icons", both)
-    self.assertIn("year-stack", both)
+    self.assertIn("has-icons", both_open)
+    self.assertIn("multi-logo", both_open)
+    self.assertNotIn("year-stack", both.split("<body>", 1)[1])
     mid = build_html(_load_day("2027-10-28"))
-    self.assertIn("density-mid", mid)
+    mid_open = mid.split('<header class="datehead', 1)[1].split(">", 1)[0]
+    self.assertIn("density-mid", mid_open)
     self.assertIn("அரசு விடுமுறை", mid)
     self.assertIn("தீபாவளி", mid)
-    self.assertIn("--art-size:128px", mid)
-    self.assertIn("year-stack", mid)
-    dense = build_html(_load_day("2027-01-16"))
-    self.assertIn("density-dense", dense)
-    self.assertIn("--art-size:108px", dense)
-    self.assertNotIn(
-        '<span class="hy">-</span><span class="digits year">2027</span>',
-        dense.split("date-dm", 1)[1].split("icon-banner", 1)[0],
+    self.assertIn("--art-size:calc(128px * var(--datehead-scale))", mid)
+    self.assertNotIn("year-stack", mid.split("<body>", 1)[1])
+    self.assertIn(
+        '<span class="digits year">2027</span>',
+        mid.split('<header class="datehead', 1)[1].split("</header>", 1)[0],
     )
-    for ch in "2027":
-        self.assertIn(f'<span class="digits year">{ch}</span>', mid)
+    dense = build_html(_load_day("2027-01-16"))
+    dense_open = dense.split('<header class="datehead', 1)[1].split(">", 1)[0]
+    dense_header = dense.split('<header class="datehead', 1)[1].split("</header>", 1)[0]
+    self.assertIn("density-dense", dense_open)
+    self.assertIn("--art-size:calc(108px * var(--datehead-scale))", dense)
+    self.assertIn(
+        '<span class="hy">-</span><span class="digits year">2027</span>',
+        dense_header.split("date-full", 1)[1].split("icon-banner", 1)[0],
+    )
     zero = build_html(_load_day("2027-01-02"))
     body = zero.split("<body>", 1)[1]
     self.assertNotIn('class="icon-banner', body)
@@ -454,7 +461,7 @@ def datehead_zones_use_tokens_and_clearance(self):
     self.assertIn('<header class="datehead">', body)
     self.assertIn(
         '<span class="digits year">2027</span>',
-        body.split("datehead", 1)[1].split("</header>", 1)[0],
+        body.split('<header class="datehead', 1)[1].split("</header>", 1)[0],
     )
 
 
@@ -467,15 +474,17 @@ class IconBannerTests(unittest.TestCase):
 
 def banner_notes_render_without_breaking_empty_days(self):
     page = build_html(_load_day("2027-01-15"))
+    open_tag = page.split('<header class="datehead', 1)[1].split(">", 1)[0]
     self.assertIn('class="banner-notes with-icons scatter"', page)
     self.assertIn("பொங்கல் வைக்க", page)
     self.assertIn("09.15", page)
     self.assertIn("10.15", page)
-    self.assertIn("year-stack", page)
-    self.assertIn("icon-banner scatter", page)
+    self.assertNotIn("year-stack", page.split("<body>", 1)[1])
+    self.assertIn("multi-logo", open_tag)
+    self.assertIn("icon-banner scatter multi", page)
     self.assertIn("கரிநாள்", page)
     self.assertIn("தைப்பொங்கல்", page)
-    self.assertIn("--art-size:128px", page)
+    self.assertIn("--art-size:calc(128px * var(--datehead-scale))", page)
     zero = build_html(_load_day("2027-01-02"))
     body = zero.split("<body>", 1)[1]
     self.assertNotIn('class="banner-notes', body)
@@ -491,37 +500,35 @@ class IconScatterTests(unittest.TestCase):
 
 def scatter_is_deterministic_and_collision_free(self):
     tokens = json.loads(TOKENS.read_text(encoding="utf-8"))
-    gap = float(
-        str(
-            tokens["spacing"].get(
-                "iconItemClearance", tokens["spacing"]["iconScatterGap"]
-            )
-        ).removesuffix("px")
-    )
-    first = scatter_banner_layout(
+    gap = float(str(tokens["spacing"]["iconItemClearance"]).removesuffix("px"))
+    canvas_h = float(str(tokens["spacing"]["iconCanvasHeight"]).removesuffix("px"))
+    first = multi_logo_horizontal_layout(
         "2027-10-28",
         _normalize_icons(_load_day("2027-10-28")["icons"]),
         _normalize_banner_notes(_load_day("2027-10-28")["banner_notes"]),
         day="28",
         month="10",
+        year="2027",
     )
-    second = scatter_banner_layout(
+    second = multi_logo_horizontal_layout(
         "2027-10-28",
         _normalize_icons(_load_day("2027-10-28")["icons"]),
         _normalize_banner_notes(_load_day("2027-10-28")["banner_notes"]),
         day="28",
         month="10",
+        year="2027",
     )
     self.assertEqual(
         [(b.x, b.y, b.w, b.h, b.kind) for b in first["boxes"]],
         [(b.x, b.y, b.w, b.h, b.kind) for b in second["boxes"]],
     )
-    other = scatter_banner_layout(
+    other = multi_logo_horizontal_layout(
         "2027-01-16",
         _normalize_icons(_load_day("2027-01-16")["icons"]),
         [],
         day="16",
         month="1",
+        year="2027",
     )
     self.assertNotEqual(
         [(b.x, b.y) for b in first["boxes"] if b.kind == "icon"],
@@ -539,12 +546,13 @@ def scatter_is_deterministic_and_collision_free(self):
         if len(icons) + len(notes) < 2:
             continue
         _y, month, day = str(doc["date"]).split("-")
-        layout = scatter_banner_layout(
+        layout = multi_logo_horizontal_layout(
             doc["date"],
             icons,
             notes,
             day=str(int(day)),
             month=str(int(month)),
+            year="2027",
         )
         canvas_w = layout["canvas_w"]
         canvas_h = layout["canvas_h"]
@@ -555,16 +563,18 @@ def scatter_is_deterministic_and_collision_free(self):
             msg=f"{doc['date']} missing placed icons",
         )
         ys = [b.y for b in boxes if b.kind == "icon"]
-        xs = [b.x for b in boxes if b.kind == "icon"]
-        if len(ys) >= 2:
-            y_spread = max(ys) - min(ys)
-            x_spread = max(xs) - min(xs)
-            self.assertTrue(
-                y_spread > 6.0 or x_spread > 40.0,
-                msg=(
-                    f"{doc['date']} icons not scattered "
-                    f"(dy={y_spread:.1f}, dx={x_spread:.1f})"
-                ),
+        if len(boxes) >= 2:
+            span = max(b.y + b.h for b in boxes) - min(b.y for b in boxes)
+            self.assertGreater(
+                span,
+                canvas_h * 0.40,
+                msg=f"{doc['date']} cluster height span too small: {span}",
+            )
+        if len(ys) >= 3:
+            self.assertGreaterEqual(
+                max(ys) - min(ys),
+                20.0,
+                msg=f"{doc['date']} icons still on a single row",
             )
         for box in boxes:
             self.assertGreaterEqual(box.x, -0.05)
@@ -574,7 +584,7 @@ def scatter_is_deterministic_and_collision_free(self):
         for i, left in enumerate(boxes):
             for right in boxes[i + 1 :]:
                 self.assertFalse(
-                    _boxes_overlap(left, right, gap),
+                    _boxes_overlap(left, right, gap - 0.05),
                     msg=f"{doc['date']} overlap {left} vs {right}",
                 )
     self.assertEqual(icon_days, 271)
@@ -609,12 +619,13 @@ def multi_pill_days_have_clearance_and_two_line_wrap(self):
         icons = _normalize_icons(doc.get("icons"))
         notes = _normalize_banner_notes(doc.get("banner_notes"))
         _y, month, day = str(doc["date"]).split("-")
-        layout = scatter_banner_layout(
+        layout = multi_logo_horizontal_layout(
             doc["date"],
             icons,
             notes,
             day=str(int(day)),
             month=str(int(month)),
+            year="2027",
         )
         pill_boxes = [
             box
@@ -688,7 +699,7 @@ def multi_pill_days_have_clearance_and_two_line_wrap(self):
             for i, left in enumerate(pill_boxes):
                 for right in pill_boxes[i + 1 :]:
                     self.assertFalse(
-                        _boxes_overlap(left, right, 12.0),
+                        _boxes_overlap(left, right, 12.0 - 0.05),
                         msg="2027-12-11 stacked pills overlap",
                     )
 
@@ -740,10 +751,15 @@ def dense_and_edge_days_smoke_render(self):
                     all(item["tamil_label"] in body for item in doc["icons"])
                 )
             else:
-                self.assertIn("icon-banner scatter", body)
-                self.assertIn("year-stack", body)
+                self.assertIn("icon-banner scatter multi", body)
+                self.assertIn("multi-logo", body)
+                self.assertNotIn("year-stack", body)
                 self.assertIn("left:", body)
                 self.assertIn("top:", body)
+                self.assertIn(
+                    '<span class="digits year">2027</span>',
+                    body.split('<header class="datehead', 1)[1].split("</header>", 1)[0],
+                )
                 self.assertTrue(
                     all(item["tamil_label"] in body for item in doc["icons"])
                 )

@@ -94,18 +94,20 @@ def one_banner_note_only_uses_single_logo_horizontal_year(self):
     self.assertFalse(_boxes_overlap(layout["date_box"], layout["mark"], 0.0))
 
 
-def multi_logo_keeps_vertical_year_stack(self):
+def multi_logo_uses_horizontal_year_not_stack(self):
     for iso in ("2027-12-11", "2027-10-28", "2027-01-01"):
         with self.subTest(iso=iso):
             page = build_html(_load_day(iso))
             body = page.split("<body>", 1)[1]
-            header = body.split("datehead", 1)[1].split("</header>", 1)[0]
-            self.assertNotIn("single-logo", header)
-            self.assertIn("year-stack", header)
-            self.assertIn("date-dm", header)
-            self.assertIn("icon-banner scatter", header)
-            for ch in "2027":
-                self.assertIn(f'<span class="digits year">{ch}</span>', header)
+            open_tag = page.split('<header class="datehead', 1)[1].split(">", 1)[0]
+            header = page.split('<header class="datehead', 1)[1].split("</header>", 1)[0]
+            self.assertNotIn("single-logo", open_tag)
+            self.assertIn("multi-logo", open_tag)
+            self.assertNotIn("year-stack", body)
+            self.assertIn("date-full", header)
+            self.assertIn("icon-banner scatter multi", header)
+            self.assertIn('<span class="digits year">2027</span>', header)
+            self.assertNotIn('<span class="digits year">2</span>', header)
 
 
 publish(
@@ -131,7 +133,7 @@ publish(
 publish(
     SingleLogoDateheadTests,
     "REQ-HEAD-001",
-    multi_logo_keeps_vertical_year_stack,
+    multi_logo_uses_horizontal_year_not_stack,
 )
 
 

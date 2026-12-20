@@ -476,25 +476,14 @@ def _datehead_html(sheet: dict, year: str, month: str, day: str) -> str:
             full_digits=full_digits,
         )
 
-    layout = scatter_banner_layout(iso, icons, notes, day=str(day), month=str(month))
-    dm = (
-        f'<span class="digits day">{_esc(day)}</span>'
-        f'<span class="hy">-</span>'
-        f'<span class="digits month">{_esc(month)}</span>'
-    )
-    year_stack = "".join(
-        f'<span class="digits year">{_esc(ch)}</span>' for ch in str(year)
-    )
-    count = len(icons)
-    density = layout["density"]
-    banner = _banner_scatter_html(layout)
-    mode = "has-icons" if icons else "has-banner"
-    return (
-        f'<header class="datehead {mode} icon-count-{count} density-{density}">'
-        f'<div class="date-block date-dm">{dm}</div>'
-        f"{banner}"
-        f'<div class="year-stack" aria-label="{_esc(year)}">{year_stack}</div>'
-        f"</header>"
+    return _multi_logo_datehead_html(
+        iso,
+        icons,
+        notes,
+        day=str(day),
+        month=str(month),
+        year=str(year),
+        full_digits=full_digits,
     )
 
 
@@ -687,55 +676,148 @@ def _single_mark_html(box: ScatterBox, density: str) -> str:
     return _icon_html(box.item or {}, density, box=box, single=True)
 
 
-def scatter_banner_layout(
+def _datehead_fit_scale(natural: float, sheet_inner: float, scale_min: float) -> float:
+    """Return a CSS scale that keeps natural width inside the sheet."""
+    if natural <= sheet_inner + 1e-9:
+        return 1.0
+    raw = sheet_inner / natural
+    floored = math.floor(raw * 100.0 + 1e-9) / 100.0
+    if floored + 1e-9 >= scale_min:
+        return round(floored, 2)
+    return round(max(scale_min, raw), 2)
+
+
+def multi_logo_horizontal_layout(
     iso: str,
     icons: list[dict],
     notes: list[str],
     *,
     day: str,
     month: str,
-    day_digits: int | None = None,
+    year: str,
 ) -> dict:
-    """Place icons/notes across the full banner canvas (deterministic).
+    """Place 2+ marks beside horizontal D-M-YYYY in a content-sized cluster."""
+    if len(icons) + len(notes) < 2:
+        raise RenderError("multi_logo_horizontal_layout requires 2+ logos")
+    tokens = load_tokens()
+    spacing = tokens["spacing"]
+    sizes = tokens["fontSize"]
+    gap = float(_px(spacing["iconSingleGap"]))
+    scale_min = float(str(spacing["iconMultiScaleMin"]))
+    sheet_inner = float(_px(spacing["sheetWidth"])) - 2 * float(
+        _px(spacing["sheetPadX"])
+    )
+    date_w = _date_numeral_width(day, month, year, tokens)
+    date_h = float(_px(sizes["date"]))
 
-    Marks flow left-to-right in editorial order (badges → heroes →
-    pills/notes), then a spring pass equalizes gaps so the composition
-    spans ~88–95% of the canvas with no large cream gulfs.
-    """
-    del day_digits  # kept for call-site compatibility; width uses day/month glyphs
+    packed = _pack_multi_logo_cluster(
+        iso,
+        icons,
+        notes,
+        day=day,
+        month=month,
+        max_width=sheet_inner,
+    )
+    cluster_w = float(packed["canvas_w"])
+    natural = date_w + gap + cluster_w
+    scale = _datehead_fit_scale(natural, sheet_inner, scale_min)
+
+    if natural * scale > sheet_inner + 0.55 or scale + 1e-9 < scale_min:
+        target_cluster = max(120.0, sheet_inner / scale_min - date_w - gap)
+        packed = _pack_multi_logo_cluster(
+            iso,
+            icons,
+            notes,
+            day=day,
+            month=month,
+            max_width=target_cluster,
+        )
+        cluster_w = float(packed["canvas_w"])
+        natural = date_w + gap + cluster_w
+        scale = _datehead_fit_scale(natural, sheet_inner, scale_min)
+        if natural * scale_min > sheet_inner + 0.55:
+            target_cluster = max(80.0, sheet_inner / scale_min - date_w - gap)
+            packed = _pack_multi_logo_cluster(
+                iso,
+                icons,
+                notes,
+                day=day,
+                month=month,
+                max_width=target_cluster,
+            )
+            cluster_w = float(packed["canvas_w"])
+            natural = date_w + gap + cluster_w
+            scale = _datehead_fit_scale(natural, sheet_inner, scale_min)
+
+    date_w_s = _round1(date_w * scale)
+    date_h_s = _round1(date_h * scale)
+    gap_s = _round1(gap * scale)
+    cluster_w_s = _round1(cluster_w * scale)
+    cluster_h = float(packed["canvas_h"])
+    cluster_h_s = _round1(cluster_h * scale)
+    date_y = _round1(max(0.0, (cluster_h_s - date_h_s) / 2.0))
+    cluster_y = _round1(max(0.0, (date_h_s - cluster_h_s) / 2.0))
+    date_box = ScatterBox(
+        kind="date",
+        x=0.0,
+        y=date_y,
+        w=date_w_s,
+        h=date_h_s,
+        density=packed["density"],
+    )
+    cluster_box = ScatterBox(
+        kind="cluster",
+        x=_round1(date_w_s + gap_s),
+        y=cluster_y,
+        w=cluster_w_s,
+        h=cluster_h_s,
+        density=packed["density"],
+    )
+    return {
+        "scale": scale,
+        "gap": gap_s,
+        "density": packed["density"],
+        "date_box": date_box,
+        "cluster_box": cluster_box,
+        "boxes": packed["boxes"],
+        "canvas_w": packed["canvas_w"],
+        "canvas_h": packed["canvas_h"],
+        "content_w": _round1(date_w_s + gap_s + cluster_w_s),
+        "content_h": _round1(max(date_h_s, cluster_h_s)),
+    }
+
+
+def _pack_multi_logo_cluster(
+    iso: str,
+    icons: list[dict],
+    notes: list[str],
+    *,
+    day: str,
+    month: str,
+    max_width: float,
+) -> dict:
+    """Pack multi-logo marks in a height-filling 2-row / stacked cluster."""
+    del day, month, iso
     tokens = load_tokens()
     spacing = tokens["spacing"]
     sizes = tokens["fontSize"]
     canvas_h = float(_px(spacing["iconCanvasHeight"]))
-    canvas_w = _canvas_width(day, month, tokens)
     pad = float(_px(spacing["iconScatterPad"]))
-    gap = float(_px(spacing.get("iconItemClearance", spacing["iconScatterGap"])))
-    pair = float(_px(spacing.get("iconPairGap", spacing["xs"])))
-    # 1–2 = roomy, 3–4 = mid, 5+ = dense (fewer marks => bolder scale).
+    gap = float(_px(spacing["iconItemClearance"]))
+    pair = float(_px(spacing["iconPairGap"]))
     density = (
         "roomy" if len(icons) <= 2 else "dense" if len(icons) >= 5 else "mid"
     )
-    rng = _iso_rng(iso)
+    multi_hero = (
+        sum(1 for item in icons if item.get("render_tier") == "tier_3_festival") >= 2
+    )
+    logo_count = len(icons) + len(notes)
 
-    tier1 = [item for item in icons if item.get("render_tier") == _TIER1]
-    tier2 = [item for item in icons if item.get("render_tier") == "tier_2_observance"]
-    tier3 = [item for item in icons if item.get("render_tier") == "tier_3_festival"]
-    tier4 = [item for item in icons if item.get("render_tier") == _TIER4]
-    hero_field = tier3 + tier2
-    multi_hero = len(tier3) >= 2
-    has_heroes = bool(hero_field)
-    # Notes share the right column with pills on single-hero / mid-density days.
-    note_column = bool(notes) and len(tier3) <= 1 and len(icons) <= 4
-    badge_density = "dense" if (has_heroes and len(tier1) >= 3) else density
-
-    # Build LTR units: each unit is one or more stacked boxes (same x).
-    units: list[list[ScatterBox]] = []
-
-    def _icon_unit(item: dict, *, dens: str) -> ScatterBox:
+    def _icon_box(item: dict) -> ScatterBox:
         width, height, art = _estimate_icon_box(
             item,
             tokens,
-            density=dens,
+            density=density,
             multi_hero=multi_hero,
             pair=pair,
         )
@@ -745,7 +827,7 @@ def scatter_banner_layout(
             y=0.0,
             w=_round1(width),
             h=_round1(height),
-            density=dens,
+            density=density,
             art_size=art,
             item=item,
         )
@@ -757,18 +839,12 @@ def scatter_banner_layout(
             "mid": "iconCaptionNoteMid",
             "dense": "iconCaptionNoteDense",
         }[density]
-        font = float(
-            str(sizes.get(note_key, sizes.get("iconCaptionNote", "20px"))).removesuffix(
-                "px"
-            )
-        )
+        font = float(str(sizes[note_key]).removesuffix("px"))
         lines = note_text.split("\n")
         longest = max((len(line) for line in lines), default=8)
-        # Tight to the Tamil lines — avoid a wide empty cream frame.
         note_w = min(
-            float(_px(spacing.get("iconNoteMax", "260px"))),
+            float(_px(spacing["iconNoteMax"])),
             max(150.0, longest * font * 0.72 + 16.0),
-            canvas_w * (0.34 if note_column else 0.42),
         )
         note_h = len(lines) * font * 1.25 + 10.0
         return ScatterBox(
@@ -782,76 +858,337 @@ def scatter_banner_layout(
             note=note_text,
         )
 
-    # Mid density with heroes: keep badges as one stacked column so heroes
-    # stay at full token art size. Dense multi-mark days spread badges LTR
-    # so five marks can fill the canvas without cream canals.
-    stack_badges = bool(tier1) and has_heroes and density != "dense"
-    if stack_badges:
-        units.append([_icon_unit(item, dens=badge_density) for item in tier1])
+    art_boxes = [
+        _icon_box(item)
+        for item in icons
+        if item.get("render_tier") != _TIER4
+    ]
+    pill_boxes = [
+        _icon_box(item)
+        for item in icons
+        if item.get("render_tier") == _TIER4
+    ]
+    if notes:
+        pill_boxes.insert(0, _note_box())
+    if len(pill_boxes) >= 2:
+        pill_boxes = _normalize_pill_stack(pill_boxes, tokens, density=density)
+
+    if logo_count == 2:
+        stack = art_boxes + pill_boxes
+        boxes, canvas_w = _stack_column_fill_height(
+            stack, canvas_h=canvas_h, pad=pad, gap=gap, max_width=max_width
+        )
     else:
-        for item in tier1:
-            units.append([_icon_unit(item, dens=badge_density)])
-    for item in hero_field:
-        units.append([_icon_unit(item, dens=density)])
-
-    right_stack: list[ScatterBox] = []
-    if notes and note_column:
-        right_stack.append(_note_box())
-    # All pills share one right column (normalized width + ≥12px gaps;
-    # heights scale-to-fit the 268px banner when three stack).
-    for item in tier4:
-        right_stack.append(_icon_unit(item, dens=density))
-    if notes and not note_column:
-        # Dense / multi-hero: note rides under the marks as its own unit,
-        # or stacks with pills when those already claim the right edge.
-        if right_stack:
-            right_stack.insert(0, _note_box())
-        else:
-            units.append([_note_box()])
-    if right_stack:
-        units.append(_normalize_pill_stack(right_stack, tokens, density=density))
-
-    boxes = _layout_units_ltr(
-        units,
-        tokens=tokens,
-        canvas_w=canvas_w,
-        canvas_h=canvas_h,
-        pad=pad,
-        min_gap=max(10.0, gap - 4.0),
-        rng=rng,
-    )
-
-    # Safety: anything missing (should be rare) gets a shrink pass.
-    placed_ids = {
-        (box.item or {}).get("id") for box in boxes if box.kind == "icon" and box.item
-    }
-    leftovers = [item for item in icons if item.get("id") not in placed_ids]
-    if leftovers:
-        boxes.extend(
-            _place_pocket(
-                rng,
-                items=leftovers,
-                x0=pad,
-                x1=canvas_w - pad,
-                y0=pad,
-                y1=canvas_h - pad,
-                gap=max(10.0, gap - 4.0),
-                pair=pair,
-                tokens=tokens,
-                density=density,
-                multi_hero=multi_hero,
-                mode="balance",
-                existing=boxes,
-                allow_shrink=True,
-            )
+        boxes, canvas_w = _two_row_cluster_layout(
+            art_boxes,
+            pill_boxes,
+            canvas_h=canvas_h,
+            pad=pad,
+            gap=gap,
+            max_width=max_width,
         )
 
+    if canvas_w > max_width + 0.55 and max_width >= 80.0:
+        shrink = max_width / canvas_w
+        boxes = [
+            ScatterBox(
+                kind=box.kind,
+                x=_round1(box.x * shrink),
+                y=box.y,
+                w=_round1(
+                    max(
+                        float(_px(spacing["iconPillMin"]))
+                        if box.kind == "note"
+                        or (box.item or {}).get("render_tier") == _TIER4
+                        else 40.0,
+                        box.w * shrink,
+                    )
+                ),
+                h=box.h,
+                density=box.density,
+                art_size=box.art_size,
+                item=box.item,
+                note=box.note,
+            )
+            for box in boxes
+        ]
+        if boxes:
+            canvas_w = _round1(max(box.x + box.w for box in boxes) + pad)
+
     return {
-        "canvas_w": canvas_w,
+        "canvas_w": _round1(min(canvas_w, max(40.0, max_width))),
         "canvas_h": canvas_h,
         "density": density,
         "boxes": boxes,
     }
+
+
+def _stack_column_fill_height(
+    stack: list[ScatterBox],
+    *,
+    canvas_h: float,
+    pad: float,
+    gap: float,
+    max_width: float,
+) -> tuple[list[ScatterBox], float]:
+    """Stack marks in one column and distribute them across canvas height."""
+    if not stack:
+        return [], pad * 2
+    col_w = min(max(box.w for box in stack), max(40.0, max_width - 2 * pad))
+    heights = [float(box.h) for box in stack]
+    gap_space = gap * max(0, len(stack) - 1)
+    total_h = sum(heights) + gap_space
+    avail = max(40.0, canvas_h - 2 * pad)
+    if total_h > avail + 1e-9 and len(stack) > 1:
+        shrink = max(0.65, (avail - gap_space) / max(1.0, sum(heights)))
+        heights = [max(28.0, h * shrink) for h in heights]
+        total_h = sum(heights) + gap_space
+    if total_h > avail + 1e-9 and len(stack) > 1:
+        shrink = avail / total_h
+        heights = [max(24.0, h * shrink) for h in heights]
+        total_h = sum(heights) + gap_space
+    elif total_h + 1e-9 < avail and len(stack) >= 1:
+        grow = (avail - gap_space) / max(1.0, sum(heights))
+        heights = [h * grow for h in heights]
+        total_h = sum(heights) + gap_space
+    y = pad
+    out: list[ScatterBox] = []
+    for box, height in zip(stack, heights, strict=True):
+        fill_col = box.kind == "note" or (box.item or {}).get("render_tier") == _TIER4
+        out_w = col_w if fill_col else min(col_w, box.w)
+        y_i = _round1(y)
+        h_i = _round1(height)
+        if y_i + h_i > canvas_h - pad:
+            h_i = _round1(max(24.0, canvas_h - pad - y_i))
+        out.append(
+            ScatterBox(
+                kind=box.kind,
+                x=_round1(pad),
+                y=y_i,
+                w=_round1(out_w),
+                h=h_i,
+                density=box.density,
+                art_size=box.art_size,
+                item=box.item,
+                note=box.note,
+            )
+        )
+        y = y_i + h_i + gap
+    return out, _round1(pad + col_w + pad)
+
+
+def _two_row_cluster_layout(
+    art_boxes: list[ScatterBox],
+    pill_boxes: list[ScatterBox],
+    *,
+    canvas_h: float,
+    pad: float,
+    gap: float,
+    max_width: float,
+) -> tuple[list[ScatterBox], float]:
+    """Place art marks in a 2-row grid with an optional stacked pill column."""
+    avail_h = max(40.0, canvas_h - 2 * pad)
+    if not art_boxes:
+        grid = _place_two_row_grid(
+            pill_boxes,
+            x0=pad,
+            y0=pad,
+            avail_w=max(40.0, max_width - 2 * pad),
+            avail_h=avail_h,
+            gap=gap,
+        )
+        if not grid:
+            return [], pad * 2
+        return grid, _round1(max(box.x + box.w for box in grid) + pad)
+
+    right_w = 0.0
+    right_boxes: list[ScatterBox] = []
+    if pill_boxes:
+        right_w = min(
+            max(box.w for box in pill_boxes),
+            max(40.0, max_width * 0.42),
+        )
+        heights = [float(box.h) for box in pill_boxes]
+        gap_space = gap * max(0, len(pill_boxes) - 1)
+        total_h = sum(heights) + gap_space
+        if total_h > avail_h + 1e-9 and len(pill_boxes) > 1:
+            shrink = max(0.65, (avail_h - gap_space) / max(1.0, sum(heights)))
+            heights = [max(28.0, h * shrink) for h in heights]
+            total_h = sum(heights) + gap_space
+        elif total_h + 1e-9 < avail_h and len(pill_boxes) >= 1:
+            # Grow pills to span the datehead so cream under badges is covered.
+            grow = (avail_h - gap_space) / max(1.0, sum(heights))
+            heights = [h * grow for h in heights]
+            total_h = sum(heights) + gap_space
+        y = pad
+        for box, height in zip(pill_boxes, heights, strict=True):
+            y_i = _round1(y)
+            h_i = _round1(height)
+            if y_i + h_i > canvas_h - pad:
+                h_i = _round1(max(24.0, canvas_h - pad - y_i))
+            right_boxes.append(
+                ScatterBox(
+                    kind=box.kind,
+                    x=0.0,
+                    y=y_i,
+                    w=_round1(right_w),
+                    h=h_i,
+                    density=box.density,
+                    art_size=box.art_size,
+                    item=box.item,
+                    note=box.note,
+                )
+            )
+            y = y_i + h_i + gap
+
+    left_budget = max(
+        80.0,
+        max_width - 2 * pad - (right_w + gap if right_boxes else 0.0),
+    )
+    grid_boxes = _place_two_row_grid(
+        art_boxes,
+        x0=pad,
+        y0=pad,
+        avail_w=left_budget,
+        avail_h=avail_h,
+        gap=gap,
+    )
+    left_right = (
+        max((box.x + box.w for box in grid_boxes), default=pad)
+        if grid_boxes
+        else pad
+    )
+    right_x = _round1(left_right + (gap if grid_boxes and right_boxes else 0.0))
+    placed_right = [
+        ScatterBox(
+            kind=box.kind,
+            x=right_x,
+            y=box.y,
+            w=box.w,
+            h=box.h,
+            density=box.density,
+            art_size=box.art_size,
+            item=box.item,
+            note=box.note,
+        )
+        for box in right_boxes
+    ]
+    boxes = grid_boxes + placed_right
+    if not boxes:
+        return [], pad * 2
+    canvas_w = _round1(max(box.x + box.w for box in boxes) + pad)
+    return boxes, canvas_w
+
+
+def _place_two_row_grid(
+    items: list[ScatterBox],
+    *,
+    x0: float,
+    y0: float,
+    avail_w: float,
+    avail_h: float,
+    gap: float,
+) -> list[ScatterBox]:
+    """Pack items into two balanced left-aligned rows inside the bounds."""
+    if not items:
+        return []
+    n = len(items)
+    if n == 1:
+        box = items[0]
+        h_i = _round1(min(box.h, avail_h))
+        return [
+            ScatterBox(
+                kind=box.kind,
+                x=_round1(x0),
+                y=_round1(y0 + max(0.0, (avail_h - h_i) * 0.5)),
+                w=_round1(min(box.w, avail_w)),
+                h=h_i,
+                density=box.density,
+                art_size=box.art_size,
+                item=box.item,
+                note=box.note,
+            )
+        ]
+
+    top_count = math.ceil(n / 2)
+    rows = [items[:top_count], items[top_count:]]
+    row_heights = [max(box.h for box in row) if row else 0.0 for row in rows]
+    live = [h for h in row_heights if h > 0]
+    gap_space = gap * max(0, len(live) - 1)
+    total_h = sum(row_heights) + gap_space
+    if total_h > avail_h + 1e-9 and total_h > 0:
+        shrink = max(0.65, avail_h / total_h)
+        row_heights = [h * shrink for h in row_heights]
+        live = [h for h in row_heights if h > 0]
+        gap_space = gap * max(0, len(live) - 1)
+        total_h = sum(row_heights) + gap_space
+    elif total_h + 1e-9 < avail_h and sum(row_heights) > 0:
+        # Stretch both rows so the grid covers the full datehead height.
+        grow = (avail_h - gap_space) / max(1.0, sum(row_heights))
+        row_heights = [h * grow for h in row_heights]
+        total_h = sum(row_heights) + gap_space
+    y = y0
+    out: list[ScatterBox] = []
+    for row, row_h in zip(rows, row_heights, strict=True):
+        if not row:
+            continue
+        widths = [box.w for box in row]
+        row_w = sum(widths) + gap * max(0, len(row) - 1)
+        if row_w > avail_w + 1e-9 and row_w > 0:
+            scale = max(0.65, avail_w / row_w)
+            widths = [max(40.0, w * scale) for w in widths]
+        x = x0
+        y_i = _round1(y)
+        h_row = _round1(row_h)
+        if y_i + h_row > y0 + avail_h:
+            h_row = _round1(max(24.0, y0 + avail_h - y_i))
+        for box, width in zip(row, widths, strict=True):
+            # Fill the row cell height so art marks cover empty cream.
+            h_i = h_row
+            out.append(
+                ScatterBox(
+                    kind=box.kind,
+                    x=_round1(x),
+                    y=y_i,
+                    w=_round1(width),
+                    h=h_i,
+                    density=box.density,
+                    art_size=box.art_size,
+                    item=box.item,
+                    note=box.note,
+                )
+            )
+            x += width + gap
+        y = y_i + h_row + gap
+    return out
+
+
+
+def _multi_logo_datehead_html(
+    iso: str,
+    icons: list[dict],
+    notes: list[str],
+    *,
+    day: str,
+    month: str,
+    year: str,
+    full_digits: str,
+) -> str:
+    layout = multi_logo_horizontal_layout(
+        iso, icons, notes, day=day, month=month, year=year
+    )
+    density = layout["density"]
+    scale = layout["scale"]
+    banner = _banner_scatter_html(layout)
+    mode = "has-icons" if icons else "has-banner"
+    return (
+        f'<header class="datehead multi-logo {mode} icon-count-{len(icons)} '
+        f'density-{density}" style="--datehead-scale:{scale}">'
+        f'<div class="date-block date-full">{full_digits}</div>'
+        f"{banner}"
+        f"</header>"
+    )
+
 
 
 def _layout_units_ltr(
@@ -863,14 +1200,18 @@ def _layout_units_ltr(
     pad: float,
     min_gap: float,
     rng: random.Random,
+    compact: bool = False,
 ) -> list[ScatterBox]:
     """Spring-distribute units across ~90% of the canvas width."""
     if not units:
         return []
     spacing = tokens["spacing"]
-    # Span 88–95% of the canvas: small edge margins, equal internal gaps.
-    span_lo = max(pad, canvas_w * 0.04)
-    span_hi = min(canvas_w - pad, canvas_w * 0.96)
+    if compact:
+        span_lo = pad
+        span_hi = max(pad + 40.0, canvas_w - pad)
+    else:
+        span_lo = max(pad, canvas_w * 0.04)
+        span_hi = min(canvas_w - pad, canvas_w * 0.96)
     span = max(40.0, span_hi - span_lo)
     n = len(units)
     clearance = max(min_gap, 14.0)
@@ -969,7 +1310,7 @@ def _layout_units_ltr(
 
     if n == 1:
         unit_w = widths[0]
-        x = span_lo + max(0.0, (span - unit_w) * 0.28)
+        x = span_lo + max(0.0, (span - unit_w) * (0.0 if compact else 0.28))
         return _place_unit_column(
             work[0],
             x=x,
@@ -982,20 +1323,14 @@ def _layout_units_ltr(
             stack_gap=clearance,
         )
 
-    # Equal gaps across the span. Two-item days pin to both edges; more
-    # items pack left→right with clearance so heroes never collide.
-    if n == 2:
-        xs = [span_lo, span_hi - widths[1]]
-        if xs[1] < xs[0] + widths[0] + clearance:
-            xs[1] = xs[0] + widths[0] + clearance
-    else:
+    if compact or n != 2:
         inner_free = max(0.0, span - total_w)
-        gap = max(clearance, inner_free / (n - 1))
+        gap = clearance if compact else max(clearance, inner_free / (n - 1))
         used = total_w + gap * (n - 1)
         if used > span + 0.05:
             gap = clearance
         x0 = span_lo
-        if total_w + gap * (n - 1) < span:
+        if (not compact) and total_w + gap * (n - 1) < span:
             # Center the packed row inside the span (still edge-tight).
             x0 = span_lo + max(0.0, (span - (total_w + gap * (n - 1))) * 0.5)
         xs = []
@@ -1003,6 +1338,10 @@ def _layout_units_ltr(
         for width in widths:
             xs.append(cursor)
             cursor += width + gap
+    else:
+        xs = [span_lo, span_hi - widths[1]]
+        if xs[1] < xs[0] + widths[0] + clearance:
+            xs[1] = xs[0] + widths[0] + clearance
 
     placed: list[ScatterBox] = []
     for index, (unit, x, unit_w) in enumerate(zip(work, xs, widths, strict=True)):
@@ -1161,29 +1500,6 @@ def _place_badge_grid(
         )
     return out
 
-
-def _canvas_width(day: str, month: str, tokens: dict) -> float:
-    spacing = tokens["spacing"]
-    sizes = tokens["fontSize"]
-    # Optical advance for Display Bold lining numerals (tighter than 0.62
-    # so the artwork canvas starts immediately after the real DD-M width).
-    advance = float(spacing.get("digitAdvance", "0.55"))
-    date_size = float(_px(sizes["date"]))
-    hyphen = float(_px(sizes["hyphen"])) * 0.38 + 2 * float(_px(spacing["xs"]))
-    dm = (
-        len(str(day)) * date_size * advance
-        + hyphen
-        + len(str(month)) * date_size * advance
-    )
-    sheet_inner = float(_px(spacing["sheetWidth"])) - 2 * float(_px(spacing["sheetPadX"]))
-    year_w = float(_px(spacing["yearStack"]))
-    clearance = float(_px(spacing["iconClearance"]))
-    breath = float(_px(spacing.get("iconCanvasBreath", "20px")))
-    # One breath after DD-M and one before the year stack.
-    available = sheet_inner - dm - year_w - 2 * clearance - 2 * breath
-    lo = float(_px(spacing["iconBannerMin"]))
-    hi = float(_px(spacing["iconBannerMax"]))
-    return _round1(max(lo, min(hi, available)))
 
 
 def _iso_rng(iso: str) -> random.Random:
@@ -1615,20 +1931,28 @@ def _banner_scatter_html(layout: dict) -> str:
                 for line in str(box.note or "").split("\n")
                 if line
             )
-            left, width = _box_pct(box, canvas_w)
             parts.append(
                 f'<div class="banner-notes with-icons scatter" '
-                f'style="left:{left}%;top:{box.y}px;width:{width}%;'
-                f'max-width:{width}%">'
+                f'style="left:calc({box.x}px * var(--datehead-scale));'
+                f'top:calc({box.y}px * var(--datehead-scale));'
+                f'width:calc({box.w}px * var(--datehead-scale));'
+                f'max-width:calc({box.w}px * var(--datehead-scale))">'
                 f"{blocks}</div>"
             )
             continue
         parts.append(
-            _icon_html(box.item or {}, box.density, box=box, canvas_w=canvas_w)
+            _icon_html(
+                box.item or {},
+                box.density,
+                box=box,
+                canvas_w=canvas_w,
+                scaled=True,
+            )
         )
-    # No fixed width: flex:1 fills DD-M → year; % positions track that span.
     return (
-        f'<div class="icon-banner scatter" style="height:{canvas_h}px">'
+        f'<div class="icon-banner scatter multi" '
+        f'style="width:calc({canvas_w}px * var(--datehead-scale));'
+        f'height:calc({canvas_h}px * var(--datehead-scale))">'
         f"{''.join(parts)}</div>"
     )
 
@@ -1646,6 +1970,7 @@ def _icon_html(
     box: ScatterBox | None = None,
     canvas_w: float | None = None,
     single: bool = False,
+    scaled: bool = False,
 ) -> str:
     tier = str(item.get("render_tier") or "")
     label = _esc(item.get("tamil_label"))
@@ -1671,6 +1996,18 @@ def _icon_html(
                 f' style="width:calc({box.w}px * var(--datehead-scale)){art_css}"'
             )
             place_class = " single"
+        elif scaled:
+            art_css = (
+                f";--art-size:calc({int(round(art))}px * var(--datehead-scale))"
+                if art
+                else ""
+            )
+            style = (
+                f' style="left:calc({box.x}px * var(--datehead-scale));'
+                f'top:calc({box.y}px * var(--datehead-scale));'
+                f'width:calc({box.w}px * var(--datehead-scale)){art_css}"'
+            )
+            place_class = " scatter"
         elif canvas_w and canvas_w > 0:
             art_css = f";--art-size:{int(round(art))}px" if art else ""
             left, width = _box_pct(box, canvas_w)

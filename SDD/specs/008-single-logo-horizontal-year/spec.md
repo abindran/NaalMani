@@ -29,9 +29,10 @@ layout from the logo count `len(icons) + len(banner_notes)`:
   beside that date string. Do **not** emit a vertical year stack
   (`2/0/2/7`). Do **not** open the wide multi-logo artwork canvas
   that stretches between `D-M` and a stacked year.
-- **2 or more logos:** Keep the existing classic Tamil banner:
-  left `D-M`, center scatter canvas, far-right vertical year stack,
-  including all multi-logo / pill-wrap clearance guarantees.
+- **2 or more logos:** Keep full horizontal `D-M-YYYY` beside a
+  content-sized multi-logo cluster per
+  `SDD/specs/009-all-horizontal-year-datehead/spec.md`
+  (`REQ-HEAD-003`) — no vertical year stack.
 
 Tokens and narrative come from `SDD/design/DESIGN.md`,
 `SDD/design/layouts/daily-sheet.md`, and
@@ -55,8 +56,8 @@ Tokens and narrative come from `SDD/design/DESIGN.md`,
 - Given a day with two or more icons or notes (for example
   `2027-12-11` or `2027-10-28`)
 - When the datehead HTML is built
-- Then the header uses `date-dm` plus `year-stack` with stacked
-  year digits
+- Then the header keeps horizontal `D-M-YYYY` with no `year-stack`
+  (see `REQ-HEAD-003`)
 
 ### REQ-HEAD-002
 
@@ -90,7 +91,8 @@ fully visible.
 
 ## Out of scope
 
-Multi-logo classic banner redesign. Zero-logo visual changes.
+Multi-logo cluster layout details (owned by
+`009-all-horizontal-year-datehead`). Zero-logo visual changes.
 Panchangam, quote, rasi, and ruled-frame bands. Years other than
 2027.
 
