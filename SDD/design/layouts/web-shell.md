@@ -63,6 +63,16 @@ Directory pages group entries by Gregorian month with filter tabs
 (holidays) or category pills (muhurtham). Filters are progressive
 enhancement; without JavaScript every entry stays visible.
 
+Every shell HTML page head includes absolute canonical URL, meta
+description, Open Graph, and Twitter Card tags. Daily pages use
+`/images/YYYY-MM-DD.webp` at the locked daily sheet size. Monthly
+pages use `/monthly/YYYY-MM.webp` at the locked monthly size. Root
+`/` uses `/images/2027-01-01.webp`. `/monthly/`, `/holidays/`, and
+`/muhurtham/` use `/monthly/2027-01.webp`. Root `/` also includes
+JSON-LD `WebSite`. The build writes deterministic `sitemap.xml`
+(every canonical HTML URL) and `robots.txt` (`Allow: /` plus the
+sitemap URL) at the site root.
+
 ## States
 
 - Previous on `2027-01-01` and Next on `2027-12-31` are inert in

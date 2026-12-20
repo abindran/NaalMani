@@ -970,7 +970,8 @@ def _panchangam_strip_html(cell: DayCell) -> str:
     return f'<div class="{" ".join(classes)}">{lines}</div>'
 
 
-def _clean_tithi(raw) -> str | None:
+def clean_tithi(raw) -> str | None:
+    """Strip a ``திதி:`` prefix from sheet strip text when present."""
     if raw is None:
         return None
     text = str(raw).strip()
@@ -983,7 +984,8 @@ def _clean_tithi(raw) -> str | None:
     return text or None
 
 
-def _extract_nakshatra(summary) -> str | None:
+def extract_nakshatra(summary) -> str | None:
+    """Return the first known nakshatra name found in summary prose."""
     if isinstance(summary, str):
         lines = [summary]
     elif isinstance(summary, list):
@@ -1003,6 +1005,10 @@ def _extract_nakshatra(summary) -> str | None:
                 return "அஸ்தம்"
             return name
     return None
+
+
+_clean_tithi = clean_tithi
+_extract_nakshatra = extract_nakshatra
 
 
 def _tamil_year_span(model: MonthModel) -> str:
