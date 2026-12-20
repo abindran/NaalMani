@@ -390,6 +390,8 @@ def datehead_zones_use_tokens_and_clearance(self):
         "iconPillPadXMid",
         "iconItemClearance",
         "iconCanvasBreath",
+        "iconSingleGap",
+        "iconSingleScaleMin",
     ):
         self.assertIn(f"--space-{key}", root)
     for key in (
@@ -406,22 +408,28 @@ def datehead_zones_use_tokens_and_clearance(self):
         "iconPillBorder",
         "iconPillPadYMid",
         "iconPillPadXMid",
+        "iconSingleGap",
     ):
         self.assertIn(f"var(--space-{key}", css)
     single = build_html(_load_day("2027-01-03"))
-    self.assertIn('class="icon-banner scatter"', single)
-    self.assertIn("year-stack", single)
-    self.assertIn("date-dm", single)
-    self.assertTrue(
-        "tier2 density-roomy scatter" in single
-        or "tier3 density-roomy scatter" in single
+    single_body = single.split("<body>", 1)[1]
+    self.assertIn("single-logo", single_body)
+    self.assertIn('class="icon-banner single"', single_body)
+    self.assertNotIn("year-stack", single_body)
+    self.assertIn("date-full", single_body)
+    self.assertIn(
+        '<span class="digits year">2027</span>',
+        single_body.split("datehead", 1)[1].split("</header>", 1)[0],
     )
-    self.assertIn("left:", single)
-    self.assertIn("top:", single)
+    self.assertTrue(
+        "tier2 density-roomy single" in single
+        or "tier3 density-roomy single" in single
+    )
     self.assertIn("--art-size:", single)
     both = build_html(_load_day("2027-01-01"))
     self.assertIn("icon-item tier1 density-roomy scatter", both)
     self.assertIn("has-icons", both)
+    self.assertIn("year-stack", both)
     mid = build_html(_load_day("2027-10-28"))
     self.assertIn("density-mid", mid)
     self.assertIn("அரசு விடுமுறை", mid)
@@ -442,6 +450,7 @@ def datehead_zones_use_tokens_and_clearance(self):
     self.assertNotIn('class="icon-banner', body)
     self.assertNotIn("has-icons", body)
     self.assertNotIn("year-stack", body)
+    self.assertNotIn("single-logo", body)
     self.assertIn('<header class="datehead">', body)
     self.assertIn(
         '<span class="digits year">2027</span>',
@@ -527,6 +536,8 @@ def scatter_is_deterministic_and_collision_free(self):
         if not icons and not notes:
             continue
         icon_days += 1
+        if len(icons) + len(notes) < 2:
+            continue
         _y, month, day = str(doc["date"]).split("-")
         layout = scatter_banner_layout(
             doc["date"],
@@ -712,7 +723,23 @@ def dense_and_edge_days_smoke_render(self):
             self.assertIn(day, page)
             doc = _load_day(day)
             body = page.split("<body>", 1)[1]
-            if doc["icons"] or doc["banner_notes"]:
+            logos = len(doc["icons"]) + len(doc.get("banner_notes") or [])
+            if logos == 0:
+                self.assertNotIn("icon-banner", body)
+                self.assertNotIn("year-stack", body)
+                self.assertNotIn("single-logo", body)
+            elif logos == 1:
+                self.assertIn("single-logo", body)
+                self.assertIn("icon-banner single", body)
+                self.assertNotIn("year-stack", body)
+                self.assertIn(
+                    '<span class="digits year">2027</span>',
+                    body.split("datehead", 1)[1].split("</header>", 1)[0],
+                )
+                self.assertTrue(
+                    all(item["tamil_label"] in body for item in doc["icons"])
+                )
+            else:
                 self.assertIn("icon-banner scatter", body)
                 self.assertIn("year-stack", body)
                 self.assertIn("left:", body)
@@ -720,9 +747,6 @@ def dense_and_edge_days_smoke_render(self):
                 self.assertTrue(
                     all(item["tamil_label"] in body for item in doc["icons"])
                 )
-            else:
-                self.assertNotIn("icon-banner", body)
-                self.assertNotIn("year-stack", body)
             shot = Path("/opt/cursor/artifacts") / f"{day}.png"
             if shot.is_file():
                 self.assertGreater(shot.stat().st_size, 1000)

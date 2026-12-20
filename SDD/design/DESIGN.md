@@ -362,7 +362,7 @@ typography:
 
 ## Layout
 
-The daily sheet is a fixed 1446 by 748 print. The monthly sheet is a fixed landscape 1800 by 1272 print (A4 landscape proportion). See `@layouts/monthly-sheet.md` for the monthly wireframe, cell anatomy, and 5-row vs 6-row density rules. On days with holiday icons or banner notes, the datehead uses the classic Tamil banner: left `DD-M`, an open 2D artwork canvas bound tightly after the actual `DD-M` width and before the stacked year, and a far-right stacked year. Icons use a bold, density-scaled editorial composition that fills 88–95% of the canvas width and height: fewer marks get larger art and captions; micro-badges tuck near `DD-M`, hero festivals command the center, and pills or banner notes fill the right column so no large cream void sits beside `2027`. SVG assets use tight-cropped viewBoxes so the visible ink fills the art box. Placement is organic and asymmetric (ISO-date seeded), never one flat baseline, with tight icon-to-caption pairing. On empty-mark days, the date numerals stay centered as `D-M-YYYY`. Tamil captions print in full with no clipping. Tier-2/3 art sits unboxed on paper. A short gap follows before the quote. The lower time grid uses fixed row heights so the marigold boxes, the note, and the rasi chart stay compact and the chart cells stay near square. A 280px sidebar holds இராசி பலன் and சந்திராஷ்டமம். Spacing follows a 4, 8, 12, 18, 28 scale. The machine values live in `@tokens/sheet.json`.
+The daily sheet is a fixed 1446 by 748 print. The monthly sheet is a fixed landscape 1800 by 1272 print (A4 landscape proportion). See `@layouts/monthly-sheet.md` for the monthly wireframe, cell anatomy, and 5-row vs 6-row density rules. The datehead layout follows logo count (`icons` length plus `banner_notes` length). On empty-mark days (0 logos), the date numerals stay centered as `D-M-YYYY`. On exactly-one-logo days, the full horizontal `D-M-YYYY` stays beside that single icon or pill — no vertical stacked year and no wide multi-logo canvas gulf; gap `{spacing.icon-single-gap}`, with uniform scale down to `{spacing.icon-single-scale-min}` when the widest `DD-MM-YYYY` plus mark would overflow. On days with two or more logos, the datehead uses the classic Tamil banner: left `DD-M`, an open 2D artwork canvas bound tightly after the actual `DD-M` width and before the stacked year, and a far-right stacked year. Multi-logo icons use a bold, density-scaled editorial composition that fills 88–95% of the canvas width and height: fewer marks get larger art and captions; micro-badges tuck near `DD-M`, hero festivals command the center, and pills or banner notes fill the right column so no large cream void sits beside `2027`. SVG assets use tight-cropped viewBoxes so the visible ink fills the art box. Placement is organic and asymmetric (ISO-date seeded), never one flat baseline, with tight icon-to-caption pairing. Tamil captions print in full with no clipping. Tier-2/3 art sits unboxed on paper. A short gap follows before the quote. The lower time grid uses fixed row heights so the marigold boxes, the note, and the rasi chart stay compact and the chart cells stay near square. A 280px sidebar holds இராசி பலன் and சந்திராஷ்டமம். Spacing follows a 4, 8, 12, 18, 28 scale. The machine values live in `@tokens/sheet.json`.
 
 ```yaml
 spacing:
@@ -409,6 +409,8 @@ spacing:
   icon-canvas-height: 268px
   icon-canvas-top: 6px
   icon-canvas-breath: 16px
+  icon-single-gap: 24px
+  icon-single-scale-min: 0.72
   icon-scatter-gap: 14px
   icon-scatter-pad: 6px
   icon-pair-gap: 4px

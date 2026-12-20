@@ -187,7 +187,11 @@ schema.
 
 ### REQ-ICON-008
 
-WHEN `icons` or `banner_notes` is non-empty, the system shall render
+Logo count is `len(icons) + len(banner_notes)`. WHEN logo count is
+exactly 1, the system shall keep horizontal `D-M-YYYY` beside the
+single mark per `SDD/specs/008-single-logo-horizontal-year/spec.md`
+(`REQ-HEAD-001`, `REQ-HEAD-002`) — no vertical year stack. WHEN
+logo count is 2 or more, the system shall render
 `header.datehead` in the classic Tamil daily calendar banner layout.
 Left: bold `DD-M` numerals (day vermilion, hyphen near-black, month
 temple green) with no trailing hyphen after the month. Far right:
@@ -199,9 +203,9 @@ the full available banner height above the motto. Icons live only
 on that canvas in a **tiered editorial composition** (not one
 baseline, not corner-bunched):
 
-- **Density scale** (1–2 icons = roomy, 3–4 = mid, 5+ = dense):
-  art and captions grow when a day has fewer marks so the canvas
-  stays visually full.
+- **Density scale** (on multi-logo days: 2 icons = roomy, 3–4 =
+  mid, 5+ = dense): art and captions grow when a day has fewer
+  marks so the canvas stays visually full.
 - **Micro-badges** (`tier_1_badge`): roomy 78–90px / mid 58–68px /
   dense 52–60px art + matching 14–17px bold Tamil caption, 4px
   pair gap; tuck into the left optical pocket near `DD-M` when
@@ -262,10 +266,11 @@ is deterministic).
 - When the sheet is rendered
 - Then the note sits as a compact stacked callout without covering
   numerals or icons
-- Given a day with `banner_notes` and `icons: []`
+- Given a day with exactly one `banner_notes` entry and `icons: []`
 - When the sheet is rendered
-- Then the classic banner layout is used and the note sits on the
-  canvas without covering numerals
+- Then the single-logo horizontal `D-M-YYYY` datehead is used (see
+  `REQ-HEAD-001`) and the note sits beside the date without
+  covering numerals
 - Given a day with `icons: []` and `banner_notes: []`
 - When the sheet is rendered with the same capture settings as
   before this feature

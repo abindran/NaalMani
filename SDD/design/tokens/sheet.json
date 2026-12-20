@@ -176,6 +176,8 @@
     "iconCanvasHeight": "268px",
     "iconCanvasTop": "6px",
     "iconCanvasBreath": "16px",
+    "iconSingleGap": "24px",
+    "iconSingleScaleMin": "0.72",
     "iconScatterGap": "14px",
     "iconScatterPad": "6px",
     "iconPairGap": "4px",
