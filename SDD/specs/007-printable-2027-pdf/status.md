@@ -61,5 +61,6 @@ Each check is one of `local`, `CI`, `unavailable`, or `not applicable`.
 | PDF page count / A4 geometry / size | local (12 pages; A4 landscape; ~10.9 MB ≤ 12 MB) |
 | Visual PDF page previews (Jan, Apr) | local |
 | Monthly CTA desktop/mobile screenshots | local |
+| GitHub Actions CI | not applicable (no `.github/workflows`) |
 
 NEVER record a check as passed that did not run.
