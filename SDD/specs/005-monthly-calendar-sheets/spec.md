@@ -140,11 +140,12 @@ system shall show:
    include `govt_holiday_emblem`, or the day's `icons` include any
    `tier_3_festival` entry; otherwise primary indigo. Do not read
    summary prose for color.
-2. **Tamil date** — temple-green Tamil day number from
-   `tamil.day`. On Gregorian day 1 of the month, and on every Tamil
-   day 1 changeover inside the month, a temple-green Tamil month
-   badge (`tamil.month`, e.g. `மார்கழி`, `தை`) prints with the Tamil
-   day so the changeover is readable without a separate legend.
+2. **Tamil date + month badge (every layout)** — temple-green Tamil
+   day from `tamil.day` sits in the **top-right** meta cluster with
+   the English date top-left. On Gregorian day 1 and every Tamil day
+   1 changeover, a temple-green Tamil month badge (`tamil.month`)
+   joins that same top-right cluster. Leftover mini-icons tuck on the
+   line under the Tamil date.
 3. **Observance mini-icons** — compact original SVGs reused from
    `004` Tier 1–2 assets for ids present that day among:
    `amavasai_disc`, `pournami_circle`, `pradosham_nandi` /
@@ -152,36 +153,58 @@ system shall show:
    `ashtami_square`, `navami_triangle`, `suba_muhurtham`,
    `karinaal_sun`, `govt_holiday_emblem`, plus Tier-2
    `chathurthi_viratham` and `sashti_viratham` when present.
-4. **Cell layout by festival count** (Tier-3 festival icons only;
-   prefer each entry's `tamil_label`):
-   - **Plain** (zero Tier-3): open cell — English date top-left,
-     mini-icons top-right, Tamil date bottom-right.
-   - **Single festival** (exactly one Tier-3): Tamil date tucked
-     under the English date on the left; small Tier-3 festival
-     illustration centered above the Tamil festival label.
-   - **Multi festival** (two or more Tier-3): show up to two stacked
-     Tamil festival labels with zero clipping/overlap; omit Tier-3
-     art; slightly scale mini-icons as needed so nothing collides.
-5. Labels MUST not clip or ellipsize; IF space is insufficient on a
-   dense 6-row month, THEN omit secondary mini-icons first, never
-   cut Tamil glyph shapes mid-character.
+4. **Adaptive observance writing (owner rule)** — on **plain** cells,
+   render each Tier 1–2 symbol with its Tamil name in the middle
+   stack (and Tier-4 labels when cap allows). On single/multi
+   festival cells, prioritize festival content and show **symbols
+   only** under the top-right Tamil date. Never invent labels.
+5. **Label dedupe** — normalize labels (Unicode NFC, strip zero-width
+   chars, collapse whitespace; exact match only) and dedupe in
+   priority order **Tier-3 > Tier 1–2 icon label > Tier-4 > tithi >
+   nakshatra** before applying caps so freed slots are reused. If two
+   icons share a label, keep the higher `_LEGEND_PRIORITY` icon.
+6. **Compact panchangam strip** — on plain cells, always show a
+   bottom-left muted strip with primary nakshatra and tithi (from
+   `summary[0]` / cleaned `strip.thithi`) after dedupe. With 3+
+   observance rows, collapse to one inline line `nakshatra · tithi`.
+   Festival layouts omit the strip. Hierarchy: English date +
+   festival labels boldest; observance writing crisp medium;
+   tithi/nakshatra muted secondary.
+7. **Unified 3-row cell grid** — every populated cell uses
+   `grid-template-rows: auto minmax(0, 1fr) auto`: top bar (English
+   + meta), middle (observance stack or festival body spanning rows
+   2–4), bottom panchangam strip on plain cells.
+8. Labels MUST not clip or ellipsize; IF space is insufficient on a
+   dense 6-row month, THEN omit secondary mini-icons first, never cut
+   Tamil glyph shapes mid-character. Bottom clearance ≥
+   `monthlyLabelClearance` (6px).
 
-Empty `icons` days show date numerals only (plain layout).
+Empty `icons` days still show English + top-right Tamil dates and,
+when derivable, the panchangam strip (plain layout).
 
 The weekday header band is marigold with Sunday (`ஞாயிறு`) in deep
 vermilion (`#8E1E16`, AA on marigold) and other weekday names in
 indigo.
 
+- Given `2027-01-03` (Sarva Ekadashi, Sunday)
+- When its cell is rendered
+- Then it shows the Ekadashi symbol with Tamil `சர்வ ஏகாதசி` and
+  subtle nakshatra/tithi lines without clipping
+- Given `2027-01-20` (Pradosham + Suba Muhurtham)
+- When its cell is rendered
+- Then both symbols appear with their Tamil names when space
+  allows; panchangam may drop if crowded
 - Given `2027-01-15` (Thai Pongal, govt holiday, Ashtami, Karinaal)
 - When its cell is rendered
 - Then the English date is vermilion, Tamil day `1` shows with
-  month badge `தை`, mini-icons include govt holiday / Ashtami /
-  Karinaal, Tier-3 art is present, and the festival label is
-  `தைப்பொங்கல்` (or the catalog Tamil label) without clipping
+  month badge `தை`, mini-icons are symbols-only (no observance
+  writing beside them), Tier-3 art is present, and the festival
+  label is `தைப்பொங்கல்` without clipping
 - Given `2027-01-16` (Maattu Pongal + Thiruvalluvar Day)
 - When its cell is rendered
 - Then two stacked Tamil festival labels appear, Tier-3 art is
-  omitted, and nothing clips or overlaps
+  omitted, mini-icons are symbols-only, and nothing clips or
+  overlaps
 - Given `2027-05-01` (May Day / govt holiday with emblem)
 - When its cell is rendered
 - Then the English date is vermilion and a government-holiday mark
@@ -192,7 +215,8 @@ indigo.
   without reading summary prose
 - Given a day with `icons: []`
 - When its cell is rendered
-- Then only the English and Tamil dates appear
+- Then English and Tamil dates appear, with subtle tithi/nakshatra
+  when those fields can be derived
 
 ### REQ-MONTH-006
 
@@ -324,7 +348,8 @@ gates before owner merge:
 Interactive scheduling or event editing. Years other than 2027.
 Ephemeris computation. Redesign of the daily tear-off sheet.
 Scraped copyrighted monthly artwork. Per-month manual hardcoding.
-Recreating the daily sheet bands inside the monthly grid cells.
+Recreating full daily tear-off bands (quote, neram grid, rasi
+chart) inside monthly cells — compact tithi/nakshatra lines only.
 
 ## Open questions
 

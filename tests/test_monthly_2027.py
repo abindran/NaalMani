@@ -92,6 +92,13 @@ def january_header_spans(self):
     self.assertIn("title-en", html)
     self.assertIn("month-tamil-span", html)
     self.assertIn("month-hijri", html)
+    self.assertIn("weekday-en", html)
+    self.assertIn(">SUN<", html)
+    self.assertIn(">SAT<", html)
+    self.assertIn("footer-panel", html)
+    self.assertIn("festival-body", html)
+    self.assertIn("--radius-monthlySheet", html)
+    self.assertIn("month-badge", html)
 
 
 def april_dual_tamil_years(self):
@@ -119,6 +126,8 @@ def january_cell_layouts(self):
     self.assertEqual(pongal.month_badge, "தை")
     self.assertEqual([f.tamil_label for f in pongal.festivals], ["தைப்பொங்கல்"])
     self.assertTrue(pongal.festivals[0].svg)
+    self.assertFalse(pongal.show_observance_writing)
+    self.assertFalse(pongal.show_panchangam)
     mini_ids = {icon.id for icon in pongal.mini_icons}
     self.assertEqual(len(pongal.mini_icons), 2)
     self.assertIn("govt_holiday_emblem", mini_ids)
@@ -131,12 +140,60 @@ def january_cell_layouts(self):
         ["மாட்டுப் பொங்கல்", "திருவள்ளுவர் தினம்"],
     )
     self.assertLessEqual(len(multi.mini_icons), 2)
+    self.assertFalse(multi.show_observance_writing)
     sunday = by_day[3]
     self.assertEqual(sunday.weekday, 0)
     self.assertTrue(sunday.english_vermilion)
+    self.assertTrue(sunday.show_observance_writing)
+    self.assertEqual(
+        [icon.tamil_label for icon in sunday.observance_rows],
+        ["சர்வ ஏகாதசி"],
+    )
+    self.assertTrue(sunday.show_panchangam)
+    self.assertEqual(sunday.tithi, "ஏகாதசி")
+    self.assertEqual(sunday.nakshatra, "விசாகம்")
+    pradosham = by_day[5]
+    self.assertTrue(pradosham.show_observance_writing)
+    self.assertEqual(
+        [icon.tamil_label for icon in pradosham.observance_rows],
+        ["பிரதோஷம்"],
+    )
+    dual = by_day[20]
+    self.assertTrue(dual.show_observance_writing)
+    self.assertEqual(
+        {icon.id for icon in dual.observance_rows},
+        {"pradosham", "suba_muhurtham"},
+    )
+    self.assertTrue(dual.show_panchangam)
+    self.assertFalse(dual.panchangam_inline)
+    self.assertEqual(len(by_day[5].tier4_labels), 1)
+    ashtami = by_day[29]
+    self.assertEqual(
+        [icon.tamil_label for icon in ashtami.observance_rows],
+        ["அஷ்டமி"],
+    )
+    self.assertIsNone(ashtami.tithi)
+    self.assertEqual(ashtami.nakshatra, "சுவாதி")
+    amavasai = by_day[7]
+    self.assertEqual(
+        [icon.tamil_label for icon in amavasai.observance_rows],
+        ["அமாவாசை"],
+    )
+    self.assertIsNone(amavasai.tithi)
     plain = by_day[2]
     self.assertEqual(plain.layout, "plain")
     self.assertFalse(plain.festivals)
+    self.assertTrue(plain.show_panchangam)
+    html = build_monthly_html(model)
+    self.assertIn("observance-row", html)
+    self.assertIn("cell-meta", html)
+    self.assertIn("panchangam-strip", html)
+    self.assertIn("சர்வ ஏகாதசி", html)
+    self.assertIn("விசாகம்", html)
+    february = build_month_model(2027, 2, root=ROOT)
+    self.assertFalse(february.dense)
+    feb_tier4 = next(cell for cell in february.cells if cell.tier4_labels)
+    self.assertEqual(len(feb_tier4.tier4_labels), 1)
 
 
 def may_day_and_empty_icons_cells(self):
@@ -158,6 +215,8 @@ def may_day_and_empty_icons_cells(self):
     self.assertFalse(empty_day.mini_icons)
     self.assertFalse(empty_day.festivals)
     self.assertIsNotNone(empty_day.tamil_day)
+    self.assertTrue(empty_day.show_panchangam)
+    self.assertTrue(empty_day.tithi or empty_day.nakshatra)
 
 
 def christmas_vermilion_from_tier3(self):
@@ -229,10 +288,37 @@ def monthly_html_uses_token_custom_properties(self):
     self.assertNotRegex(css, r"(?<![\w-])\d+(?:\.\d+)?px")
     self.assertNotIn("text-overflow", css)
     self.assertNotIn("ellipsis", css.lower())
+    self.assertIn("overflow: visible", css)
+    self.assertIn("minmax(0, 1fr)", css)
+    self.assertIn("--cell-art-min", css)
+    self.assertIn("--space-monthlyFestivalArtDense", css)
+    self.assertIn("--space-monthlyFrameLine", css)
+    self.assertIn(".footer-panel", css)
+    self.assertIn("--color-templeGreen", css)
+    self.assertIn("--color-onPrimary", css)
+    self.assertIn("weekday-en", html)
+    self.assertIn("footer-panel", html)
+    self.assertIn("month-badge", html)
+    self.assertIn("cell-meta", html)
     for month in (1, 5, 10, 12):
         text = build_monthly_html(build_month_model(2027, month, root=ROOT))
         self.assertNotIn("text-overflow", text)
         self.assertNotIn("ellipsis", text.lower())
+
+
+def festival_labels_keep_bottom_clearance(self):
+    try:
+        import playwright  # noqa: F401
+    except ImportError:
+        self.skipTest("Playwright required for festival-label clearance QA")
+    from naalmani.monthly import festival_label_clearance_violations
+
+    clearance = float(load_tokens()["spacing"]["monthlyLabelClearance"])
+    findings = festival_label_clearance_violations(
+        root=ROOT,
+        clearance_px=clearance,
+    )
+    self.assertEqual(findings, [], findings)
 
 
 def site_js_supports_monthly_deep_links(self):
@@ -303,6 +389,44 @@ def no_hardcoded_festival_tables_in_monthly_sources(self):
             self.assertNotIn(needle, text, path.name)
 
 
+def apr09_karthigai_written_once(self):
+    from naalmani.monthly import _cell_html, _normalize_label
+
+    model = build_month_model(2027, 4, root=ROOT)
+    cell = next(item for item in model.cells if item.day == 9)
+    self.assertEqual(cell.layout, "plain")
+    labels = [icon.tamil_label for icon in cell.observance_rows] + list(cell.tier4_labels)
+    self.assertEqual(labels.count("கார்த்திகை விரதம்"), 1)
+    self.assertEqual(len(labels), 1)
+    self.assertEqual(_cell_html(cell).count("கார்த்திகை விரதம்"), 1)
+    self.assertEqual(_normalize_label("கார்த்திகை  விரதம்"), "கார்த்திகை விரதம்")
+
+
+def no_duplicate_text_in_any_cell(self):
+    from collections import Counter
+
+    from naalmani.monthly import _normalize_label
+
+    for month in range(1, 13):
+        model = build_month_model(2027, month, root=ROOT)
+        for cell in model.cells:
+            if cell.empty:
+                continue
+            texts = [festival.tamil_label for festival in cell.festivals]
+            if cell.show_observance_writing:
+                texts.extend(icon.tamil_label for icon in cell.observance_rows)
+                texts.extend(cell.tier4_labels)
+            if cell.show_panchangam:
+                if cell.tithi:
+                    texts.append(cell.tithi)
+                if cell.nakshatra:
+                    texts.append(cell.nakshatra)
+            keys = [_normalize_label(text) for text in texts if text]
+            counts = Counter(keys)
+            dups = {key: count for key, count in counts.items() if key and count > 1}
+            self.assertEqual(dups, {}, f"{cell.iso}: {dups}")
+
+
 publish(Monthly2027Tests, "REQ-MONTH-001", all_twelve_months_derive_from_day_json)
 publish(Monthly2027Tests, "REQ-MONTH-001", identical_models_are_deterministic)
 publish(Monthly2027Tests, "REQ-MONTH-001", no_hardcoded_festival_tables_in_monthly_sources)
@@ -313,9 +437,12 @@ publish(Monthly2027Tests, "REQ-MONTH-004", week_rows_match_2027_table)
 publish(Monthly2027Tests, "REQ-MONTH-005", january_cell_layouts)
 publish(Monthly2027Tests, "REQ-MONTH-005", may_day_and_empty_icons_cells)
 publish(Monthly2027Tests, "REQ-MONTH-005", christmas_vermilion_from_tier3)
+publish(Monthly2027Tests, "REQ-MONTH-005", apr09_karthigai_written_once)
+publish(Monthly2027Tests, "REQ-MONTH-005", no_duplicate_text_in_any_cell)
 publish(Monthly2027Tests, "REQ-MONTH-006", festival_digest_january)
 publish(Monthly2027Tests, "REQ-MONTH-006", february_festivals_without_invented_govt)
 publish(Monthly2027Tests, "REQ-MONTH-007", viratham_and_legend_omit_unused)
 publish(Monthly2027Tests, "REQ-MONTH-008", monthly_png_and_webp_outputs)
 publish(Monthly2027Tests, "REQ-MONTH-009", site_js_supports_monthly_deep_links)
 publish(Monthly2027Tests, "REQ-MONTH-010", monthly_html_uses_token_custom_properties)
+publish(Monthly2027Tests, "REQ-MONTH-010", festival_labels_keep_bottom_clearance)
