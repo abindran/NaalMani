@@ -22,6 +22,7 @@ Fresh-context code review Pass. Ready for pull request.
 | 2026-12-20 | PRD, Spec, Plan, Design | "The owner visually reviewed and approved a January 2027 sample (`1800×1272` landscape A4) with these exact layout refinements—sync the SDD docs … so SDD and implementation match 100%" and "Implement feature `005-monthly-calendar-sheets` on `abindran/NaalMani` from `main`" |
 | 2026-12-20 | Visual QA follow-up | "PR #39 … was just merged into `main` … put all of your visual fixes … onto a fresh branch off `origin/main`, and open a new follow-up PR against `main` (do not merge)." |
 | 2026-12-20 | Adaptive cell writing | "There is lot of empty spaces in each day. You can add the writing in the day cell if it can be added along with the symbol. If there is no space then only display symbol" |
+| 2026-12-20 | Dense cell grid refinement | Owner Impeccable/Taste visual audit blueprint for PR #40: unified 3-row cell grid, larger type, panchangam strip, label dedupe, ink-density targets |
 
 ## Review
 
@@ -93,7 +94,9 @@ Each check is one of `local`, `CI`, `unavailable`, or `not applicable`.
 | --- | --- |
 | npx @google/design.md lint SDD/design/DESIGN.md | local (0 errors, 0 warnings) |
 | ruff check naalmani tests | local |
-| python -m unittest discover -s tests -v | local (64 tests OK) |
-| festival_label_clearance_violations (≥4px) | local (0 violations across 12 months) |
+| python -m unittest discover -s tests -v | local (66 tests OK) |
+| festival_label_clearance_violations (≥6px) | local (0 violations across 12 months) |
+| cell scrollHeight overflow check | local (0 overflows across 12 months) |
+| ink-density share (grid region) | local (≥0.075 6-row; ≥0.090 5-row) |
 
 NEVER record a check as passed that did not run.

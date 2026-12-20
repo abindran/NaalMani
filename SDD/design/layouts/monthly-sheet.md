@@ -59,71 +59,58 @@ for AA contrast on marigold; other weekdays primary indigo.
 
 ### Grid and cell anatomy
 
-**Plain days** (no Tier-3 festival) — fill empty middle thoughtfully:
+Every populated cell uses one 3-row CSS grid:
+`grid-template-rows: auto minmax(0, 1fr) auto`.
+
+**Row 1 — top bar (all layouts):**
 
 ```
-+------------------+
-| 3                |  <- English day top-left
-| [ico] சர்வ ஏகாதசி |  <- symbol + Tamil observance writing (when space)
-|     விசாகம்      |  <- subtle nakshatra (secondary)
-|     ஏகாதசி       |  <- subtle tithi (secondary)
-| [badge]      ta  |  <- optional temple-green month pill; Tamil day
-+------------------+
+| 15                 [தை] 1 |  <- English left; badge + Tamil right
+|                      [ico]|  <- leftover mini-icons under Tamil date
 ```
 
-When space is tight (many observances on a dense 6-row month), drop
-panchangam first, then fall back to **symbols only** in the
-top-right corner (no observance writing). Tier-4 Tamil labels may
-join the middle writing stack on roomy plain days only.
-
-**Single-festival days** (exactly one Tier-3 festival):
+**Plain / observance days:**
 
 ```
-+------------------+
-| 15          [ico]|  <- Tier 1–2 as symbols only (no observance writing)
-| [தை] 1           |  <- Tamil month pill + day under English
-|      [art]       |  <- Tier-3 art (`monthlyFestivalArt` 44px; dense 32px)
-|   தைப்பொங்கல்     |  <- festival label; ≥8–10px breath below
-+------------------+
+| 3                    19 |
+| [ico] சர்வ ஏகாதசி        |  <- middle: symbol + Tamil writing
+| விசாகம்                 |  <- bottom strip: nakshatra
+| ஏகாதசி                  |  <- bottom strip: tithi
 ```
 
-Art + festival label win the middle. Observance writing is omitted;
-mini-icons stay top-right symbols only. Never use `overflow: hidden`
-on cells or labels.
+With 3+ observance rows, the bottom strip collapses to one inline
+line: `nakshatra · tithi`. Tier-4 rows without an icon share the same
+text column as icon labels (`grid-template-columns: icon | 1fr`).
 
-**Multi-festival days** (two or more Tier-3; show up to 2):
+**Single-festival days:**
 
 ```
-+------------------+
-| 16        [icos] |  <- symbols only
-| [தை] 2           |
-| மாட்டுப் பொங்கல்  |  <- stacked festival labels; no Tier-3 art
-| திருவள்ளுவர் தினம்|
-+------------------+
+| 15          [தை] 1 [ico]|  <- symbols only for Tier 1–2
+|         [art]           |  <- festival-body spans rows 2–4
+|      தைப்பொங்கல்         |  <- text-wrap: balance; art min-height
 ```
 
-- Tamil month changeovers use a compact temple-green pill badge with
-  white bold text (`மார்கழி`, `தை`, …).
-- English/Tamil numerals and Tier 1–2 mini-icons stay bold and
-  generous for print clarity.
-- **5-row months:** roomier cell padding (`monthly-cell-pad`),
-  English date `{typography.monthly-day}`, Tamil
-  `{typography.monthly-tamil}`, mini-icons up to
-  `{spacing.monthly-icon-max}`, festival art
-  `{spacing.monthly-festival-art}`; plain cells show observance
-  writing + tithi/nakshatra when derived.
-- **6-row months (Jan, May, Oct 2027):** tighter padding
-  (`monthly-cell-pad-dense`), denser type (`monthly-day-dense`,
-  `monthly-tamil-dense`, `monthly-label-dense`), mini-icons at
-  `{spacing.monthly-icon-dense}`, festival art
-  `{spacing.monthly-festival-art-dense}`. Prefer dropping secondary
-  mini-icons, then panchangam, then observance writing before
-  clipping Tamil. Multi-festival cells omit Tier-3 art. Grid rows
-  use `minmax(0, 1fr)` so content never overflows the sheet.
+**Multi-festival days:**
+
+```
+| 16               2 [ico]|
+|   மாட்டுப் பொங்கல்       |
+|   திருவள்ளுவர் தினம்     |
+```
+
+- Deduplicate displayed labels (NFC, strip ZW chars, collapse space;
+  exact match) in order Tier-3 > Tier 1–2 > Tier-4 > tithi >
+  nakshatra before caps.
+- **5-row months:** roomier type/pad via base monthly tokens.
+- **6-row months (Jan, May, Oct 2027):** denser `*Dense` tokens via
+  `.monthly-sheet.is-dense` CSS custom properties. Grid rows use
+  `minmax(0, 1fr)`.
 - Empty leading/trailing cells: surface fill, hairline border, no
   invented dates.
 - English dates vermilion on Sundays, `govt_holiday_emblem`, and any
   `tier_3_festival`; otherwise indigo.
+- Bottom clearance ≥ `monthlyLabelClearance` (6px). Never
+  `overflow: hidden` on cells or labels.
 
 ### Footer digest strip
 
@@ -144,15 +131,16 @@ overflow or large empty voids.
 
 - Missing Hijri on some days: those days do not contribute a Hijri
   month name to the header span.
-- Day with empty `icons`: cell shows English + Tamil dates only.
+- Day with empty `icons`: cell shows English + Tamil dates and the
+  panchangam strip when derivable.
 - Month with no festivals: festivals column shows no rows (or a
   single quiet empty state with no invented text).
 - Daily sheet layout is out of this surface.
 
 ## Out of scope
 
-Interactive month widgets, motion, a second theme, recreating daily
-panchangam bands inside cells, scraped clipart.
+Interactive month widgets, motion, a second theme, recreating full
+daily tear-off bands inside cells, scraped clipart.
 
 ## Open questions
 

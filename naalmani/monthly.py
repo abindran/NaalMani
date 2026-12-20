@@ -9,9 +9,11 @@ from __future__ import annotations
 import calendar
 import html
 import json
+import re
 import shutil
 import subprocess
 import tempfile
+import unicodedata
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -188,6 +190,7 @@ class DayCell:
     tithi: str | None = None
     nakshatra: str | None = None
     show_panchangam: bool = False
+    panchangam_inline: bool = False
 
 
 @dataclass(frozen=True)
@@ -589,14 +592,14 @@ def _build_cell(
     if tamil_month and (day == 1 or tamil_day_value == 1):
         month_badge = str(tamil_month)
 
-    mini_icons: list[MiniIcon] = []
+    mini_candidates: list[MiniIcon] = []
     for item in icons:
         icon_id = str(item.get("id"))
         if icon_id not in _MINI_ICON_IDS:
             continue
         mini = _mini_icon(icon_id, catalog, fallback_label=str(item.get("tamil_label") or ""))
         if mini is not None:
-            mini_icons.append(mini)
+            mini_candidates.append(mini)
 
     if len(festivals) >= 2:
         layout = "multi_festival"
@@ -605,50 +608,48 @@ def _build_cell(
         layout = "single_festival"
     else:
         layout = "plain"
+
+    tier4_candidates = [
+        str(item.get("tamil_label") or "").strip()
+        for item in icons
+        if item.get("render_tier") == _TIER4 and str(item.get("tamil_label") or "").strip()
+    ]
+    tithi = _clean_tithi((doc.get("strip") or {}).get("thithi"))
+    nakshatra = _extract_nakshatra(doc.get("summary") or [])
+
+    festivals, mini_icons, tier4_labels, tithi, nakshatra = _dedupe_cell_text(
+        festivals=festivals,
+        mini_icons=mini_candidates,
+        tier4_labels=tier4_candidates,
+        tithi=tithi,
+        nakshatra=nakshatra,
+    )
     mini_icons = _cap_mini_icons(mini_icons, layout=layout, dense=dense)
 
     spacing = load_tokens()["spacing"]
     show_observance_writing = layout == "plain"
-    observance_rows: list[MiniIcon] = list(mini_icons) if show_observance_writing else []
+    observance_rows: list[MiniIcon] = []
+    kept_tier4: list[str] = []
     if show_observance_writing:
-        cap_key = (
-            "monthlyObservanceCapPlainDense" if dense else "monthlyObservanceCapPlain"
-        )
-        observance_rows = observance_rows[: int(spacing[cap_key])]
-
-    tier4_labels: list[str] = []
-    if show_observance_writing:
-        tier4_cap = int(
+        obs_cap = int(
             spacing[
-                "monthlyTier4CapPlainDense" if dense else "monthlyTier4CapPlain"
+                "monthlyObservanceCapPlainDense" if dense else "monthlyObservanceCapPlain"
             ]
         )
-        if tier4_cap > 0:
-            for item in icons:
-                if item.get("render_tier") != _TIER4:
-                    continue
-                label = str(item.get("tamil_label") or "").strip()
-                if not label:
-                    continue
-                tier4_labels.append(label)
-                if len(tier4_labels) >= tier4_cap:
-                    break
+        rows_max = int(spacing["monthlyObservanceRowsMax"])
+        observance_rows = mini_icons[:obs_cap]
+        tier4_cap = int(
+            spacing["monthlyTier4CapPlainDense" if dense else "monthlyTier4CapPlain"]
+        )
+        remaining = max(0, min(rows_max - len(observance_rows), tier4_cap))
+        kept_tier4 = tier4_labels[:remaining]
+    else:
+        kept_tier4 = []
 
-    tithi = _clean_tithi((doc.get("strip") or {}).get("thithi"))
-    nakshatra = _extract_nakshatra(doc.get("summary") or [])
-    panchangam_cap = int(
-        spacing[
-            "monthlyPanchangamMaxObservancesDense"
-            if dense
-            else "monthlyPanchangamMaxObservances"
-        ]
-    )
-    observance_count = len(observance_rows) + len(tier4_labels)
-    show_panchangam = (
-        show_observance_writing
-        and observance_count <= panchangam_cap
-        and bool(tithi or nakshatra)
-    )
+    show_panchangam = show_observance_writing and bool(tithi or nakshatra)
+    observance_count = len(observance_rows) + len(kept_tier4)
+    inline_at = int(spacing["monthlyPanchangamInlineAt"])
+    panchangam_inline = show_panchangam and observance_count >= inline_at
 
     return DayCell(
         empty=False,
@@ -664,11 +665,77 @@ def _build_cell(
         is_govt_holiday=is_govt,
         show_observance_writing=show_observance_writing,
         observance_rows=observance_rows,
-        tier4_labels=tier4_labels,
+        tier4_labels=kept_tier4,
         tithi=tithi,
         nakshatra=nakshatra,
         show_panchangam=show_panchangam,
+        panchangam_inline=panchangam_inline,
     )
+
+
+def _normalize_label(value: str) -> str:
+    text = unicodedata.normalize("NFC", str(value))
+    text = re.sub(r"[\u200b-\u200d\ufeff]", "", text)
+    return re.sub(r"\s+", " ", text).strip()
+
+
+def _dedupe_cell_text(
+    *,
+    festivals: list[FestivalMark],
+    mini_icons: list[MiniIcon],
+    tier4_labels: list[str],
+    tithi: str | None,
+    nakshatra: str | None,
+) -> tuple[list[FestivalMark], list[MiniIcon], list[str], str | None, str | None]:
+    claimed: set[str] = set()
+    kept_festivals: list[FestivalMark] = []
+    for mark in festivals:
+        key = _normalize_label(mark.tamil_label)
+        if not key or key in claimed:
+            continue
+        claimed.add(key)
+        kept_festivals.append(mark)
+
+    ranked = sorted(
+        mini_icons,
+        key=lambda icon: (
+            _LEGEND_PRIORITY.index(icon.id) if icon.id in _LEGEND_PRIORITY else 99,
+            icon.id,
+        ),
+    )
+    kept_minis: list[MiniIcon] = []
+    for icon in ranked:
+        key = _normalize_label(icon.tamil_label)
+        if not key or key in claimed:
+            continue
+        claimed.add(key)
+        kept_minis.append(icon)
+
+    kept_tier4: list[str] = []
+    for label in tier4_labels:
+        key = _normalize_label(label)
+        if not key or key in claimed:
+            continue
+        claimed.add(key)
+        kept_tier4.append(label)
+
+    kept_tithi = tithi
+    if kept_tithi:
+        key = _normalize_label(kept_tithi)
+        if not key or key in claimed:
+            kept_tithi = None
+        else:
+            claimed.add(key)
+
+    kept_nakshatra = nakshatra
+    if kept_nakshatra:
+        key = _normalize_label(kept_nakshatra)
+        if not key or key in claimed:
+            kept_nakshatra = None
+        else:
+            claimed.add(key)
+
+    return kept_festivals, kept_minis, kept_tier4, kept_tithi, kept_nakshatra
 
 
 def _cap_mini_icons(
@@ -792,22 +859,15 @@ def _cell_html(cell: DayCell) -> str:
         classes.append("has-observance-writing")
     if cell.show_panchangam:
         classes.append("has-panchangam")
+    if cell.panchangam_inline:
+        classes.append("has-panchangam-inline")
     day_cls = "en-day vermilion" if cell.english_vermilion else "en-day"
     if cell.show_observance_writing:
         written_ids = {icon.id for icon in cell.observance_rows}
         top_icons = [icon for icon in cell.mini_icons if icon.id not in written_ids]
     else:
         top_icons = cell.mini_icons
-    icons_html = "".join(
-        f'<span class="mini-icon" title="{_esc(icon.tamil_label)}">{icon.svg}</span>'
-        for icon in top_icons
-    )
-    badge = (
-        f'<span class="month-badge">{_esc(cell.month_badge)}</span>'
-        if cell.month_badge
-        else ""
-    )
-    tamil = f'<span class="ta-day">{_esc(cell.tamil_day or "")}</span>' if cell.tamil_day else ""
+    top = _cell_top_html(cell, day_cls=day_cls, top_icons=top_icons)
     iso_attr = f' data-iso="{_esc(cell.iso)}"' if cell.iso else ""
     if cell.layout == "single_festival" and cell.festivals:
         festival = cell.festivals[0]
@@ -816,12 +876,9 @@ def _cell_html(cell: DayCell) -> str:
             f'<div class="festival-label" data-festival-label="1" data-cell-text="1">'
             f"{_esc(festival.tamil_label)}</div>"
         )
-        tamil_block = f'<div class="ta-stack">{badge}{tamil}</div>'
         return (
             f'<div class="{" ".join(classes)}"{iso_attr}>'
-            f'<div class="cell-top"><span class="{day_cls}">{cell.day}</span>'
-            f'<div class="mini-icons">{icons_html}</div></div>'
-            f"{tamil_block}"
+            f"{top}"
             f'<div class="festival-body">{art}{labels}</div></div>'
         )
     if cell.layout == "multi_festival":
@@ -830,63 +887,87 @@ def _cell_html(cell: DayCell) -> str:
             f"{_esc(festival.tamil_label)}</div>"
             for festival in cell.festivals
         )
-        tamil_block = f'<div class="ta-stack">{badge}{tamil}</div>'
         return (
             f'<div class="{" ".join(classes)}"{iso_attr}>'
-            f'<div class="cell-top"><span class="{day_cls}">{cell.day}</span>'
-            f'<div class="mini-icons">{icons_html}</div></div>'
-            f"{tamil_block}"
+            f"{top}"
             f'<div class="festival-body"><div class="festival-stack">{labels}</div></div></div>'
         )
-    middle = _plain_middle_html(cell)
     return (
         f'<div class="{" ".join(classes)}"{iso_attr}>'
+        f"{top}"
+        f"{_plain_middle_html(cell)}"
+        f"{_panchangam_strip_html(cell)}</div>"
+    )
+
+
+def _cell_top_html(cell: DayCell, *, day_cls: str, top_icons: list[MiniIcon]) -> str:
+    badge = (
+        f'<span class="month-badge">{_esc(cell.month_badge)}</span>'
+        if cell.month_badge
+        else ""
+    )
+    tamil = f'<span class="ta-day">{_esc(cell.tamil_day or "")}</span>' if cell.tamil_day else ""
+    icons_html = "".join(
+        f'<span class="mini-icon" title="{_esc(icon.tamil_label)}">{icon.svg}</span>'
+        for icon in top_icons
+    )
+    mini_block = f'<div class="mini-icons">{icons_html}</div>' if icons_html else ""
+    return (
         f'<div class="cell-top"><span class="{day_cls}">{cell.day}</span>'
-        f'<div class="mini-icons">{icons_html}</div></div>'
-        f"{middle}"
-        f'<div class="cell-bottom">{badge}{tamil}</div></div>'
+        f'<div class="cell-meta"><div class="meta-dates">{badge}{tamil}</div>'
+        f"{mini_block}</div></div>"
     )
 
 
 def _plain_middle_html(cell: DayCell) -> str:
-    parts: list[str] = []
-    if cell.show_observance_writing:
-        rows = "".join(
-            (
-                f'<div class="observance-row" data-cell-text="1">'
-                f'<span class="observance-icon">{icon.svg}</span>'
-                f'<span class="observance-label">{_esc(icon.tamil_label)}</span>'
-                f"</div>"
-            )
-            for icon in cell.observance_rows
-        )
-        rows += "".join(
-            (
-                f'<div class="observance-row tier4" data-cell-text="1">'
-                f'<span class="observance-label">{_esc(label)}</span>'
-                f"</div>"
-            )
-            for label in cell.tier4_labels
-        )
-        if rows:
-            parts.append(f'<div class="observance-stack">{rows}</div>')
-    if cell.show_panchangam:
-        lines = ""
-        if cell.nakshatra:
-            lines += (
-                f'<div class="panchangam-line" data-cell-text="1">'
-                f"{_esc(cell.nakshatra)}</div>"
-            )
-        if cell.tithi:
-            lines += (
-                f'<div class="panchangam-line" data-cell-text="1">'
-                f"{_esc(cell.tithi)}</div>"
-            )
-        if lines:
-            parts.append(f'<div class="panchangam-stack">{lines}</div>')
-    if not parts:
+    if not cell.show_observance_writing:
         return '<div class="cell-middle is-empty-middle"></div>'
-    return f'<div class="cell-middle">{"".join(parts)}</div>'
+    rows = "".join(
+        (
+            f'<div class="observance-row" data-cell-text="1">'
+            f'<span class="observance-icon">{icon.svg}</span>'
+            f'<span class="observance-label">{_esc(icon.tamil_label)}</span>'
+            f"</div>"
+        )
+        for icon in cell.observance_rows
+    )
+    rows += "".join(
+        (
+            f'<div class="observance-row tier4" data-cell-text="1">'
+            f'<span class="observance-label">{_esc(label)}</span>'
+            f"</div>"
+        )
+        for label in cell.tier4_labels
+    )
+    if not rows:
+        return '<div class="cell-middle is-empty-middle"></div>'
+    return f'<div class="cell-middle"><div class="observance-stack">{rows}</div></div>'
+
+
+def _panchangam_strip_html(cell: DayCell) -> str:
+    if not cell.show_panchangam:
+        return '<div class="panchangam-strip is-empty"></div>'
+    classes = ["panchangam-strip"]
+    if cell.panchangam_inline:
+        classes.append("is-inline")
+        parts = [part for part in (cell.nakshatra, cell.tithi) if part]
+        text = " · ".join(parts)
+        return (
+            f'<div class="{" ".join(classes)}" data-cell-text="1">'
+            f"{_esc(text)}</div>"
+        )
+    lines = ""
+    if cell.nakshatra:
+        lines += (
+            f'<div class="panchangam-line" data-cell-text="1">'
+            f"{_esc(cell.nakshatra)}</div>"
+        )
+    if cell.tithi:
+        lines += (
+            f'<div class="panchangam-line" data-cell-text="1">'
+            f"{_esc(cell.tithi)}</div>"
+        )
+    return f'<div class="{" ".join(classes)}">{lines}</div>'
 
 
 def _clean_tithi(raw) -> str | None:
