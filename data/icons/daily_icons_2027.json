@@ -1,0 +1,5141 @@
+{
+  "2027-01-01": {
+    "badges": [
+      "govt_holiday_emblem",
+      "navami_triangle"
+    ],
+    "festivals": [],
+    "icons": [
+      {
+        "id": "govt_holiday_emblem",
+        "render_tier": "tier_1_badge"
+      },
+      {
+        "id": "navami_triangle",
+        "render_tier": "tier_1_badge"
+      }
+    ],
+    "banner_notes": []
+  },
+  "2027-01-02": {
+    "badges": [],
+    "festivals": [],
+    "icons": [],
+    "banner_notes": []
+  },
+  "2027-01-03": {
+    "badges": [],
+    "festivals": [
+      "sarva_ekadashi"
+    ],
+    "icons": [
+      {
+        "id": "sarva_ekadashi",
+        "render_tier": "tier_2_observance"
+      }
+    ],
+    "banner_notes": []
+  },
+  "2027-01-04": {
+    "badges": [],
+    "festivals": [],
+    "icons": [],
+    "banner_notes": []
+  },
+  "2027-01-05": {
+    "badges": [],
+    "festivals": [
+      "paramahamsa_yoganandar_pirantha_naal",
+      "pradosham"
+    ],
+    "icons": [
+      {
+        "id": "paramahamsa_yoganandar_pirantha_naal",
+        "render_tier": "tier_4_label_badge"
+      },
+      {
+        "id": "pradosham",
+        "render_tier": "tier_2_observance"
+      }
+    ],
+    "banner_notes": []
+  },
+  "2027-01-06": {
+    "badges": [],
+    "festivals": [
+      "madha_sivarathiri"
+    ],
+    "icons": [
+      {
+        "id": "madha_sivarathiri",
+        "render_tier": "tier_4_label_badge"
+      }
+    ],
+    "banner_notes": []
+  },
+  "2027-01-07": {
+    "badges": [
+      "amavasai_disc"
+    ],
+    "festivals": [
+      "sarva_amavasai",
+      "sri_anumaan_jayanthi"
+    ],
+    "icons": [
+      {
+        "id": "amavasai_disc",
+        "render_tier": "tier_1_badge"
+      },
+      {
+        "id": "sarva_amavasai",
+        "render_tier": "tier_4_label_badge"
+      },
+      {
+        "id": "sri_anumaan_jayanthi",
+        "render_tier": "tier_4_label_badge"
+      }
+    ],
+    "banner_notes": []
+  },
+  "2027-01-08": {
+    "badges": [],
+    "festivals": [],
+    "icons": [],
+    "banner_notes": []
+  },
+  "2027-01-09": {
+    "badges": [
+      "chandra_darisanam"
+    ],
+    "festivals": [
+      "thiruvonam_viratham"
+    ],
+    "icons": [
+      {
+        "id": "chandra_darisanam",
+        "render_tier": "tier_1_badge"
+      },
+      {
+        "id": "thiruvonam_viratham",
+        "render_tier": "tier_4_label_badge"
+      }
+    ],
+    "banner_notes": []
+  },
+  "2027-01-10": {
+    "badges": [],
+    "festivals": [],
+    "icons": [],
+    "banner_notes": []
+  },
+  "2027-01-11": {
+    "badges": [],
+    "festivals": [
+      "chathurthi_viratham"
+    ],
+    "icons": [
+      {
+        "id": "chathurthi_viratham",
+        "render_tier": "tier_2_observance"
+      }
+    ],
+    "banner_notes": []
+  },
+  "2027-01-12": {
+    "badges": [],
+    "festivals": [
+      "swami_vivekanandar_pirantha_naal"
+    ],
+    "icons": [
+      {
+        "id": "swami_vivekanandar_pirantha_naal",
+        "render_tier": "tier_4_label_badge"
+      }
+    ],
+    "banner_notes": []
+  },
+  "2027-01-13": {
+    "badges": [],
+    "festivals": [
+      "sashti_viratham"
+    ],
+    "icons": [
+      {
+        "id": "sashti_viratham",
+        "render_tier": "tier_2_observance"
+      }
+    ],
+    "banner_notes": []
+  },
+  "2027-01-14": {
+    "badges": [],
+    "festivals": [
+      "makara_jothi_darisanam",
+      "bhogi_pandigai"
+    ],
+    "icons": [
+      {
+        "id": "makara_jothi_darisanam",
+        "render_tier": "tier_4_label_badge"
+      },
+      {
+        "id": "bhogi_pandigai",
+        "render_tier": "tier_3_festival"
+      }
+    ],
+    "banner_notes": []
+  },
+  "2027-01-15": {
+    "badges": [
+      "ashtami_square",
+      "govt_holiday_emblem",
+      "karinaal_sun"
+    ],
+    "festivals": [
+      "thai_pongal"
+    ],
+    "icons": [
+      {
+        "id": "ashtami_square",
+        "render_tier": "tier_1_badge"
+      },
+      {
+        "id": "govt_holiday_emblem",
+        "render_tier": "tier_1_badge"
+      },
+      {
+        "id": "karinaal_sun",
+        "render_tier": "tier_1_badge"
+      },
+      {
+        "id": "thai_pongal",
+        "render_tier": "tier_3_festival"
+      }
+    ],
+    "banner_notes": [
+      "பொங்கல் வைக்க நல்லநேரம் காலை 09.15 – 10.15"
+    ]
+  },
+  "2027-01-16": {
+    "badges": [
+      "navami_triangle",
+      "govt_holiday_emblem",
+      "karinaal_sun"
+    ],
+    "festivals": [
+      "maattu_pongal",
+      "thiruvalluvar_thinam"
+    ],
+    "icons": [
+      {
+        "id": "navami_triangle",
+        "render_tier": "tier_1_badge"
+      },
+      {
+        "id": "govt_holiday_emblem",
+        "render_tier": "tier_1_badge"
+      },
+      {
+        "id": "karinaal_sun",
+        "render_tier": "tier_1_badge"
+      },
+      {
+        "id": "maattu_pongal",
+        "render_tier": "tier_3_festival"
+      },
+      {
+        "id": "thiruvalluvar_thinam",
+        "render_tier": "tier_3_festival"
+      }
+    ],
+    "banner_notes": []
+  },
+  "2027-01-17": {
+    "badges": [
+      "govt_holiday_emblem",
+      "karthigai_star",
+      "karinaal_sun"
+    ],
+    "festivals": [
+      "mgr_pirantha_naal",
+      "uzhavar_thirunaal"
+    ],
+    "icons": [
+      {
+        "id": "govt_holiday_emblem",
+        "render_tier": "tier_1_badge"
+      },
+      {
+        "id": "karthigai_star",
+        "render_tier": "tier_1_badge"
+      },
+      {
+        "id": "karinaal_sun",
+        "render_tier": "tier_1_badge"
+      },
+      {
+        "id": "mgr_pirantha_naal",
+        "render_tier": "tier_4_label_badge"
+      },
+      {
+        "id": "uzhavar_thirunaal",
+        "render_tier": "tier_3_festival"
+      }
+    ],
+    "banner_notes": []
+  },
+  "2027-01-18": {
+    "badges": [],
+    "festivals": [],
+    "icons": [],
+    "banner_notes": []
+  },
+  "2027-01-19": {
+    "badges": [],
+    "festivals": [
+      "vaishnava_ekadashi"
+    ],
+    "icons": [
+      {
+        "id": "vaishnava_ekadashi",
+        "render_tier": "tier_4_label_badge"
+      }
+    ],
+    "banner_notes": []
+  },
+  "2027-01-20": {
+    "badges": [],
+    "festivals": [
+      "pradosham",
+      "suba_muhurtham"
+    ],
+    "icons": [
+      {
+        "id": "pradosham",
+        "render_tier": "tier_2_observance"
+      },
+      {
+        "id": "suba_muhurtham",
+        "render_tier": "tier_2_observance"
+      }
+    ],
+    "banner_notes": []
+  },
+  "2027-01-21": {
+    "badges": [],
+    "festivals": [],
+    "icons": [],
+    "banner_notes": []
+  },
+  "2027-01-22": {
+    "badges": [
+      "pournami_circle",
+      "govt_holiday_emblem"
+    ],
+    "festivals": [
+      "thaipusam",
+      "vadalur_arutperunjothi_darisanam"
+    ],
+    "icons": [
+      {
+        "id": "pournami_circle",
+        "render_tier": "tier_1_badge"
+      },
+      {
+        "id": "govt_holiday_emblem",
+        "render_tier": "tier_1_badge"
+      },
+      {
+        "id": "thaipusam",
+        "render_tier": "tier_3_festival"
+      },
+      {
+        "id": "vadalur_arutperunjothi_darisanam",
+        "render_tier": "tier_4_label_badge"
+      }
+    ],
+    "banner_notes": []
+  },
+  "2027-01-23": {
+    "badges": [],
+    "festivals": [
+      "ishti_kaalam"
+    ],
+    "icons": [
+      {
+        "id": "ishti_kaalam",
+        "render_tier": "tier_4_label_badge"
+      }
+    ],
+    "banner_notes": []
+  },
+  "2027-01-24": {
+    "badges": [],
+    "festivals": [],
+    "icons": [],
+    "banner_notes": []
+  },
+  "2027-01-25": {
+    "badges": [
+      "karinaal_sun"
+    ],
+    "festivals": [
+      "sankatahara_chathurthi"
+    ],
+    "icons": [
+      {
+        "id": "karinaal_sun",
+        "render_tier": "tier_1_badge"
+      },
+      {
+        "id": "sankatahara_chathurthi",
+        "render_tier": "tier_4_label_badge"
+      }
+    ],
+    "banner_notes": []
+  },
+  "2027-01-26": {
+    "badges": [
+      "govt_holiday_emblem"
+    ],
+    "festivals": [
+      "india_republic_day",
+      "vasthu_naal"
+    ],
+    "icons": [
+      {
+        "id": "govt_holiday_emblem",
+        "render_tier": "tier_1_badge"
+      },
+      {
+        "id": "india_republic_day",
+        "render_tier": "tier_3_festival"
+      },
+      {
+        "id": "vasthu_naal",
+        "render_tier": "tier_4_label_badge"
+      }
+    ],
+    "banner_notes": []
+  },
+  "2027-01-27": {
+    "badges": [],
+    "festivals": [
+      "theipirai_sashti_viratham"
+    ],
+    "icons": [
+      {
+        "id": "theipirai_sashti_viratham",
+        "render_tier": "tier_4_label_badge"
+      }
+    ],
+    "banner_notes": []
+  },
+  "2027-01-28": {
+    "badges": [],
+    "festivals": [
+      "suba_muhurtham"
+    ],
+    "icons": [
+      {
+        "id": "suba_muhurtham",
+        "render_tier": "tier_2_observance"
+      }
+    ],
+    "banner_notes": []
+  },
+  "2027-01-29": {
+    "badges": [
+      "ashtami_square"
+    ],
+    "festivals": [],
+    "icons": [
+      {
+        "id": "ashtami_square",
+        "render_tier": "tier_1_badge"
+      }
+    ],
+    "banner_notes": []
+  },
+  "2027-01-30": {
+    "badges": [
+      "navami_triangle"
+    ],
+    "festivals": [],
+    "icons": [
+      {
+        "id": "navami_triangle",
+        "render_tier": "tier_1_badge"
+      }
+    ],
+    "banner_notes": []
+  },
+  "2027-01-31": {
+    "badges": [
+      "karinaal_sun"
+    ],
+    "festivals": [],
+    "icons": [
+      {
+        "id": "karinaal_sun",
+        "render_tier": "tier_1_badge"
+      }
+    ],
+    "banner_notes": []
+  },
+  "2027-02-01": {
+    "badges": [],
+    "festivals": [
+      "suba_muhurtham"
+    ],
+    "icons": [
+      {
+        "id": "suba_muhurtham",
+        "render_tier": "tier_2_observance"
+      }
+    ],
+    "banner_notes": []
+  },
+  "2027-02-02": {
+    "badges": [],
+    "festivals": [
+      "sarva_ekadashi",
+      "devamatha_parisutharana_thirunaal"
+    ],
+    "icons": [
+      {
+        "id": "sarva_ekadashi",
+        "render_tier": "tier_2_observance"
+      },
+      {
+        "id": "devamatha_parisutharana_thirunaal",
+        "render_tier": "tier_4_label_badge"
+      }
+    ],
+    "banner_notes": []
+  },
+  "2027-02-03": {
+    "badges": [],
+    "festivals": [
+      "pradosham"
+    ],
+    "icons": [
+      {
+        "id": "pradosham",
+        "render_tier": "tier_2_observance"
+      }
+    ],
+    "banner_notes": []
+  },
+  "2027-02-04": {
+    "badges": [],
+    "festivals": [
+      "sri_lanka_independence_day",
+      "madha_sivarathiri"
+    ],
+    "icons": [
+      {
+        "id": "sri_lanka_independence_day",
+        "render_tier": "tier_4_label_badge"
+      },
+      {
+        "id": "madha_sivarathiri",
+        "render_tier": "tier_4_label_badge"
+      }
+    ],
+    "banner_notes": []
+  },
+  "2027-02-05": {
+    "badges": [],
+    "festivals": [
+      "suba_muhurtham"
+    ],
+    "icons": [
+      {
+        "id": "suba_muhurtham",
+        "render_tier": "tier_2_observance"
+      }
+    ],
+    "banner_notes": []
+  },
+  "2027-02-06": {
+    "badges": [
+      "amavasai_disc"
+    ],
+    "festivals": [
+      "thai_amavasai",
+      "thiruvonam_viratham"
+    ],
+    "icons": [
+      {
+        "id": "amavasai_disc",
+        "render_tier": "tier_1_badge"
+      },
+      {
+        "id": "thai_amavasai",
+        "render_tier": "tier_4_label_badge"
+      },
+      {
+        "id": "thiruvonam_viratham",
+        "render_tier": "tier_4_label_badge"
+      }
+    ],
+    "banner_notes": []
+  },
+  "2027-02-07": {
+    "badges": [],
+    "festivals": [],
+    "icons": [],
+    "banner_notes": []
+  },
+  "2027-02-08": {
+    "badges": [
+      "chandra_darisanam"
+    ],
+    "festivals": [
+      "suba_muhurtham"
+    ],
+    "icons": [
+      {
+        "id": "chandra_darisanam",
+        "render_tier": "tier_1_badge"
+      },
+      {
+        "id": "suba_muhurtham",
+        "render_tier": "tier_2_observance"
+      }
+    ],
+    "banner_notes": []
+  },
+  "2027-02-09": {
+    "badges": [],
+    "festivals": [
+      "ramalan_muthal_thethi"
+    ],
+    "icons": [
+      {
+        "id": "ramalan_muthal_thethi",
+        "render_tier": "tier_4_label_badge"
+      }
+    ],
+    "banner_notes": []
+  },
+  "2027-02-10": {
+    "badges": [],
+    "festivals": [
+      "suba_muhurtham",
+      "chathurthi_viratham"
+    ],
+    "icons": [
+      {
+        "id": "suba_muhurtham",
+        "render_tier": "tier_2_observance"
+      },
+      {
+        "id": "chathurthi_viratham",
+        "render_tier": "tier_2_observance"
+      }
+    ],
+    "banner_notes": []
+  },
+  "2027-02-11": {
+    "badges": [],
+    "festivals": [
+      "suba_muhurtham",
+      "vasantha_panchami"
+    ],
+    "icons": [
+      {
+        "id": "suba_muhurtham",
+        "render_tier": "tier_2_observance"
+      },
+      {
+        "id": "vasantha_panchami",
+        "render_tier": "tier_4_label_badge"
+      }
+    ],
+    "banner_notes": []
+  },
+  "2027-02-12": {
+    "badges": [],
+    "festivals": [
+      "sashti_viratham"
+    ],
+    "icons": [
+      {
+        "id": "sashti_viratham",
+        "render_tier": "tier_2_observance"
+      }
+    ],
+    "banner_notes": []
+  },
+  "2027-02-13": {
+    "badges": [],
+    "festivals": [
+      "ratha_sapthami"
+    ],
+    "icons": [
+      {
+        "id": "ratha_sapthami",
+        "render_tier": "tier_4_label_badge"
+      }
+    ],
+    "banner_notes": []
+  },
+  "2027-02-14": {
+    "badges": [
+      "ashtami_square",
+      "karthigai_star"
+    ],
+    "festivals": [
+      "world_valentines_day",
+      "karthigai_viratham"
+    ],
+    "icons": [
+      {
+        "id": "ashtami_square",
+        "render_tier": "tier_1_badge"
+      },
+      {
+        "id": "karthigai_star",
+        "render_tier": "tier_1_badge"
+      },
+      {
+        "id": "world_valentines_day",
+        "render_tier": "tier_4_label_badge"
+      },
+      {
+        "id": "karthigai_viratham",
+        "render_tier": "tier_4_label_badge"
+      }
+    ],
+    "banner_notes": []
+  },
+  "2027-02-15": {
+    "badges": [
+      "navami_triangle"
+    ],
+    "festivals": [],
+    "icons": [
+      {
+        "id": "navami_triangle",
+        "render_tier": "tier_1_badge"
+      }
+    ],
+    "banner_notes": []
+  },
+  "2027-02-16": {
+    "badges": [],
+    "festivals": [],
+    "icons": [],
+    "banner_notes": []
+  },
+  "2027-02-17": {
+    "badges": [],
+    "festivals": [
+      "sarva_ekadashi"
+    ],
+    "icons": [
+      {
+        "id": "sarva_ekadashi",
+        "render_tier": "tier_2_observance"
+      }
+    ],
+    "banner_notes": []
+  },
+  "2027-02-18": {
+    "badges": [],
+    "festivals": [
+      "ramakrishna_paramahamsar_thotram",
+      "suba_muhurtham",
+      "pradosham"
+    ],
+    "icons": [
+      {
+        "id": "ramakrishna_paramahamsar_thotram",
+        "render_tier": "tier_4_label_badge"
+      },
+      {
+        "id": "suba_muhurtham",
+        "render_tier": "tier_2_observance"
+      },
+      {
+        "id": "pradosham",
+        "render_tier": "tier_2_observance"
+      }
+    ],
+    "banner_notes": []
+  },
+  "2027-02-19": {
+    "badges": [],
+    "festivals": [],
+    "icons": [],
+    "banner_notes": []
+  },
+  "2027-02-20": {
+    "badges": [
+      "pournami_circle"
+    ],
+    "festivals": [],
+    "icons": [
+      {
+        "id": "pournami_circle",
+        "render_tier": "tier_1_badge"
+      }
+    ],
+    "banner_notes": []
+  },
+  "2027-02-21": {
+    "badges": [],
+    "festivals": [
+      "masi_magam"
+    ],
+    "icons": [
+      {
+        "id": "masi_magam",
+        "render_tier": "tier_4_label_badge"
+      }
+    ],
+    "banner_notes": []
+  },
+  "2027-02-22": {
+    "badges": [],
+    "festivals": [],
+    "icons": [],
+    "banner_notes": []
+  },
+  "2027-02-23": {
+    "badges": [],
+    "festivals": [],
+    "icons": [],
+    "banner_notes": []
+  },
+  "2027-02-24": {
+    "badges": [],
+    "festivals": [
+      "jayalalithaa_pirantha_naal",
+      "sankatahara_chathurthi"
+    ],
+    "icons": [
+      {
+        "id": "jayalalithaa_pirantha_naal",
+        "render_tier": "tier_4_label_badge"
+      },
+      {
+        "id": "sankatahara_chathurthi",
+        "render_tier": "tier_4_label_badge"
+      }
+    ],
+    "banner_notes": []
+  },
+  "2027-02-25": {
+    "badges": [],
+    "festivals": [
+      "suba_muhurtham"
+    ],
+    "icons": [
+      {
+        "id": "suba_muhurtham",
+        "render_tier": "tier_2_observance"
+      }
+    ],
+    "banner_notes": []
+  },
+  "2027-02-26": {
+    "badges": [],
+    "festivals": [
+      "suba_muhurtham",
+      "theipirai_sashti_viratham"
+    ],
+    "icons": [
+      {
+        "id": "suba_muhurtham",
+        "render_tier": "tier_2_observance"
+      },
+      {
+        "id": "theipirai_sashti_viratham",
+        "render_tier": "tier_4_label_badge"
+      }
+    ],
+    "banner_notes": []
+  },
+  "2027-02-27": {
+    "badges": [
+      "karinaal_sun"
+    ],
+    "festivals": [],
+    "icons": [
+      {
+        "id": "karinaal_sun",
+        "render_tier": "tier_1_badge"
+      }
+    ],
+    "banner_notes": []
+  },
+  "2027-02-28": {
+    "badges": [
+      "karinaal_sun",
+      "ashtami_square"
+    ],
+    "festivals": [],
+    "icons": [
+      {
+        "id": "karinaal_sun",
+        "render_tier": "tier_1_badge"
+      },
+      {
+        "id": "ashtami_square",
+        "render_tier": "tier_1_badge"
+      }
+    ],
+    "banner_notes": []
+  },
+  "2027-03-01": {
+    "badges": [
+      "navami_triangle",
+      "karinaal_sun"
+    ],
+    "festivals": [
+      "mk_stalin_pirantha_naal"
+    ],
+    "icons": [
+      {
+        "id": "navami_triangle",
+        "render_tier": "tier_1_badge"
+      },
+      {
+        "id": "karinaal_sun",
+        "render_tier": "tier_1_badge"
+      },
+      {
+        "id": "mk_stalin_pirantha_naal",
+        "render_tier": "tier_4_label_badge"
+      }
+    ],
+    "banner_notes": []
+  },
+  "2027-03-02": {
+    "badges": [],
+    "festivals": [],
+    "icons": [],
+    "banner_notes": []
+  },
+  "2027-03-03": {
+    "badges": [],
+    "festivals": [],
+    "icons": [],
+    "banner_notes": []
+  },
+  "2027-03-04": {
+    "badges": [
+      "ekadashi_icon"
+    ],
+    "festivals": [
+      "ayya_vaikundar_avathara_thinam",
+      "suba_muhurtham"
+    ],
+    "icons": [
+      {
+        "id": "ekadashi_icon",
+        "render_tier": "tier_1_badge"
+      },
+      {
+        "id": "ayya_vaikundar_avathara_thinam",
+        "render_tier": "tier_4_label_badge"
+      },
+      {
+        "id": "suba_muhurtham",
+        "render_tier": "tier_2_observance"
+      }
+    ],
+    "banner_notes": []
+  },
+  "2027-03-05": {
+    "badges": [],
+    "festivals": [
+      "pradosham",
+      "thiruvonam_viratham"
+    ],
+    "icons": [
+      {
+        "id": "pradosham",
+        "render_tier": "tier_2_observance"
+      },
+      {
+        "id": "thiruvonam_viratham",
+        "render_tier": "tier_4_label_badge"
+      }
+    ],
+    "banner_notes": []
+  },
+  "2027-03-06": {
+    "badges": [],
+    "festivals": [
+      "maha_sivarathiri",
+      "vasthu_naal"
+    ],
+    "icons": [
+      {
+        "id": "maha_sivarathiri",
+        "render_tier": "tier_3_festival"
+      },
+      {
+        "id": "vasthu_naal",
+        "render_tier": "tier_4_label_badge"
+      }
+    ],
+    "banner_notes": []
+  },
+  "2027-03-07": {
+    "badges": [],
+    "festivals": [],
+    "icons": [],
+    "banner_notes": []
+  },
+  "2027-03-08": {
+    "badges": [
+      "amavasai_disc"
+    ],
+    "festivals": [
+      "sarva_amavasai"
+    ],
+    "icons": [
+      {
+        "id": "amavasai_disc",
+        "render_tier": "tier_1_badge"
+      },
+      {
+        "id": "sarva_amavasai",
+        "render_tier": "tier_4_label_badge"
+      }
+    ],
+    "banner_notes": []
+  },
+  "2027-03-09": {
+    "badges": [
+      "chandra_darisanam"
+    ],
+    "festivals": [],
+    "icons": [
+      {
+        "id": "chandra_darisanam",
+        "render_tier": "tier_1_badge"
+      }
+    ],
+    "banner_notes": []
+  },
+  "2027-03-10": {
+    "badges": [
+      "govt_holiday_emblem"
+    ],
+    "festivals": [
+      "suba_muhurtham",
+      "ramalan_pandigai"
+    ],
+    "icons": [
+      {
+        "id": "govt_holiday_emblem",
+        "render_tier": "tier_1_badge"
+      },
+      {
+        "id": "suba_muhurtham",
+        "render_tier": "tier_2_observance"
+      },
+      {
+        "id": "ramalan_pandigai",
+        "render_tier": "tier_3_festival"
+      }
+    ],
+    "banner_notes": []
+  },
+  "2027-03-11": {
+    "badges": [],
+    "festivals": [
+      "suba_muhurtham"
+    ],
+    "icons": [
+      {
+        "id": "suba_muhurtham",
+        "render_tier": "tier_2_observance"
+      }
+    ],
+    "banner_notes": []
+  },
+  "2027-03-12": {
+    "badges": [],
+    "festivals": [
+      "chathurthi_viratham"
+    ],
+    "icons": [
+      {
+        "id": "chathurthi_viratham",
+        "render_tier": "tier_2_observance"
+      }
+    ],
+    "banner_notes": []
+  },
+  "2027-03-13": {
+    "badges": [
+      "karthigai_star"
+    ],
+    "festivals": [
+      "karthigai_viratham"
+    ],
+    "icons": [
+      {
+        "id": "karthigai_star",
+        "render_tier": "tier_1_badge"
+      },
+      {
+        "id": "karthigai_viratham",
+        "render_tier": "tier_4_label_badge"
+      }
+    ],
+    "banner_notes": []
+  },
+  "2027-03-14": {
+    "badges": [],
+    "festivals": [
+      "sashti_viratham"
+    ],
+    "icons": [
+      {
+        "id": "sashti_viratham",
+        "render_tier": "tier_2_observance"
+      }
+    ],
+    "banner_notes": []
+  },
+  "2027-03-15": {
+    "badges": [
+      "ashtami_square"
+    ],
+    "festivals": [],
+    "icons": [
+      {
+        "id": "ashtami_square",
+        "render_tier": "tier_1_badge"
+      }
+    ],
+    "banner_notes": []
+  },
+  "2027-03-16": {
+    "badges": [
+      "navami_triangle"
+    ],
+    "festivals": [],
+    "icons": [
+      {
+        "id": "navami_triangle",
+        "render_tier": "tier_1_badge"
+      }
+    ],
+    "banner_notes": []
+  },
+  "2027-03-17": {
+    "badges": [],
+    "festivals": [
+      "suba_muhurtham"
+    ],
+    "icons": [
+      {
+        "id": "suba_muhurtham",
+        "render_tier": "tier_2_observance"
+      }
+    ],
+    "banner_notes": []
+  },
+  "2027-03-18": {
+    "badges": [],
+    "festivals": [
+      "suba_muhurtham",
+      "sarva_ekadashi"
+    ],
+    "icons": [
+      {
+        "id": "suba_muhurtham",
+        "render_tier": "tier_2_observance"
+      },
+      {
+        "id": "sarva_ekadashi",
+        "render_tier": "tier_2_observance"
+      }
+    ],
+    "banner_notes": []
+  },
+  "2027-03-19": {
+    "badges": [],
+    "festivals": [],
+    "icons": [],
+    "banner_notes": []
+  },
+  "2027-03-20": {
+    "badges": [
+      "karinaal_sun"
+    ],
+    "festivals": [
+      "sani_pradosham"
+    ],
+    "icons": [
+      {
+        "id": "karinaal_sun",
+        "render_tier": "tier_1_badge"
+      },
+      {
+        "id": "sani_pradosham",
+        "render_tier": "tier_4_label_badge"
+      }
+    ],
+    "banner_notes": []
+  },
+  "2027-03-21": {
+    "badges": [],
+    "festivals": [
+      "holi_pandigai"
+    ],
+    "icons": [
+      {
+        "id": "holi_pandigai",
+        "render_tier": "tier_3_festival"
+      }
+    ],
+    "banner_notes": []
+  },
+  "2027-03-22": {
+    "badges": [
+      "pournami_circle"
+    ],
+    "festivals": [
+      "pournami_illustration",
+      "panguni_uthiram"
+    ],
+    "icons": [
+      {
+        "id": "pournami_circle",
+        "render_tier": "tier_1_badge"
+      },
+      {
+        "id": "pournami_illustration",
+        "render_tier": "tier_4_label_badge"
+      },
+      {
+        "id": "panguni_uthiram",
+        "render_tier": "tier_4_label_badge"
+      }
+    ],
+    "banner_notes": []
+  },
+  "2027-03-23": {
+    "badges": [],
+    "festivals": [],
+    "icons": [],
+    "banner_notes": []
+  },
+  "2027-03-24": {
+    "badges": [],
+    "festivals": [
+      "suba_muhurtham"
+    ],
+    "icons": [
+      {
+        "id": "suba_muhurtham",
+        "render_tier": "tier_2_observance"
+      }
+    ],
+    "banner_notes": []
+  },
+  "2027-03-25": {
+    "badges": [],
+    "festivals": [
+      "suba_muhurtham",
+      "sankatahara_chathurthi"
+    ],
+    "icons": [
+      {
+        "id": "suba_muhurtham",
+        "render_tier": "tier_2_observance"
+      },
+      {
+        "id": "sankatahara_chathurthi",
+        "render_tier": "tier_4_label_badge"
+      }
+    ],
+    "banner_notes": []
+  },
+  "2027-03-26": {
+    "badges": [
+      "govt_holiday_emblem"
+    ],
+    "festivals": [
+      "punitha_velli"
+    ],
+    "icons": [
+      {
+        "id": "govt_holiday_emblem",
+        "render_tier": "tier_1_badge"
+      },
+      {
+        "id": "punitha_velli",
+        "render_tier": "tier_3_festival"
+      }
+    ],
+    "banner_notes": [
+      "GOOD FRIDAY"
+    ]
+  },
+  "2027-03-27": {
+    "badges": [],
+    "festivals": [],
+    "icons": [],
+    "banner_notes": []
+  },
+  "2027-03-28": {
+    "badges": [],
+    "festivals": [
+      "easter",
+      "theipirai_sashti_viratham"
+    ],
+    "icons": [
+      {
+        "id": "easter",
+        "render_tier": "tier_3_festival"
+      },
+      {
+        "id": "theipirai_sashti_viratham",
+        "render_tier": "tier_4_label_badge"
+      }
+    ],
+    "banner_notes": []
+  },
+  "2027-03-29": {
+    "badges": [
+      "karinaal_sun"
+    ],
+    "festivals": [],
+    "icons": [
+      {
+        "id": "karinaal_sun",
+        "render_tier": "tier_1_badge"
+      }
+    ],
+    "banner_notes": []
+  },
+  "2027-03-30": {
+    "badges": [
+      "ashtami_square"
+    ],
+    "festivals": [],
+    "icons": [
+      {
+        "id": "ashtami_square",
+        "render_tier": "tier_1_badge"
+      }
+    ],
+    "banner_notes": []
+  },
+  "2027-03-31": {
+    "badges": [
+      "navami_triangle"
+    ],
+    "festivals": [],
+    "icons": [
+      {
+        "id": "navami_triangle",
+        "render_tier": "tier_1_badge"
+      }
+    ],
+    "banner_notes": []
+  },
+  "2027-04-01": {
+    "badges": [],
+    "festivals": [
+      "suba_muhurtham",
+      "thiruvonam_viratham"
+    ],
+    "icons": [
+      {
+        "id": "suba_muhurtham",
+        "render_tier": "tier_2_observance"
+      },
+      {
+        "id": "thiruvonam_viratham",
+        "render_tier": "tier_4_label_badge"
+      }
+    ],
+    "banner_notes": []
+  },
+  "2027-04-02": {
+    "badges": [
+      "karinaal_sun"
+    ],
+    "festivals": [
+      "ekadashi"
+    ],
+    "icons": [
+      {
+        "id": "karinaal_sun",
+        "render_tier": "tier_1_badge"
+      },
+      {
+        "id": "ekadashi",
+        "render_tier": "tier_4_label_badge"
+      }
+    ],
+    "banner_notes": []
+  },
+  "2027-04-03": {
+    "badges": [],
+    "festivals": [],
+    "icons": [],
+    "banner_notes": []
+  },
+  "2027-04-04": {
+    "badges": [],
+    "festivals": [
+      "suba_muhurtham",
+      "pradosham"
+    ],
+    "icons": [
+      {
+        "id": "suba_muhurtham",
+        "render_tier": "tier_2_observance"
+      },
+      {
+        "id": "pradosham",
+        "render_tier": "tier_2_observance"
+      }
+    ],
+    "banner_notes": []
+  },
+  "2027-04-05": {
+    "badges": [],
+    "festivals": [
+      "madha_sivarathiri"
+    ],
+    "icons": [
+      {
+        "id": "madha_sivarathiri",
+        "render_tier": "tier_4_label_badge"
+      }
+    ],
+    "banner_notes": []
+  },
+  "2027-04-06": {
+    "badges": [
+      "amavasai_disc"
+    ],
+    "festivals": [
+      "sarva_amavasai"
+    ],
+    "icons": [
+      {
+        "id": "amavasai_disc",
+        "render_tier": "tier_1_badge"
+      },
+      {
+        "id": "sarva_amavasai",
+        "render_tier": "tier_4_label_badge"
+      }
+    ],
+    "banner_notes": []
+  },
+  "2027-04-07": {
+    "badges": [
+      "govt_holiday_emblem"
+    ],
+    "festivals": [
+      "ugadi_telugu_varuda_pirappu"
+    ],
+    "icons": [
+      {
+        "id": "govt_holiday_emblem",
+        "render_tier": "tier_1_badge"
+      },
+      {
+        "id": "ugadi_telugu_varuda_pirappu",
+        "render_tier": "tier_3_festival"
+      }
+    ],
+    "banner_notes": [
+      "Happy Ugadi"
+    ]
+  },
+  "2027-04-08": {
+    "badges": [
+      "chandra_darisanam"
+    ],
+    "festivals": [],
+    "icons": [
+      {
+        "id": "chandra_darisanam",
+        "render_tier": "tier_1_badge"
+      }
+    ],
+    "banner_notes": []
+  },
+  "2027-04-09": {
+    "badges": [
+      "karthigai_star"
+    ],
+    "festivals": [
+      "karthigai_viratham"
+    ],
+    "icons": [
+      {
+        "id": "karthigai_star",
+        "render_tier": "tier_1_badge"
+      },
+      {
+        "id": "karthigai_viratham",
+        "render_tier": "tier_4_label_badge"
+      }
+    ],
+    "banner_notes": []
+  },
+  "2027-04-10": {
+    "badges": [],
+    "festivals": [
+      "chathurthi_viratham"
+    ],
+    "icons": [
+      {
+        "id": "chathurthi_viratham",
+        "render_tier": "tier_2_observance"
+      }
+    ],
+    "banner_notes": []
+  },
+  "2027-04-11": {
+    "badges": [],
+    "festivals": [
+      "suba_muhurtham"
+    ],
+    "icons": [
+      {
+        "id": "suba_muhurtham",
+        "render_tier": "tier_2_observance"
+      }
+    ],
+    "banner_notes": []
+  },
+  "2027-04-12": {
+    "badges": [],
+    "festivals": [
+      "suba_muhurtham",
+      "sashti_viratham"
+    ],
+    "icons": [
+      {
+        "id": "suba_muhurtham",
+        "render_tier": "tier_2_observance"
+      },
+      {
+        "id": "sashti_viratham",
+        "render_tier": "tier_2_observance"
+      }
+    ],
+    "banner_notes": []
+  },
+  "2027-04-13": {
+    "badges": [],
+    "festivals": [],
+    "icons": [],
+    "banner_notes": []
+  },
+  "2027-04-14": {
+    "badges": [
+      "ashtami_square",
+      "govt_holiday_emblem"
+    ],
+    "festivals": [
+      "ambedkar_pirantha_naal",
+      "tamil_puthandu"
+    ],
+    "icons": [
+      {
+        "id": "ashtami_square",
+        "render_tier": "tier_1_badge"
+      },
+      {
+        "id": "govt_holiday_emblem",
+        "render_tier": "tier_1_badge"
+      },
+      {
+        "id": "ambedkar_pirantha_naal",
+        "render_tier": "tier_3_festival"
+      },
+      {
+        "id": "tamil_puthandu",
+        "render_tier": "tier_3_festival"
+      }
+    ],
+    "banner_notes": [
+      "இனிய தமிழ் புத்தாண்டு நல்வாழ்த்துக்கள்"
+    ]
+  },
+  "2027-04-15": {
+    "badges": [
+      "navami_triangle"
+    ],
+    "festivals": [
+      "sri_rama_navami"
+    ],
+    "icons": [
+      {
+        "id": "navami_triangle",
+        "render_tier": "tier_1_badge"
+      },
+      {
+        "id": "sri_rama_navami",
+        "render_tier": "tier_4_label_badge"
+      }
+    ],
+    "banner_notes": []
+  },
+  "2027-04-16": {
+    "badges": [],
+    "festivals": [],
+    "icons": [],
+    "banner_notes": []
+  },
+  "2027-04-17": {
+    "badges": [],
+    "festivals": [
+      "sarva_ekadashi"
+    ],
+    "icons": [
+      {
+        "id": "sarva_ekadashi",
+        "render_tier": "tier_2_observance"
+      }
+    ],
+    "banner_notes": []
+  },
+  "2027-04-18": {
+    "badges": [],
+    "festivals": [
+      "pradosham",
+      "suba_muhurtham"
+    ],
+    "icons": [
+      {
+        "id": "pradosham",
+        "render_tier": "tier_2_observance"
+      },
+      {
+        "id": "suba_muhurtham",
+        "render_tier": "tier_2_observance"
+      }
+    ],
+    "banner_notes": []
+  },
+  "2027-04-19": {
+    "badges": [
+      "karinaal_sun",
+      "govt_holiday_emblem"
+    ],
+    "festivals": [
+      "mahaveer_jayanthi"
+    ],
+    "icons": [
+      {
+        "id": "karinaal_sun",
+        "render_tier": "tier_1_badge"
+      },
+      {
+        "id": "govt_holiday_emblem",
+        "render_tier": "tier_1_badge"
+      },
+      {
+        "id": "mahaveer_jayanthi",
+        "render_tier": "tier_3_festival"
+      }
+    ],
+    "banner_notes": []
+  },
+  "2027-04-20": {
+    "badges": [
+      "pournami_circle"
+    ],
+    "festivals": [
+      "chithirai_pournami",
+      "kallazhagar_vaigai_ezhuntharulal"
+    ],
+    "icons": [
+      {
+        "id": "pournami_circle",
+        "render_tier": "tier_1_badge"
+      },
+      {
+        "id": "chithirai_pournami",
+        "render_tier": "tier_4_label_badge"
+      },
+      {
+        "id": "kallazhagar_vaigai_ezhuntharulal",
+        "render_tier": "tier_4_label_badge"
+      }
+    ],
+    "banner_notes": []
+  },
+  "2027-04-21": {
+    "badges": [],
+    "festivals": [
+      "ishti_kaalam"
+    ],
+    "icons": [
+      {
+        "id": "ishti_kaalam",
+        "render_tier": "tier_4_label_badge"
+      }
+    ],
+    "banner_notes": []
+  },
+  "2027-04-22": {
+    "badges": [],
+    "festivals": [],
+    "icons": [],
+    "banner_notes": []
+  },
+  "2027-04-23": {
+    "badges": [],
+    "festivals": [
+      "suba_muhurtham",
+      "vasthu_naal"
+    ],
+    "icons": [
+      {
+        "id": "suba_muhurtham",
+        "render_tier": "tier_2_observance"
+      },
+      {
+        "id": "vasthu_naal",
+        "render_tier": "tier_4_label_badge"
+      }
+    ],
+    "banner_notes": []
+  },
+  "2027-04-24": {
+    "badges": [],
+    "festivals": [
+      "sankatahara_chathurthi"
+    ],
+    "icons": [
+      {
+        "id": "sankatahara_chathurthi",
+        "render_tier": "tier_4_label_badge"
+      }
+    ],
+    "banner_notes": []
+  },
+  "2027-04-25": {
+    "badges": [],
+    "festivals": [],
+    "icons": [],
+    "banner_notes": []
+  },
+  "2027-04-26": {
+    "badges": [],
+    "festivals": [
+      "theipirai_sashti_viratham",
+      "suba_muhurtham"
+    ],
+    "icons": [
+      {
+        "id": "theipirai_sashti_viratham",
+        "render_tier": "tier_4_label_badge"
+      },
+      {
+        "id": "suba_muhurtham",
+        "render_tier": "tier_2_observance"
+      }
+    ],
+    "banner_notes": []
+  },
+  "2027-04-27": {
+    "badges": [],
+    "festivals": [],
+    "icons": [],
+    "banner_notes": []
+  },
+  "2027-04-28": {
+    "badges": [
+      "karinaal_sun",
+      "ashtami_square"
+    ],
+    "festivals": [],
+    "icons": [
+      {
+        "id": "karinaal_sun",
+        "render_tier": "tier_1_badge"
+      },
+      {
+        "id": "ashtami_square",
+        "render_tier": "tier_1_badge"
+      }
+    ],
+    "banner_notes": []
+  },
+  "2027-04-29": {
+    "badges": [
+      "ashtami_square"
+    ],
+    "festivals": [
+      "thiruvonam_viratham"
+    ],
+    "icons": [
+      {
+        "id": "ashtami_square",
+        "render_tier": "tier_1_badge"
+      },
+      {
+        "id": "thiruvonam_viratham",
+        "render_tier": "tier_4_label_badge"
+      }
+    ],
+    "banner_notes": []
+  },
+  "2027-04-30": {
+    "badges": [
+      "navami_triangle"
+    ],
+    "festivals": [],
+    "icons": [
+      {
+        "id": "navami_triangle",
+        "render_tier": "tier_1_badge"
+      }
+    ],
+    "banner_notes": []
+  },
+  "2027-05-01": {
+    "badges": [
+      "govt_holiday_emblem"
+    ],
+    "festivals": [
+      "may_day"
+    ],
+    "icons": [
+      {
+        "id": "govt_holiday_emblem",
+        "render_tier": "tier_1_badge"
+      },
+      {
+        "id": "may_day",
+        "render_tier": "tier_3_festival"
+      }
+    ],
+    "banner_notes": []
+  },
+  "2027-05-02": {
+    "badges": [],
+    "festivals": [
+      "sarva_ekadashi"
+    ],
+    "icons": [
+      {
+        "id": "sarva_ekadashi",
+        "render_tier": "tier_2_observance"
+      }
+    ],
+    "banner_notes": []
+  },
+  "2027-05-03": {
+    "badges": [],
+    "festivals": [
+      "suba_muhurtham"
+    ],
+    "icons": [
+      {
+        "id": "suba_muhurtham",
+        "render_tier": "tier_2_observance"
+      }
+    ],
+    "banner_notes": []
+  },
+  "2027-05-04": {
+    "badges": [
+      "pradosham_nandi"
+    ],
+    "festivals": [
+      "agni_nakshathiram_thuvakkam",
+      "madha_sivarathiri"
+    ],
+    "icons": [
+      {
+        "id": "pradosham_nandi",
+        "render_tier": "tier_1_badge"
+      },
+      {
+        "id": "agni_nakshathiram_thuvakkam",
+        "render_tier": "tier_4_label_badge"
+      },
+      {
+        "id": "madha_sivarathiri",
+        "render_tier": "tier_4_label_badge"
+      }
+    ],
+    "banner_notes": []
+  },
+  "2027-05-05": {
+    "badges": [],
+    "festivals": [],
+    "icons": [],
+    "banner_notes": []
+  },
+  "2027-05-06": {
+    "badges": [
+      "amavasai_disc"
+    ],
+    "festivals": [
+      "sarva_amavasai"
+    ],
+    "icons": [
+      {
+        "id": "amavasai_disc",
+        "render_tier": "tier_1_badge"
+      },
+      {
+        "id": "sarva_amavasai",
+        "render_tier": "tier_4_label_badge"
+      }
+    ],
+    "banner_notes": []
+  },
+  "2027-05-07": {
+    "badges": [
+      "chandra_darisanam",
+      "karthigai_star"
+    ],
+    "festivals": [
+      "karthigai_viratham"
+    ],
+    "icons": [
+      {
+        "id": "chandra_darisanam",
+        "render_tier": "tier_1_badge"
+      },
+      {
+        "id": "karthigai_star",
+        "render_tier": "tier_1_badge"
+      },
+      {
+        "id": "karthigai_viratham",
+        "render_tier": "tier_4_label_badge"
+      }
+    ],
+    "banner_notes": []
+  },
+  "2027-05-08": {
+    "badges": [],
+    "festivals": [],
+    "icons": [],
+    "banner_notes": []
+  },
+  "2027-05-09": {
+    "badges": [],
+    "festivals": [
+      "chathurthi_viratham",
+      "akshaya_thrithiyai",
+      "suba_muhurtham"
+    ],
+    "icons": [
+      {
+        "id": "chathurthi_viratham",
+        "render_tier": "tier_2_observance"
+      },
+      {
+        "id": "akshaya_thrithiyai",
+        "render_tier": "tier_4_label_badge"
+      },
+      {
+        "id": "suba_muhurtham",
+        "render_tier": "tier_2_observance"
+      }
+    ],
+    "banner_notes": []
+  },
+  "2027-05-10": {
+    "badges": [],
+    "festivals": [
+      "srimath_sankara_jayanthi"
+    ],
+    "icons": [
+      {
+        "id": "srimath_sankara_jayanthi",
+        "render_tier": "tier_4_label_badge"
+      }
+    ],
+    "banner_notes": []
+  },
+  "2027-05-11": {
+    "badges": [],
+    "festivals": [
+      "sashti_viratham"
+    ],
+    "icons": [
+      {
+        "id": "sashti_viratham",
+        "render_tier": "tier_2_observance"
+      }
+    ],
+    "banner_notes": []
+  },
+  "2027-05-12": {
+    "badges": [],
+    "festivals": [
+      "edappadi_palaniswami_pirantha_naal",
+      "suba_muhurtham"
+    ],
+    "icons": [
+      {
+        "id": "edappadi_palaniswami_pirantha_naal",
+        "render_tier": "tier_4_label_badge"
+      },
+      {
+        "id": "suba_muhurtham",
+        "render_tier": "tier_2_observance"
+      }
+    ],
+    "banner_notes": []
+  },
+  "2027-05-13": {
+    "badges": [
+      "ashtami_square"
+    ],
+    "festivals": [],
+    "icons": [
+      {
+        "id": "ashtami_square",
+        "render_tier": "tier_1_badge"
+      }
+    ],
+    "banner_notes": []
+  },
+  "2027-05-14": {
+    "badges": [
+      "navami_triangle"
+    ],
+    "festivals": [],
+    "icons": [
+      {
+        "id": "navami_triangle",
+        "render_tier": "tier_1_badge"
+      }
+    ],
+    "banner_notes": []
+  },
+  "2027-05-15": {
+    "badges": [],
+    "festivals": [],
+    "icons": [],
+    "banner_notes": []
+  },
+  "2027-05-16": {
+    "badges": [],
+    "festivals": [
+      "suba_muhurtham",
+      "sarva_ekadashi"
+    ],
+    "icons": [
+      {
+        "id": "suba_muhurtham",
+        "render_tier": "tier_2_observance"
+      },
+      {
+        "id": "sarva_ekadashi",
+        "render_tier": "tier_2_observance"
+      }
+    ],
+    "banner_notes": []
+  },
+  "2027-05-17": {
+    "badges": [
+      "govt_holiday_emblem",
+      "pradosham_nandi"
+    ],
+    "festivals": [
+      "suba_muhurtham",
+      "bakrid_pandigai"
+    ],
+    "icons": [
+      {
+        "id": "govt_holiday_emblem",
+        "render_tier": "tier_1_badge"
+      },
+      {
+        "id": "pradosham_nandi",
+        "render_tier": "tier_1_badge"
+      },
+      {
+        "id": "suba_muhurtham",
+        "render_tier": "tier_2_observance"
+      },
+      {
+        "id": "bakrid_pandigai",
+        "render_tier": "tier_3_festival"
+      }
+    ],
+    "banner_notes": []
+  },
+  "2027-05-18": {
+    "badges": [],
+    "festivals": [],
+    "icons": [],
+    "banner_notes": []
+  },
+  "2027-05-19": {
+    "badges": [],
+    "festivals": [
+      "suba_muhurtham"
+    ],
+    "icons": [
+      {
+        "id": "suba_muhurtham",
+        "render_tier": "tier_2_observance"
+      }
+    ],
+    "banner_notes": []
+  },
+  "2027-05-20": {
+    "badges": [
+      "pournami_circle"
+    ],
+    "festivals": [
+      "buddha_poornima",
+      "vaikasi_visakam",
+      "chandrasekarendra_saraswathi_thotram"
+    ],
+    "icons": [
+      {
+        "id": "pournami_circle",
+        "render_tier": "tier_1_badge"
+      },
+      {
+        "id": "buddha_poornima",
+        "render_tier": "tier_4_label_badge"
+      },
+      {
+        "id": "vaikasi_visakam",
+        "render_tier": "tier_4_label_badge"
+      },
+      {
+        "id": "chandrasekarendra_saraswathi_thotram",
+        "render_tier": "tier_4_label_badge"
+      }
+    ],
+    "banner_notes": []
+  },
+  "2027-05-21": {
+    "badges": [
+      "karinaal_sun"
+    ],
+    "festivals": [
+      "ishti_kaalam"
+    ],
+    "icons": [
+      {
+        "id": "karinaal_sun",
+        "render_tier": "tier_1_badge"
+      },
+      {
+        "id": "ishti_kaalam",
+        "render_tier": "tier_4_label_badge"
+      }
+    ],
+    "banner_notes": []
+  },
+  "2027-05-22": {
+    "badges": [],
+    "festivals": [],
+    "icons": [],
+    "banner_notes": []
+  },
+  "2027-05-23": {
+    "badges": [],
+    "festivals": [
+      "suba_muhurtham"
+    ],
+    "icons": [
+      {
+        "id": "suba_muhurtham",
+        "render_tier": "tier_2_observance"
+      }
+    ],
+    "banner_notes": []
+  },
+  "2027-05-24": {
+    "badges": [],
+    "festivals": [
+      "sankatahara_chathurthi"
+    ],
+    "icons": [
+      {
+        "id": "sankatahara_chathurthi",
+        "render_tier": "tier_4_label_badge"
+      }
+    ],
+    "banner_notes": []
+  },
+  "2027-05-25": {
+    "badges": [],
+    "festivals": [],
+    "icons": [],
+    "banner_notes": []
+  },
+  "2027-05-26": {
+    "badges": [
+      "govt_holiday_emblem"
+    ],
+    "festivals": [
+      "suba_muhurtham",
+      "theipirai_sashti_viratham"
+    ],
+    "icons": [
+      {
+        "id": "govt_holiday_emblem",
+        "render_tier": "tier_1_badge"
+      },
+      {
+        "id": "suba_muhurtham",
+        "render_tier": "tier_2_observance"
+      },
+      {
+        "id": "theipirai_sashti_viratham",
+        "render_tier": "tier_4_label_badge"
+      }
+    ],
+    "banner_notes": []
+  },
+  "2027-05-27": {
+    "badges": [],
+    "festivals": [
+      "suba_muhurtham"
+    ],
+    "icons": [
+      {
+        "id": "suba_muhurtham",
+        "render_tier": "tier_2_observance"
+      }
+    ],
+    "banner_notes": []
+  },
+  "2027-05-28": {
+    "badges": [
+      "ashtami_square"
+    ],
+    "festivals": [],
+    "icons": [
+      {
+        "id": "ashtami_square",
+        "render_tier": "tier_1_badge"
+      }
+    ],
+    "banner_notes": []
+  },
+  "2027-05-29": {
+    "badges": [
+      "navami_triangle"
+    ],
+    "festivals": [
+      "agni_nakshathiram_mudivu"
+    ],
+    "icons": [
+      {
+        "id": "navami_triangle",
+        "render_tier": "tier_1_badge"
+      },
+      {
+        "id": "agni_nakshathiram_mudivu",
+        "render_tier": "tier_4_label_badge"
+      }
+    ],
+    "banner_notes": []
+  },
+  "2027-05-30": {
+    "badges": [
+      "karinaal_sun"
+    ],
+    "festivals": [],
+    "icons": [
+      {
+        "id": "karinaal_sun",
+        "render_tier": "tier_1_badge"
+      }
+    ],
+    "banner_notes": []
+  },
+  "2027-05-31": {
+    "badges": [
+      "karinaal_sun"
+    ],
+    "festivals": [],
+    "icons": [
+      {
+        "id": "karinaal_sun",
+        "render_tier": "tier_1_badge"
+      }
+    ],
+    "banner_notes": []
+  },
+  "2027-06-01": {
+    "badges": [],
+    "festivals": [
+      "sarva_ekadashi"
+    ],
+    "icons": [
+      {
+        "id": "sarva_ekadashi",
+        "render_tier": "tier_2_observance"
+      }
+    ],
+    "banner_notes": []
+  },
+  "2027-06-02": {
+    "badges": [],
+    "festivals": [
+      "pradosham"
+    ],
+    "icons": [
+      {
+        "id": "pradosham",
+        "render_tier": "tier_2_observance"
+      }
+    ],
+    "banner_notes": []
+  },
+  "2027-06-03": {
+    "badges": [
+      "karthigai_star"
+    ],
+    "festivals": [
+      "madha_sivarathiri",
+      "kalaignar_karunanidhi_pirantha_naal",
+      "karthigai_viratham"
+    ],
+    "icons": [
+      {
+        "id": "karthigai_star",
+        "render_tier": "tier_1_badge"
+      },
+      {
+        "id": "madha_sivarathiri",
+        "render_tier": "tier_4_label_badge"
+      },
+      {
+        "id": "kalaignar_karunanidhi_pirantha_naal",
+        "render_tier": "tier_4_label_badge"
+      },
+      {
+        "id": "karthigai_viratham",
+        "render_tier": "tier_4_label_badge"
+      }
+    ],
+    "banner_notes": []
+  },
+  "2027-06-04": {
+    "badges": [
+      "amavasai_disc"
+    ],
+    "festivals": [
+      "sarva_amavasai",
+      "vasthu_naal"
+    ],
+    "icons": [
+      {
+        "id": "amavasai_disc",
+        "render_tier": "tier_1_badge"
+      },
+      {
+        "id": "sarva_amavasai",
+        "render_tier": "tier_4_label_badge"
+      },
+      {
+        "id": "vasthu_naal",
+        "render_tier": "tier_4_label_badge"
+      }
+    ],
+    "banner_notes": []
+  },
+  "2027-06-05": {
+    "badges": [],
+    "festivals": [
+      "ishti_kaalam"
+    ],
+    "icons": [
+      {
+        "id": "ishti_kaalam",
+        "render_tier": "tier_4_label_badge"
+      }
+    ],
+    "banner_notes": []
+  },
+  "2027-06-06": {
+    "badges": [
+      "chandra_darisanam"
+    ],
+    "festivals": [],
+    "icons": [
+      {
+        "id": "chandra_darisanam",
+        "render_tier": "tier_1_badge"
+      }
+    ],
+    "banner_notes": []
+  },
+  "2027-06-07": {
+    "badges": [],
+    "festivals": [
+      "suba_muhurtham"
+    ],
+    "icons": [
+      {
+        "id": "suba_muhurtham",
+        "render_tier": "tier_2_observance"
+      }
+    ],
+    "banner_notes": []
+  },
+  "2027-06-08": {
+    "badges": [],
+    "festivals": [
+      "chathurthi_viratham"
+    ],
+    "icons": [
+      {
+        "id": "chathurthi_viratham",
+        "render_tier": "tier_2_observance"
+      }
+    ],
+    "banner_notes": []
+  },
+  "2027-06-09": {
+    "badges": [],
+    "festivals": [],
+    "icons": [],
+    "banner_notes": []
+  },
+  "2027-06-10": {
+    "badges": [],
+    "festivals": [
+      "suba_muhurtham",
+      "sashti_viratham"
+    ],
+    "icons": [
+      {
+        "id": "suba_muhurtham",
+        "render_tier": "tier_2_observance"
+      },
+      {
+        "id": "sashti_viratham",
+        "render_tier": "tier_2_observance"
+      }
+    ],
+    "banner_notes": []
+  },
+  "2027-06-11": {
+    "badges": [
+      "ashtami_square"
+    ],
+    "festivals": [],
+    "icons": [
+      {
+        "id": "ashtami_square",
+        "render_tier": "tier_1_badge"
+      }
+    ],
+    "banner_notes": []
+  },
+  "2027-06-12": {
+    "badges": [
+      "navami_triangle"
+    ],
+    "festivals": [],
+    "icons": [
+      {
+        "id": "navami_triangle",
+        "render_tier": "tier_1_badge"
+      }
+    ],
+    "banner_notes": []
+  },
+  "2027-06-13": {
+    "badges": [],
+    "festivals": [
+      "suba_muhurtham"
+    ],
+    "icons": [
+      {
+        "id": "suba_muhurtham",
+        "render_tier": "tier_2_observance"
+      }
+    ],
+    "banner_notes": []
+  },
+  "2027-06-14": {
+    "badges": [
+      "karinaal_sun"
+    ],
+    "festivals": [
+      "smartha_ekadashi"
+    ],
+    "icons": [
+      {
+        "id": "karinaal_sun",
+        "render_tier": "tier_1_badge"
+      },
+      {
+        "id": "smartha_ekadashi",
+        "render_tier": "tier_4_label_badge"
+      }
+    ],
+    "banner_notes": []
+  },
+  "2027-06-15": {
+    "badges": [],
+    "festivals": [
+      "vaishnava_ekadashi"
+    ],
+    "icons": [
+      {
+        "id": "vaishnava_ekadashi",
+        "render_tier": "tier_4_label_badge"
+      }
+    ],
+    "banner_notes": []
+  },
+  "2027-06-16": {
+    "badges": [
+      "govt_holiday_emblem",
+      "karinaal_sun"
+    ],
+    "festivals": [
+      "pradosham",
+      "moharam_pandigai"
+    ],
+    "icons": [
+      {
+        "id": "govt_holiday_emblem",
+        "render_tier": "tier_1_badge"
+      },
+      {
+        "id": "karinaal_sun",
+        "render_tier": "tier_1_badge"
+      },
+      {
+        "id": "pradosham",
+        "render_tier": "tier_2_observance"
+      },
+      {
+        "id": "moharam_pandigai",
+        "render_tier": "tier_3_festival"
+      }
+    ],
+    "banner_notes": []
+  },
+  "2027-06-17": {
+    "badges": [],
+    "festivals": [
+      "suba_muhurtham"
+    ],
+    "icons": [
+      {
+        "id": "suba_muhurtham",
+        "render_tier": "tier_2_observance"
+      }
+    ],
+    "banner_notes": []
+  },
+  "2027-06-18": {
+    "badges": [
+      "pournami_circle"
+    ],
+    "festivals": [
+      "pournami_illustration"
+    ],
+    "icons": [
+      {
+        "id": "pournami_circle",
+        "render_tier": "tier_1_badge"
+      },
+      {
+        "id": "pournami_illustration",
+        "render_tier": "tier_4_label_badge"
+      }
+    ],
+    "banner_notes": []
+  },
+  "2027-06-19": {
+    "badges": [],
+    "festivals": [
+      "ishti_kaalam"
+    ],
+    "icons": [
+      {
+        "id": "ishti_kaalam",
+        "render_tier": "tier_4_label_badge"
+      }
+    ],
+    "banner_notes": []
+  },
+  "2027-06-20": {
+    "badges": [],
+    "festivals": [],
+    "icons": [],
+    "banner_notes": []
+  },
+  "2027-06-21": {
+    "badges": [
+      "karinaal_sun"
+    ],
+    "festivals": [],
+    "icons": [
+      {
+        "id": "karinaal_sun",
+        "render_tier": "tier_1_badge"
+      }
+    ],
+    "banner_notes": []
+  },
+  "2027-06-22": {
+    "badges": [
+      "thiruvonam_icon"
+    ],
+    "festivals": [
+      "cm_joseph_vijay_pirantha_naal",
+      "sankatahara_chathurthi"
+    ],
+    "icons": [
+      {
+        "id": "thiruvonam_icon",
+        "render_tier": "tier_1_badge"
+      },
+      {
+        "id": "cm_joseph_vijay_pirantha_naal",
+        "render_tier": "tier_4_label_badge"
+      },
+      {
+        "id": "sankatahara_chathurthi",
+        "render_tier": "tier_4_label_badge"
+      }
+    ],
+    "banner_notes": []
+  },
+  "2027-06-23": {
+    "badges": [],
+    "festivals": [],
+    "icons": [],
+    "banner_notes": []
+  },
+  "2027-06-24": {
+    "badges": [],
+    "festivals": [
+      "suba_muhurtham"
+    ],
+    "icons": [
+      {
+        "id": "suba_muhurtham",
+        "render_tier": "tier_2_observance"
+      }
+    ],
+    "banner_notes": []
+  },
+  "2027-06-25": {
+    "badges": [],
+    "festivals": [
+      "suba_muhurtham",
+      "theipirai_sashti_viratham"
+    ],
+    "icons": [
+      {
+        "id": "suba_muhurtham",
+        "render_tier": "tier_2_observance"
+      },
+      {
+        "id": "theipirai_sashti_viratham",
+        "render_tier": "tier_4_label_badge"
+      }
+    ],
+    "banner_notes": []
+  },
+  "2027-06-26": {
+    "badges": [],
+    "festivals": [],
+    "icons": [],
+    "banner_notes": []
+  },
+  "2027-06-27": {
+    "badges": [
+      "ashtami_square"
+    ],
+    "festivals": [],
+    "icons": [
+      {
+        "id": "ashtami_square",
+        "render_tier": "tier_1_badge"
+      }
+    ],
+    "banner_notes": []
+  },
+  "2027-06-28": {
+    "badges": [
+      "navami_triangle"
+    ],
+    "festivals": [],
+    "icons": [
+      {
+        "id": "navami_triangle",
+        "render_tier": "tier_1_badge"
+      }
+    ],
+    "banner_notes": []
+  },
+  "2027-06-29": {
+    "badges": [],
+    "festivals": [],
+    "icons": [],
+    "banner_notes": []
+  },
+  "2027-06-30": {
+    "badges": [],
+    "festivals": [
+      "sarva_ekadashi"
+    ],
+    "icons": [
+      {
+        "id": "sarva_ekadashi",
+        "render_tier": "tier_2_observance"
+      }
+    ],
+    "banner_notes": []
+  },
+  "2027-07-01": {
+    "badges": [
+      "karthigai_star"
+    ],
+    "festivals": [
+      "pradosham",
+      "karthigai_viratham"
+    ],
+    "icons": [
+      {
+        "id": "karthigai_star",
+        "render_tier": "tier_1_badge"
+      },
+      {
+        "id": "pradosham",
+        "render_tier": "tier_2_observance"
+      },
+      {
+        "id": "karthigai_viratham",
+        "render_tier": "tier_4_label_badge"
+      }
+    ],
+    "banner_notes": []
+  },
+  "2027-07-02": {
+    "badges": [],
+    "festivals": [
+      "devamatha_kaatchiyaruliya_thinam",
+      "madha_sivarathiri"
+    ],
+    "icons": [
+      {
+        "id": "devamatha_kaatchiyaruliya_thinam",
+        "render_tier": "tier_4_label_badge"
+      },
+      {
+        "id": "madha_sivarathiri",
+        "render_tier": "tier_4_label_badge"
+      }
+    ],
+    "banner_notes": []
+  },
+  "2027-07-03": {
+    "badges": [
+      "amavasai_disc"
+    ],
+    "festivals": [
+      "sarva_amavasai"
+    ],
+    "icons": [
+      {
+        "id": "amavasai_disc",
+        "render_tier": "tier_1_badge"
+      },
+      {
+        "id": "sarva_amavasai",
+        "render_tier": "tier_4_label_badge"
+      }
+    ],
+    "banner_notes": []
+  },
+  "2027-07-04": {
+    "badges": [],
+    "festivals": [],
+    "icons": [],
+    "banner_notes": []
+  },
+  "2027-07-05": {
+    "badges": [
+      "chandra_darisanam"
+    ],
+    "festivals": [
+      "suba_muhurtham"
+    ],
+    "icons": [
+      {
+        "id": "chandra_darisanam",
+        "render_tier": "tier_1_badge"
+      },
+      {
+        "id": "suba_muhurtham",
+        "render_tier": "tier_2_observance"
+      }
+    ],
+    "banner_notes": []
+  },
+  "2027-07-06": {
+    "badges": [],
+    "festivals": [],
+    "icons": [],
+    "banner_notes": []
+  },
+  "2027-07-07": {
+    "badges": [],
+    "festivals": [
+      "chathurthi_viratham"
+    ],
+    "icons": [
+      {
+        "id": "chathurthi_viratham",
+        "render_tier": "tier_2_observance"
+      }
+    ],
+    "banner_notes": []
+  },
+  "2027-07-08": {
+    "badges": [],
+    "festivals": [],
+    "icons": [],
+    "banner_notes": []
+  },
+  "2027-07-09": {
+    "badges": [],
+    "festivals": [
+      "suba_muhurtham",
+      "sashti_viratham"
+    ],
+    "icons": [
+      {
+        "id": "suba_muhurtham",
+        "render_tier": "tier_2_observance"
+      },
+      {
+        "id": "sashti_viratham",
+        "render_tier": "tier_2_observance"
+      }
+    ],
+    "banner_notes": []
+  },
+  "2027-07-10": {
+    "badges": [],
+    "festivals": [],
+    "icons": [],
+    "banner_notes": []
+  },
+  "2027-07-11": {
+    "badges": [
+      "ashtami_square"
+    ],
+    "festivals": [],
+    "icons": [
+      {
+        "id": "ashtami_square",
+        "render_tier": "tier_1_badge"
+      }
+    ],
+    "banner_notes": []
+  },
+  "2027-07-12": {
+    "badges": [
+      "navami_triangle"
+    ],
+    "festivals": [],
+    "icons": [
+      {
+        "id": "navami_triangle",
+        "render_tier": "tier_1_badge"
+      }
+    ],
+    "banner_notes": []
+  },
+  "2027-07-13": {
+    "badges": [],
+    "festivals": [],
+    "icons": [],
+    "banner_notes": []
+  },
+  "2027-07-14": {
+    "badges": [],
+    "festivals": [
+      "sarva_ekadashi",
+      "suba_muhurtham"
+    ],
+    "icons": [
+      {
+        "id": "sarva_ekadashi",
+        "render_tier": "tier_2_observance"
+      },
+      {
+        "id": "suba_muhurtham",
+        "render_tier": "tier_2_observance"
+      }
+    ],
+    "banner_notes": []
+  },
+  "2027-07-15": {
+    "badges": [],
+    "festivals": [
+      "kamarajar_pirantha_naal"
+    ],
+    "icons": [
+      {
+        "id": "kamarajar_pirantha_naal",
+        "render_tier": "tier_4_label_badge"
+      }
+    ],
+    "banner_notes": []
+  },
+  "2027-07-16": {
+    "badges": [],
+    "festivals": [
+      "pradosham"
+    ],
+    "icons": [
+      {
+        "id": "pradosham",
+        "render_tier": "tier_2_observance"
+      }
+    ],
+    "banner_notes": []
+  },
+  "2027-07-17": {
+    "badges": [],
+    "festivals": [],
+    "icons": [],
+    "banner_notes": []
+  },
+  "2027-07-18": {
+    "badges": [
+      "karinaal_sun",
+      "pournami_circle",
+      "tamilnadu_day_emblem"
+    ],
+    "festivals": [],
+    "icons": [
+      {
+        "id": "karinaal_sun",
+        "render_tier": "tier_1_badge"
+      },
+      {
+        "id": "pournami_circle",
+        "render_tier": "tier_1_badge"
+      },
+      {
+        "id": "tamilnadu_day_emblem",
+        "render_tier": "tier_1_badge"
+      }
+    ],
+    "banner_notes": []
+  },
+  "2027-07-19": {
+    "badges": [],
+    "festivals": [
+      "thiruvonam_viratham"
+    ],
+    "icons": [
+      {
+        "id": "thiruvonam_viratham",
+        "render_tier": "tier_4_label_badge"
+      }
+    ],
+    "banner_notes": []
+  },
+  "2027-07-20": {
+    "badges": [],
+    "festivals": [],
+    "icons": [],
+    "banner_notes": []
+  },
+  "2027-07-21": {
+    "badges": [],
+    "festivals": [],
+    "icons": [],
+    "banner_notes": []
+  },
+  "2027-07-22": {
+    "badges": [],
+    "festivals": [
+      "sankatahara_chathurthi"
+    ],
+    "icons": [
+      {
+        "id": "sankatahara_chathurthi",
+        "render_tier": "tier_4_label_badge"
+      }
+    ],
+    "banner_notes": []
+  },
+  "2027-07-23": {
+    "badges": [],
+    "festivals": [],
+    "icons": [],
+    "banner_notes": []
+  },
+  "2027-07-24": {
+    "badges": [],
+    "festivals": [
+      "theipirai_sashti_viratham"
+    ],
+    "icons": [
+      {
+        "id": "theipirai_sashti_viratham",
+        "render_tier": "tier_4_label_badge"
+      }
+    ],
+    "banner_notes": []
+  },
+  "2027-07-25": {
+    "badges": [],
+    "festivals": [],
+    "icons": [],
+    "banner_notes": []
+  },
+  "2027-07-26": {
+    "badges": [
+      "karinaal_sun",
+      "ashtami_square"
+    ],
+    "festivals": [],
+    "icons": [
+      {
+        "id": "karinaal_sun",
+        "render_tier": "tier_1_badge"
+      },
+      {
+        "id": "ashtami_square",
+        "render_tier": "tier_1_badge"
+      }
+    ],
+    "banner_notes": []
+  },
+  "2027-07-27": {
+    "badges": [
+      "navami_triangle"
+    ],
+    "festivals": [
+      "vasthu_naal"
+    ],
+    "icons": [
+      {
+        "id": "navami_triangle",
+        "render_tier": "tier_1_badge"
+      },
+      {
+        "id": "vasthu_naal",
+        "render_tier": "tier_4_label_badge"
+      }
+    ],
+    "banner_notes": []
+  },
+  "2027-07-28": {
+    "badges": [
+      "karthigai_star"
+    ],
+    "festivals": [
+      "karthigai_viratham"
+    ],
+    "icons": [
+      {
+        "id": "karthigai_star",
+        "render_tier": "tier_1_badge"
+      },
+      {
+        "id": "karthigai_viratham",
+        "render_tier": "tier_4_label_badge"
+      }
+    ],
+    "banner_notes": []
+  },
+  "2027-07-29": {
+    "badges": [],
+    "festivals": [
+      "sarva_ekadashi"
+    ],
+    "icons": [
+      {
+        "id": "sarva_ekadashi",
+        "render_tier": "tier_2_observance"
+      }
+    ],
+    "banner_notes": []
+  },
+  "2027-07-30": {
+    "badges": [],
+    "festivals": [],
+    "icons": [],
+    "banner_notes": []
+  },
+  "2027-07-31": {
+    "badges": [
+      "pradosham_nandi"
+    ],
+    "festivals": [
+      "madha_sivarathiri"
+    ],
+    "icons": [
+      {
+        "id": "pradosham_nandi",
+        "render_tier": "tier_1_badge"
+      },
+      {
+        "id": "madha_sivarathiri",
+        "render_tier": "tier_4_label_badge"
+      }
+    ],
+    "banner_notes": []
+  },
+  "2027-08-01": {
+    "badges": [],
+    "festivals": [],
+    "icons": [],
+    "banner_notes": []
+  },
+  "2027-08-02": {
+    "badges": [
+      "amavasai_disc"
+    ],
+    "festivals": [],
+    "icons": [
+      {
+        "id": "amavasai_disc",
+        "render_tier": "tier_1_badge"
+      }
+    ],
+    "banner_notes": []
+  },
+  "2027-08-03": {
+    "badges": [
+      "chandra_darisanam"
+    ],
+    "festivals": [
+      "aadi_perukku"
+    ],
+    "icons": [
+      {
+        "id": "chandra_darisanam",
+        "render_tier": "tier_1_badge"
+      },
+      {
+        "id": "aadi_perukku",
+        "render_tier": "tier_4_label_badge"
+      }
+    ],
+    "banner_notes": [
+      "ஆடி பெருக்கு"
+    ]
+  },
+  "2027-08-04": {
+    "badges": [],
+    "festivals": [],
+    "icons": [],
+    "banner_notes": []
+  },
+  "2027-08-05": {
+    "badges": [
+      "karinaal_sun"
+    ],
+    "festivals": [
+      "aadi_pooram",
+      "chathurthi_viratham"
+    ],
+    "icons": [
+      {
+        "id": "karinaal_sun",
+        "render_tier": "tier_1_badge"
+      },
+      {
+        "id": "aadi_pooram",
+        "render_tier": "tier_4_label_badge"
+      },
+      {
+        "id": "chathurthi_viratham",
+        "render_tier": "tier_2_observance"
+      }
+    ],
+    "banner_notes": []
+  },
+  "2027-08-06": {
+    "badges": [],
+    "festivals": [
+      "karthar_roobam_maariya_thinam"
+    ],
+    "icons": [
+      {
+        "id": "karthar_roobam_maariya_thinam",
+        "render_tier": "tier_4_label_badge"
+      }
+    ],
+    "banner_notes": []
+  },
+  "2027-08-07": {
+    "badges": [],
+    "festivals": [
+      "sashti_viratham"
+    ],
+    "icons": [
+      {
+        "id": "sashti_viratham",
+        "render_tier": "tier_2_observance"
+      }
+    ],
+    "banner_notes": []
+  },
+  "2027-08-08": {
+    "badges": [],
+    "festivals": [],
+    "icons": [],
+    "banner_notes": []
+  },
+  "2027-08-09": {
+    "badges": [
+      "ashtami_square"
+    ],
+    "festivals": [],
+    "icons": [
+      {
+        "id": "ashtami_square",
+        "render_tier": "tier_1_badge"
+      }
+    ],
+    "banner_notes": []
+  },
+  "2027-08-10": {
+    "badges": [
+      "navami_triangle"
+    ],
+    "festivals": [],
+    "icons": [
+      {
+        "id": "navami_triangle",
+        "render_tier": "tier_1_badge"
+      }
+    ],
+    "banner_notes": []
+  },
+  "2027-08-11": {
+    "badges": [],
+    "festivals": [],
+    "icons": [],
+    "banner_notes": []
+  },
+  "2027-08-12": {
+    "badges": [],
+    "festivals": [],
+    "icons": [],
+    "banner_notes": []
+  },
+  "2027-08-13": {
+    "badges": [],
+    "festivals": [
+      "ekadashi",
+      "varalakshmi_viratham"
+    ],
+    "icons": [
+      {
+        "id": "ekadashi",
+        "render_tier": "tier_4_label_badge"
+      },
+      {
+        "id": "varalakshmi_viratham",
+        "render_tier": "tier_4_label_badge"
+      }
+    ],
+    "banner_notes": []
+  },
+  "2027-08-14": {
+    "badges": [],
+    "festivals": [
+      "sani_pradosham"
+    ],
+    "icons": [
+      {
+        "id": "sani_pradosham",
+        "render_tier": "tier_4_label_badge"
+      }
+    ],
+    "banner_notes": []
+  },
+  "2027-08-15": {
+    "badges": [
+      "govt_holiday_emblem"
+    ],
+    "festivals": [
+      "india_independence_day",
+      "meeladi_nabi"
+    ],
+    "icons": [
+      {
+        "id": "govt_holiday_emblem",
+        "render_tier": "tier_1_badge"
+      },
+      {
+        "id": "india_independence_day",
+        "render_tier": "tier_3_festival"
+      },
+      {
+        "id": "meeladi_nabi",
+        "render_tier": "tier_3_festival"
+      }
+    ],
+    "banner_notes": []
+  },
+  "2027-08-16": {
+    "badges": [
+      "pournami_circle"
+    ],
+    "festivals": [
+      "pournami_illustration",
+      "thiruvonam_viratham"
+    ],
+    "icons": [
+      {
+        "id": "pournami_circle",
+        "render_tier": "tier_1_badge"
+      },
+      {
+        "id": "pournami_illustration",
+        "render_tier": "tier_4_label_badge"
+      },
+      {
+        "id": "thiruvonam_viratham",
+        "render_tier": "tier_4_label_badge"
+      }
+    ],
+    "banner_notes": []
+  },
+  "2027-08-17": {
+    "badges": [],
+    "festivals": [
+      "aavani_avittam"
+    ],
+    "icons": [
+      {
+        "id": "aavani_avittam",
+        "render_tier": "tier_4_label_badge"
+      }
+    ],
+    "banner_notes": []
+  },
+  "2027-08-18": {
+    "badges": [],
+    "festivals": [],
+    "icons": [],
+    "banner_notes": []
+  },
+  "2027-08-19": {
+    "badges": [
+      "karinaal_sun"
+    ],
+    "festivals": [],
+    "icons": [
+      {
+        "id": "karinaal_sun",
+        "render_tier": "tier_1_badge"
+      }
+    ],
+    "banner_notes": []
+  },
+  "2027-08-20": {
+    "badges": [],
+    "festivals": [
+      "rajiv_gandhi_pirantha_naal",
+      "suba_muhurtham",
+      "maha_sankatahara_chathurthi"
+    ],
+    "icons": [
+      {
+        "id": "rajiv_gandhi_pirantha_naal",
+        "render_tier": "tier_4_label_badge"
+      },
+      {
+        "id": "suba_muhurtham",
+        "render_tier": "tier_2_observance"
+      },
+      {
+        "id": "maha_sankatahara_chathurthi",
+        "render_tier": "tier_4_label_badge"
+      }
+    ],
+    "banner_notes": []
+  },
+  "2027-08-21": {
+    "badges": [],
+    "festivals": [],
+    "icons": [],
+    "banner_notes": []
+  },
+  "2027-08-22": {
+    "badges": [],
+    "festivals": [
+      "chennai_thinam"
+    ],
+    "icons": [
+      {
+        "id": "chennai_thinam",
+        "render_tier": "tier_4_label_badge"
+      }
+    ],
+    "banner_notes": []
+  },
+  "2027-08-23": {
+    "badges": [],
+    "festivals": [
+      "theipirai_sashti_viratham",
+      "vasthu_naal"
+    ],
+    "icons": [
+      {
+        "id": "theipirai_sashti_viratham",
+        "render_tier": "tier_4_label_badge"
+      },
+      {
+        "id": "vasthu_naal",
+        "render_tier": "tier_4_label_badge"
+      }
+    ],
+    "banner_notes": []
+  },
+  "2027-08-24": {
+    "badges": [
+      "govt_holiday_emblem",
+      "karthigai_star"
+    ],
+    "festivals": [
+      "karthigai_viratham",
+      "gokulashtami"
+    ],
+    "icons": [
+      {
+        "id": "govt_holiday_emblem",
+        "render_tier": "tier_1_badge"
+      },
+      {
+        "id": "karthigai_star",
+        "render_tier": "tier_1_badge"
+      },
+      {
+        "id": "karthigai_viratham",
+        "render_tier": "tier_4_label_badge"
+      },
+      {
+        "id": "gokulashtami",
+        "render_tier": "tier_3_festival"
+      }
+    ],
+    "banner_notes": []
+  },
+  "2027-08-25": {
+    "badges": [
+      "ashtami_square"
+    ],
+    "festivals": [
+      "variyar_swamigal_thotram"
+    ],
+    "icons": [
+      {
+        "id": "ashtami_square",
+        "render_tier": "tier_1_badge"
+      },
+      {
+        "id": "variyar_swamigal_thotram",
+        "render_tier": "tier_4_label_badge"
+      }
+    ],
+    "banner_notes": []
+  },
+  "2027-08-26": {
+    "badges": [
+      "navami_triangle",
+      "karinaal_sun"
+    ],
+    "festivals": [],
+    "icons": [
+      {
+        "id": "navami_triangle",
+        "render_tier": "tier_1_badge"
+      },
+      {
+        "id": "karinaal_sun",
+        "render_tier": "tier_1_badge"
+      }
+    ],
+    "banner_notes": []
+  },
+  "2027-08-27": {
+    "badges": [],
+    "festivals": [],
+    "icons": [],
+    "banner_notes": []
+  },
+  "2027-08-28": {
+    "badges": [],
+    "festivals": [
+      "sarva_ekadashi"
+    ],
+    "icons": [
+      {
+        "id": "sarva_ekadashi",
+        "render_tier": "tier_2_observance"
+      }
+    ],
+    "banner_notes": []
+  },
+  "2027-08-29": {
+    "badges": [
+      "pradosham_nandi"
+    ],
+    "festivals": [
+      "suba_muhurtham"
+    ],
+    "icons": [
+      {
+        "id": "pradosham_nandi",
+        "render_tier": "tier_1_badge"
+      },
+      {
+        "id": "suba_muhurtham",
+        "render_tier": "tier_2_observance"
+      }
+    ],
+    "banner_notes": []
+  },
+  "2027-08-30": {
+    "badges": [],
+    "festivals": [
+      "madha_sivarathiri"
+    ],
+    "icons": [
+      {
+        "id": "madha_sivarathiri",
+        "render_tier": "tier_4_label_badge"
+      }
+    ],
+    "banner_notes": []
+  },
+  "2027-08-31": {
+    "badges": [
+      "amavasai_disc"
+    ],
+    "festivals": [
+      "sarva_amavasai",
+      "malaysia_national_day"
+    ],
+    "icons": [
+      {
+        "id": "amavasai_disc",
+        "render_tier": "tier_1_badge"
+      },
+      {
+        "id": "sarva_amavasai",
+        "render_tier": "tier_4_label_badge"
+      },
+      {
+        "id": "malaysia_national_day",
+        "render_tier": "tier_4_label_badge"
+      }
+    ],
+    "banner_notes": []
+  },
+  "2027-09-01": {
+    "badges": [],
+    "festivals": [
+      "ishti_kaalam"
+    ],
+    "icons": [
+      {
+        "id": "ishti_kaalam",
+        "render_tier": "tier_4_label_badge"
+      }
+    ],
+    "banner_notes": []
+  },
+  "2027-09-02": {
+    "badges": [
+      "chandra_darisanam"
+    ],
+    "festivals": [],
+    "icons": [
+      {
+        "id": "chandra_darisanam",
+        "render_tier": "tier_1_badge"
+      }
+    ],
+    "banner_notes": []
+  },
+  "2027-09-03": {
+    "badges": [],
+    "festivals": [
+      "suba_muhurtham"
+    ],
+    "icons": [
+      {
+        "id": "suba_muhurtham",
+        "render_tier": "tier_2_observance"
+      }
+    ],
+    "banner_notes": []
+  },
+  "2027-09-04": {
+    "badges": [
+      "govt_holiday_emblem"
+    ],
+    "festivals": [
+      "sri_vinayagar_chathurthi",
+      "chathurthi_viratham"
+    ],
+    "icons": [
+      {
+        "id": "govt_holiday_emblem",
+        "render_tier": "tier_1_badge"
+      },
+      {
+        "id": "sri_vinayagar_chathurthi",
+        "render_tier": "tier_3_festival"
+      },
+      {
+        "id": "chathurthi_viratham",
+        "render_tier": "tier_2_observance"
+      }
+    ],
+    "banner_notes": []
+  },
+  "2027-09-05": {
+    "badges": [],
+    "festivals": [
+      "suba_muhurtham",
+      "mahalakshmi_viratham"
+    ],
+    "icons": [
+      {
+        "id": "suba_muhurtham",
+        "render_tier": "tier_2_observance"
+      },
+      {
+        "id": "mahalakshmi_viratham",
+        "render_tier": "tier_4_label_badge"
+      }
+    ],
+    "banner_notes": []
+  },
+  "2027-09-06": {
+    "badges": [],
+    "festivals": [
+      "sashti_viratham"
+    ],
+    "icons": [
+      {
+        "id": "sashti_viratham",
+        "render_tier": "tier_2_observance"
+      }
+    ],
+    "banner_notes": []
+  },
+  "2027-09-07": {
+    "badges": [],
+    "festivals": [],
+    "icons": [],
+    "banner_notes": []
+  },
+  "2027-09-08": {
+    "badges": [
+      "ashtami_square"
+    ],
+    "festivals": [
+      "deva_matha_pirantha_naal"
+    ],
+    "icons": [
+      {
+        "id": "ashtami_square",
+        "render_tier": "tier_1_badge"
+      },
+      {
+        "id": "deva_matha_pirantha_naal",
+        "render_tier": "tier_4_label_badge"
+      }
+    ],
+    "banner_notes": []
+  },
+  "2027-09-09": {
+    "badges": [
+      "navami_triangle"
+    ],
+    "festivals": [],
+    "icons": [
+      {
+        "id": "navami_triangle",
+        "render_tier": "tier_1_badge"
+      }
+    ],
+    "banner_notes": []
+  },
+  "2027-09-10": {
+    "badges": [],
+    "festivals": [],
+    "icons": [],
+    "banner_notes": []
+  },
+  "2027-09-11": {
+    "badges": [],
+    "festivals": [
+      "sarva_ekadashi"
+    ],
+    "icons": [
+      {
+        "id": "sarva_ekadashi",
+        "render_tier": "tier_2_observance"
+      }
+    ],
+    "banner_notes": []
+  },
+  "2027-09-12": {
+    "badges": [],
+    "festivals": [
+      "suba_muhurtham",
+      "onam_pandigai"
+    ],
+    "icons": [
+      {
+        "id": "suba_muhurtham",
+        "render_tier": "tier_2_observance"
+      },
+      {
+        "id": "onam_pandigai",
+        "render_tier": "tier_3_festival"
+      }
+    ],
+    "banner_notes": []
+  },
+  "2027-09-13": {
+    "badges": [
+      "pradosham_nandi"
+    ],
+    "festivals": [
+      "suba_muhurtham"
+    ],
+    "icons": [
+      {
+        "id": "pradosham_nandi",
+        "render_tier": "tier_1_badge"
+      },
+      {
+        "id": "suba_muhurtham",
+        "render_tier": "tier_2_observance"
+      }
+    ],
+    "banner_notes": []
+  },
+  "2027-09-14": {
+    "badges": [
+      "karinaal_sun"
+    ],
+    "festivals": [],
+    "icons": [
+      {
+        "id": "karinaal_sun",
+        "render_tier": "tier_1_badge"
+      }
+    ],
+    "banner_notes": []
+  },
+  "2027-09-15": {
+    "badges": [
+      "pournami_circle"
+    ],
+    "festivals": [
+      "arignar_anna_pirantha_naal"
+    ],
+    "icons": [
+      {
+        "id": "pournami_circle",
+        "render_tier": "tier_1_badge"
+      },
+      {
+        "id": "arignar_anna_pirantha_naal",
+        "render_tier": "tier_4_label_badge"
+      }
+    ],
+    "banner_notes": [
+      "அறிஞர் அண்ணா பிறந்த நாள்"
+    ]
+  },
+  "2027-09-16": {
+    "badges": [],
+    "festivals": [
+      "ishti_kaalam"
+    ],
+    "icons": [
+      {
+        "id": "ishti_kaalam",
+        "render_tier": "tier_4_label_badge"
+      }
+    ],
+    "banner_notes": []
+  },
+  "2027-09-17": {
+    "badges": [],
+    "festivals": [
+      "suba_muhurtham",
+      "pm_narendra_modi_pirantha_naal",
+      "thandhai_periyar_pirantha_naal"
+    ],
+    "icons": [
+      {
+        "id": "suba_muhurtham",
+        "render_tier": "tier_2_observance"
+      },
+      {
+        "id": "pm_narendra_modi_pirantha_naal",
+        "render_tier": "tier_4_label_badge"
+      },
+      {
+        "id": "thandhai_periyar_pirantha_naal",
+        "render_tier": "tier_4_label_badge"
+      }
+    ],
+    "banner_notes": []
+  },
+  "2027-09-18": {
+    "badges": [],
+    "festivals": [],
+    "icons": [],
+    "banner_notes": []
+  },
+  "2027-09-19": {
+    "badges": [],
+    "festivals": [
+      "sankatahara_chathurthi"
+    ],
+    "icons": [
+      {
+        "id": "sankatahara_chathurthi",
+        "render_tier": "tier_4_label_badge"
+      }
+    ],
+    "banner_notes": []
+  },
+  "2027-09-20": {
+    "badges": [
+      "karthigai_star"
+    ],
+    "festivals": [
+      "karthigai_viratham",
+      "mahabharani"
+    ],
+    "icons": [
+      {
+        "id": "karthigai_star",
+        "render_tier": "tier_1_badge"
+      },
+      {
+        "id": "karthigai_viratham",
+        "render_tier": "tier_4_label_badge"
+      },
+      {
+        "id": "mahabharani",
+        "render_tier": "tier_4_label_badge"
+      }
+    ],
+    "banner_notes": []
+  },
+  "2027-09-21": {
+    "badges": [],
+    "festivals": [
+      "theipirai_sashti_viratham"
+    ],
+    "icons": [
+      {
+        "id": "theipirai_sashti_viratham",
+        "render_tier": "tier_4_label_badge"
+      }
+    ],
+    "banner_notes": []
+  },
+  "2027-09-22": {
+    "badges": [],
+    "festivals": [],
+    "icons": [],
+    "banner_notes": []
+  },
+  "2027-09-23": {
+    "badges": [
+      "ashtami_square"
+    ],
+    "festivals": [],
+    "icons": [
+      {
+        "id": "ashtami_square",
+        "render_tier": "tier_1_badge"
+      }
+    ],
+    "banner_notes": []
+  },
+  "2027-09-24": {
+    "badges": [
+      "navami_triangle"
+    ],
+    "festivals": [],
+    "icons": [
+      {
+        "id": "navami_triangle",
+        "render_tier": "tier_1_badge"
+      }
+    ],
+    "banner_notes": []
+  },
+  "2027-09-25": {
+    "badges": [],
+    "festivals": [],
+    "icons": [],
+    "banner_notes": []
+  },
+  "2027-09-26": {
+    "badges": [],
+    "festivals": [
+      "sarva_ekadashi"
+    ],
+    "icons": [
+      {
+        "id": "sarva_ekadashi",
+        "render_tier": "tier_2_observance"
+      }
+    ],
+    "banner_notes": []
+  },
+  "2027-09-27": {
+    "badges": [],
+    "festivals": [
+      "pradosham"
+    ],
+    "icons": [
+      {
+        "id": "pradosham",
+        "render_tier": "tier_2_observance"
+      }
+    ],
+    "banner_notes": []
+  },
+  "2027-09-28": {
+    "badges": [],
+    "festivals": [
+      "madha_sivarathiri"
+    ],
+    "icons": [
+      {
+        "id": "madha_sivarathiri",
+        "render_tier": "tier_4_label_badge"
+      }
+    ],
+    "banner_notes": []
+  },
+  "2027-09-29": {
+    "badges": [
+      "amavasai_disc"
+    ],
+    "festivals": [
+      "mahalaya_amavasai"
+    ],
+    "icons": [
+      {
+        "id": "amavasai_disc",
+        "render_tier": "tier_1_badge"
+      },
+      {
+        "id": "mahalaya_amavasai",
+        "render_tier": "tier_4_label_badge"
+      }
+    ],
+    "banner_notes": []
+  },
+  "2027-09-30": {
+    "badges": [],
+    "festivals": [
+      "navarathiri_aarambam"
+    ],
+    "icons": [
+      {
+        "id": "navarathiri_aarambam",
+        "render_tier": "tier_4_label_badge"
+      }
+    ],
+    "banner_notes": []
+  },
+  "2027-10-01": {
+    "badges": [
+      "chandra_darisanam"
+    ],
+    "festivals": [],
+    "icons": [
+      {
+        "id": "chandra_darisanam",
+        "render_tier": "tier_1_badge"
+      }
+    ],
+    "banner_notes": []
+  },
+  "2027-10-02": {
+    "badges": [
+      "govt_holiday_emblem"
+    ],
+    "festivals": [
+      "gandhi_jayanthi"
+    ],
+    "icons": [
+      {
+        "id": "govt_holiday_emblem",
+        "render_tier": "tier_1_badge"
+      },
+      {
+        "id": "gandhi_jayanthi",
+        "render_tier": "tier_3_festival"
+      }
+    ],
+    "banner_notes": []
+  },
+  "2027-10-03": {
+    "badges": [
+      "karinaal_sun"
+    ],
+    "festivals": [
+      "chathurthi_viratham"
+    ],
+    "icons": [
+      {
+        "id": "karinaal_sun",
+        "render_tier": "tier_1_badge"
+      },
+      {
+        "id": "chathurthi_viratham",
+        "render_tier": "tier_2_observance"
+      }
+    ],
+    "banner_notes": []
+  },
+  "2027-10-04": {
+    "badges": [],
+    "festivals": [],
+    "icons": [],
+    "banner_notes": []
+  },
+  "2027-10-05": {
+    "badges": [],
+    "festivals": [
+      "vallalar_pirantha_naal",
+      "sashti_viratham"
+    ],
+    "icons": [
+      {
+        "id": "vallalar_pirantha_naal",
+        "render_tier": "tier_4_label_badge"
+      },
+      {
+        "id": "sashti_viratham",
+        "render_tier": "tier_2_observance"
+      }
+    ],
+    "banner_notes": []
+  },
+  "2027-10-06": {
+    "badges": [],
+    "festivals": [],
+    "icons": [],
+    "banner_notes": []
+  },
+  "2027-10-07": {
+    "badges": [
+      "ashtami_square"
+    ],
+    "festivals": [],
+    "icons": [
+      {
+        "id": "ashtami_square",
+        "render_tier": "tier_1_badge"
+      }
+    ],
+    "banner_notes": []
+  },
+  "2027-10-08": {
+    "badges": [
+      "navami_triangle",
+      "govt_holiday_emblem"
+    ],
+    "festivals": [
+      "saraswathi_poojai",
+      "aayudha_poojai"
+    ],
+    "icons": [
+      {
+        "id": "navami_triangle",
+        "render_tier": "tier_1_badge"
+      },
+      {
+        "id": "govt_holiday_emblem",
+        "render_tier": "tier_1_badge"
+      },
+      {
+        "id": "saraswathi_poojai",
+        "render_tier": "tier_3_festival"
+      },
+      {
+        "id": "aayudha_poojai",
+        "render_tier": "tier_3_festival"
+      }
+    ],
+    "banner_notes": [
+      "ஆயுத பூஜை வாழ்த்துக்கள்"
+    ]
+  },
+  "2027-10-09": {
+    "badges": [
+      "govt_holiday_emblem"
+    ],
+    "festivals": [
+      "vijayadasami"
+    ],
+    "icons": [
+      {
+        "id": "govt_holiday_emblem",
+        "render_tier": "tier_1_badge"
+      },
+      {
+        "id": "vijayadasami",
+        "render_tier": "tier_3_festival"
+      }
+    ],
+    "banner_notes": []
+  },
+  "2027-10-10": {
+    "badges": [],
+    "festivals": [],
+    "icons": [],
+    "banner_notes": []
+  },
+  "2027-10-11": {
+    "badges": [],
+    "festivals": [
+      "sarva_ekadashi"
+    ],
+    "icons": [
+      {
+        "id": "sarva_ekadashi",
+        "render_tier": "tier_2_observance"
+      }
+    ],
+    "banner_notes": []
+  },
+  "2027-10-12": {
+    "badges": [],
+    "festivals": [
+      "pradosham"
+    ],
+    "icons": [
+      {
+        "id": "pradosham",
+        "render_tier": "tier_2_observance"
+      }
+    ],
+    "banner_notes": []
+  },
+  "2027-10-13": {
+    "badges": [],
+    "festivals": [],
+    "icons": [],
+    "banner_notes": []
+  },
+  "2027-10-14": {
+    "badges": [],
+    "festivals": [],
+    "icons": [],
+    "banner_notes": []
+  },
+  "2027-10-15": {
+    "badges": [
+      "pournami_circle"
+    ],
+    "festivals": [
+      "abdul_kalam_pirantha_naal",
+      "pournami_illustration"
+    ],
+    "icons": [
+      {
+        "id": "pournami_circle",
+        "render_tier": "tier_1_badge"
+      },
+      {
+        "id": "abdul_kalam_pirantha_naal",
+        "render_tier": "tier_4_label_badge"
+      },
+      {
+        "id": "pournami_illustration",
+        "render_tier": "tier_4_label_badge"
+      }
+    ],
+    "banner_notes": []
+  },
+  "2027-10-16": {
+    "badges": [
+      "karinaal_sun"
+    ],
+    "festivals": [],
+    "icons": [
+      {
+        "id": "karinaal_sun",
+        "render_tier": "tier_1_badge"
+      }
+    ],
+    "banner_notes": []
+  },
+  "2027-10-17": {
+    "badges": [],
+    "festivals": [],
+    "icons": [],
+    "banner_notes": []
+  },
+  "2027-10-18": {
+    "badges": [
+      "karthigai_star"
+    ],
+    "festivals": [
+      "sankatahara_chathurthi",
+      "karthigai_viratham"
+    ],
+    "icons": [
+      {
+        "id": "karthigai_star",
+        "render_tier": "tier_1_badge"
+      },
+      {
+        "id": "sankatahara_chathurthi",
+        "render_tier": "tier_4_label_badge"
+      },
+      {
+        "id": "karthigai_viratham",
+        "render_tier": "tier_4_label_badge"
+      }
+    ],
+    "banner_notes": []
+  },
+  "2027-10-19": {
+    "badges": [],
+    "festivals": [],
+    "icons": [],
+    "banner_notes": []
+  },
+  "2027-10-20": {
+    "badges": [],
+    "festivals": [
+      "suba_muhurtham"
+    ],
+    "icons": [
+      {
+        "id": "suba_muhurtham",
+        "render_tier": "tier_2_observance"
+      }
+    ],
+    "banner_notes": []
+  },
+  "2027-10-21": {
+    "badges": [],
+    "festivals": [
+      "theipirai_sashti_viratham"
+    ],
+    "icons": [
+      {
+        "id": "theipirai_sashti_viratham",
+        "render_tier": "tier_4_label_badge"
+      }
+    ],
+    "banner_notes": []
+  },
+  "2027-10-22": {
+    "badges": [
+      "ashtami_square"
+    ],
+    "festivals": [
+      "suba_muhurtham"
+    ],
+    "icons": [
+      {
+        "id": "ashtami_square",
+        "render_tier": "tier_1_badge"
+      },
+      {
+        "id": "suba_muhurtham",
+        "render_tier": "tier_2_observance"
+      }
+    ],
+    "banner_notes": []
+  },
+  "2027-10-23": {
+    "badges": [
+      "karinaal_sun",
+      "navami_triangle"
+    ],
+    "festivals": [],
+    "icons": [
+      {
+        "id": "karinaal_sun",
+        "render_tier": "tier_1_badge"
+      },
+      {
+        "id": "navami_triangle",
+        "render_tier": "tier_1_badge"
+      }
+    ],
+    "banner_notes": []
+  },
+  "2027-10-24": {
+    "badges": [],
+    "festivals": [],
+    "icons": [],
+    "banner_notes": []
+  },
+  "2027-10-25": {
+    "badges": [],
+    "festivals": [
+      "ekadashi"
+    ],
+    "icons": [
+      {
+        "id": "ekadashi",
+        "render_tier": "tier_4_label_badge"
+      }
+    ],
+    "banner_notes": []
+  },
+  "2027-10-26": {
+    "badges": [],
+    "festivals": [],
+    "icons": [],
+    "banner_notes": []
+  },
+  "2027-10-27": {
+    "badges": [],
+    "festivals": [
+      "pradosham",
+      "madha_sivarathiri",
+      "suba_muhurtham"
+    ],
+    "icons": [
+      {
+        "id": "pradosham",
+        "render_tier": "tier_2_observance"
+      },
+      {
+        "id": "madha_sivarathiri",
+        "render_tier": "tier_4_label_badge"
+      },
+      {
+        "id": "suba_muhurtham",
+        "render_tier": "tier_2_observance"
+      }
+    ],
+    "banner_notes": []
+  },
+  "2027-10-28": {
+    "badges": [
+      "govt_holiday_emblem"
+    ],
+    "festivals": [
+      "vasthu_naal",
+      "suba_muhurtham",
+      "deepavali"
+    ],
+    "icons": [
+      {
+        "id": "govt_holiday_emblem",
+        "render_tier": "tier_1_badge"
+      },
+      {
+        "id": "vasthu_naal",
+        "render_tier": "tier_4_label_badge"
+      },
+      {
+        "id": "suba_muhurtham",
+        "render_tier": "tier_2_observance"
+      },
+      {
+        "id": "deepavali",
+        "render_tier": "tier_3_festival"
+      }
+    ],
+    "banner_notes": [
+      "இனிய தீபாவளி வாழ்த்துக்கள்"
+    ]
+  },
+  "2027-10-29": {
+    "badges": [
+      "amavasai_disc"
+    ],
+    "festivals": [
+      "sarva_amavasai"
+    ],
+    "icons": [
+      {
+        "id": "amavasai_disc",
+        "render_tier": "tier_1_badge"
+      },
+      {
+        "id": "sarva_amavasai",
+        "render_tier": "tier_4_label_badge"
+      }
+    ],
+    "banner_notes": []
+  },
+  "2027-10-30": {
+    "badges": [],
+    "festivals": [
+      "pasumpon_muthuramalinga_thevar_jayanthi"
+    ],
+    "icons": [
+      {
+        "id": "pasumpon_muthuramalinga_thevar_jayanthi",
+        "render_tier": "tier_4_label_badge"
+      }
+    ],
+    "banner_notes": []
+  },
+  "2027-10-31": {
+    "badges": [
+      "chandra_darisanam"
+    ],
+    "festivals": [],
+    "icons": [
+      {
+        "id": "chandra_darisanam",
+        "render_tier": "tier_1_badge"
+      }
+    ],
+    "banner_notes": []
+  },
+  "2027-11-01": {
+    "badges": [],
+    "festivals": [
+      "suba_muhurtham"
+    ],
+    "icons": [
+      {
+        "id": "suba_muhurtham",
+        "render_tier": "tier_2_observance"
+      }
+    ],
+    "banner_notes": []
+  },
+  "2027-11-02": {
+    "badges": [],
+    "festivals": [
+      "chathurthi_viratham"
+    ],
+    "icons": [
+      {
+        "id": "chathurthi_viratham",
+        "render_tier": "tier_2_observance"
+      }
+    ],
+    "banner_notes": []
+  },
+  "2027-11-03": {
+    "badges": [],
+    "festivals": [],
+    "icons": [],
+    "banner_notes": []
+  },
+  "2027-11-04": {
+    "badges": [],
+    "festivals": [
+      "sashti_viratham"
+    ],
+    "icons": [
+      {
+        "id": "sashti_viratham",
+        "render_tier": "tier_2_observance"
+      }
+    ],
+    "banner_notes": []
+  },
+  "2027-11-05": {
+    "badges": [],
+    "festivals": [
+      "suba_muhurtham"
+    ],
+    "icons": [
+      {
+        "id": "suba_muhurtham",
+        "render_tier": "tier_2_observance"
+      }
+    ],
+    "banner_notes": []
+  },
+  "2027-11-06": {
+    "badges": [],
+    "festivals": [],
+    "icons": [],
+    "banner_notes": []
+  },
+  "2027-11-07": {
+    "badges": [
+      "navami_triangle"
+    ],
+    "festivals": [
+      "variyar_swamigal_thotram"
+    ],
+    "icons": [
+      {
+        "id": "navami_triangle",
+        "render_tier": "tier_1_badge"
+      },
+      {
+        "id": "variyar_swamigal_thotram",
+        "render_tier": "tier_4_label_badge"
+      }
+    ],
+    "banner_notes": []
+  },
+  "2027-11-08": {
+    "badges": [],
+    "festivals": [],
+    "icons": [],
+    "banner_notes": []
+  },
+  "2027-11-09": {
+    "badges": [],
+    "festivals": [],
+    "icons": [],
+    "banner_notes": []
+  },
+  "2027-11-10": {
+    "badges": [],
+    "festivals": [
+      "sarva_ekadashi",
+      "suba_muhurtham"
+    ],
+    "icons": [
+      {
+        "id": "sarva_ekadashi",
+        "render_tier": "tier_2_observance"
+      },
+      {
+        "id": "suba_muhurtham",
+        "render_tier": "tier_2_observance"
+      }
+    ],
+    "banner_notes": []
+  },
+  "2027-11-11": {
+    "badges": [],
+    "festivals": [
+      "suba_muhurtham",
+      "pradosham"
+    ],
+    "icons": [
+      {
+        "id": "suba_muhurtham",
+        "render_tier": "tier_2_observance"
+      },
+      {
+        "id": "pradosham",
+        "render_tier": "tier_2_observance"
+      }
+    ],
+    "banner_notes": []
+  },
+  "2027-11-12": {
+    "badges": [],
+    "festivals": [],
+    "icons": [],
+    "banner_notes": []
+  },
+  "2027-11-13": {
+    "badges": [
+      "pournami_circle"
+    ],
+    "festivals": [],
+    "icons": [
+      {
+        "id": "pournami_circle",
+        "render_tier": "tier_1_badge"
+      }
+    ],
+    "banner_notes": []
+  },
+  "2027-11-14": {
+    "badges": [
+      "karthigai_star"
+    ],
+    "festivals": [
+      "jawaharlal_nehru_pirantha_naal"
+    ],
+    "icons": [
+      {
+        "id": "karthigai_star",
+        "render_tier": "tier_1_badge"
+      },
+      {
+        "id": "jawaharlal_nehru_pirantha_naal",
+        "render_tier": "tier_4_label_badge"
+      }
+    ],
+    "banner_notes": []
+  },
+  "2027-11-15": {
+    "badges": [],
+    "festivals": [],
+    "icons": [],
+    "banner_notes": []
+  },
+  "2027-11-16": {
+    "badges": [],
+    "festivals": [],
+    "icons": [],
+    "banner_notes": []
+  },
+  "2027-11-17": {
+    "badges": [],
+    "festivals": [
+      "sankatahara_chathurthi",
+      "ayyappan_maalai_aniyum_vizha"
+    ],
+    "icons": [
+      {
+        "id": "sankatahara_chathurthi",
+        "render_tier": "tier_4_label_badge"
+      },
+      {
+        "id": "ayyappan_maalai_aniyum_vizha",
+        "render_tier": "tier_4_label_badge"
+      }
+    ],
+    "banner_notes": []
+  },
+  "2027-11-18": {
+    "badges": [],
+    "festivals": [
+      "suba_muhurtham",
+      "voc_ninaivu_naal"
+    ],
+    "icons": [
+      {
+        "id": "suba_muhurtham",
+        "render_tier": "tier_2_observance"
+      },
+      {
+        "id": "voc_ninaivu_naal",
+        "render_tier": "tier_4_label_badge"
+      }
+    ],
+    "banner_notes": []
+  },
+  "2027-11-19": {
+    "badges": [],
+    "festivals": [
+      "indira_gandhi_pirantha_naal",
+      "theipirai_sashti_viratham"
+    ],
+    "icons": [
+      {
+        "id": "indira_gandhi_pirantha_naal",
+        "render_tier": "tier_4_label_badge"
+      },
+      {
+        "id": "theipirai_sashti_viratham",
+        "render_tier": "tier_4_label_badge"
+      }
+    ],
+    "banner_notes": []
+  },
+  "2027-11-20": {
+    "badges": [],
+    "festivals": [],
+    "icons": [],
+    "banner_notes": []
+  },
+  "2027-11-21": {
+    "badges": [],
+    "festivals": [],
+    "icons": [],
+    "banner_notes": []
+  },
+  "2027-11-22": {
+    "badges": [],
+    "festivals": [],
+    "icons": [],
+    "banner_notes": []
+  },
+  "2027-11-23": {
+    "badges": [],
+    "festivals": [],
+    "icons": [],
+    "banner_notes": []
+  },
+  "2027-11-24": {
+    "badges": [],
+    "festivals": [
+      "sarva_ekadashi",
+      "vasthu_naal"
+    ],
+    "icons": [
+      {
+        "id": "sarva_ekadashi",
+        "render_tier": "tier_2_observance"
+      },
+      {
+        "id": "vasthu_naal",
+        "render_tier": "tier_4_label_badge"
+      }
+    ],
+    "banner_notes": []
+  },
+  "2027-11-25": {
+    "badges": [],
+    "festivals": [
+      "pradosham",
+      "suba_muhurtham"
+    ],
+    "icons": [
+      {
+        "id": "pradosham",
+        "render_tier": "tier_2_observance"
+      },
+      {
+        "id": "suba_muhurtham",
+        "render_tier": "tier_2_observance"
+      }
+    ],
+    "banner_notes": []
+  },
+  "2027-11-26": {
+    "badges": [],
+    "festivals": [
+      "madha_sivarathiri"
+    ],
+    "icons": [
+      {
+        "id": "madha_sivarathiri",
+        "render_tier": "tier_4_label_badge"
+      }
+    ],
+    "banner_notes": []
+  },
+  "2027-11-27": {
+    "badges": [
+      "amavasai_disc"
+    ],
+    "festivals": [],
+    "icons": [
+      {
+        "id": "amavasai_disc",
+        "render_tier": "tier_1_badge"
+      }
+    ],
+    "banner_notes": []
+  },
+  "2027-11-28": {
+    "badges": [],
+    "festivals": [],
+    "icons": [],
+    "banner_notes": []
+  },
+  "2027-11-29": {
+    "badges": [],
+    "festivals": [],
+    "icons": [],
+    "banner_notes": []
+  },
+  "2027-11-30": {
+    "badges": [],
+    "festivals": [],
+    "icons": [],
+    "banner_notes": []
+  },
+  "2027-12-01": {
+    "badges": [],
+    "festivals": [],
+    "icons": [],
+    "banner_notes": []
+  },
+  "2027-12-02": {
+    "badges": [],
+    "festivals": [
+      "suba_muhurtham",
+      "chathurthi_viratham"
+    ],
+    "icons": [
+      {
+        "id": "suba_muhurtham",
+        "render_tier": "tier_2_observance"
+      },
+      {
+        "id": "chathurthi_viratham",
+        "render_tier": "tier_2_observance"
+      }
+    ],
+    "banner_notes": []
+  },
+  "2027-12-03": {
+    "badges": [],
+    "festivals": [],
+    "icons": [],
+    "banner_notes": []
+  },
+  "2027-12-04": {
+    "badges": [],
+    "festivals": [
+      "sashti_viratham"
+    ],
+    "icons": [
+      {
+        "id": "sashti_viratham",
+        "render_tier": "tier_2_observance"
+      }
+    ],
+    "banner_notes": []
+  },
+  "2027-12-05": {
+    "badges": [],
+    "festivals": [
+      "jayalalithaa_ninaivu_naal"
+    ],
+    "icons": [
+      {
+        "id": "jayalalithaa_ninaivu_naal",
+        "render_tier": "tier_4_label_badge"
+      }
+    ],
+    "banner_notes": []
+  },
+  "2027-12-06": {
+    "badges": [],
+    "festivals": [
+      "ambedkar_ninaivu_naal"
+    ],
+    "icons": [
+      {
+        "id": "ambedkar_ninaivu_naal",
+        "render_tier": "tier_4_label_badge"
+      }
+    ],
+    "banner_notes": []
+  },
+  "2027-12-07": {
+    "badges": [
+      "navami_triangle"
+    ],
+    "festivals": [
+      "armed_forces_flag_day"
+    ],
+    "icons": [
+      {
+        "id": "navami_triangle",
+        "render_tier": "tier_1_badge"
+      },
+      {
+        "id": "armed_forces_flag_day",
+        "render_tier": "tier_4_label_badge"
+      }
+    ],
+    "banner_notes": []
+  },
+  "2027-12-08": {
+    "badges": [],
+    "festivals": [
+      "suba_muhurtham",
+      "devamatha_karuvutra_thirunaal"
+    ],
+    "icons": [
+      {
+        "id": "suba_muhurtham",
+        "render_tier": "tier_2_observance"
+      },
+      {
+        "id": "devamatha_karuvutra_thirunaal",
+        "render_tier": "tier_4_label_badge"
+      }
+    ],
+    "banner_notes": []
+  },
+  "2027-12-09": {
+    "badges": [],
+    "festivals": [
+      "suba_muhurtham",
+      "sarva_ekadashi"
+    ],
+    "icons": [
+      {
+        "id": "suba_muhurtham",
+        "render_tier": "tier_2_observance"
+      },
+      {
+        "id": "sarva_ekadashi",
+        "render_tier": "tier_2_observance"
+      }
+    ],
+    "banner_notes": []
+  },
+  "2027-12-10": {
+    "badges": [],
+    "festivals": [],
+    "icons": [],
+    "banner_notes": []
+  },
+  "2027-12-11": {
+    "badges": [
+      "karthigai_star"
+    ],
+    "festivals": [
+      "bharathiyar_pirantha_naal",
+      "pradosham",
+      "thiruvannamalai_deepam",
+      "ms_subbulakshmi_ninaivu_naal"
+    ],
+    "icons": [
+      {
+        "id": "karthigai_star",
+        "render_tier": "tier_1_badge"
+      },
+      {
+        "id": "bharathiyar_pirantha_naal",
+        "render_tier": "tier_4_label_badge"
+      },
+      {
+        "id": "pradosham",
+        "render_tier": "tier_2_observance"
+      },
+      {
+        "id": "thiruvannamalai_deepam",
+        "render_tier": "tier_3_festival"
+      },
+      {
+        "id": "ms_subbulakshmi_ninaivu_naal",
+        "render_tier": "tier_4_label_badge"
+      }
+    ],
+    "banner_notes": []
+  },
+  "2027-12-12": {
+    "badges": [],
+    "festivals": [],
+    "icons": [],
+    "banner_notes": []
+  },
+  "2027-12-13": {
+    "badges": [
+      "pournami_circle"
+    ],
+    "festivals": [],
+    "icons": [
+      {
+        "id": "pournami_circle",
+        "render_tier": "tier_1_badge"
+      }
+    ],
+    "banner_notes": []
+  },
+  "2027-12-14": {
+    "badges": [],
+    "festivals": [],
+    "icons": [],
+    "banner_notes": []
+  },
+  "2027-12-15": {
+    "badges": [],
+    "festivals": [],
+    "icons": [],
+    "banner_notes": []
+  },
+  "2027-12-16": {
+    "badges": [],
+    "festivals": [
+      "suba_muhurtham",
+      "sankatahara_chathurthi"
+    ],
+    "icons": [
+      {
+        "id": "suba_muhurtham",
+        "render_tier": "tier_2_observance"
+      },
+      {
+        "id": "sankatahara_chathurthi",
+        "render_tier": "tier_4_label_badge"
+      }
+    ],
+    "banner_notes": []
+  },
+  "2027-12-17": {
+    "badges": [],
+    "festivals": [],
+    "icons": [],
+    "banner_notes": []
+  },
+  "2027-12-18": {
+    "badges": [],
+    "festivals": [
+      "theipirai_sashti_viratham"
+    ],
+    "icons": [
+      {
+        "id": "theipirai_sashti_viratham",
+        "render_tier": "tier_4_label_badge"
+      }
+    ],
+    "banner_notes": []
+  },
+  "2027-12-19": {
+    "badges": [],
+    "festivals": [],
+    "icons": [],
+    "banner_notes": []
+  },
+  "2027-12-20": {
+    "badges": [],
+    "festivals": [],
+    "icons": [],
+    "banner_notes": []
+  },
+  "2027-12-21": {
+    "badges": [
+      "navami_triangle"
+    ],
+    "festivals": [],
+    "icons": [
+      {
+        "id": "navami_triangle",
+        "render_tier": "tier_1_badge"
+      }
+    ],
+    "banner_notes": []
+  },
+  "2027-12-22": {
+    "badges": [],
+    "festivals": [
+      "ramanujar_pirantha_naal"
+    ],
+    "icons": [
+      {
+        "id": "ramanujar_pirantha_naal",
+        "render_tier": "tier_4_label_badge"
+      }
+    ],
+    "banner_notes": []
+  },
+  "2027-12-23": {
+    "badges": [],
+    "festivals": [
+      "sarva_ekadashi"
+    ],
+    "icons": [
+      {
+        "id": "sarva_ekadashi",
+        "render_tier": "tier_2_observance"
+      }
+    ],
+    "banner_notes": []
+  },
+  "2027-12-24": {
+    "badges": [],
+    "festivals": [
+      "mgr_periyar_ninaivu_naal"
+    ],
+    "icons": [
+      {
+        "id": "mgr_periyar_ninaivu_naal",
+        "render_tier": "tier_4_label_badge"
+      }
+    ],
+    "banner_notes": []
+  },
+  "2027-12-25": {
+    "badges": [],
+    "festivals": [
+      "christmas",
+      "sani_pradosham"
+    ],
+    "icons": [
+      {
+        "id": "christmas",
+        "render_tier": "tier_3_festival"
+      },
+      {
+        "id": "sani_pradosham",
+        "render_tier": "tier_4_label_badge"
+      }
+    ],
+    "banner_notes": []
+  },
+  "2027-12-26": {
+    "badges": [],
+    "festivals": [
+      "madha_sivarathiri"
+    ],
+    "icons": [
+      {
+        "id": "madha_sivarathiri",
+        "render_tier": "tier_4_label_badge"
+      }
+    ],
+    "banner_notes": []
+  },
+  "2027-12-27": {
+    "badges": [],
+    "festivals": [
+      "sri_anumaan_jayanthi"
+    ],
+    "icons": [
+      {
+        "id": "sri_anumaan_jayanthi",
+        "render_tier": "tier_4_label_badge"
+      }
+    ],
+    "banner_notes": []
+  },
+  "2027-12-28": {
+    "badges": [],
+    "festivals": [],
+    "icons": [],
+    "banner_notes": []
+  },
+  "2027-12-29": {
+    "badges": [],
+    "festivals": [],
+    "icons": [],
+    "banner_notes": []
+  },
+  "2027-12-30": {
+    "badges": [],
+    "festivals": [],
+    "icons": [],
+    "banner_notes": []
+  },
+  "2027-12-31": {
+    "badges": [],
+    "festivals": [
+      "chathurthi_viratham"
+    ],
+    "icons": [
+      {
+        "id": "chathurthi_viratham",
+        "render_tier": "tier_2_observance"
+      }
+    ],
+    "banner_notes": []
+  }
+}
