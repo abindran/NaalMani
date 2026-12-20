@@ -126,6 +126,8 @@ def january_cell_layouts(self):
     self.assertEqual(pongal.month_badge, "தை")
     self.assertEqual([f.tamil_label for f in pongal.festivals], ["தைப்பொங்கல்"])
     self.assertTrue(pongal.festivals[0].svg)
+    self.assertFalse(pongal.show_observance_writing)
+    self.assertFalse(pongal.show_panchangam)
     mini_ids = {icon.id for icon in pongal.mini_icons}
     self.assertEqual(len(pongal.mini_icons), 2)
     self.assertIn("govt_holiday_emblem", mini_ids)
@@ -138,12 +140,50 @@ def january_cell_layouts(self):
         ["மாட்டுப் பொங்கல்", "திருவள்ளுவர் தினம்"],
     )
     self.assertLessEqual(len(multi.mini_icons), 2)
+    self.assertFalse(multi.show_observance_writing)
     sunday = by_day[3]
     self.assertEqual(sunday.weekday, 0)
     self.assertTrue(sunday.english_vermilion)
+    self.assertTrue(sunday.show_observance_writing)
+    self.assertEqual(
+        [icon.tamil_label for icon in sunday.observance_rows],
+        ["சர்வ ஏகாதசி"],
+    )
+    self.assertTrue(sunday.show_panchangam)
+    self.assertEqual(sunday.tithi, "ஏகாதசி")
+    self.assertEqual(sunday.nakshatra, "விசாகம்")
+    pradosham = by_day[5]
+    self.assertTrue(pradosham.show_observance_writing)
+    self.assertEqual(
+        [icon.tamil_label for icon in pradosham.observance_rows],
+        ["பிரதோஷம்"],
+    )
+    dual = by_day[20]
+    self.assertTrue(dual.show_observance_writing)
+    self.assertEqual(
+        {icon.id for icon in dual.observance_rows},
+        {"pradosham", "suba_muhurtham"},
+    )
+    self.assertFalse(dual.show_panchangam)
+    self.assertEqual(by_day[5].tier4_labels, [])
+    ashtami = by_day[29]
+    self.assertEqual(
+        [icon.tamil_label for icon in ashtami.observance_rows],
+        ["அஷ்டமி"],
+    )
     plain = by_day[2]
     self.assertEqual(plain.layout, "plain")
     self.assertFalse(plain.festivals)
+    self.assertTrue(plain.show_panchangam)
+    html = build_monthly_html(model)
+    self.assertIn("observance-row", html)
+    self.assertIn("சர்வ ஏகாதசி", html)
+    self.assertIn("panchangam-line", html)
+    self.assertIn("விசாகம்", html)
+    february = build_month_model(2027, 2, root=ROOT)
+    self.assertFalse(february.dense)
+    feb_tier4 = next(cell for cell in february.cells if cell.tier4_labels)
+    self.assertEqual(len(feb_tier4.tier4_labels), 1)
 
 
 def may_day_and_empty_icons_cells(self):
@@ -165,6 +205,8 @@ def may_day_and_empty_icons_cells(self):
     self.assertFalse(empty_day.mini_icons)
     self.assertFalse(empty_day.festivals)
     self.assertIsNotNone(empty_day.tamil_day)
+    self.assertTrue(empty_day.show_panchangam)
+    self.assertTrue(empty_day.tithi or empty_day.nakshatra)
 
 
 def christmas_vermilion_from_tier3(self):

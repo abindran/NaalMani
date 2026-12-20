@@ -26,6 +26,7 @@ The print sheet ground is warm paper. The public web canvas is pure white so the
 - **Surface (#FFFDF8):** Cells inside the ruled frame.
 - **Hairline (#D9D3E6):** The light rule between rasi rows.
 - **Hyphen (#1A1A1A):** The marks between the Gregorian numerals.
+- **Muted ink (#4A5678):** Subtle secondary cell lines (tithi / nakshatra).
 
 ```yaml
 colors:
@@ -41,6 +42,7 @@ colors:
   surface: "#FFFDF8"
   hairline: "#D9D3E6"
   hyphen: "#1A1A1A"
+  muted-ink: "#4A5678"
 ```
 
 ## Typography
@@ -261,6 +263,26 @@ typography:
     fontSize: 12px
     fontWeight: 700
     lineHeight: 1.15
+  monthly-observance:
+    fontFamily: Noto Sans Tamil
+    fontSize: 11px
+    fontWeight: 700
+    lineHeight: 1.15
+  monthly-observance-dense:
+    fontFamily: Noto Sans Tamil
+    fontSize: 10px
+    fontWeight: 700
+    lineHeight: 1.1
+  monthly-panchangam:
+    fontFamily: Noto Sans Tamil
+    fontSize: 10px
+    fontWeight: 600
+    lineHeight: 1.15
+  monthly-panchangam-dense:
+    fontFamily: Noto Sans Tamil
+    fontSize: 9px
+    fontWeight: 600
+    lineHeight: 1.1
   monthly-footer:
     fontFamily: Noto Sans Tamil
     fontSize: 14px
@@ -458,7 +480,7 @@ motion:
 - **Web fallback cue:** Soft marigold bar, deep vermilion text, only with `?fallback=1`.
 - **Monthly header:** Centered bilingual month line (Tamil indigo, English vermilion) and Tamil (temple green) / Hijri (indigo) span with `|`, marigold hairline beneath, inside a navy rounded outer frame.
 - **Monthly weekday:** Marigold band with Tamil names above English `SUN`…`SAT` sub-labels; Sunday Tamil in deep vermilion for AA contrast; English sub-labels stay indigo; other Tamil weekdays indigo.
-- **Monthly cell:** Surface fill, indigo hairline. Plain: English top-left, mini-icons top-right, Tamil bottom-right. Single festival: Tamil under English, centered Tier-3 art + label in a breathing middle zone with clear bottom pad (no clipping). Multi festival: up to two stacked Tamil labels, no Tier-3 art, scaled mini-icons.
+- **Monthly cell:** Surface fill, indigo hairline. Plain: English top-left; Tier 1–2 (and roomy Tier-4) as symbol + Tamil writing in the middle when space allows, else top-right symbols only; subtle muted tithi/nakshatra when roomy; Tamil bottom-right. Single festival: Tamil under English, centered Tier-3 art + label with bottom breath; observances as symbols only. Multi festival: up to two stacked Tamil labels, no Tier-3 art, symbols-only mini-icons.
 - **Monthly month badge:** Temple-green pill with white bold Tamil month text on Gregorian day 1 and Tamil day 1 changeovers.
 - **Monthly cell holiday:** English date in vermilion on Sundays, `govt_holiday_emblem` days, and `tier_3_festival` days.
 - **Monthly footer:** Three navy-framed cards with marigold header bars — பண்டிகைகள் & அரசு விடுமுறைகள் (vermilion-outlined அரசு விடுமுறை pills), விரத & சுப நாட்கள் (2-col), குறியீடுகள் (2-col legend).
@@ -647,6 +669,14 @@ components:
     typography: "{typography.monthly-badge}"
     rounded: "{rounded.monthly-badge}"
     padding: "{spacing.monthly-badge-pad-y} {spacing.monthly-badge-pad-x}"
+  monthly-observance:
+    backgroundColor: "{colors.surface}"
+    textColor: "{colors.primary}"
+    typography: "{typography.monthly-observance}"
+  monthly-panchangam:
+    backgroundColor: "{colors.surface}"
+    textColor: "{colors.muted-ink}"
+    typography: "{typography.monthly-panchangam}"
   monthly-footer:
     backgroundColor: "{colors.paper}"
     textColor: "{colors.primary}"

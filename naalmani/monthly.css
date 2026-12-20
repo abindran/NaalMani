@@ -206,6 +206,78 @@ body {
   justify-content: space-between;
 }
 
+.cell-middle {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: center;
+  gap: var(--space-monthlyObservanceGap);
+  overflow: visible;
+}
+
+.cell-middle.is-empty-middle {
+  flex: 1 1 auto;
+}
+
+.observance-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-monthlyObservanceGap);
+  width: var(--space-webFull);
+}
+
+.observance-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-monthlyObservanceGap);
+  max-width: var(--space-webFull);
+  overflow: visible;
+}
+
+.observance-icon {
+  display: inline-flex;
+  width: var(--space-monthlyObservanceIcon);
+  height: var(--space-monthlyObservanceIcon);
+  flex: 0 0 auto;
+}
+
+.observance-icon svg {
+  width: var(--space-webFull);
+  height: var(--space-webFull);
+  display: block;
+  overflow: visible;
+}
+
+.observance-label {
+  color: var(--color-primary);
+  font-size: var(--size-monthlyObservance);
+  line-height: 1.15;
+  font-weight: 700;
+  overflow: visible;
+  white-space: normal;
+}
+
+.panchangam-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-monthlyPanchangamGap);
+  width: var(--space-webFull);
+  margin-top: var(--space-monthlyObservanceGap);
+}
+
+.panchangam-line {
+  color: var(--color-mutedInk);
+  font-size: var(--size-monthlyPanchangam);
+  line-height: 1.15;
+  font-weight: 600;
+  text-align: center;
+  overflow: visible;
+}
+
 .month-badge {
   display: inline-flex;
   align-items: center;
@@ -436,6 +508,19 @@ body {
 
 .monthly-sheet.is-dense .festival-label {
   font-size: var(--size-monthlyLabelDense);
+}
+
+.monthly-sheet.is-dense .observance-label {
+  font-size: var(--size-monthlyObservanceDense);
+}
+
+.monthly-sheet.is-dense .panchangam-line {
+  font-size: var(--size-monthlyPanchangamDense);
+}
+
+.monthly-sheet.is-dense .observance-icon {
+  width: var(--space-monthlyObservanceIconDense);
+  height: var(--space-monthlyObservanceIconDense);
 }
 
 .monthly-sheet.is-dense .mini-icon {

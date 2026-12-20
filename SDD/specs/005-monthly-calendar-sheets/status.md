@@ -21,6 +21,7 @@ Fresh-context code review Pass. Ready for pull request.
 | --- | --- | --- |
 | 2026-12-20 | PRD, Spec, Plan, Design | "The owner visually reviewed and approved a January 2027 sample (`1800×1272` landscape A4) with these exact layout refinements—sync the SDD docs … so SDD and implementation match 100%" and "Implement feature `005-monthly-calendar-sheets` on `abindran/NaalMani` from `main`" |
 | 2026-12-20 | Visual QA follow-up | "PR #39 … was just merged into `main` … put all of your visual fixes … onto a fresh branch off `origin/main`, and open a new follow-up PR against `main` (do not merge)." |
+| 2026-12-20 | Adaptive cell writing | "There is lot of empty spaces in each day. You can add the writing in the day cell if it can be added along with the symbol. If there is no space then only display symbol" |
 
 ## Review
 
@@ -68,6 +69,19 @@ Verdict: Pass
 | Nit | `DESIGN.md` badge padding | Literal `4px` | Uses `monthly-badge-pad-*` tokens. |
 | Should-fix | `layouts/monthly-sheet.md` | Dense 5/6-row rules dropped in rewrite | Restored density rules + `minmax(0,1fr)` note. |
 | Should-fix | `DESIGN.md` govt pill | Footer type + literal pad | Uses `monthly-pill` type + pill pad tokens. |
+
+Verdict: Pass
+
+### Code review (adaptive cell writing)
+
+Fresh-context review of working tree on `cursor/005-monthly-visual-qa-7b0d` vs `REQ-MONTH-005`, `layouts/monthly-sheet.md`, tokens, `monthly.py` / `monthly.css` / `tests/test_monthly_2027.py`.
+
+| Severity | Where | Finding | Resolution |
+| --- | --- | --- | --- |
+| Should-fix | `naalmani/monthly.py:611-617`, `:796` | Plain cells always use writing mode; `mini_icons` beyond `monthlyObservanceCap*` are cleared from the corner (`top_icons = []`) instead of symbols-only fallback per owner/design drop order. Latent: icon caps (4/3) exceed observance caps (3/2). No 2027 hit (max plain minis = 2). | Open |
+| Should-fix | `tests/test_monthly_2027.py:192-201` | Empty-`icons` REQ-MONTH-005 case asserts dates only; omits `show_panchangam` / tithi / nakshatra. | Open |
+| Should-fix | `tests/test_monthly_2027.py:161-166` | Jan 20 dual-observance (dense) omits `show_panchangam is False`; no Tier-4 roomy/dense cap coverage. | Open |
+| Nit | `naalmani/monthly.py:888-898` | `_clean_tithi` strips `திதி` prefixes only; spec mentions time-range cleanup (2027 `strip.thithi` has no times). | Open |
 
 Verdict: Pass
 
