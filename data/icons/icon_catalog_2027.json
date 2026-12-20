@@ -1,0 +1,2217 @@
+{
+  "year": 2027,
+  "source": "tamildailycalendar.com daily sheets (images/2027-*.jpg, 800x605)",
+  "icon_count": 128,
+  "cleaned": "2026-12-19 IST: Nov-Dec mapping re-verified against images/2027-*.jpg (tamildailycalendar.com); illus_NN ids replaced by canonical snake_case ids; english_label filled for all; render_tier assigned",
+  "render_tier_counts": {
+    "tier_1_badge": 12,
+    "tier_2_observance": 5,
+    "tier_4_label_badge": 80,
+    "tier_3_festival": 31
+  },
+  "corrections": [
+    {
+      "date": "2027-11-23",
+      "action": "remove",
+      "icon": "suba_muhurtham",
+      "reason": "tamildailycalendar.com sheet for 11-23 prints no icons; the couple + Netaji portrait appear only on the dailycalendartamil.com .jpeg rendering"
+    },
+    {
+      "date": "2027-11-23",
+      "action": "remove",
+      "icon": "illus_86",
+      "reason": "tamildailycalendar.com sheet for 11-23 prints no icons; Netaji portrait is from the dailycalendartamil.com .jpeg rendering; day summary says புட்டபர்த்தி சாய்பாபா பிறந்த நாள்"
+    },
+    {
+      "date": "2027-12-27",
+      "action": "remove",
+      "icon": "amavasai_disc",
+      "reason": "no filled amavasai disc on the 12-27 sheet; the banner shows the Hanuman illustration"
+    },
+    {
+      "date": "2027-11-07",
+      "action": "add",
+      "icon": "illus_64",
+      "reason": "bald portrait with tilak matches the Variyar portrait of 08-25; summary: கிருபானந்த வாரியார் நினைவு நாள்"
+    },
+    {
+      "date": "2027-11-11",
+      "action": "add",
+      "icon": "pradosham",
+      "reason": "Nandi bull illustration beside the muhurtham couple; summary: பிரதோஷம்"
+    },
+    {
+      "date": "2027-11-17",
+      "action": "add",
+      "icon": "ayyappan_maalai_aniyum_vizha",
+      "reason": "Ayyappan seated with two lamps beside Ganesha; summary: ஐயப்ப பக்தர்கள் மாலையணியும் விழா"
+    },
+    {
+      "date": "2027-11-19",
+      "action": "add",
+      "icon": "theipirai_sashti_viratham",
+      "reason": "Murugan illustration beside the Indira Gandhi portrait; summary: தேய்பிறை ஷஷ்டி விரதம்"
+    },
+    {
+      "date": "2027-11-24",
+      "action": "add",
+      "icon": "vasthu_naal",
+      "reason": "house illustration beside Venkateswara; summary: வாஸ்து நாள்"
+    },
+    {
+      "date": "2027-11-26",
+      "action": "add",
+      "icon": "madha_sivarathiri",
+      "reason": "Shiva illustration; summary: மாத சிவராத்திரி"
+    },
+    {
+      "date": "2027-12-07",
+      "action": "add",
+      "icon": "armed_forces_flag_day",
+      "reason": "Armed Forces Flag Day emblem beside the navami triangle; summary: இந்திய படை வீரர் கொடி நாள்"
+    },
+    {
+      "date": "2027-12-08",
+      "action": "add",
+      "icon": "devamatha_karuvutra_thirunaal",
+      "reason": "Virgin Mary with infant Jesus beside the muhurtham couple; summary: தேவமாதா கருவுற்ற திருநாள்"
+    },
+    {
+      "date": "2027-12-11",
+      "action": "add",
+      "icon": "ms_subbulakshmi_ninaivu_naal",
+      "reason": "fifth illustration on 12-11 is an elderly woman portrait; summary: எம்.எஸ். சுப்புலெக்ஷிமி நினைவு நாள்"
+    },
+    {
+      "date": "2027-12-22",
+      "action": "add",
+      "icon": "ramanujar_pirantha_naal",
+      "reason": "portrait; summary: கணிதமேதை ராமானுஜர் பிறந்த நாள்"
+    },
+    {
+      "date": "2027-12-25",
+      "action": "add",
+      "icon": "sani_pradosham",
+      "reason": "Nandi bull illustration beside Jesus; summary: சனிப் பிரதோஷம்"
+    },
+    {
+      "date": "2027-12-27",
+      "action": "add",
+      "icon": "illus_02",
+      "reason": "Hanuman carrying the mountain, same motif as 01-07; summary: ஹனுமந் ஜெயந்தி"
+    },
+    {
+      "date": null,
+      "action": "drop_icon",
+      "icon": "illus_86",
+      "reason": "no longer used on any day"
+    }
+  ],
+  "icons": [
+    {
+      "id": "govt_holiday_emblem",
+      "kind": "emblem",
+      "tamil_label": "அரசு விடுமுறை",
+      "english_label": "Government holiday (Ashoka emblem)",
+      "count": 22,
+      "dates": [
+        "2027-01-01",
+        "2027-01-15",
+        "2027-01-16",
+        "2027-01-17",
+        "2027-01-22",
+        "2027-01-26",
+        "2027-03-10",
+        "2027-03-26",
+        "2027-04-07",
+        "2027-04-14",
+        "2027-04-19",
+        "2027-05-01",
+        "2027-05-17",
+        "2027-05-26",
+        "2027-06-16",
+        "2027-08-15",
+        "2027-08-24",
+        "2027-09-04",
+        "2027-10-02",
+        "2027-10-08",
+        "2027-10-09",
+        "2027-10-28"
+      ],
+      "sample_date": "2027-01-01",
+      "visual_description": "Ashoka Lion Capital emblem with caption அரசு விடுமுறை beneath it, usually left of / below the day numeral",
+      "render_tier": "tier_1_badge"
+    },
+    {
+      "id": "tamilnadu_day_emblem",
+      "kind": "emblem",
+      "tamil_label": "தமிழ்நாடு தினம்",
+      "english_label": "Tamil Nadu Day (state emblem)",
+      "count": 1,
+      "dates": [
+        "2027-07-18"
+      ],
+      "sample_date": "2027-07-18",
+      "visual_description": "Tamil Nadu government emblem with caption தமிழ்நாடு தினம்",
+      "render_tier": "tier_1_badge"
+    },
+    {
+      "id": "karinaal_sun",
+      "kind": "badge",
+      "tamil_label": "கரிநாள்",
+      "english_label": "Karinaal (inauspicious day)",
+      "count": 28,
+      "dates": [
+        "2027-01-15",
+        "2027-01-16",
+        "2027-01-17",
+        "2027-01-25",
+        "2027-01-31",
+        "2027-02-27",
+        "2027-02-28",
+        "2027-03-01",
+        "2027-03-20",
+        "2027-03-29",
+        "2027-04-02",
+        "2027-04-19",
+        "2027-04-28",
+        "2027-05-21",
+        "2027-05-30",
+        "2027-05-31",
+        "2027-06-14",
+        "2027-06-16",
+        "2027-06-21",
+        "2027-07-18",
+        "2027-07-26",
+        "2027-08-05",
+        "2027-08-19",
+        "2027-08-26",
+        "2027-09-14",
+        "2027-10-03",
+        "2027-10-16",
+        "2027-10-23"
+      ],
+      "sample_date": "2027-01-15",
+      "visual_description": "Orange/yellow sun with rays",
+      "render_tier": "tier_1_badge"
+    },
+    {
+      "id": "navami_triangle",
+      "kind": "badge",
+      "tamil_label": "நவமி",
+      "english_label": "Navami",
+      "count": 24,
+      "dates": [
+        "2027-01-01",
+        "2027-01-16",
+        "2027-01-30",
+        "2027-02-15",
+        "2027-03-01",
+        "2027-03-16",
+        "2027-03-31",
+        "2027-04-15",
+        "2027-04-30",
+        "2027-05-14",
+        "2027-05-29",
+        "2027-06-12",
+        "2027-06-28",
+        "2027-07-12",
+        "2027-07-27",
+        "2027-08-10",
+        "2027-08-26",
+        "2027-09-09",
+        "2027-09-24",
+        "2027-10-08",
+        "2027-10-23",
+        "2027-11-07",
+        "2027-12-07",
+        "2027-12-21"
+      ],
+      "sample_date": "2027-01-01",
+      "visual_description": "Solid blue (gray in Oct-Dec) upward triangle",
+      "render_tier": "tier_1_badge"
+    },
+    {
+      "id": "ashtami_square",
+      "kind": "badge",
+      "tamil_label": "அஷ்டமி",
+      "english_label": "Ashtami",
+      "count": 21,
+      "dates": [
+        "2027-01-15",
+        "2027-01-29",
+        "2027-02-14",
+        "2027-02-28",
+        "2027-03-15",
+        "2027-03-30",
+        "2027-04-14",
+        "2027-04-28",
+        "2027-04-29",
+        "2027-05-13",
+        "2027-05-28",
+        "2027-06-11",
+        "2027-06-27",
+        "2027-07-11",
+        "2027-07-26",
+        "2027-08-09",
+        "2027-08-25",
+        "2027-09-08",
+        "2027-09-23",
+        "2027-10-07",
+        "2027-10-22"
+      ],
+      "sample_date": "2027-01-15",
+      "visual_description": "Solid blue square",
+      "render_tier": "tier_1_badge"
+    },
+    {
+      "id": "karthigai_star",
+      "kind": "badge",
+      "tamil_label": "கார்த்திகை விரதம்",
+      "english_label": "Karthigai viratham",
+      "count": 13,
+      "dates": [
+        "2027-01-17",
+        "2027-02-14",
+        "2027-03-13",
+        "2027-04-09",
+        "2027-05-07",
+        "2027-06-03",
+        "2027-07-01",
+        "2027-07-28",
+        "2027-08-24",
+        "2027-09-20",
+        "2027-10-18",
+        "2027-11-14",
+        "2027-12-11"
+      ],
+      "sample_date": "2027-01-17",
+      "visual_description": "Solid star",
+      "render_tier": "tier_1_badge"
+    },
+    {
+      "id": "amavasai_disc",
+      "kind": "badge",
+      "tamil_label": "அமாவாசை",
+      "english_label": "Amavasai (new moon)",
+      "count": 12,
+      "dates": [
+        "2027-01-07",
+        "2027-02-06",
+        "2027-03-08",
+        "2027-04-06",
+        "2027-05-06",
+        "2027-06-04",
+        "2027-07-03",
+        "2027-08-02",
+        "2027-08-31",
+        "2027-09-29",
+        "2027-10-29",
+        "2027-11-27"
+      ],
+      "sample_date": "2027-01-07",
+      "visual_description": "Solid dark filled circle",
+      "label_variants": [
+        "அமாவாசை",
+        "சர்வ அமாவாசை"
+      ],
+      "render_tier": "tier_1_badge"
+    },
+    {
+      "id": "pournami_circle",
+      "kind": "badge",
+      "tamil_label": "பௌர்ணமி",
+      "english_label": "Pournami (full moon)",
+      "count": 12,
+      "dates": [
+        "2027-01-22",
+        "2027-02-20",
+        "2027-03-22",
+        "2027-04-20",
+        "2027-05-20",
+        "2027-06-18",
+        "2027-07-18",
+        "2027-08-16",
+        "2027-09-15",
+        "2027-10-15",
+        "2027-11-13",
+        "2027-12-13"
+      ],
+      "sample_date": "2027-01-22",
+      "visual_description": "Hollow circle outline (full-moon disc)",
+      "render_tier": "tier_1_badge"
+    },
+    {
+      "id": "chandra_darisanam",
+      "kind": "badge",
+      "tamil_label": "சந்திர தரிசனம்",
+      "english_label": "Chandra Darisanam (crescent sighting)",
+      "count": 11,
+      "dates": [
+        "2027-01-09",
+        "2027-02-08",
+        "2027-03-09",
+        "2027-04-08",
+        "2027-05-07",
+        "2027-06-06",
+        "2027-07-05",
+        "2027-08-03",
+        "2027-09-02",
+        "2027-10-01",
+        "2027-10-31"
+      ],
+      "sample_date": "2027-01-09",
+      "visual_description": "Thin crescent moon",
+      "render_tier": "tier_1_badge"
+    },
+    {
+      "id": "pradosham_nandi",
+      "kind": "badge",
+      "tamil_label": "பிரதோஷம்",
+      "english_label": "Pradosham",
+      "count": 5,
+      "dates": [
+        "2027-05-04",
+        "2027-05-17",
+        "2027-07-31",
+        "2027-08-29",
+        "2027-09-13"
+      ],
+      "sample_date": "2027-05-04",
+      "visual_description": "Small Nandi (bull) icon",
+      "render_tier": "tier_1_badge"
+    },
+    {
+      "id": "ekadashi_icon",
+      "kind": "badge",
+      "tamil_label": "சர்வ ஏகாதசி",
+      "english_label": "Sarva Ekadashi",
+      "count": 1,
+      "dates": [
+        "2027-03-04"
+      ],
+      "sample_date": "2027-03-04",
+      "visual_description": "Small Ekadashi symbol",
+      "render_tier": "tier_1_badge"
+    },
+    {
+      "id": "thiruvonam_icon",
+      "kind": "badge",
+      "tamil_label": "திருவோண விரதம்",
+      "english_label": "Thiruvonam viratham",
+      "count": 1,
+      "dates": [
+        "2027-06-22"
+      ],
+      "sample_date": "2027-06-22",
+      "visual_description": "Small Thiruvonam symbol",
+      "render_tier": "tier_1_badge"
+    },
+    {
+      "id": "suba_muhurtham",
+      "kind": "illustration",
+      "tamil_label": "சுபமுகூர்த்தம்",
+      "english_label": "Suba Muhurtham (auspicious wedding day)",
+      "count": 63,
+      "dates": [
+        "2027-01-20",
+        "2027-01-28",
+        "2027-02-01",
+        "2027-02-05",
+        "2027-02-08",
+        "2027-02-10",
+        "2027-02-11",
+        "2027-02-18",
+        "2027-02-25",
+        "2027-02-26",
+        "2027-03-04",
+        "2027-03-10",
+        "2027-03-11",
+        "2027-03-17",
+        "2027-03-18",
+        "2027-03-24",
+        "2027-03-25",
+        "2027-04-01",
+        "2027-04-04",
+        "2027-04-11",
+        "2027-04-12",
+        "2027-04-18",
+        "2027-04-23",
+        "2027-04-26",
+        "2027-05-03",
+        "2027-05-09",
+        "2027-05-12",
+        "2027-05-16",
+        "2027-05-17",
+        "2027-05-19",
+        "2027-05-23",
+        "2027-05-26",
+        "2027-05-27",
+        "2027-06-07",
+        "2027-06-10",
+        "2027-06-13",
+        "2027-06-17",
+        "2027-06-24",
+        "2027-06-25",
+        "2027-07-05",
+        "2027-07-09",
+        "2027-07-14",
+        "2027-08-20",
+        "2027-08-29",
+        "2027-09-03",
+        "2027-09-05",
+        "2027-09-12",
+        "2027-09-13",
+        "2027-09-17",
+        "2027-10-20",
+        "2027-10-22",
+        "2027-10-27",
+        "2027-10-28",
+        "2027-11-01",
+        "2027-11-05",
+        "2027-11-10",
+        "2027-11-11",
+        "2027-11-18",
+        "2027-11-25",
+        "2027-12-02",
+        "2027-12-08",
+        "2027-12-09",
+        "2027-12-16"
+      ],
+      "sample_date": "2027-01-20",
+      "visual_description": "Bride and groom exchanging garlands (sometimes inside a heart frame)",
+      "render_tier": "tier_2_observance"
+    },
+    {
+      "id": "sarva_ekadashi",
+      "kind": "illustration",
+      "tamil_label": "சர்வ ஏகாதசி",
+      "english_label": "Sarva Ekadashi",
+      "count": 19,
+      "dates": [
+        "2027-01-03",
+        "2027-02-02",
+        "2027-02-17",
+        "2027-03-18",
+        "2027-04-17",
+        "2027-05-02",
+        "2027-05-16",
+        "2027-06-01",
+        "2027-06-30",
+        "2027-07-14",
+        "2027-07-29",
+        "2027-08-28",
+        "2027-09-11",
+        "2027-09-26",
+        "2027-10-11",
+        "2027-11-10",
+        "2027-11-24",
+        "2027-12-09",
+        "2027-12-23"
+      ],
+      "sample_date": "2027-01-03",
+      "visual_description": "Temple gopuram / Lord Venkateswara motif",
+      "render_tier": "tier_2_observance"
+    },
+    {
+      "id": "pradosham",
+      "kind": "illustration",
+      "tamil_label": "பிரதோஷம்",
+      "english_label": "Pradosham",
+      "count": 17,
+      "dates": [
+        "2027-01-05",
+        "2027-01-20",
+        "2027-02-03",
+        "2027-02-18",
+        "2027-03-05",
+        "2027-04-04",
+        "2027-04-18",
+        "2027-06-02",
+        "2027-06-16",
+        "2027-07-01",
+        "2027-07-16",
+        "2027-09-27",
+        "2027-10-12",
+        "2027-10-27",
+        "2027-11-11",
+        "2027-11-25",
+        "2027-12-11"
+      ],
+      "sample_date": "2027-01-05",
+      "visual_description": "Nandi (bull)",
+      "render_tier": "tier_2_observance"
+    },
+    {
+      "id": "chathurthi_viratham",
+      "kind": "illustration",
+      "tamil_label": "சதுர்த்தி விரதம்",
+      "english_label": "Chathurthi viratham",
+      "count": 13,
+      "dates": [
+        "2027-01-11",
+        "2027-02-10",
+        "2027-03-12",
+        "2027-04-10",
+        "2027-05-09",
+        "2027-06-08",
+        "2027-07-07",
+        "2027-08-05",
+        "2027-09-04",
+        "2027-10-03",
+        "2027-11-02",
+        "2027-12-02",
+        "2027-12-31"
+      ],
+      "sample_date": "2027-01-11",
+      "visual_description": "Lord Ganesha",
+      "render_tier": "tier_2_observance"
+    },
+    {
+      "id": "madha_sivarathiri",
+      "kind": "illustration",
+      "tamil_label": "மாத சிவராத்திரி",
+      "english_label": "Monthly Sivarathiri",
+      "count": 12,
+      "dates": [
+        "2027-01-06",
+        "2027-02-04",
+        "2027-04-05",
+        "2027-05-04",
+        "2027-06-03",
+        "2027-07-02",
+        "2027-07-31",
+        "2027-08-30",
+        "2027-09-28",
+        "2027-10-27",
+        "2027-11-26",
+        "2027-12-26"
+      ],
+      "sample_date": "2027-01-06",
+      "visual_description": "Lord Shiva with trident",
+      "render_tier": "tier_4_label_badge"
+    },
+    {
+      "id": "sashti_viratham",
+      "kind": "illustration",
+      "tamil_label": "ஷஷ்டி விரதம்",
+      "english_label": "Sashti viratham",
+      "count": 12,
+      "dates": [
+        "2027-01-13",
+        "2027-02-12",
+        "2027-03-14",
+        "2027-04-12",
+        "2027-05-11",
+        "2027-06-10",
+        "2027-07-09",
+        "2027-08-07",
+        "2027-09-06",
+        "2027-10-05",
+        "2027-11-04",
+        "2027-12-04"
+      ],
+      "sample_date": "2027-01-13",
+      "visual_description": "Lord Murugan (young deity with vel)",
+      "render_tier": "tier_2_observance"
+    },
+    {
+      "id": "theipirai_sashti_viratham",
+      "kind": "illustration",
+      "tamil_label": "தேய்பிறை ஷஷ்டி விரதம்",
+      "english_label": "Waning-moon Sashti viratham",
+      "count": 12,
+      "dates": [
+        "2027-01-27",
+        "2027-02-26",
+        "2027-03-28",
+        "2027-04-26",
+        "2027-05-26",
+        "2027-06-25",
+        "2027-07-24",
+        "2027-08-23",
+        "2027-09-21",
+        "2027-10-21",
+        "2027-11-19",
+        "2027-12-18"
+      ],
+      "sample_date": "2027-01-27",
+      "visual_description": "Lord Murugan (young deity with vel)",
+      "render_tier": "tier_4_label_badge"
+    },
+    {
+      "id": "sankatahara_chathurthi",
+      "kind": "illustration",
+      "tamil_label": "சங்கடஹர சதுர்த்தி",
+      "english_label": "Sankatahara Chathurthi",
+      "count": 11,
+      "dates": [
+        "2027-01-25",
+        "2027-02-24",
+        "2027-03-25",
+        "2027-04-24",
+        "2027-05-24",
+        "2027-06-22",
+        "2027-07-22",
+        "2027-09-19",
+        "2027-10-18",
+        "2027-11-17",
+        "2027-12-16"
+      ],
+      "sample_date": "2027-01-25",
+      "visual_description": "Lord Ganesha",
+      "render_tier": "tier_4_label_badge"
+    },
+    {
+      "id": "karthigai_viratham",
+      "kind": "illustration",
+      "tamil_label": "கார்த்திகை விரதம்",
+      "english_label": "Karthigai viratham",
+      "count": 10,
+      "dates": [
+        "2027-02-14",
+        "2027-03-13",
+        "2027-04-09",
+        "2027-05-07",
+        "2027-06-03",
+        "2027-07-01",
+        "2027-07-28",
+        "2027-08-24",
+        "2027-09-20",
+        "2027-10-18"
+      ],
+      "sample_date": "2027-02-14",
+      "visual_description": "Lord Murugan",
+      "render_tier": "tier_4_label_badge"
+    },
+    {
+      "id": "sarva_amavasai",
+      "kind": "illustration",
+      "tamil_label": "சர்வ அமாவாசை",
+      "english_label": "Sarva Amavasai",
+      "count": 8,
+      "dates": [
+        "2027-01-07",
+        "2027-03-08",
+        "2027-04-06",
+        "2027-05-06",
+        "2027-06-04",
+        "2027-07-03",
+        "2027-08-31",
+        "2027-10-29"
+      ],
+      "sample_date": "2027-01-07",
+      "visual_description": "Illustration for சர்வ அமாவாசை (caption printed beneath)",
+      "label_variants": [
+        "சர்வ அமாவாசை",
+        "சர்வ அமாவாஸ்யை"
+      ],
+      "render_tier": "tier_4_label_badge"
+    },
+    {
+      "id": "vasthu_naal",
+      "kind": "illustration",
+      "tamil_label": "வாஸ்து நாள்",
+      "english_label": "Vasthu day",
+      "count": 8,
+      "dates": [
+        "2027-01-26",
+        "2027-03-06",
+        "2027-04-23",
+        "2027-06-04",
+        "2027-07-27",
+        "2027-08-23",
+        "2027-10-28",
+        "2027-11-24"
+      ],
+      "sample_date": "2027-01-26",
+      "visual_description": "House / building drawing",
+      "render_tier": "tier_4_label_badge"
+    },
+    {
+      "id": "ishti_kaalam",
+      "kind": "illustration",
+      "tamil_label": "இஷ்டி காலம்",
+      "english_label": "Ishti kaalam",
+      "count": 7,
+      "dates": [
+        "2027-01-23",
+        "2027-04-21",
+        "2027-05-21",
+        "2027-06-05",
+        "2027-06-19",
+        "2027-09-01",
+        "2027-09-16"
+      ],
+      "sample_date": "2027-01-23",
+      "visual_description": "Illustration for இஷ்டி காலம் (caption printed beneath)",
+      "render_tier": "tier_4_label_badge"
+    },
+    {
+      "id": "thiruvonam_viratham",
+      "kind": "illustration",
+      "tamil_label": "திருவோண விரதம்",
+      "english_label": "Thiruvonam viratham",
+      "count": 7,
+      "dates": [
+        "2027-01-09",
+        "2027-02-06",
+        "2027-03-05",
+        "2027-04-01",
+        "2027-04-29",
+        "2027-07-19",
+        "2027-08-16"
+      ],
+      "sample_date": "2027-01-09",
+      "visual_description": "Illustration for திருவோண விரதம் (caption printed beneath)",
+      "render_tier": "tier_4_label_badge"
+    },
+    {
+      "id": "pournami_illustration",
+      "kind": "illustration",
+      "tamil_label": "பௌர்ணமி",
+      "english_label": "Pournami",
+      "count": 4,
+      "dates": [
+        "2027-03-22",
+        "2027-06-18",
+        "2027-08-16",
+        "2027-10-15"
+      ],
+      "sample_date": "2027-03-22",
+      "visual_description": "Illustration for பௌர்ணமி (caption printed beneath)",
+      "render_tier": "tier_4_label_badge"
+    },
+    {
+      "id": "ekadashi",
+      "kind": "illustration",
+      "tamil_label": "ஏகாதசி",
+      "english_label": "Ekadashi",
+      "count": 3,
+      "dates": [
+        "2027-04-02",
+        "2027-08-13",
+        "2027-10-25"
+      ],
+      "sample_date": "2027-04-02",
+      "visual_description": "Temple gopuram / Lord Venkateswara motif",
+      "render_tier": "tier_4_label_badge"
+    },
+    {
+      "id": "sani_pradosham",
+      "kind": "illustration",
+      "tamil_label": "சனிப் பிரதோஷம்",
+      "english_label": "Saturday Pradosham",
+      "count": 3,
+      "dates": [
+        "2027-03-20",
+        "2027-08-14",
+        "2027-12-25"
+      ],
+      "sample_date": "2027-03-20",
+      "visual_description": "Nandi (bull)",
+      "render_tier": "tier_4_label_badge"
+    },
+    {
+      "id": "sri_anumaan_jayanthi",
+      "kind": "illustration",
+      "tamil_label": "ஸ்ரீ அனுமந் ஜெயந்தி",
+      "english_label": "Sri Hanuman Jayanthi",
+      "count": 2,
+      "dates": [
+        "2027-01-07",
+        "2027-12-27"
+      ],
+      "sample_date": "2027-01-07",
+      "visual_description": "Illustration for ஸ்ரீ அனுமந் ஜெயந்தி (caption printed beneath)",
+      "legacy_id": "illus_02",
+      "render_tier": "tier_4_label_badge"
+    },
+    {
+      "id": "vaishnava_ekadashi",
+      "kind": "illustration",
+      "tamil_label": "வைஷ்ணவ ஏகாதசி",
+      "english_label": "Vaishnava Ekadashi",
+      "count": 2,
+      "dates": [
+        "2027-01-19",
+        "2027-06-15"
+      ],
+      "sample_date": "2027-01-19",
+      "visual_description": "Temple gopuram / Lord Venkateswara motif",
+      "render_tier": "tier_4_label_badge"
+    },
+    {
+      "id": "variyar_swamigal_thotram",
+      "kind": "illustration",
+      "tamil_label": "வாரியார் சுவாமிகள் தோற்றம்",
+      "english_label": "Kirupananda Variyar Swamigal Day",
+      "count": 2,
+      "dates": [
+        "2027-08-25",
+        "2027-11-07"
+      ],
+      "sample_date": "2027-08-25",
+      "visual_description": "Illustration for வாரியார் சுவாமிகள் தோற்றம் (caption printed beneath)",
+      "legacy_id": "illus_64",
+      "render_tier": "tier_4_label_badge"
+    },
+    {
+      "id": "aadi_perukku",
+      "kind": "illustration",
+      "tamil_label": "ஆடிப் பெருக்கு",
+      "english_label": "Aadi Perukku",
+      "count": 1,
+      "dates": [
+        "2027-08-03"
+      ],
+      "sample_date": "2027-08-03",
+      "visual_description": "Illustration for ஆடிப் பெருக்கு (caption printed beneath)",
+      "legacy_id": "illus_54",
+      "render_tier": "tier_4_label_badge"
+    },
+    {
+      "id": "aadi_pooram",
+      "kind": "illustration",
+      "tamil_label": "ஆடிப்பூரம்",
+      "english_label": "Aadi Pooram",
+      "count": 1,
+      "dates": [
+        "2027-08-05"
+      ],
+      "sample_date": "2027-08-05",
+      "visual_description": "Illustration for ஆடிப்பூரம் (caption printed beneath)",
+      "legacy_id": "illus_55",
+      "render_tier": "tier_4_label_badge"
+    },
+    {
+      "id": "aavani_avittam",
+      "kind": "illustration",
+      "tamil_label": "ஆவணி அவிட்டம்",
+      "english_label": "Aavani Avittam",
+      "count": 1,
+      "dates": [
+        "2027-08-17"
+      ],
+      "sample_date": "2027-08-17",
+      "visual_description": "Illustration for ஆவணி அவிட்டம் (caption printed beneath)",
+      "legacy_id": "illus_60",
+      "render_tier": "tier_4_label_badge"
+    },
+    {
+      "id": "aayudha_poojai",
+      "kind": "illustration",
+      "tamil_label": "ஆயுத பூஜை",
+      "english_label": "Ayudha Poojai",
+      "count": 1,
+      "dates": [
+        "2027-10-08"
+      ],
+      "sample_date": "2027-10-08",
+      "visual_description": "Illustration for ஆயுத பூஜை (caption printed beneath)",
+      "legacy_id": "illus_78",
+      "render_tier": "tier_3_festival"
+    },
+    {
+      "id": "abdul_kalam_pirantha_naal",
+      "kind": "illustration",
+      "tamil_label": "அப்துல் கலாம் பிறந்த நாள்",
+      "english_label": "Dr. A. P. J. Abdul Kalam Birthday",
+      "count": 1,
+      "dates": [
+        "2027-10-15"
+      ],
+      "sample_date": "2027-10-15",
+      "visual_description": "Illustration for அப்துல் கலாம் பிறந்த நாள் (caption printed beneath)",
+      "legacy_id": "illus_80",
+      "render_tier": "tier_4_label_badge"
+    },
+    {
+      "id": "agni_nakshathiram_mudivu",
+      "kind": "illustration",
+      "tamil_label": "அக்னி நட்சத்திரம் முடிவு",
+      "english_label": "Agni Nakshathiram ends",
+      "count": 1,
+      "dates": [
+        "2027-05-29"
+      ],
+      "sample_date": "2027-05-29",
+      "visual_description": "Illustration for அக்னி நட்சத்திரம் முடிவு (caption printed beneath)",
+      "legacy_id": "illus_48",
+      "render_tier": "tier_4_label_badge"
+    },
+    {
+      "id": "agni_nakshathiram_thuvakkam",
+      "kind": "illustration",
+      "tamil_label": "அக்னி நட்சத்திரம் துவக்கம்",
+      "english_label": "Agni Nakshathiram begins",
+      "count": 1,
+      "dates": [
+        "2027-05-04"
+      ],
+      "sample_date": "2027-05-04",
+      "visual_description": "Illustration for அக்னி நட்சத்திரம் துவக்கம் (caption printed beneath)",
+      "legacy_id": "illus_40",
+      "render_tier": "tier_4_label_badge"
+    },
+    {
+      "id": "akshaya_thrithiyai",
+      "kind": "illustration",
+      "tamil_label": "அட்சய திரிதியை",
+      "english_label": "Akshaya Tritiya",
+      "count": 1,
+      "dates": [
+        "2027-05-09"
+      ],
+      "sample_date": "2027-05-09",
+      "visual_description": "Illustration for அட்சய திரிதியை (caption printed beneath)",
+      "legacy_id": "illus_41",
+      "render_tier": "tier_4_label_badge"
+    },
+    {
+      "id": "ambedkar_ninaivu_naal",
+      "kind": "illustration",
+      "tamil_label": "அம்பேத்கார் நினைவு நாள்",
+      "english_label": "Dr. B. R. Ambedkar Remembrance Day (Mahaparinirvan Day)",
+      "count": 1,
+      "dates": [
+        "2027-12-06"
+      ],
+      "sample_date": "2027-12-06",
+      "visual_description": "Illustration for அம்பேத்கார் நினைவு நாள் (grayscale sheet, no caption printed; identified by motif + day summary)",
+      "legacy_id": "illus_88",
+      "render_tier": "tier_4_label_badge"
+    },
+    {
+      "id": "ambedkar_pirantha_naal",
+      "kind": "illustration",
+      "tamil_label": "அம்பேத்கர் பிறந்தநாள்",
+      "english_label": "Dr. B. R. Ambedkar Birthday",
+      "count": 1,
+      "dates": [
+        "2027-04-14"
+      ],
+      "sample_date": "2027-04-14",
+      "visual_description": "Illustration for அம்பேத்கர் பிறந்தநாள் (caption printed beneath)",
+      "legacy_id": "illus_33",
+      "render_tier": "tier_3_festival"
+    },
+    {
+      "id": "arignar_anna_pirantha_naal",
+      "kind": "illustration",
+      "tamil_label": "அறிஞர் அண்ணா பிறந்த நாள்",
+      "english_label": "Arignar C. N. Annadurai Birthday",
+      "count": 1,
+      "dates": [
+        "2027-09-15"
+      ],
+      "sample_date": "2027-09-15",
+      "visual_description": "Illustration for அறிஞர் அண்ணா பிறந்த நாள் (caption printed beneath)",
+      "legacy_id": "illus_69",
+      "render_tier": "tier_4_label_badge"
+    },
+    {
+      "id": "armed_forces_flag_day",
+      "kind": "illustration",
+      "tamil_label": "இந்திய படை வீரர் கொடி நாள்",
+      "english_label": "Armed Forces Flag Day",
+      "count": 1,
+      "dates": [
+        "2027-12-07"
+      ],
+      "sample_date": "2027-12-07",
+      "visual_description": "Soldiers saluting the national flag with caption ARMED FORCES FLAG DAY",
+      "render_tier": "tier_4_label_badge"
+    },
+    {
+      "id": "ayya_vaikundar_avathara_thinam",
+      "kind": "illustration",
+      "tamil_label": "அய்யா வைகுண்டர் அவதார தினம்",
+      "english_label": "Ayya Vaikundar Avatar Day",
+      "count": 1,
+      "dates": [
+        "2027-03-04"
+      ],
+      "sample_date": "2027-03-04",
+      "visual_description": "Illustration for அய்யா வைகுண்டர் அவதார தினம் (caption printed beneath)",
+      "legacy_id": "illus_25",
+      "render_tier": "tier_4_label_badge"
+    },
+    {
+      "id": "ayyappan_maalai_aniyum_vizha",
+      "kind": "illustration",
+      "tamil_label": "ஐயப்ப பக்தர்கள் மாலையணியும் விழா",
+      "english_label": "Ayyappa devotees wearing the mala (Mandalakalam begins)",
+      "count": 1,
+      "dates": [
+        "2027-11-17"
+      ],
+      "sample_date": "2027-11-17",
+      "visual_description": "Ayyappan seated, flanked by two lamps",
+      "render_tier": "tier_4_label_badge"
+    },
+    {
+      "id": "bakrid_pandigai",
+      "kind": "illustration",
+      "tamil_label": "பக்ரீத் பண்டிகை",
+      "english_label": "Bakrid (Eid-ul-Adha)",
+      "count": 1,
+      "dates": [
+        "2027-05-17"
+      ],
+      "sample_date": "2027-05-17",
+      "visual_description": "Illustration for பக்ரீத் பண்டிகை (caption printed beneath)",
+      "legacy_id": "illus_44",
+      "render_tier": "tier_3_festival"
+    },
+    {
+      "id": "bharathiyar_pirantha_naal",
+      "kind": "illustration",
+      "tamil_label": "மகாகவி பாரதியார் பிறந்த நாள்",
+      "english_label": "Mahakavi Subramania Bharathiyar Birthday",
+      "count": 1,
+      "dates": [
+        "2027-12-11"
+      ],
+      "sample_date": "2027-12-11",
+      "visual_description": "Illustration for மகாகவி பாரதியார் பிறந்த நாள் (grayscale sheet, no caption printed; identified by motif + day summary)",
+      "legacy_id": "illus_89",
+      "render_tier": "tier_4_label_badge"
+    },
+    {
+      "id": "bhogi_pandigai",
+      "kind": "illustration",
+      "tamil_label": "போகிப் பண்டிகை",
+      "english_label": "Bhogi Festival",
+      "count": 1,
+      "dates": [
+        "2027-01-14"
+      ],
+      "sample_date": "2027-01-14",
+      "visual_description": "Illustration for போகிப் பண்டிகை (caption printed beneath)",
+      "legacy_id": "illus_05",
+      "render_tier": "tier_3_festival"
+    },
+    {
+      "id": "buddha_poornima",
+      "kind": "illustration",
+      "tamil_label": "புத்த பூர்ணிமா",
+      "english_label": "Buddha Purnima",
+      "count": 1,
+      "dates": [
+        "2027-05-20"
+      ],
+      "sample_date": "2027-05-20",
+      "visual_description": "Illustration for புத்த பூர்ணிமா (caption printed beneath)",
+      "legacy_id": "illus_45",
+      "render_tier": "tier_4_label_badge"
+    },
+    {
+      "id": "chandrasekarendra_saraswathi_thotram",
+      "kind": "illustration",
+      "tamil_label": "சந்திரசேகரேந்திர சரஸ்வதி சுவாமிகள் தோற்றம்",
+      "english_label": "Sri Chandrasekarendra Saraswathi Swamigal Jayanthi",
+      "count": 1,
+      "dates": [
+        "2027-05-20"
+      ],
+      "sample_date": "2027-05-20",
+      "visual_description": "Illustration for சந்திரசேகரேந்திர சரஸ்வதி சுவாமிகள் தோற்றம் (caption printed beneath)",
+      "legacy_id": "illus_47",
+      "render_tier": "tier_4_label_badge"
+    },
+    {
+      "id": "chennai_thinam",
+      "kind": "illustration",
+      "tamil_label": "சென்னை தினம்",
+      "english_label": "Chennai Day (Madras Day)",
+      "count": 1,
+      "dates": [
+        "2027-08-22"
+      ],
+      "sample_date": "2027-08-22",
+      "visual_description": "Illustration for சென்னை தினம் (caption printed beneath)",
+      "legacy_id": "illus_62",
+      "render_tier": "tier_4_label_badge"
+    },
+    {
+      "id": "chithirai_pournami",
+      "kind": "illustration",
+      "tamil_label": "சித்ரா பௌர்ணமி",
+      "english_label": "Chithirai Pournami",
+      "count": 1,
+      "dates": [
+        "2027-04-20"
+      ],
+      "sample_date": "2027-04-20",
+      "visual_description": "Illustration for சித்ரா பௌர்ணமி (caption printed beneath)",
+      "legacy_id": "illus_37",
+      "render_tier": "tier_4_label_badge"
+    },
+    {
+      "id": "christmas",
+      "kind": "illustration",
+      "tamil_label": "கிறிஸ்துமஸ்",
+      "english_label": "Christmas",
+      "count": 1,
+      "dates": [
+        "2027-12-25"
+      ],
+      "sample_date": "2027-12-25",
+      "visual_description": "Illustration for கிறிஸ்துமஸ் (grayscale sheet, no caption printed; identified by motif + day summary)",
+      "legacy_id": "illus_92",
+      "render_tier": "tier_3_festival"
+    },
+    {
+      "id": "cm_joseph_vijay_pirantha_naal",
+      "kind": "illustration",
+      "tamil_label": "தமிழ்நாடு முதலமைச்சர் ச. ஜோசப் விஜய் பிறந்த நாள்",
+      "english_label": "Tamil Nadu Chief Minister C. Joseph Vijay Birthday",
+      "count": 1,
+      "dates": [
+        "2027-06-22"
+      ],
+      "sample_date": "2027-06-22",
+      "visual_description": "Illustration for தமிழ்நாடு முதலமைச்சர் ச. ஜோசப் விஜய் பிறந்த நாள் (caption printed beneath)",
+      "legacy_id": "illus_51",
+      "render_tier": "tier_4_label_badge"
+    },
+    {
+      "id": "deepavali",
+      "kind": "illustration",
+      "tamil_label": "இனிய தீபாவளி வாழ்த்துக்கள்",
+      "english_label": "Deepavali",
+      "count": 1,
+      "dates": [
+        "2027-10-28"
+      ],
+      "sample_date": "2027-10-28",
+      "visual_description": "Illustration for இனிய தீபாவளி வாழ்த்துக்கள் (caption printed beneath)",
+      "label_variants": [
+        "இனிய தீபாவளி வாழ்த்துக்கள்"
+      ],
+      "legacy_id": "illus_81",
+      "render_tier": "tier_3_festival"
+    },
+    {
+      "id": "deva_matha_pirantha_naal",
+      "kind": "illustration",
+      "tamil_label": "தேவ மாதா பிறந்த நாள்",
+      "english_label": "Nativity of Mary",
+      "count": 1,
+      "dates": [
+        "2027-09-08"
+      ],
+      "sample_date": "2027-09-08",
+      "visual_description": "Illustration for தேவ மாதா பிறந்த நாள் (caption printed beneath)",
+      "legacy_id": "illus_67",
+      "render_tier": "tier_4_label_badge"
+    },
+    {
+      "id": "devamatha_kaatchiyaruliya_thinam",
+      "kind": "illustration",
+      "tamil_label": "தேவமாதா காட்சியருளிய தினம்",
+      "english_label": "Our Lady of Apparition (Mary)",
+      "count": 1,
+      "dates": [
+        "2027-07-02"
+      ],
+      "sample_date": "2027-07-02",
+      "visual_description": "Illustration for தேவமாதா காட்சியருளிய தினம் (caption printed beneath)",
+      "legacy_id": "illus_52",
+      "render_tier": "tier_4_label_badge"
+    },
+    {
+      "id": "devamatha_karuvutra_thirunaal",
+      "kind": "illustration",
+      "tamil_label": "தேவமாதா கருவுற்ற திருநாள்",
+      "english_label": "Immaculate Conception of Mary (Feast)",
+      "count": 1,
+      "dates": [
+        "2027-12-08"
+      ],
+      "sample_date": "2027-12-08",
+      "visual_description": "Virgin Mary holding the infant Jesus with a star halo",
+      "render_tier": "tier_4_label_badge"
+    },
+    {
+      "id": "devamatha_parisutharana_thirunaal",
+      "kind": "illustration",
+      "tamil_label": "தேவமாதா பரிசுத்தரான திருநாள்",
+      "english_label": "Presentation of the Lord / Purification of Mary",
+      "count": 1,
+      "dates": [
+        "2027-02-02"
+      ],
+      "sample_date": "2027-02-02",
+      "visual_description": "Illustration for தேவமாதா பரிசுத்தரான திருநாள் (caption printed beneath)",
+      "legacy_id": "illus_14",
+      "render_tier": "tier_4_label_badge"
+    },
+    {
+      "id": "easter",
+      "kind": "illustration",
+      "tamil_label": "ஈஸ்டர்",
+      "english_label": "Easter",
+      "count": 1,
+      "dates": [
+        "2027-03-28"
+      ],
+      "sample_date": "2027-03-28",
+      "visual_description": "Illustration for ஈஸ்டர் (caption printed beneath)",
+      "legacy_id": "illus_31",
+      "render_tier": "tier_3_festival"
+    },
+    {
+      "id": "edappadi_palaniswami_pirantha_naal",
+      "kind": "illustration",
+      "tamil_label": "எடப்பாடி க. பழனிசாமி பிறந்தநாள்",
+      "english_label": "Edappadi K. Palaniswami Birthday",
+      "count": 1,
+      "dates": [
+        "2027-05-12"
+      ],
+      "sample_date": "2027-05-12",
+      "visual_description": "Illustration for எடப்பாடி க. பழனிசாமி பிறந்தநாள் (caption printed beneath)",
+      "legacy_id": "illus_43",
+      "render_tier": "tier_4_label_badge"
+    },
+    {
+      "id": "gandhi_jayanthi",
+      "kind": "illustration",
+      "tamil_label": "காந்தி ஜெயந்தி",
+      "english_label": "Gandhi Jayanthi",
+      "count": 1,
+      "dates": [
+        "2027-10-02"
+      ],
+      "sample_date": "2027-10-02",
+      "visual_description": "Illustration for காந்தி ஜெயந்தி (caption printed beneath)",
+      "legacy_id": "illus_75",
+      "render_tier": "tier_3_festival"
+    },
+    {
+      "id": "gokulashtami",
+      "kind": "illustration",
+      "tamil_label": "கோகுலாஷ்டமி",
+      "english_label": "Gokulashtami (Krishna Jayanthi)",
+      "count": 1,
+      "dates": [
+        "2027-08-24"
+      ],
+      "sample_date": "2027-08-24",
+      "visual_description": "Illustration for கோகுலாஷ்டமி (caption printed beneath)",
+      "legacy_id": "illus_63",
+      "render_tier": "tier_3_festival"
+    },
+    {
+      "id": "holi_pandigai",
+      "kind": "illustration",
+      "tamil_label": "ஹோலிப் பண்டிகை",
+      "english_label": "Holi",
+      "count": 1,
+      "dates": [
+        "2027-03-21"
+      ],
+      "sample_date": "2027-03-21",
+      "visual_description": "Illustration for ஹோலிப் பண்டிகை (caption printed beneath)",
+      "legacy_id": "illus_28",
+      "render_tier": "tier_3_festival"
+    },
+    {
+      "id": "india_independence_day",
+      "kind": "illustration",
+      "tamil_label": "இந்திய சுதந்திர தினம்",
+      "english_label": "Independence Day of India",
+      "count": 1,
+      "dates": [
+        "2027-08-15"
+      ],
+      "sample_date": "2027-08-15",
+      "visual_description": "Illustration for இந்திய சுதந்திர தினம் (caption printed beneath)",
+      "legacy_id": "illus_58",
+      "render_tier": "tier_3_festival"
+    },
+    {
+      "id": "india_republic_day",
+      "kind": "illustration",
+      "tamil_label": "இந்திய குடியரசு தினம்",
+      "english_label": "Republic Day of India",
+      "count": 1,
+      "dates": [
+        "2027-01-26"
+      ],
+      "sample_date": "2027-01-26",
+      "visual_description": "Illustration for இந்திய குடியரசு தினம் (caption printed beneath)",
+      "legacy_id": "illus_13",
+      "render_tier": "tier_3_festival"
+    },
+    {
+      "id": "indira_gandhi_pirantha_naal",
+      "kind": "illustration",
+      "tamil_label": "இந்திரா காந்தி பிறந்த நாள்",
+      "english_label": "Indira Gandhi Birthday",
+      "count": 1,
+      "dates": [
+        "2027-11-19"
+      ],
+      "sample_date": "2027-11-19",
+      "visual_description": "Illustration for இந்திரா காந்தி பிறந்த நாள் (grayscale sheet, no caption printed; identified by motif + day summary)",
+      "legacy_id": "illus_85",
+      "render_tier": "tier_4_label_badge"
+    },
+    {
+      "id": "jawaharlal_nehru_pirantha_naal",
+      "kind": "illustration",
+      "tamil_label": "ஜவஹர்லால் நேரு பிறந்த நாள்",
+      "english_label": "Jawaharlal Nehru Birthday (Children's Day)",
+      "count": 1,
+      "dates": [
+        "2027-11-14"
+      ],
+      "sample_date": "2027-11-14",
+      "visual_description": "Illustration for ஜவஹர்லால் நேரு பிறந்த நாள் (grayscale sheet, no caption printed; identified by motif + day summary)",
+      "legacy_id": "illus_83",
+      "render_tier": "tier_4_label_badge"
+    },
+    {
+      "id": "jayalalithaa_ninaivu_naal",
+      "kind": "illustration",
+      "tamil_label": "செல்வி ஜெ. ஜெயலலிதா நினைவு நாள்",
+      "english_label": "J. Jayalalithaa Remembrance Day",
+      "count": 1,
+      "dates": [
+        "2027-12-05"
+      ],
+      "sample_date": "2027-12-05",
+      "visual_description": "Illustration for செல்வி ஜெ. ஜெயலலிதா நினைவு நாள் (grayscale sheet, no caption printed; identified by motif + day summary)",
+      "legacy_id": "illus_87",
+      "render_tier": "tier_4_label_badge"
+    },
+    {
+      "id": "jayalalithaa_pirantha_naal",
+      "kind": "illustration",
+      "tamil_label": "செல்வி ஜெ. ஜெயலலிதா பிறந்த நாள்",
+      "english_label": "J. Jayalalithaa Birthday",
+      "count": 1,
+      "dates": [
+        "2027-02-24"
+      ],
+      "sample_date": "2027-02-24",
+      "visual_description": "Illustration for செல்வி ஜெ. ஜெயலலிதா பிறந்த நாள் (caption printed beneath)",
+      "legacy_id": "illus_23",
+      "render_tier": "tier_4_label_badge"
+    },
+    {
+      "id": "kalaignar_karunanidhi_pirantha_naal",
+      "kind": "illustration",
+      "tamil_label": "கலைஞர் மு. கருணாநிதி பிறந்த நாள்",
+      "english_label": "Kalaignar M. Karunanidhi Birthday",
+      "count": 1,
+      "dates": [
+        "2027-06-03"
+      ],
+      "sample_date": "2027-06-03",
+      "visual_description": "Illustration for கலைஞர் மு. கருணாநிதி பிறந்த நாள் (caption printed beneath)",
+      "legacy_id": "illus_49",
+      "render_tier": "tier_4_label_badge"
+    },
+    {
+      "id": "kallazhagar_vaigai_ezhuntharulal",
+      "kind": "illustration",
+      "tamil_label": "கள்ளழகர் வைகை எழுந்தருளல்",
+      "english_label": "Kallazhagar entering the Vaigai",
+      "count": 1,
+      "dates": [
+        "2027-04-20"
+      ],
+      "sample_date": "2027-04-20",
+      "visual_description": "Illustration for கள்ளழகர் வைகை எழுந்தருளல் (caption printed beneath)",
+      "legacy_id": "illus_38",
+      "render_tier": "tier_4_label_badge"
+    },
+    {
+      "id": "kamarajar_pirantha_naal",
+      "kind": "illustration",
+      "tamil_label": "பெருந்தலைவர் காமராஜர் பிறந்த நாள்",
+      "english_label": "Perunthalaivar K. Kamaraj Birthday",
+      "count": 1,
+      "dates": [
+        "2027-07-15"
+      ],
+      "sample_date": "2027-07-15",
+      "visual_description": "Illustration for பெருந்தலைவர் காமராஜர் பிறந்த நாள் (caption printed beneath)",
+      "legacy_id": "illus_53",
+      "render_tier": "tier_4_label_badge"
+    },
+    {
+      "id": "karthar_roobam_maariya_thinam",
+      "kind": "illustration",
+      "tamil_label": "கர்த்தர் ரூபம் மாறிய தினம்",
+      "english_label": "Transfiguration of the Lord",
+      "count": 1,
+      "dates": [
+        "2027-08-06"
+      ],
+      "sample_date": "2027-08-06",
+      "visual_description": "Illustration for கர்த்தர் ரூபம் மாறிய தினம் (caption printed beneath)",
+      "legacy_id": "illus_56",
+      "render_tier": "tier_4_label_badge"
+    },
+    {
+      "id": "maattu_pongal",
+      "kind": "illustration",
+      "tamil_label": "மாட்டுப் பொங்கல்",
+      "english_label": "Maattu Pongal",
+      "count": 1,
+      "dates": [
+        "2027-01-16"
+      ],
+      "sample_date": "2027-01-16",
+      "visual_description": "Illustration for மாட்டுப் பொங்கல் (caption printed beneath)",
+      "legacy_id": "illus_07",
+      "render_tier": "tier_3_festival"
+    },
+    {
+      "id": "maha_sankatahara_chathurthi",
+      "kind": "illustration",
+      "tamil_label": "மஹா சங்கடஹர சதுர்த்தி",
+      "english_label": "Maha Sankatahara Chathurthi",
+      "count": 1,
+      "dates": [
+        "2027-08-20"
+      ],
+      "sample_date": "2027-08-20",
+      "visual_description": "Lord Ganesha",
+      "render_tier": "tier_4_label_badge"
+    },
+    {
+      "id": "maha_sivarathiri",
+      "kind": "illustration",
+      "tamil_label": "மஹா சிவராத்திரி",
+      "english_label": "Maha Shivaratri",
+      "count": 1,
+      "dates": [
+        "2027-03-06"
+      ],
+      "sample_date": "2027-03-06",
+      "visual_description": "Illustration for மஹா சிவராத்திரி (caption printed beneath)",
+      "legacy_id": "illus_26",
+      "render_tier": "tier_3_festival"
+    },
+    {
+      "id": "mahabharani",
+      "kind": "illustration",
+      "tamil_label": "மஹாபரணி",
+      "english_label": "Mahabharani",
+      "count": 1,
+      "dates": [
+        "2027-09-20"
+      ],
+      "sample_date": "2027-09-20",
+      "visual_description": "Illustration for மஹாபரணி (caption printed beneath)",
+      "legacy_id": "illus_72",
+      "render_tier": "tier_4_label_badge"
+    },
+    {
+      "id": "mahalakshmi_viratham",
+      "kind": "illustration",
+      "tamil_label": "மஹாலெட்சுமி விரதம்",
+      "english_label": "Mahalakshmi Viratham",
+      "count": 1,
+      "dates": [
+        "2027-09-05"
+      ],
+      "sample_date": "2027-09-05",
+      "visual_description": "Illustration for மஹாலெட்சுமி விரதம் (caption printed beneath)",
+      "legacy_id": "illus_66",
+      "render_tier": "tier_4_label_badge"
+    },
+    {
+      "id": "mahalaya_amavasai",
+      "kind": "illustration",
+      "tamil_label": "மஹாளய அமாவாஸ்யை",
+      "english_label": "Mahalaya Amavasai",
+      "count": 1,
+      "dates": [
+        "2027-09-29"
+      ],
+      "sample_date": "2027-09-29",
+      "visual_description": "Illustration for மஹாளய அமாவாஸ்யை (caption printed beneath)",
+      "legacy_id": "illus_73",
+      "render_tier": "tier_4_label_badge"
+    },
+    {
+      "id": "mahaveer_jayanthi",
+      "kind": "illustration",
+      "tamil_label": "மஹாவீர் ஜெயந்தி",
+      "english_label": "Mahavir Jayanti",
+      "count": 1,
+      "dates": [
+        "2027-04-19"
+      ],
+      "sample_date": "2027-04-19",
+      "visual_description": "Illustration for மஹாவீர் ஜெயந்தி (caption printed beneath)",
+      "legacy_id": "illus_36",
+      "render_tier": "tier_3_festival"
+    },
+    {
+      "id": "makara_jothi_darisanam",
+      "kind": "illustration",
+      "tamil_label": "மகரஜோதி தரிசனம்",
+      "english_label": "Makara Jyothi Darisanam (Sabarimala)",
+      "count": 1,
+      "dates": [
+        "2027-01-14"
+      ],
+      "sample_date": "2027-01-14",
+      "visual_description": "Illustration for மகரஜோதி தரிசனம் (caption printed beneath)",
+      "legacy_id": "illus_04",
+      "render_tier": "tier_4_label_badge"
+    },
+    {
+      "id": "malaysia_national_day",
+      "kind": "illustration",
+      "tamil_label": "மலேசியா சுதந்திர தினம்",
+      "english_label": "Malaysia National Day",
+      "count": 1,
+      "dates": [
+        "2027-08-31"
+      ],
+      "sample_date": "2027-08-31",
+      "visual_description": "Illustration for Malaysia National Day (caption printed beneath)",
+      "legacy_id": "illus_malaysia_national_day",
+      "label_variants": [
+        "Malaysia National Day (printed caption)"
+      ],
+      "render_tier": "tier_4_label_badge"
+    },
+    {
+      "id": "masi_magam",
+      "kind": "illustration",
+      "tamil_label": "மாசி மகம்",
+      "english_label": "Masi Magam",
+      "count": 1,
+      "dates": [
+        "2027-02-21"
+      ],
+      "sample_date": "2027-02-21",
+      "visual_description": "Illustration for மாசி மகம் (caption printed beneath)",
+      "legacy_id": "illus_22",
+      "render_tier": "tier_4_label_badge"
+    },
+    {
+      "id": "may_day",
+      "kind": "illustration",
+      "tamil_label": "மே தினம்",
+      "english_label": "May Day (Labour Day)",
+      "count": 1,
+      "dates": [
+        "2027-05-01"
+      ],
+      "sample_date": "2027-05-01",
+      "visual_description": "Illustration for மே தினம் (caption printed beneath)",
+      "legacy_id": "illus_39",
+      "render_tier": "tier_3_festival"
+    },
+    {
+      "id": "meeladi_nabi",
+      "kind": "illustration",
+      "tamil_label": "மீலாடி நபி",
+      "english_label": "Milad-un-Nabi",
+      "count": 1,
+      "dates": [
+        "2027-08-15"
+      ],
+      "sample_date": "2027-08-15",
+      "visual_description": "Illustration for மீலாடி நபி (caption printed beneath)",
+      "legacy_id": "illus_59",
+      "render_tier": "tier_3_festival"
+    },
+    {
+      "id": "mgr_periyar_ninaivu_naal",
+      "kind": "illustration",
+      "tamil_label": "எம்.ஜி.ஆர், பெரியார் நினைவு நாள்",
+      "english_label": "M. G. R. and Periyar Remembrance Day",
+      "count": 1,
+      "dates": [
+        "2027-12-24"
+      ],
+      "sample_date": "2027-12-24",
+      "visual_description": "Illustration for எம்.ஜி.ஆர், பெரியார் நினைவு நாள் (grayscale sheet, no caption printed; identified by motif + day summary)",
+      "legacy_id": "illus_91",
+      "render_tier": "tier_4_label_badge"
+    },
+    {
+      "id": "mgr_pirantha_naal",
+      "kind": "illustration",
+      "tamil_label": "எம். ஜி. ஆர். பிறந்த நாள்",
+      "english_label": "M. G. Ramachandran (MGR) Birthday",
+      "count": 1,
+      "dates": [
+        "2027-01-17"
+      ],
+      "sample_date": "2027-01-17",
+      "visual_description": "Illustration for எம். ஜி. ஆர். பிறந்த நாள் (caption printed beneath)",
+      "legacy_id": "illus_09",
+      "render_tier": "tier_4_label_badge"
+    },
+    {
+      "id": "mk_stalin_pirantha_naal",
+      "kind": "illustration",
+      "tamil_label": "மு.க.ஸ்டாலின் பிறந்தநாள்",
+      "english_label": "M. K. Stalin Birthday",
+      "count": 1,
+      "dates": [
+        "2027-03-01"
+      ],
+      "sample_date": "2027-03-01",
+      "visual_description": "Illustration for மு.க.ஸ்டாலின் பிறந்தநாள் (caption printed beneath)",
+      "legacy_id": "illus_24",
+      "render_tier": "tier_4_label_badge"
+    },
+    {
+      "id": "moharam_pandigai",
+      "kind": "illustration",
+      "tamil_label": "மொஹரம் பண்டிகை",
+      "english_label": "Muharram",
+      "count": 1,
+      "dates": [
+        "2027-06-16"
+      ],
+      "sample_date": "2027-06-16",
+      "visual_description": "Illustration for மொஹரம் பண்டிகை (caption printed beneath)",
+      "legacy_id": "illus_50",
+      "render_tier": "tier_3_festival"
+    },
+    {
+      "id": "ms_subbulakshmi_ninaivu_naal",
+      "kind": "illustration",
+      "tamil_label": "எம்.எஸ். சுப்புலெக்ஷ்மி நினைவு நாள்",
+      "english_label": "M. S. Subbulakshmi Remembrance Day",
+      "count": 1,
+      "dates": [
+        "2027-12-11"
+      ],
+      "sample_date": "2027-12-11",
+      "visual_description": "Portrait of an elderly woman with bindi (M. S. Subbulakshmi)",
+      "render_tier": "tier_4_label_badge"
+    },
+    {
+      "id": "navarathiri_aarambam",
+      "kind": "illustration",
+      "tamil_label": "நவராத்திரி ஆரம்பம்",
+      "english_label": "Navaratri begins",
+      "count": 1,
+      "dates": [
+        "2027-09-30"
+      ],
+      "sample_date": "2027-09-30",
+      "visual_description": "Illustration for நவராத்திரி ஆரம்பம் (caption printed beneath)",
+      "legacy_id": "illus_74",
+      "render_tier": "tier_4_label_badge"
+    },
+    {
+      "id": "onam_pandigai",
+      "kind": "illustration",
+      "tamil_label": "ஓணம் பண்டிகை",
+      "english_label": "Onam",
+      "count": 1,
+      "dates": [
+        "2027-09-12"
+      ],
+      "sample_date": "2027-09-12",
+      "visual_description": "Illustration for ஓணம் பண்டிகை (caption printed beneath)",
+      "legacy_id": "illus_68",
+      "render_tier": "tier_3_festival"
+    },
+    {
+      "id": "panguni_uthiram",
+      "kind": "illustration",
+      "tamil_label": "பங்குனி உத்திரம்",
+      "english_label": "Panguni Uthiram",
+      "count": 1,
+      "dates": [
+        "2027-03-22"
+      ],
+      "sample_date": "2027-03-22",
+      "visual_description": "Illustration for பங்குனி உத்திரம் (caption printed beneath)",
+      "legacy_id": "illus_29",
+      "render_tier": "tier_4_label_badge"
+    },
+    {
+      "id": "paramahamsa_yoganandar_pirantha_naal",
+      "kind": "illustration",
+      "tamil_label": "பரமஹம்ச யோகானந்தர் பிறந்த நாள்",
+      "english_label": "Paramahamsa Yogananda Birthday",
+      "count": 1,
+      "dates": [
+        "2027-01-05"
+      ],
+      "sample_date": "2027-01-05",
+      "visual_description": "Illustration for பரமஹம்ச யோகானந்தர் பிறந்த நாள் (caption printed beneath)",
+      "legacy_id": "illus_01",
+      "render_tier": "tier_4_label_badge"
+    },
+    {
+      "id": "pasumpon_muthuramalinga_thevar_jayanthi",
+      "kind": "illustration",
+      "tamil_label": "பசும்பொன் முத்துராமலிங்க தேவர் ஜயந்தி",
+      "english_label": "Pasumpon Muthuramalinga Thevar Jayanthi",
+      "count": 1,
+      "dates": [
+        "2027-10-30"
+      ],
+      "sample_date": "2027-10-30",
+      "visual_description": "Illustration for பசும்பொன் முத்துராமலிங்க தேவர் ஜயந்தி (caption printed beneath)",
+      "legacy_id": "illus_82",
+      "render_tier": "tier_4_label_badge"
+    },
+    {
+      "id": "pm_narendra_modi_pirantha_naal",
+      "kind": "illustration",
+      "tamil_label": "பிரதமர் நரேந்திர மோடி பிறந்த நாள்",
+      "english_label": "Prime Minister Narendra Modi Birthday",
+      "count": 1,
+      "dates": [
+        "2027-09-17"
+      ],
+      "sample_date": "2027-09-17",
+      "visual_description": "Illustration for பிரதமர் நரேந்திர மோடி பிறந்த நாள் (caption printed beneath)",
+      "legacy_id": "illus_70",
+      "render_tier": "tier_4_label_badge"
+    },
+    {
+      "id": "punitha_velli",
+      "kind": "illustration",
+      "tamil_label": "புனித வெள்ளி",
+      "english_label": "Good Friday",
+      "count": 1,
+      "dates": [
+        "2027-03-26"
+      ],
+      "sample_date": "2027-03-26",
+      "visual_description": "Illustration for புனித வெள்ளி (caption printed beneath)",
+      "legacy_id": "illus_30",
+      "render_tier": "tier_3_festival"
+    },
+    {
+      "id": "rajiv_gandhi_pirantha_naal",
+      "kind": "illustration",
+      "tamil_label": "ராஜீவ் காந்தி பிறந்தநாள்",
+      "english_label": "Rajiv Gandhi Birthday",
+      "count": 1,
+      "dates": [
+        "2027-08-20"
+      ],
+      "sample_date": "2027-08-20",
+      "visual_description": "Illustration for ராஜீவ் காந்தி பிறந்தநாள் (caption printed beneath)",
+      "legacy_id": "illus_61",
+      "render_tier": "tier_4_label_badge"
+    },
+    {
+      "id": "ramakrishna_paramahamsar_thotram",
+      "kind": "illustration",
+      "tamil_label": "ராமகிருஷ்ண பரமஹம்சர் தோற்றம்",
+      "english_label": "Sri Ramakrishna Paramahamsa Birthday",
+      "count": 1,
+      "dates": [
+        "2027-02-18"
+      ],
+      "sample_date": "2027-02-18",
+      "visual_description": "Illustration for ராமகிருஷ்ண பரமஹம்சர் தோற்றம் (caption printed beneath)",
+      "legacy_id": "illus_21",
+      "render_tier": "tier_4_label_badge"
+    },
+    {
+      "id": "ramalan_muthal_thethi",
+      "kind": "illustration",
+      "tamil_label": "ரமலான் முதல் தேதி",
+      "english_label": "First Day of Ramzan",
+      "count": 1,
+      "dates": [
+        "2027-02-09"
+      ],
+      "sample_date": "2027-02-09",
+      "visual_description": "Illustration for ரமலான் முதல் தேதி (caption printed beneath)",
+      "legacy_id": "illus_17",
+      "render_tier": "tier_4_label_badge"
+    },
+    {
+      "id": "ramalan_pandigai",
+      "kind": "illustration",
+      "tamil_label": "ரமலான் பண்டிகை",
+      "english_label": "Ramzan (Eid-ul-Fitr)",
+      "count": 1,
+      "dates": [
+        "2027-03-10"
+      ],
+      "sample_date": "2027-03-10",
+      "visual_description": "Illustration for ரமலான் பண்டிகை (caption printed beneath)",
+      "legacy_id": "illus_27",
+      "render_tier": "tier_3_festival"
+    },
+    {
+      "id": "ramanujar_pirantha_naal",
+      "kind": "illustration",
+      "tamil_label": "கணிதமேதை ராமானுஜர் பிறந்த நாள்",
+      "english_label": "Srinivasa Ramanujan Birthday",
+      "count": 1,
+      "dates": [
+        "2027-12-22"
+      ],
+      "sample_date": "2027-12-22",
+      "visual_description": "Portrait of a young man in a jacket (Srinivasa Ramanujan)",
+      "render_tier": "tier_4_label_badge"
+    },
+    {
+      "id": "ratha_sapthami",
+      "kind": "illustration",
+      "tamil_label": "ரத சப்தமி",
+      "english_label": "Ratha Sapthami",
+      "count": 1,
+      "dates": [
+        "2027-02-13"
+      ],
+      "sample_date": "2027-02-13",
+      "visual_description": "Illustration for ரத சப்தமி (caption printed beneath)",
+      "legacy_id": "illus_19",
+      "render_tier": "tier_4_label_badge"
+    },
+    {
+      "id": "saraswathi_poojai",
+      "kind": "illustration",
+      "tamil_label": "சரஸ்வதி பூஜை",
+      "english_label": "Saraswathi Poojai",
+      "count": 1,
+      "dates": [
+        "2027-10-08"
+      ],
+      "sample_date": "2027-10-08",
+      "visual_description": "Illustration for சரஸ்வதி பூஜை (caption printed beneath)",
+      "legacy_id": "illus_77",
+      "render_tier": "tier_3_festival"
+    },
+    {
+      "id": "smartha_ekadashi",
+      "kind": "illustration",
+      "tamil_label": "ஸ்மார்த்த ஏகாதசி",
+      "english_label": "Smartha Ekadashi",
+      "count": 1,
+      "dates": [
+        "2027-06-14"
+      ],
+      "sample_date": "2027-06-14",
+      "visual_description": "Temple gopuram / Lord Venkateswara motif",
+      "render_tier": "tier_4_label_badge"
+    },
+    {
+      "id": "sri_lanka_independence_day",
+      "kind": "illustration",
+      "tamil_label": "இலங்கை சுதந்திர தினம்",
+      "english_label": "Sri Lanka Independence Day",
+      "count": 1,
+      "dates": [
+        "2027-02-04"
+      ],
+      "sample_date": "2027-02-04",
+      "visual_description": "Illustration for இலங்கை சுதந்திர தினம் (caption printed beneath)",
+      "legacy_id": "illus_15",
+      "render_tier": "tier_4_label_badge"
+    },
+    {
+      "id": "sri_rama_navami",
+      "kind": "illustration",
+      "tamil_label": "ஸ்ரீராமநவமி",
+      "english_label": "Sri Rama Navami",
+      "count": 1,
+      "dates": [
+        "2027-04-15"
+      ],
+      "sample_date": "2027-04-15",
+      "visual_description": "Illustration for ஸ்ரீராமநவமி (caption printed beneath)",
+      "legacy_id": "illus_35",
+      "render_tier": "tier_4_label_badge"
+    },
+    {
+      "id": "sri_vinayagar_chathurthi",
+      "kind": "illustration",
+      "tamil_label": "ஸ்ரீவிநாயகர் சதுர்த்தி",
+      "english_label": "Vinayagar Chaturthi",
+      "count": 1,
+      "dates": [
+        "2027-09-04"
+      ],
+      "sample_date": "2027-09-04",
+      "visual_description": "Illustration for ஸ்ரீவிநாயகர் சதுர்த்தி (caption printed beneath)",
+      "legacy_id": "illus_65",
+      "render_tier": "tier_3_festival"
+    },
+    {
+      "id": "srimath_sankara_jayanthi",
+      "kind": "illustration",
+      "tamil_label": "ஸ்ரீமத் சங்கர ஜெயந்தி",
+      "english_label": "Sri Adi Sankara Jayanthi",
+      "count": 1,
+      "dates": [
+        "2027-05-10"
+      ],
+      "sample_date": "2027-05-10",
+      "visual_description": "Illustration for ஸ்ரீமத் சங்கர ஜெயந்தி (caption printed beneath)",
+      "legacy_id": "illus_42",
+      "render_tier": "tier_4_label_badge"
+    },
+    {
+      "id": "swami_vivekanandar_pirantha_naal",
+      "kind": "illustration",
+      "tamil_label": "சுவாமி விவேகானந்தர் பிறந்த நாள்",
+      "english_label": "Swami Vivekananda Birthday",
+      "count": 1,
+      "dates": [
+        "2027-01-12"
+      ],
+      "sample_date": "2027-01-12",
+      "visual_description": "Illustration for சுவாமி விவேகானந்தர் பிறந்த நாள் (caption printed beneath)",
+      "legacy_id": "illus_03",
+      "render_tier": "tier_4_label_badge"
+    },
+    {
+      "id": "tamil_puthandu",
+      "kind": "illustration",
+      "tamil_label": "தமிழ் புத்தாண்டு",
+      "english_label": "Tamil New Year",
+      "count": 1,
+      "dates": [
+        "2027-04-14"
+      ],
+      "sample_date": "2027-04-14",
+      "visual_description": "Illustration for தமிழ் புத்தாண்டு (caption printed beneath)",
+      "legacy_id": "illus_34",
+      "render_tier": "tier_3_festival"
+    },
+    {
+      "id": "thai_amavasai",
+      "kind": "illustration",
+      "tamil_label": "தை அமாவாசை",
+      "english_label": "Thai Amavasai",
+      "count": 1,
+      "dates": [
+        "2027-02-06"
+      ],
+      "sample_date": "2027-02-06",
+      "visual_description": "Illustration for தை அமாவாசை (caption printed beneath)",
+      "legacy_id": "illus_16",
+      "render_tier": "tier_4_label_badge"
+    },
+    {
+      "id": "thai_pongal",
+      "kind": "illustration",
+      "tamil_label": "தைப்பொங்கல்",
+      "english_label": "Thai Pongal",
+      "count": 1,
+      "dates": [
+        "2027-01-15"
+      ],
+      "sample_date": "2027-01-15",
+      "visual_description": "Illustration for தைப்பொங்கல் (caption printed beneath)",
+      "legacy_id": "illus_06",
+      "render_tier": "tier_3_festival"
+    },
+    {
+      "id": "thaipusam",
+      "kind": "illustration",
+      "tamil_label": "தைப்பூசம்",
+      "english_label": "Thaipusam",
+      "count": 1,
+      "dates": [
+        "2027-01-22"
+      ],
+      "sample_date": "2027-01-22",
+      "visual_description": "Illustration for தைப்பூசம் (caption printed beneath)",
+      "legacy_id": "illus_11",
+      "render_tier": "tier_3_festival"
+    },
+    {
+      "id": "thandhai_periyar_pirantha_naal",
+      "kind": "illustration",
+      "tamil_label": "தந்தை பெரியார் பிறந்த நாள்",
+      "english_label": "Thanthai Periyar Birthday",
+      "count": 1,
+      "dates": [
+        "2027-09-17"
+      ],
+      "sample_date": "2027-09-17",
+      "visual_description": "Illustration for தந்தை பெரியார் பிறந்த நாள் (caption printed beneath)",
+      "legacy_id": "illus_71",
+      "render_tier": "tier_4_label_badge"
+    },
+    {
+      "id": "thiruvalluvar_thinam",
+      "kind": "illustration",
+      "tamil_label": "திருவள்ளுவர் தினம்",
+      "english_label": "Thiruvalluvar Day",
+      "count": 1,
+      "dates": [
+        "2027-01-16"
+      ],
+      "sample_date": "2027-01-16",
+      "visual_description": "Illustration for திருவள்ளுவர் தினம் (caption printed beneath)",
+      "legacy_id": "illus_08",
+      "render_tier": "tier_3_festival"
+    },
+    {
+      "id": "thiruvannamalai_deepam",
+      "kind": "illustration",
+      "tamil_label": "திருவண்ணாமலை தீபம்",
+      "english_label": "Thiruvannamalai Deepam (Karthigai Deepam)",
+      "count": 1,
+      "dates": [
+        "2027-12-11"
+      ],
+      "sample_date": "2027-12-11",
+      "visual_description": "Illustration for திருவண்ணாமலை தீபம் (grayscale sheet, no caption printed; identified by motif + day summary)",
+      "legacy_id": "illus_90",
+      "render_tier": "tier_3_festival"
+    },
+    {
+      "id": "ugadi_telugu_varuda_pirappu",
+      "kind": "illustration",
+      "tamil_label": "யுகாதி தெலுங்கு வருடப் பிறப்பு",
+      "english_label": "Ugadi (Telugu New Year)",
+      "count": 1,
+      "dates": [
+        "2027-04-07"
+      ],
+      "sample_date": "2027-04-07",
+      "visual_description": "Illustration for யுகாதி தெலுங்கு வருடப் பிறப்பு (caption printed beneath)",
+      "legacy_id": "illus_32",
+      "render_tier": "tier_3_festival"
+    },
+    {
+      "id": "uzhavar_thirunaal",
+      "kind": "illustration",
+      "tamil_label": "உழவர் திருநாள்",
+      "english_label": "Uzhavar Thirunal (Farmers Day / Kaanum Pongal)",
+      "count": 1,
+      "dates": [
+        "2027-01-17"
+      ],
+      "sample_date": "2027-01-17",
+      "visual_description": "Illustration for உழவர் திருநாள் (caption printed beneath)",
+      "legacy_id": "illus_10",
+      "render_tier": "tier_3_festival"
+    },
+    {
+      "id": "vadalur_arutperunjothi_darisanam",
+      "kind": "illustration",
+      "tamil_label": "வடலூர் அருட்பெருஞ்ஜோதி தரிசனம்",
+      "english_label": "Vadalur Arutperunjothi Darisanam",
+      "count": 1,
+      "dates": [
+        "2027-01-22"
+      ],
+      "sample_date": "2027-01-22",
+      "visual_description": "Illustration for வடலூர் அருட்பெருஞ்ஜோதி தரிசனம் (caption printed beneath)",
+      "legacy_id": "illus_12",
+      "render_tier": "tier_4_label_badge"
+    },
+    {
+      "id": "vaikasi_visakam",
+      "kind": "illustration",
+      "tamil_label": "வைகாசி விசாகம்",
+      "english_label": "Vaikasi Visakam",
+      "count": 1,
+      "dates": [
+        "2027-05-20"
+      ],
+      "sample_date": "2027-05-20",
+      "visual_description": "Illustration for வைகாசி விசாகம் (caption printed beneath)",
+      "legacy_id": "illus_46",
+      "render_tier": "tier_4_label_badge"
+    },
+    {
+      "id": "vallalar_pirantha_naal",
+      "kind": "illustration",
+      "tamil_label": "வள்ளலார் பிறந்த நாள்",
+      "english_label": "Vallalar Birthday",
+      "count": 1,
+      "dates": [
+        "2027-10-05"
+      ],
+      "sample_date": "2027-10-05",
+      "visual_description": "Illustration for வள்ளலார் பிறந்த நாள் (caption printed beneath)",
+      "legacy_id": "illus_76",
+      "render_tier": "tier_4_label_badge"
+    },
+    {
+      "id": "varalakshmi_viratham",
+      "kind": "illustration",
+      "tamil_label": "வரலெட்சுமி விரதம்",
+      "english_label": "Varalakshmi Viratham",
+      "count": 1,
+      "dates": [
+        "2027-08-13"
+      ],
+      "sample_date": "2027-08-13",
+      "visual_description": "Illustration for வரலெட்சுமி விரதம் (caption printed beneath)",
+      "legacy_id": "illus_57",
+      "render_tier": "tier_4_label_badge"
+    },
+    {
+      "id": "vasantha_panchami",
+      "kind": "illustration",
+      "tamil_label": "வசந்த பஞ்சமி",
+      "english_label": "Vasantha Panchami",
+      "count": 1,
+      "dates": [
+        "2027-02-11"
+      ],
+      "sample_date": "2027-02-11",
+      "visual_description": "Illustration for வசந்த பஞ்சமி (caption printed beneath)",
+      "legacy_id": "illus_18",
+      "render_tier": "tier_4_label_badge"
+    },
+    {
+      "id": "vijayadasami",
+      "kind": "illustration",
+      "tamil_label": "விஜயதசமி",
+      "english_label": "Vijayadashami",
+      "count": 1,
+      "dates": [
+        "2027-10-09"
+      ],
+      "sample_date": "2027-10-09",
+      "visual_description": "Illustration for விஜயதசமி (caption printed beneath)",
+      "legacy_id": "illus_79",
+      "render_tier": "tier_3_festival"
+    },
+    {
+      "id": "voc_ninaivu_naal",
+      "kind": "illustration",
+      "tamil_label": "வ.உ.சி. நினைவு நாள்",
+      "english_label": "V. O. Chidambaram (V.O.C.) Remembrance Day",
+      "count": 1,
+      "dates": [
+        "2027-11-18"
+      ],
+      "sample_date": "2027-11-18",
+      "visual_description": "Illustration for வ.உ.சி. நினைவு நாள் (grayscale sheet, no caption printed; identified by motif + day summary)",
+      "legacy_id": "illus_84",
+      "render_tier": "tier_4_label_badge"
+    },
+    {
+      "id": "world_valentines_day",
+      "kind": "illustration",
+      "tamil_label": "உலக காதலர் தினம்",
+      "english_label": "World Valentine's Day",
+      "count": 1,
+      "dates": [
+        "2027-02-14"
+      ],
+      "sample_date": "2027-02-14",
+      "visual_description": "Illustration for உலக காதலர் தினம் (caption printed beneath)",
+      "legacy_id": "illus_20",
+      "render_tier": "tier_4_label_badge"
+    }
+  ]
+}
