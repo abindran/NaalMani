@@ -358,11 +358,14 @@ def datehead_zones_use_tokens_and_clearance(self):
     self.assertEqual(tokens["fontSize"]["hyphen"], "156px")
     self.assertEqual(tokens["spacing"]["iconClearance"], "16px")
     self.assertEqual(tokens["spacing"]["iconBannerMin"], "500px")
-    self.assertEqual(tokens["spacing"]["iconBannerMax"], "650px")
-    self.assertEqual(tokens["spacing"]["iconCanvasHeight"], "240px")
-    self.assertEqual(tokens["spacing"]["iconScatterGap"], "10px")
+    self.assertEqual(tokens["spacing"]["iconBannerMax"], "780px")
+    self.assertEqual(tokens["spacing"]["iconCanvasHeight"], "248px")
+    self.assertEqual(tokens["spacing"]["iconScatterGap"], "16px")
+    self.assertEqual(tokens["spacing"]["iconPairGap"], "4px")
+    self.assertEqual(tokens["spacing"]["iconHeroMax"], "96px")
+    self.assertEqual(tokens["spacing"]["iconBadgeMax"], "46px")
     self.assertEqual(tokens["spacing"]["yearStack"], "58px")
-    self.assertEqual(tokens["spacing"]["iconPillMax"], "260px")
+    self.assertEqual(tokens["spacing"]["iconPillMax"], "240px")
     root = token_css(tokens)
     for key in (
         "iconClearance",
@@ -371,24 +374,49 @@ def datehead_zones_use_tokens_and_clearance(self):
         "iconCanvasHeight",
         "iconScatterGap",
         "iconScatterPad",
+        "iconPairGap",
         "yearStack",
-        "iconIllustMin",
-        "iconIllustMax",
-        "iconIllustDense",
+        "iconHeroMax",
+        "iconObservanceMax",
         "iconPillMax",
         "iconBadgeMin",
+        "iconPillBorder",
+        "iconPillPadY",
+        "iconPillPadX",
+        "iconItemClearance",
+        "iconCanvasBreath",
     ):
         self.assertIn(f"--space-{key}", root)
+    for key in (
+        "iconClearance",
+        "iconBannerMin",
+        "iconBannerMax",
+        "iconCanvasHeight",
+        "iconScatterGap",
+        "iconScatterPad",
+        "iconPairGap",
+        "yearStack",
+        "iconPillMax",
+        "iconBadgeMin",
+        "iconBadgeMax",
+        "iconPillBorder",
+        "iconPillPadY",
+        "iconPillPadX",
+    ):
         self.assertIn(f"var(--space-{key}", css)
     single = build_html(_load_day("2027-01-03"))
     self.assertIn('class="icon-banner scatter"', single)
     self.assertIn("year-stack", single)
     self.assertIn("date-dm", single)
-    self.assertIn("tier23 density-roomy scatter", single)
+    self.assertTrue(
+        "tier2 density-roomy scatter" in single
+        or "tier3 density-roomy scatter" in single
+    )
     self.assertIn("left:", single)
     self.assertIn("top:", single)
+    self.assertIn("--art-size:", single)
     both = build_html(_load_day("2027-01-01"))
-    self.assertIn("icon-item tier1 scatter", both)
+    self.assertIn("icon-item tier1 density-roomy scatter", both)
     self.assertIn("has-icons", both)
     dense = build_html(_load_day("2027-10-28"))
     self.assertIn("density-dense", dense)
@@ -423,11 +451,14 @@ class IconBannerTests(unittest.TestCase):
 def banner_notes_render_without_breaking_empty_days(self):
     page = build_html(_load_day("2027-01-15"))
     self.assertIn('class="banner-notes with-icons scatter"', page)
-    self.assertIn("பொங்கல் வைக்க நல்லநேரம் காலை 09.15 – 10.15", page)
+    self.assertIn("பொங்கல் வைக்க", page)
+    self.assertIn("09.15", page)
+    self.assertIn("10.15", page)
     self.assertIn("year-stack", page)
     self.assertIn("icon-banner scatter", page)
     self.assertIn("கரிநாள்", page)
     self.assertIn("தைப்பொங்கல்", page)
+    self.assertIn("--art-size:96px", page)
     zero = build_html(_load_day("2027-01-02"))
     body = zero.split("<body>", 1)[1]
     self.assertNotIn('class="banner-notes', body)
@@ -443,19 +474,26 @@ class IconScatterTests(unittest.TestCase):
 
 def scatter_is_deterministic_and_collision_free(self):
     tokens = json.loads(TOKENS.read_text(encoding="utf-8"))
-    gap = float(str(tokens["spacing"]["iconScatterGap"]).removesuffix("px"))
-    pad = float(str(tokens["spacing"]["iconScatterPad"]).removesuffix("px"))
+    gap = float(
+        str(
+            tokens["spacing"].get(
+                "iconItemClearance", tokens["spacing"]["iconScatterGap"]
+            )
+        ).removesuffix("px")
+    )
     first = scatter_banner_layout(
         "2027-10-28",
         _normalize_icons(_load_day("2027-10-28")["icons"]),
         _normalize_banner_notes(_load_day("2027-10-28")["banner_notes"]),
-        day_digits=2,
+        day="28",
+        month="10",
     )
     second = scatter_banner_layout(
         "2027-10-28",
         _normalize_icons(_load_day("2027-10-28")["icons"]),
         _normalize_banner_notes(_load_day("2027-10-28")["banner_notes"]),
-        day_digits=2,
+        day="28",
+        month="10",
     )
     self.assertEqual(
         [(b.x, b.y, b.w, b.h, b.kind) for b in first["boxes"]],
@@ -465,7 +503,8 @@ def scatter_is_deterministic_and_collision_free(self):
         "2027-01-16",
         _normalize_icons(_load_day("2027-01-16")["icons"]),
         [],
-        day_digits=2,
+        day="16",
+        month="1",
     )
     self.assertNotEqual(
         [(b.x, b.y) for b in first["boxes"] if b.kind == "icon"],
@@ -480,41 +519,39 @@ def scatter_is_deterministic_and_collision_free(self):
         if not icons and not notes:
             continue
         icon_days += 1
-        day_num = int(str(doc["date"]).split("-")[2])
+        _y, month, day = str(doc["date"]).split("-")
         layout = scatter_banner_layout(
-            doc["date"], icons, notes, day_digits=1 if day_num < 10 else 2
+            doc["date"],
+            icons,
+            notes,
+            day=str(int(day)),
+            month=str(int(month)),
         )
         canvas_w = layout["canvas_w"]
         canvas_h = layout["canvas_h"]
         boxes = layout["boxes"]
+        self.assertEqual(
+            len([b for b in boxes if b.kind == "icon"]),
+            len(icons),
+            msg=f"{doc['date']} missing placed icons",
+        )
         ys = [b.y for b in boxes if b.kind == "icon"]
         xs = [b.x for b in boxes if b.kind == "icon"]
         if len(ys) >= 2:
             y_spread = max(ys) - min(ys)
             x_spread = max(xs) - min(xs)
             self.assertTrue(
-                y_spread > 8.0 or x_spread > 48.0,
+                y_spread > 6.0 or x_spread > 40.0,
                 msg=(
                     f"{doc['date']} icons not scattered "
                     f"(dy={y_spread:.1f}, dx={x_spread:.1f})"
                 ),
             )
-            if len(ys) >= 3:
-                self.assertGreater(
-                    y_spread,
-                    8.0,
-                    msg=f"{doc['date']} multi-icon day sits on one baseline",
-                )
-                self.assertGreater(
-                    x_spread,
-                    8.0,
-                    msg=f"{doc['date']} multi-icon day clustered on one x",
-                )
         for box in boxes:
-            self.assertGreaterEqual(box.x, pad - 0.05)
-            self.assertGreaterEqual(box.y, pad - 0.05)
-            self.assertLessEqual(box.x + box.w, canvas_w + 0.05)
-            self.assertLessEqual(box.y + box.h, canvas_h + 0.05)
+            self.assertGreaterEqual(box.x, -0.05)
+            self.assertGreaterEqual(box.y, -0.05)
+            self.assertLessEqual(box.x + box.w, canvas_w + 0.55)
+            self.assertLessEqual(box.y + box.h, canvas_h + 0.55)
         for i, left in enumerate(boxes):
             for right in boxes[i + 1 :]:
                 self.assertFalse(

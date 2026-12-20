@@ -59,21 +59,67 @@ body {
   min-width: var(--space-iconBannerMin);
   max-width: var(--space-iconBannerMax);
   height: var(--space-iconCanvasHeight);
-  margin: 0 var(--space-iconClearance);
+  margin: 0;
   box-sizing: border-box;
   overflow: visible;
 }
 
 .icon-banner.scatter {
-  flex: 0 0 auto;
+  flex: 1 1 auto;
+  width: auto;
+  min-width: 0;
+  max-width: none;
   --scatter-gap: var(--space-iconScatterGap);
   --scatter-pad: var(--space-iconScatterPad);
+  --pair-gap: var(--space-iconPairGap);
 }
 
 .icon-item.scatter,
 .banner-notes.scatter {
   position: absolute;
   z-index: 1;
+}
+
+.icon-item.scatter {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-iconPairGap);
+  flex: none;
+}
+
+.icon-item.scatter .icon-art,
+.icon-item.tier1.scatter .icon-art,
+.icon-item.tier2.scatter .icon-art,
+.icon-item.tier3.scatter .icon-art {
+  width: var(--art-size, var(--space-iconBadgeMax));
+  height: var(--art-size, var(--space-iconBadgeMax));
+  flex: none;
+}
+
+.icon-item.tier1.scatter .icon-caption {
+  font-size: var(--size-iconCaptionBadge);
+  max-width: 100%;
+}
+
+.icon-item.tier2.scatter .icon-caption {
+  font-size: var(--size-iconCaptionObservance);
+  max-width: 100%;
+}
+
+.icon-item.tier3.scatter .icon-caption {
+  font-size: var(--size-iconCaptionHero);
+  max-width: 100%;
+}
+
+.icon-item.tier4.scatter .icon-pill {
+  font-size: var(--size-iconCaptionPill);
+  padding: var(--space-iconPillPadY) var(--space-iconPillPadX);
+}
+
+.banner-notes.scatter .banner-note {
+  font-size: var(--size-iconCaptionNote);
+  line-height: 1.25;
 }
 
 .year-stack {
@@ -178,13 +224,13 @@ body {
   box-sizing: border-box;
   width: auto;
   max-width: var(--space-iconPillMax);
-  padding: var(--space-xs) var(--space-sm);
-  border: var(--space-hair) solid var(--color-primary);
+  padding: var(--space-iconPillPadY) var(--space-iconPillPadX);
+  border: var(--space-iconPillBorder) solid var(--color-primary);
   border-radius: var(--radius-iconPill);
   background: var(--color-surface);
   color: var(--color-primary);
   font-family: var(--font-tamil), var(--font-latin), var(--font-generic);
-  font-size: var(--size-iconCaption);
+  font-size: var(--size-iconCaptionPill);
   font-weight: 700;
   line-height: 1.2;
   text-align: center;

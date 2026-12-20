@@ -54,6 +54,17 @@ Verdict: Pass
 
 Verdict: Pass
 
+### Code review (tiered editorial composition)
+
+| Severity | Where | Finding | Resolution |
+| --- | --- | --- | --- |
+| Blocker | Squint test / hierarchy | v3 icons flattened at 32–48px | Tier scales: hero 80–96 (dense 76), observance 60–72, badge 38–46; `--art-size` per item. |
+| Blocker | Dead voids beside `DD-M` / `2027` | Canvas ignored actual `DD-M` width | Dynamic `_canvas_width` from digit advance + breath; pocket placement fills left/center/right. |
+| Should-fix | Grouping by meaning | Micro-badges mixed with heroes | Left pocket for `tier_1`, hero field for `tier_2`/`tier_3`, right/lower for pills + notes. |
+| Should-fix | Caption detachment | Labels floated from art | Flex column `gap: iconPairGap` (4px); box height includes caption. |
+
+Verdict: Pass
+
 ## Validation
 
 Each check is one of `local`, `CI`, `unavailable`, or `not applicable`.
@@ -61,7 +72,7 @@ Each check is one of `local`, `CI`, `unavailable`, or `not applicable`.
 | Check | Record |
 | --- | --- |
 | npx @google/design.md lint SDD/design/DESIGN.md | local (0 errors, 0 warnings) |
-| python3 -m ruff check naalmani tests | local |
-| python3 -m unittest discover -s tests | local (46 OK) |
+| python3 -m ruff check naalmani/render.py tests/test_icons_2027.py | local |
+| python3 -m unittest tests.test_icons_2027 | local (12 OK) |
 
 NEVER record a check as passed that did not run.

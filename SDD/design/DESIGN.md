@@ -98,24 +98,49 @@ typography:
     lineHeight: 1.2
   icon-caption:
     fontFamily: Noto Sans Tamil
-    fontSize: 17px
+    fontSize: 14px
     fontWeight: 700
     lineHeight: 1.2
   icon-caption-min:
     fontFamily: Noto Sans Tamil
-    fontSize: 16px
+    fontSize: 12px
     fontWeight: 700
     lineHeight: 1.2
   icon-caption-max:
     fontFamily: Noto Sans Tamil
-    fontSize: 18px
+    fontSize: 15px
     fontWeight: 700
     lineHeight: 1.2
+  icon-caption-badge:
+    fontFamily: Noto Sans Tamil
+    fontSize: 12px
+    fontWeight: 700
+    lineHeight: 1.2
+  icon-caption-observance:
+    fontFamily: Noto Sans Tamil
+    fontSize: 13px
+    fontWeight: 700
+    lineHeight: 1.2
+  icon-caption-hero:
+    fontFamily: Noto Sans Tamil
+    fontSize: 15px
+    fontWeight: 700
+    lineHeight: 1.2
+  icon-caption-pill:
+    fontFamily: Noto Sans Tamil
+    fontSize: 13px
+    fontWeight: 700
+    lineHeight: 1.2
+  icon-caption-note:
+    fontFamily: Noto Sans Tamil
+    fontSize: 14px
+    fontWeight: 700
+    lineHeight: 1.25
 ```
 
 ## Layout
 
-The sheet is a fixed 1446 by 748 print. On days with holiday icons or banner notes, the datehead uses the classic Tamil banner: left `DD-M` numerals, an open 2D center artwork canvas, and a far-right stacked year. Icons scatter organically across that canvas (varied x and y, seeded from the ISO date) with collision-free padding, never covering numerals, the quote, or the ruled frame. On empty-mark days, the date numerals stay centered as `D-M-YYYY`. Tamil captions print in full with no clipping. Tier-2/3 art sits unboxed on paper. A short gap follows before the quote. The lower time grid uses fixed row heights so the marigold boxes, the note, and the rasi chart stay compact and the chart cells stay near square. A 280px sidebar holds இராசி பலன் and சந்திராஷ்டமம். Spacing follows a 4, 8, 12, 18, 28 scale. The machine values live in `@tokens/sheet.json`.
+The sheet is a fixed 1446 by 748 print. On days with holiday icons or banner notes, the datehead uses the classic Tamil banner: left `DD-M`, an open 2D artwork canvas bound tightly after the actual `DD-M` width and before the stacked year, and a far-right stacked year. Icons use a tiered editorial composition: micro-badges tuck near `DD-M`, hero festivals command the central-right field at unmistakable scale, pills and banner notes balance in the right pocket. Placement is organic and asymmetric inside those pockets (ISO-date seeded), never one flat baseline and never corner-bunched, with tight icon-to-caption pairing. On empty-mark days, the date numerals stay centered as `D-M-YYYY`. Tamil captions print in full with no clipping. Tier-2/3 art sits unboxed on paper. A short gap follows before the quote. The lower time grid uses fixed row heights so the marigold boxes, the note, and the rasi chart stay compact and the chart cells stay near square. A 280px sidebar holds இராசி பலன் and சந்திராஷ்டமம். Spacing follows a 4, 8, 12, 18, 28 scale. The machine values live in `@tokens/sheet.json`.
 
 ```yaml
 spacing:
@@ -143,19 +168,30 @@ spacing:
   web-frame-pad-lg: 20px
   icon-clearance: 16px
   icon-banner-min: 500px
-  icon-banner-max: 650px
-  icon-canvas-height: 240px
-  icon-scatter-gap: 10px
+  icon-banner-max: 780px
+  icon-canvas-height: 248px
+  icon-canvas-top: 8px
+  icon-canvas-breath: 20px
+  icon-scatter-gap: 16px
   icon-scatter-pad: 8px
+  icon-pair-gap: 4px
+  icon-item-clearance: 16px
+  icon-note-max: 220px
   year-stack: 58px
-  icon-badge-min: 44px
-  icon-badge-max: 56px
-  icon-illust-min: 95px
-  icon-illust-max: 135px
-  icon-illust-dense: 100px
-  icon-pill-max: 260px
+  icon-badge-min: 38px
+  icon-badge-max: 46px
+  icon-observance-min: 60px
+  icon-observance-max: 72px
+  icon-hero-min: 80px
+  icon-hero-max: 96px
+  icon-hero-dense: 82px
+  icon-pill-max: 240px
+  icon-pill-pad-y: 5px
+  icon-pill-pad-x: 12px
+  icon-pill-border: 1.5px
   icon-stack-max: 3
   icon-row-max: 4
+  digit-advance: 0.55
 ```
 
 ## Web shell
@@ -178,7 +214,7 @@ rounded:
   web: 12px
   web-sm: 8px
   web-frame: 14px
-  icon-pill: 8px
+  icon-pill: 999px
 ```
 
 ## Motion & Micro-interaction
@@ -204,10 +240,10 @@ motion:
 ## Components
 
 - **Date numerals:** Day in vermilion, month in temple green, year in indigo, hyphens in near-black, on paper.
-- **Icon badge:** Tier-1 original vector emblem scattered on the classic banner canvas, 44–56px, indigo and vermilion on paper, with a full Tamil caption.
-- **Icon illustration:** Tier-2 and tier-3 original unboxed artwork scattered on the canvas, 95–135px, with a full Tamil caption.
-- **Icon label badge:** Tier-4 Tamil pill for minor observances, paper fill, indigo text, soft pill radius, full caption text.
-- **Banner note:** Short Tamil or English callout in a reserved canvas strip, never on the numerals.
+- **Icon badge:** Tier-1 micro-badge tucked near `DD-M`, 38–46px, indigo and vermilion on paper, 12–13px Tamil caption with a 4px pair gap.
+- **Icon illustration:** Tier-2 observance (60–72px) and tier-3 hero festival (80–96px) unboxed art commanding the central-right field, with tightly paired captions.
+- **Icon label badge:** Tier-4 Tamil pill, parchment fill, indigo text, pill radius, 13px caption, full unclipped text.
+- **Banner note:** Compact stacked maroon callout in the right pocket (or centered strip when dense), never on the numerals.
 - **Quote:** Indigo Tamil line under the date, with space above it even when the quote is empty.
 - **Identity row:** Tamil year and solar month, Tamil day, marigold English month, weekday, Hijri month and day.
 - **Panchangam and strip:** Indigo prose, then a vermilion sunrise, lagna, and tithi bar.
@@ -359,9 +395,10 @@ components:
 
 - Do keep the tear-off structure: date, quote, identity row, panchangam, time bar, neram boxes, chart, rasi palan, Chandirashtamam.
 - Do leave a visible gap between the date numerals and the quote.
-- Do scatter holiday icons across the classic banner canvas with deterministic ISO-date seeding and zero overlaps.
+- Do compose icons by meaning: micro-badges left, heroes center-right, pills/notes right, with ISO-date seeded organic stagger.
+- Do keep hero festivals unmistakably larger than micro-badges on the squint test.
 - Do keep icons clear of both numeral groups, the quote, and the ruled frame.
-- Do print every Tamil icon caption in full with no clipping or ellipsis.
+- Do pair every Tamil caption tightly under its graphic with no clipping or ellipsis.
 - Do draw tier-2/3 festival art unboxed on paper.
 - Do use original badge and festival artwork only.
 - Do use marigold, not neon yellow.
