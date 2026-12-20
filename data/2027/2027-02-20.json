@@ -60,5 +60,15 @@
     "dhanusu": "சு",
     "makaram": "பு\nரா",
     "kumbam": "சூ"
-  }
+  },
+  "icons": [
+    {
+      "id": "pournami_circle",
+      "kind": "badge",
+      "render_tier": "tier_1_badge",
+      "tamil_label": "பௌர்ணமி",
+      "english_label": "Pournami (full moon)"
+    }
+  ],
+  "banner_notes": []
 }

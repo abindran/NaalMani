@@ -60,5 +60,29 @@
     "katakam": "கே",
     "simmam": "வி\nசெ",
     "makaram": "ரா"
-  }
+  },
+  "icons": [
+    {
+      "id": "thiruvonam_icon",
+      "kind": "badge",
+      "render_tier": "tier_1_badge",
+      "tamil_label": "திருவோண விரதம்",
+      "english_label": "Thiruvonam viratham"
+    },
+    {
+      "id": "cm_joseph_vijay_pirantha_naal",
+      "kind": "illustration",
+      "render_tier": "tier_4_label_badge",
+      "tamil_label": "தமிழ்நாடு முதலமைச்சர் ச. ஜோசப் விஜய் பிறந்த நாள்",
+      "english_label": "Tamil Nadu Chief Minister C. Joseph Vijay Birthday"
+    },
+    {
+      "id": "sankatahara_chathurthi",
+      "kind": "illustration",
+      "render_tier": "tier_4_label_badge",
+      "tamil_label": "சங்கடஹர சதுர்த்தி",
+      "english_label": "Sankatahara Chathurthi"
+    }
+  ],
+  "banner_notes": []
 }

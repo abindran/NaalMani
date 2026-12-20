@@ -58,5 +58,22 @@
     "kumbam": "பு\nசூ",
     "makaram": "ரா\nசு",
     "katakam": "வி\nசெ\nகே"
-  }
+  },
+  "icons": [
+    {
+      "id": "karthigai_star",
+      "kind": "badge",
+      "render_tier": "tier_1_badge",
+      "tamil_label": "கார்த்திகை விரதம்",
+      "english_label": "Karthigai viratham"
+    },
+    {
+      "id": "karthigai_viratham",
+      "kind": "illustration",
+      "render_tier": "tier_4_label_badge",
+      "tamil_label": "கார்த்திகை விரதம்",
+      "english_label": "Karthigai viratham"
+    }
+  ],
+  "banner_notes": []
 }

@@ -58,5 +58,22 @@
     "simmam": "செ\nவி",
     "makaram": "பு\nரா\nசூ",
     "viruchigam": "சு"
-  }
+  },
+  "icons": [
+    {
+      "id": "karinaal_sun",
+      "kind": "badge",
+      "render_tier": "tier_1_badge",
+      "tamil_label": "கரிநாள்",
+      "english_label": "Karinaal (inauspicious day)"
+    },
+    {
+      "id": "sankatahara_chathurthi",
+      "kind": "illustration",
+      "render_tier": "tier_4_label_badge",
+      "tamil_label": "சங்கடஹர சதுர்த்தி",
+      "english_label": "Sankatahara Chathurthi"
+    }
+  ],
+  "banner_notes": []
 }

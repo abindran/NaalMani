@@ -60,5 +60,22 @@
     "simmam": "வி",
     "thulam": "செ",
     "kanni": "சூ\nபு\nசு"
-  }
+  },
+  "icons": [
+    {
+      "id": "govt_holiday_emblem",
+      "kind": "emblem",
+      "render_tier": "tier_1_badge",
+      "tamil_label": "அரசு விடுமுறை",
+      "english_label": "Government holiday (Ashoka emblem)"
+    },
+    {
+      "id": "gandhi_jayanthi",
+      "kind": "illustration",
+      "render_tier": "tier_3_festival",
+      "tamil_label": "காந்தி ஜெயந்தி",
+      "english_label": "Gandhi Jayanthi"
+    }
+  ],
+  "banner_notes": []
 }

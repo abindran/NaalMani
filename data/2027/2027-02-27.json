@@ -59,5 +59,15 @@
     "makaram": "பு\nரா\nசு",
     "katakam": "வி\nகே",
     "simmam": "செ"
-  }
+  },
+  "icons": [
+    {
+      "id": "karinaal_sun",
+      "kind": "badge",
+      "render_tier": "tier_1_badge",
+      "tamil_label": "கரிநாள்",
+      "english_label": "Karinaal (inauspicious day)"
+    }
+  ],
+  "banner_notes": []
 }

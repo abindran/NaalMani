@@ -59,5 +59,29 @@
     "katakam": "கே",
     "simmam": "செ\nவி",
     "dhanusu": "சு"
-  }
+  },
+  "icons": [
+    {
+      "id": "amavasai_disc",
+      "kind": "badge",
+      "render_tier": "tier_1_badge",
+      "tamil_label": "அமாவாசை",
+      "english_label": "Amavasai (new moon)"
+    },
+    {
+      "id": "thai_amavasai",
+      "kind": "illustration",
+      "render_tier": "tier_4_label_badge",
+      "tamil_label": "தை அமாவாசை",
+      "english_label": "Thai Amavasai"
+    },
+    {
+      "id": "thiruvonam_viratham",
+      "kind": "illustration",
+      "render_tier": "tier_4_label_badge",
+      "tamil_label": "திருவோண விரதம்",
+      "english_label": "Thiruvonam viratham"
+    }
+  ],
+  "banner_notes": []
 }

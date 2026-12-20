@@ -61,5 +61,15 @@
     "viruchigam": "செ",
     "thulam": "சூ\nசு",
     "kanni": "பு"
-  }
+  },
+  "icons": [
+    {
+      "id": "pasumpon_muthuramalinga_thevar_jayanthi",
+      "kind": "illustration",
+      "render_tier": "tier_4_label_badge",
+      "tamil_label": "பசும்பொன் முத்துராமலிங்க தேவர் ஜயந்தி",
+      "english_label": "Pasumpon Muthuramalinga Thevar Jayanthi"
+    }
+  ],
+  "banner_notes": []
 }

@@ -59,5 +59,22 @@
     "simmam": "வி",
     "kanni": "செ",
     "makaram": "ரா"
-  }
+  },
+  "icons": [
+    {
+      "id": "karinaal_sun",
+      "kind": "badge",
+      "render_tier": "tier_1_badge",
+      "tamil_label": "கரிநாள்",
+      "english_label": "Karinaal (inauspicious day)"
+    },
+    {
+      "id": "ashtami_square",
+      "kind": "badge",
+      "render_tier": "tier_1_badge",
+      "tamil_label": "அஷ்டமி",
+      "english_label": "Ashtami"
+    }
+  ],
+  "banner_notes": []
 }

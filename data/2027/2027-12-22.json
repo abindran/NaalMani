@@ -59,5 +59,15 @@
     "kanni": "வி",
     "dhanusu": "செ\nபு\nசூ",
     "makaram": "ரா\nசு"
-  }
+  },
+  "icons": [
+    {
+      "id": "ramanujar_pirantha_naal",
+      "kind": "illustration",
+      "render_tier": "tier_4_label_badge",
+      "tamil_label": "கணிதமேதை ராமானுஜர் பிறந்த நாள்",
+      "english_label": "Srinivasa Ramanujan Birthday"
+    }
+  ],
+  "banner_notes": []
 }

@@ -60,5 +60,22 @@
     "katakam": "வி\nகே",
     "simmam": "செ",
     "makaram": "ரா"
-  }
+  },
+  "icons": [
+    {
+      "id": "suba_muhurtham",
+      "kind": "illustration",
+      "render_tier": "tier_2_observance",
+      "tamil_label": "சுபமுகூர்த்தம்",
+      "english_label": "Suba Muhurtham (auspicious wedding day)"
+    },
+    {
+      "id": "sarva_ekadashi",
+      "kind": "illustration",
+      "render_tier": "tier_2_observance",
+      "tamil_label": "சர்வ ஏகாதசி",
+      "english_label": "Sarva Ekadashi"
+    }
+  ],
+  "banner_notes": []
 }

@@ -144,11 +144,17 @@ spacing:
   icon-clearance: 16px
   icon-zone-left: 22px
   icon-zone-right: 1424px
+  icon-zone-left-width: 6.5rem
+  icon-zone-right-width: 7.25rem
+  icon-zone-left-width-wide: 8rem
+  icon-zone-right-width-wide: 9rem
   icon-badge-min: 44px
   icon-badge-max: 56px
   icon-illust-wide: 120px
   icon-illust-narrow: 96px
+  icon-illust-compact: 3.5rem
   icon-pill-max: 110px
+  icon-pill-compact: 6.5rem
   icon-stack-max: 3
   icon-row-max: 2
 ```

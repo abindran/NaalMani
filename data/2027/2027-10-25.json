@@ -61,5 +61,15 @@
     "thulam": "சூ\nசு",
     "viruchigam": "செ",
     "makaram": "ரா"
-  }
+  },
+  "icons": [
+    {
+      "id": "ekadashi",
+      "kind": "illustration",
+      "render_tier": "tier_4_label_badge",
+      "tamil_label": "ஏகாதசி",
+      "english_label": "Ekadashi"
+    }
+  ],
+  "banner_notes": []
 }

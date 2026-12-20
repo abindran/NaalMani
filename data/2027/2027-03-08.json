@@ -58,5 +58,22 @@
     "katakam": "வி\nசெ\nகே",
     "makaram": "பு\nரா\nசு",
     "kumbam": "சூ"
-  }
+  },
+  "icons": [
+    {
+      "id": "amavasai_disc",
+      "kind": "badge",
+      "render_tier": "tier_1_badge",
+      "tamil_label": "அமாவாசை",
+      "english_label": "Amavasai (new moon)"
+    },
+    {
+      "id": "sarva_amavasai",
+      "kind": "illustration",
+      "render_tier": "tier_4_label_badge",
+      "tamil_label": "சர்வ அமாவாசை",
+      "english_label": "Sarva Amavasai"
+    }
+  ],
+  "banner_notes": []
 }

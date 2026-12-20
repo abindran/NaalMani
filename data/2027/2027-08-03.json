@@ -59,5 +59,24 @@
     "simmam": "வி",
     "kanni": "செ",
     "makaram": "ரா"
-  }
+  },
+  "icons": [
+    {
+      "id": "chandra_darisanam",
+      "kind": "badge",
+      "render_tier": "tier_1_badge",
+      "tamil_label": "சந்திர தரிசனம்",
+      "english_label": "Chandra Darisanam (crescent sighting)"
+    },
+    {
+      "id": "aadi_perukku",
+      "kind": "illustration",
+      "render_tier": "tier_4_label_badge",
+      "tamil_label": "ஆடிப் பெருக்கு",
+      "english_label": "Aadi Perukku"
+    }
+  ],
+  "banner_notes": [
+    "ஆடி பெருக்கு"
+  ]
 }

@@ -58,5 +58,22 @@
     "mesham": "பு\nசூ",
     "katakam": "வி\nசெ\nகே",
     "makaram": "ரா"
-  }
+  },
+  "icons": [
+    {
+      "id": "ashtami_square",
+      "kind": "badge",
+      "render_tier": "tier_1_badge",
+      "tamil_label": "அஷ்டமி",
+      "english_label": "Ashtami"
+    },
+    {
+      "id": "thiruvonam_viratham",
+      "kind": "illustration",
+      "render_tier": "tier_4_label_badge",
+      "tamil_label": "திருவோண விரதம்",
+      "english_label": "Thiruvonam viratham"
+    }
+  ],
+  "banner_notes": []
 }

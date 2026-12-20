@@ -60,5 +60,22 @@
     "simmam": "வி",
     "thulam": "செ\nசு",
     "kanni": "சூ\nபு"
-  }
+  },
+  "icons": [
+    {
+      "id": "sashti_viratham",
+      "kind": "illustration",
+      "render_tier": "tier_2_observance",
+      "tamil_label": "ஷஷ்டி விரதம்",
+      "english_label": "Sashti viratham"
+    },
+    {
+      "id": "vallalar_pirantha_naal",
+      "kind": "illustration",
+      "render_tier": "tier_4_label_badge",
+      "tamil_label": "வள்ளலார் பிறந்த நாள்",
+      "english_label": "Vallalar Birthday"
+    }
+  ],
+  "banner_notes": []
 }

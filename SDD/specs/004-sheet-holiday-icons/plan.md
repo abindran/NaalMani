@@ -1,5 +1,5 @@
 ---
-status: Ready
+status: Approved
 ---
 
 # Plan: Sheet holiday icons

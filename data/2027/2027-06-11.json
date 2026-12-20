@@ -59,5 +59,15 @@
     "katakam": "வி\nகே",
     "simmam": "செ",
     "makaram": "ரா"
-  }
+  },
+  "icons": [
+    {
+      "id": "ashtami_square",
+      "kind": "badge",
+      "render_tier": "tier_1_badge",
+      "tamil_label": "அஷ்டமி",
+      "english_label": "Ashtami"
+    }
+  ],
+  "banner_notes": []
 }

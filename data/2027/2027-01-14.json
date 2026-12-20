@@ -60,5 +60,22 @@
     "makaram": "பு\nரா",
     "dhanusu": "சூ",
     "viruchigam": "சு"
-  }
+  },
+  "icons": [
+    {
+      "id": "bhogi",
+      "kind": "illustration",
+      "render_tier": "tier_3_festival",
+      "tamil_label": "போகிப் பண்டிகை",
+      "english_label": "Bhogi Festival"
+    },
+    {
+      "id": "makara_jothi_darisanam",
+      "kind": "illustration",
+      "render_tier": "tier_4_label_badge",
+      "tamil_label": "மகரஜோதி தரிசனம்",
+      "english_label": "Makara Jyothi Darisanam (Sabarimala)"
+    }
+  ],
+  "banner_notes": []
 }

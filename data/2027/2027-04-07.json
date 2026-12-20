@@ -58,5 +58,24 @@
     "katakam": "வி\nசெ\nகே",
     "makaram": "ரா",
     "kumbam": "சு"
-  }
+  },
+  "icons": [
+    {
+      "id": "govt_holiday_emblem",
+      "kind": "emblem",
+      "render_tier": "tier_1_badge",
+      "tamil_label": "அரசு விடுமுறை",
+      "english_label": "Government holiday (Ashoka emblem)"
+    },
+    {
+      "id": "ugadi",
+      "kind": "illustration",
+      "render_tier": "tier_3_festival",
+      "tamil_label": "யுகாதி தெலுங்கு வருடப் பிறப்பு",
+      "english_label": "Ugadi (Telugu New Year)"
+    }
+  ],
+  "banner_notes": [
+    "Happy Ugadi"
+  ]
 }

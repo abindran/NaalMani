@@ -59,5 +59,15 @@
     "simmam": "சூ\nசு\nபு\nவி",
     "kanni": "செ",
     "makaram": "ரா"
-  }
+  },
+  "icons": [
+    {
+      "id": "chennai_thinam",
+      "kind": "illustration",
+      "render_tier": "tier_4_label_badge",
+      "tamil_label": "சென்னை தினம்",
+      "english_label": "Chennai Day (Madras Day)"
+    }
+  ],
+  "banner_notes": []
 }

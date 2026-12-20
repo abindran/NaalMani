@@ -59,5 +59,29 @@
     "simmam": "சூ\nசு\nபு\nவி",
     "thulam": "செ",
     "makaram": "ரா"
-  }
+  },
+  "icons": [
+    {
+      "id": "amavasai_disc",
+      "kind": "badge",
+      "render_tier": "tier_1_badge",
+      "tamil_label": "அமாவாசை",
+      "english_label": "Amavasai (new moon)"
+    },
+    {
+      "id": "sarva_amavasai",
+      "kind": "illustration",
+      "render_tier": "tier_4_label_badge",
+      "tamil_label": "சர்வ அமாவாசை",
+      "english_label": "Sarva Amavasai"
+    },
+    {
+      "id": "malaysia_national_day",
+      "kind": "illustration",
+      "render_tier": "tier_4_label_badge",
+      "tamil_label": "மலேசியா சுதந்திர தினம்",
+      "english_label": "Malaysia National Day"
+    }
+  ],
+  "banner_notes": []
 }

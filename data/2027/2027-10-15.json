@@ -61,5 +61,29 @@
     "thulam": "சு",
     "viruchigam": "செ",
     "makaram": "ரா"
-  }
+  },
+  "icons": [
+    {
+      "id": "pournami_circle",
+      "kind": "badge",
+      "render_tier": "tier_1_badge",
+      "tamil_label": "பௌர்ணமி",
+      "english_label": "Pournami (full moon)"
+    },
+    {
+      "id": "abdul_kalam_pirantha_naal",
+      "kind": "illustration",
+      "render_tier": "tier_4_label_badge",
+      "tamil_label": "அப்துல் கலாம் பிறந்த நாள்",
+      "english_label": "Dr. A. P. J. Abdul Kalam Birthday"
+    },
+    {
+      "id": "pournami_illustration",
+      "kind": "illustration",
+      "render_tier": "tier_4_label_badge",
+      "tamil_label": "பௌர்ணமி",
+      "english_label": "Pournami"
+    }
+  ],
+  "banner_notes": []
 }

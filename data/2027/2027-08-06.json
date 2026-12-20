@@ -59,5 +59,15 @@
     "simmam": "வி",
     "kanni": "செ",
     "makaram": "ரா"
-  }
+  },
+  "icons": [
+    {
+      "id": "karthar_roobam_maariya_thinam",
+      "kind": "illustration",
+      "render_tier": "tier_4_label_badge",
+      "tamil_label": "கர்த்தர் ரூபம் மாறிய தினம்",
+      "english_label": "Transfiguration of the Lord"
+    }
+  ],
+  "banner_notes": []
 }

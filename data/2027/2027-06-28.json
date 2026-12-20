@@ -60,5 +60,15 @@
     "katakam": "கே",
     "simmam": "வி\nசெ",
     "makaram": "ரா"
-  }
+  },
+  "icons": [
+    {
+      "id": "navami_triangle",
+      "kind": "badge",
+      "render_tier": "tier_1_badge",
+      "tamil_label": "நவமி",
+      "english_label": "Navami"
+    }
+  ],
+  "banner_notes": []
 }

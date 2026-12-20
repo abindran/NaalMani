@@ -61,5 +61,15 @@
     "katakam": "வி\nகே",
     "simmam": "செ",
     "makaram": "ரா"
-  }
+  },
+  "icons": [
+    {
+      "id": "pradosham",
+      "kind": "illustration",
+      "render_tier": "tier_2_observance",
+      "tamil_label": "பிரதோஷம்",
+      "english_label": "Pradosham"
+    }
+  ],
+  "banner_notes": []
 }

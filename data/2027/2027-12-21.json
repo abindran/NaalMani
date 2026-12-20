@@ -58,5 +58,15 @@
     "makaram": "ரா\nசு",
     "dhanusu": "செ\nபு\nசூ",
     "kanni": "வி"
-  }
+  },
+  "icons": [
+    {
+      "id": "navami_triangle",
+      "kind": "badge",
+      "render_tier": "tier_1_badge",
+      "tamil_label": "நவமி",
+      "english_label": "Navami"
+    }
+  ],
+  "banner_notes": []
 }

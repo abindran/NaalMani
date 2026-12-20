@@ -59,5 +59,22 @@
     "katakam": "வி\nகே",
     "simmam": "செ",
     "makaram": "ரா"
-  }
+  },
+  "icons": [
+    {
+      "id": "govt_holiday_emblem",
+      "kind": "emblem",
+      "render_tier": "tier_1_badge",
+      "tamil_label": "அரசு விடுமுறை",
+      "english_label": "Government holiday (Ashoka emblem)"
+    },
+    {
+      "id": "may_day",
+      "kind": "illustration",
+      "render_tier": "tier_3_festival",
+      "tamil_label": "மே தினம்",
+      "english_label": "May Day (Labour Day)"
+    }
+  ],
+  "banner_notes": []
 }

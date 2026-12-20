@@ -1,5 +1,5 @@
 ---
-status: Ready
+status: Approved
 ---
 
 # Spec: Sheet holiday icons

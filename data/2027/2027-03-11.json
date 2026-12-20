@@ -57,5 +57,15 @@
     "katakam": "வி\nசெ\nகே",
     "makaram": "ரா\nசு",
     "kumbam": "பு\nசூ"
-  }
+  },
+  "icons": [
+    {
+      "id": "suba_muhurtham",
+      "kind": "illustration",
+      "render_tier": "tier_2_observance",
+      "tamil_label": "சுபமுகூர்த்தம்",
+      "english_label": "Suba Muhurtham (auspicious wedding day)"
+    }
+  ],
+  "banner_notes": []
 }

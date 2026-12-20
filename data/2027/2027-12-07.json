@@ -58,5 +58,22 @@
     "dhanusu": "செ\nசு",
     "viruchigam": "சூ\nபு",
     "kanni": "வி"
-  }
+  },
+  "icons": [
+    {
+      "id": "navami_triangle",
+      "kind": "badge",
+      "render_tier": "tier_1_badge",
+      "tamil_label": "நவமி",
+      "english_label": "Navami"
+    },
+    {
+      "id": "armed_forces_flag_day",
+      "kind": "illustration",
+      "render_tier": "tier_4_label_badge",
+      "tamil_label": "இந்திய படை வீரர் கொடி நாள்",
+      "english_label": "Armed Forces Flag Day"
+    }
+  ],
+  "banner_notes": []
 }

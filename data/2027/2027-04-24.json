@@ -55,5 +55,15 @@
     "mesham": "பு\nசூ",
     "katakam": "வி\nசெ\nகே",
     "makaram": "ரா"
-  }
+  },
+  "icons": [
+    {
+      "id": "sankatahara_chathurthi",
+      "kind": "illustration",
+      "render_tier": "tier_4_label_badge",
+      "tamil_label": "சங்கடஹர சதுர்த்தி",
+      "english_label": "Sankatahara Chathurthi"
+    }
+  ],
+  "banner_notes": []
 }

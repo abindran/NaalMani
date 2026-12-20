@@ -59,5 +59,15 @@
     "katakam": "வி\nகே",
     "makaram": "ரா",
     "simmam": "செ"
-  }
+  },
+  "icons": [
+    {
+      "id": "srimath_sankara_jayanthi",
+      "kind": "illustration",
+      "render_tier": "tier_4_label_badge",
+      "tamil_label": "ஸ்ரீமத் சங்கர ஜெயந்தி",
+      "english_label": "Sri Adi Sankara Jayanthi"
+    }
+  ],
+  "banner_notes": []
 }

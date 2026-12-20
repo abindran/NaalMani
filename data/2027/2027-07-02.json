@@ -60,5 +60,22 @@
     "katakam": "கே",
     "simmam": "வி\nசெ",
     "makaram": "ரா"
-  }
+  },
+  "icons": [
+    {
+      "id": "devamatha_kaatchiyaruliya_thinam",
+      "kind": "illustration",
+      "render_tier": "tier_4_label_badge",
+      "tamil_label": "தேவமாதா காட்சியருளிய தினம்",
+      "english_label": "Our Lady of Apparition (Mary)"
+    },
+    {
+      "id": "madha_sivarathiri",
+      "kind": "illustration",
+      "render_tier": "tier_4_label_badge",
+      "tamil_label": "மாத சிவராத்திரி",
+      "english_label": "Monthly Sivarathiri"
+    }
+  ],
+  "banner_notes": []
 }

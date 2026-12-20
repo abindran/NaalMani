@@ -61,5 +61,22 @@
     "viruchigam": "சூ\nசு",
     "thulam": "பு",
     "kanni": "வி"
-  }
+  },
+  "icons": [
+    {
+      "id": "sankatahara_chathurthi",
+      "kind": "illustration",
+      "render_tier": "tier_4_label_badge",
+      "tamil_label": "சங்கடஹர சதுர்த்தி",
+      "english_label": "Sankatahara Chathurthi"
+    },
+    {
+      "id": "ayyappan_maalai_aniyum_vizha",
+      "kind": "illustration",
+      "render_tier": "tier_4_label_badge",
+      "tamil_label": "ஐயப்ப பக்தர்கள் மாலையணியும் விழா",
+      "english_label": "Ayyappa devotees wearing the mala (Mandalakalam begins)"
+    }
+  ],
+  "banner_notes": []
 }

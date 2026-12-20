@@ -57,5 +57,15 @@
     "dhanusu": "செ\nசு",
     "viruchigam": "சூ\nபு",
     "kanni": "வி"
-  }
+  },
+  "icons": [
+    {
+      "id": "amavasai_disc",
+      "kind": "badge",
+      "render_tier": "tier_1_badge",
+      "tamil_label": "அமாவாசை",
+      "english_label": "Amavasai (new moon)"
+    }
+  ],
+  "banner_notes": []
 }

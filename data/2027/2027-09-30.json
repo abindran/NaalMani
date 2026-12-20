@@ -60,5 +60,15 @@
     "simmam": "வி",
     "thulam": "செ",
     "kanni": "சூ\nபு\nசு"
-  }
+  },
+  "icons": [
+    {
+      "id": "navarathiri_aarambam",
+      "kind": "illustration",
+      "render_tier": "tier_4_label_badge",
+      "tamil_label": "நவராத்திரி ஆரம்பம்",
+      "english_label": "Navaratri begins"
+    }
+  ],
+  "banner_notes": []
 }

@@ -56,5 +56,15 @@
     "simmam": "செ\nவி",
     "makaram": "பு\nரா\nசூ",
     "viruchigam": "சு"
-  }
+  },
+  "icons": [
+    {
+      "id": "vaishnava_ekadashi",
+      "kind": "illustration",
+      "render_tier": "tier_4_label_badge",
+      "tamil_label": "வைஷ்ணவ ஏகாதசி",
+      "english_label": "Vaishnava Ekadashi"
+    }
+  ],
+  "banner_notes": []
 }

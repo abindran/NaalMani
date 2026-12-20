@@ -59,5 +59,43 @@
     "katakam": "கே",
     "simmam": "செ\nவி",
     "viruchigam": "சு"
-  }
+  },
+  "icons": [
+    {
+      "id": "govt_holiday_emblem",
+      "kind": "emblem",
+      "render_tier": "tier_1_badge",
+      "tamil_label": "அரசு விடுமுறை",
+      "english_label": "Government holiday (Ashoka emblem)"
+    },
+    {
+      "id": "karthigai_star",
+      "kind": "badge",
+      "render_tier": "tier_1_badge",
+      "tamil_label": "கார்த்திகை விரதம்",
+      "english_label": "Karthigai viratham"
+    },
+    {
+      "id": "karinaal_sun",
+      "kind": "badge",
+      "render_tier": "tier_1_badge",
+      "tamil_label": "கரிநாள்",
+      "english_label": "Karinaal (inauspicious day)"
+    },
+    {
+      "id": "uzhavar_thirunal",
+      "kind": "illustration",
+      "render_tier": "tier_3_festival",
+      "tamil_label": "உழவர் திருநாள்",
+      "english_label": "Uzhavar Thirunal (Farmers Day / Kaanum Pongal)"
+    },
+    {
+      "id": "mgr_pirantha_naal",
+      "kind": "illustration",
+      "render_tier": "tier_4_label_badge",
+      "tamil_label": "எம். ஜி. ஆர். பிறந்த நாள்",
+      "english_label": "M. G. Ramachandran (MGR) Birthday"
+    }
+  ],
+  "banner_notes": []
 }

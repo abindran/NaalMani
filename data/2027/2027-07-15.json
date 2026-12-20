@@ -59,5 +59,15 @@
     "simmam": "வி",
     "kanni": "செ",
     "makaram": "ரா"
-  }
+  },
+  "icons": [
+    {
+      "id": "kamarajar_pirantha_naal",
+      "kind": "illustration",
+      "render_tier": "tier_4_label_badge",
+      "tamil_label": "பெருந்தலைவர் காமராஜர் பிறந்த நாள்",
+      "english_label": "Perunthalaivar K. Kamaraj Birthday"
+    }
+  ],
+  "banner_notes": []
 }

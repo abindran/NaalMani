@@ -60,5 +60,22 @@
     "simmam": "சூ\nவி",
     "thulam": "செ",
     "kanni": "பு\nசு"
-  }
+  },
+  "icons": [
+    {
+      "id": "suba_muhurtham",
+      "kind": "illustration",
+      "render_tier": "tier_2_observance",
+      "tamil_label": "சுபமுகூர்த்தம்",
+      "english_label": "Suba Muhurtham (auspicious wedding day)"
+    },
+    {
+      "id": "onam",
+      "kind": "illustration",
+      "render_tier": "tier_3_festival",
+      "tamil_label": "ஓணம் பண்டிகை",
+      "english_label": "Onam"
+    }
+  ],
+  "banner_notes": []
 }

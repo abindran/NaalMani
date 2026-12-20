@@ -60,5 +60,29 @@
     "katakam": "வி\nகே",
     "simmam": "செ",
     "makaram": "ரா"
-  }
+  },
+  "icons": [
+    {
+      "id": "pradosham_nandi",
+      "kind": "badge",
+      "render_tier": "tier_1_badge",
+      "tamil_label": "பிரதோஷம்",
+      "english_label": "Pradosham"
+    },
+    {
+      "id": "agni_nakshathiram_thuvakkam",
+      "kind": "illustration",
+      "render_tier": "tier_4_label_badge",
+      "tamil_label": "அக்னி நட்சத்திரம் துவக்கம்",
+      "english_label": "Agni Nakshathiram begins"
+    },
+    {
+      "id": "madha_sivarathiri",
+      "kind": "illustration",
+      "render_tier": "tier_4_label_badge",
+      "tamil_label": "மாத சிவராத்திரி",
+      "english_label": "Monthly Sivarathiri"
+    }
+  ],
+  "banner_notes": []
 }

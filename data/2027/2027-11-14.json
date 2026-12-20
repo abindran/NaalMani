@@ -60,5 +60,22 @@
     "simmam": "வி",
     "viruchigam": "செ\nசு",
     "thulam": "சூ\nபு"
-  }
+  },
+  "icons": [
+    {
+      "id": "karthigai_star",
+      "kind": "badge",
+      "render_tier": "tier_1_badge",
+      "tamil_label": "கார்த்திகை விரதம்",
+      "english_label": "Karthigai viratham"
+    },
+    {
+      "id": "jawaharlal_nehru_pirantha_naal",
+      "kind": "illustration",
+      "render_tier": "tier_4_label_badge",
+      "tamil_label": "ஜவஹர்லால் நேரு பிறந்த நாள்",
+      "english_label": "Jawaharlal Nehru Birthday (Children's Day)"
+    }
+  ],
+  "banner_notes": []
 }

@@ -60,5 +60,22 @@
     "thulam": "சு",
     "viruchigam": "செ",
     "makaram": "ரா"
-  }
+  },
+  "icons": [
+    {
+      "id": "govt_holiday_emblem",
+      "kind": "emblem",
+      "render_tier": "tier_1_badge",
+      "tamil_label": "அரசு விடுமுறை",
+      "english_label": "Government holiday (Ashoka emblem)"
+    },
+    {
+      "id": "vijayadashami",
+      "kind": "illustration",
+      "render_tier": "tier_3_festival",
+      "tamil_label": "விஜயதசமி",
+      "english_label": "Vijayadashami"
+    }
+  ],
+  "banner_notes": []
 }

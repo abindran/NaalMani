@@ -58,5 +58,22 @@
     "simmam": "வி",
     "kanni": "செ",
     "makaram": "ரா"
-  }
+  },
+  "icons": [
+    {
+      "id": "pradosham_nandi",
+      "kind": "badge",
+      "render_tier": "tier_1_badge",
+      "tamil_label": "பிரதோஷம்",
+      "english_label": "Pradosham"
+    },
+    {
+      "id": "madha_sivarathiri",
+      "kind": "illustration",
+      "render_tier": "tier_4_label_badge",
+      "tamil_label": "மாத சிவராத்திரி",
+      "english_label": "Monthly Sivarathiri"
+    }
+  ],
+  "banner_notes": []
 }

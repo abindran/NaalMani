@@ -57,5 +57,15 @@
     "kanni": "பு",
     "thulam": "செ",
     "makaram": "ரா"
-  }
+  },
+  "icons": [
+    {
+      "id": "ishti_kaalam",
+      "kind": "illustration",
+      "render_tier": "tier_4_label_badge",
+      "tamil_label": "இஷ்டி காலம்",
+      "english_label": "Ishti kaalam"
+    }
+  ],
+  "banner_notes": []
 }
