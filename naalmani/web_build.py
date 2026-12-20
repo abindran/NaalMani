@@ -13,6 +13,12 @@ from pathlib import Path
 
 from PIL import Image
 
+from naalmani.directories import (
+    extract_holiday_entries,
+    extract_muhurtham_entries,
+    holidays_body_html,
+    muhurtham_body_html,
+)
 from naalmani.render import load_tokens, render_png, sheet_pixel_size
 from naalmani.sheet import document_to_sheet
 
@@ -169,6 +175,44 @@ a {{
   padding: var(--space-webPad);
 }}
 
+.site-header {{
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  justify-content: center;
+  align-items: stretch;
+  gap: var(--space-webHeaderGap);
+  margin: 0 0 var(--space-webGap);
+  padding: var(--space-webHeaderPadY) var(--space-webHeaderPadX);
+}}
+
+.site-header-link {{
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--space-webNavMin);
+  padding: var(--space-webHeaderLinkPadY) var(--space-webHeaderLinkPadX);
+  border: var(--space-webLine) solid var(--color-primary);
+  border-radius: var(--radius-webSm);
+  background: var(--color-surface);
+  color: var(--color-primary);
+  font-family: var(--font-tamil), var(--font-latin), var(--font-generic);
+  font-size: var(--size-webHeader);
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+}}
+
+.site-header-link.is-active {{
+  color: var(--color-templeGreen);
+  border-color: var(--color-templeGreen);
+  background: var(--color-paper);
+}}
+
+.site-header-link:focus-visible {{
+  outline: var(--space-webLine) solid var(--color-templeGreen);
+  outline-offset: var(--space-webGapSm);
+}}
+
 .view-toggle {{
   display: flex;
   justify-content: center;
@@ -230,30 +274,165 @@ a {{
   display: grid;
 }}
 
-.month-actions {{
-  display: none;
+.sheet-actions {{
+  display: flex;
+  flex-wrap: wrap;
   justify-content: center;
-  gap: var(--space-webGapSm);
+  gap: var(--space-webActionGap);
   margin: 0 0 var(--space-webGap);
 }}
 
-.page[data-view="monthly"] .month-actions {{
-  display: flex;
-}}
-
-.month-action {{
+.sheet-action {{
   display: inline-flex;
   align-items: center;
   justify-content: center;
   min-height: var(--space-webNavMin);
-  padding: var(--space-webGapSm) var(--space-webPad);
+  padding: var(--space-webActionPadY) var(--space-webActionPadX);
   border: var(--space-webLine) solid var(--color-primary);
+  border-left: var(--space-webFrameLine) solid var(--color-vermilion);
   border-radius: var(--radius-webSm);
   background: var(--color-surface);
   color: var(--color-primary);
   font-family: var(--font-tamil), var(--font-latin), var(--font-generic);
-  font-size: var(--size-webNav);
+  font-size: var(--size-webAction);
   font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+}}
+
+.sheet-action:focus-visible {{
+  outline: var(--space-webLine) solid var(--color-templeGreen);
+  outline-offset: var(--space-webGapSm);
+}}
+
+.share-toast {{
+  display: none;
+  position: fixed;
+  left: 50%;
+  bottom: var(--space-webPad);
+  z-index: var(--z-toast);
+  transform: translateX(-50%);
+  padding: var(--space-webToastPadY) var(--space-webToastPadX);
+  border-radius: var(--radius-webSm);
+  background: var(--color-marigold);
+  color: var(--color-vermilionDeep);
+  font-size: var(--size-webToast);
+}}
+
+.share-toast.is-visible {{
+  display: block;
+}}
+
+.dir-page {{
+  width: min(var(--space-webFull), var(--space-webMax));
+  margin: 0 auto;
+  padding: var(--space-webPad);
+}}
+
+.dir-page h1 {{
+  margin: 0 0 var(--space-webDirGap);
+  font-size: var(--size-webDirTitle);
+  text-align: center;
+}}
+
+.dir-page h2 {{
+  margin: var(--space-webDirGap) 0 var(--space-webGapSm);
+  font-size: var(--size-webTitle);
+  color: var(--color-templeGreen);
+}}
+
+.dir-filters {{
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-webFilterGap);
+  margin: 0 0 var(--space-webDirGap);
+}}
+
+.dir-filter {{
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--space-webNavMin);
+  padding: var(--space-webFilterPadY) var(--space-webFilterPadX);
+  border: var(--space-webLine) solid var(--color-primary);
+  border-radius: var(--radius-webPill);
+  background: var(--color-surface);
+  color: var(--color-primary);
+  font-family: var(--font-tamil), var(--font-latin), var(--font-generic);
+  font-size: var(--size-webFilter);
+  font-weight: 700;
+  cursor: pointer;
+}}
+
+.dir-filter.is-active {{
+  color: var(--color-templeGreen);
+  border-color: var(--color-templeGreen);
+  background: var(--color-paper);
+}}
+
+.dir-list {{
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--space-webDirEntryGap);
+}}
+
+.dir-entry {{
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: var(--space-webGapSm);
+  align-items: center;
+  padding: var(--space-webDirEntryGap);
+  border-bottom: var(--space-webHair) solid var(--color-hairline);
+  font-size: var(--size-webDirMeta);
+}}
+
+.dir-entry.is-hidden {{
+  display: none;
+}}
+
+.dir-date,
+.dir-month {{
+  color: var(--color-primary);
+  text-decoration: none;
+}}
+
+.dir-date:hover,
+.dir-month:hover {{
+  color: var(--color-templeGreen);
+}}
+
+.dir-label {{
+  color: var(--color-primary);
+}}
+
+.monthly-landing {{
+  max-width: var(--space-webMax);
+  margin: var(--space-webPadLg) auto;
+  padding: var(--space-webPadLg);
+  text-align: center;
+}}
+
+.monthly-landing-list {{
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(var(--space-webChart), 1fr));
+  gap: var(--space-webGapSm);
+  list-style: none;
+  margin: var(--space-webGap) 0 0;
+  padding: 0;
+}}
+
+.monthly-landing-list a {{
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  min-height: var(--space-webNavMin);
+  padding: var(--space-webGapSm);
+  border: var(--space-webLine) solid var(--color-primary);
+  border-radius: var(--radius-webSm);
+  background: var(--color-surface);
   text-decoration: none;
 }}
 
@@ -366,13 +545,97 @@ a {{
 }}
 
 @media (min-width: {desktop}) {{
-  .page {{
+  .page,
+  .dir-page {{
     padding: var(--space-webPadLg);
   }}
 
   .sheet-frame {{
     padding: var(--space-webFramePadLg);
   }}
+
+  .site-header {{
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: visible;
+  }}
+
+  .site-header-link {{
+    flex: 0 0 auto;
+  }}
+}}
+
+@media print {{
+  .site-header,
+  .view-toggle,
+  .nav,
+  .sheet-actions,
+  .fallback-cue,
+  .dir-filters,
+  .share-toast,
+  .root-card,
+  .not-found,
+  .monthly-landing {{
+    display: none !important;
+  }}
+
+  body {{
+    background: var(--color-page);
+  }}
+
+  .page {{
+    width: var(--space-webFull);
+    max-width: none;
+    margin: 0;
+    padding: 0;
+  }}
+
+  .sheet-frame {{
+    max-width: none;
+    margin: 0 auto;
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius-none);
+    background: transparent;
+    overflow: visible;
+  }}
+
+  .sheet-image {{
+    width: var(--space-webFull);
+    max-width: var(--space-webFull);
+    height: auto;
+    page-break-inside: avoid;
+  }}
+
+  .page[data-print="portrait"] .sheet-image {{
+    max-height: var(--space-webViewport);
+    object-fit: contain;
+  }}
+
+  .page[data-print="landscape"] .sheet-image {{
+    max-height: var(--space-webViewport);
+    object-fit: contain;
+  }}
+}}
+
+@page {{
+  margin: var(--space-webPad);
+}}
+
+@page portrait-sheet {{
+  size: A4 portrait;
+}}
+
+@page landscape-sheet {{
+  size: A4 landscape;
+}}
+
+.page[data-print="portrait"] {{
+  page: portrait-sheet;
+}}
+
+.page[data-print="landscape"] {{
+  page: landscape-sheet;
 }}
 """
 
@@ -404,6 +667,13 @@ def site_js() -> str:
     img.setAttribute("width", page.getAttribute("data-daily-width") || "");
     img.setAttribute("height", page.getAttribute("data-daily-height") || "");
     img.setAttribute("alt", page.getAttribute("data-daily-alt") || "");
+    var iso = page.getAttribute("data-date") || "";
+    var download = document.querySelector("[data-sheet-download]");
+    if (download && iso) {
+      download.setAttribute("href", "/images/" + iso + ".webp");
+      download.setAttribute("download", "naalmani-" + iso + ".webp");
+    }
+    page.setAttribute("data-print", "portrait");
   }
 
   function setMonthlyImage(month) {
@@ -448,8 +718,12 @@ def site_js() -> str:
         next.classList.remove("nav-link");
       }
     }
-    var download = document.querySelector("[data-month-download]");
-    if (download) download.setAttribute("href", "/monthly/" + month + ".webp");
+    var download = document.querySelector("[data-sheet-download]");
+    if (download) {
+      download.setAttribute("href", "/monthly/" + month + ".webp");
+      download.setAttribute("download", "naalmani-" + month + ".webp");
+    }
+    if (page) page.setAttribute("data-print", "landscape");
   }
 
   function setView(view, month) {
@@ -532,13 +806,74 @@ def site_js() -> str:
     });
   });
 
-  var printBtn = document.querySelector("[data-month-print]");
+  var printBtn = document.querySelector("[data-sheet-print]");
   if (printBtn) {
     printBtn.addEventListener("click", function (event) {
       event.preventDefault();
       window.print();
     });
   }
+
+  function showShareToast() {
+    var toast = document.querySelector("[data-share-toast]");
+    if (!toast) return;
+    toast.classList.add("is-visible");
+    window.setTimeout(function () {
+      toast.classList.remove("is-visible");
+    }, 1800);
+  }
+
+  function copyPageLink() {
+    var url = window.location.href;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(url).then(showShareToast);
+    }
+    return new Promise(function (resolve, reject) {
+      var input = document.createElement("input");
+      input.value = url;
+      document.body.appendChild(input);
+      input.select();
+      try {
+        document.execCommand("copy");
+        showShareToast();
+        resolve();
+      } catch (err) {
+        reject(err);
+      } finally {
+        document.body.removeChild(input);
+      }
+    });
+  }
+
+  var shareBtn = document.querySelector("[data-sheet-share]");
+  if (shareBtn) {
+    shareBtn.addEventListener("click", function (event) {
+      event.preventDefault();
+      var title = document.title || "நாள்மணி";
+      var url = window.location.href;
+      if (navigator.share) {
+        navigator.share({ title: title, url: url }).catch(function () {
+          copyPageLink();
+        });
+      } else {
+        copyPageLink();
+      }
+    });
+  }
+
+  document.querySelectorAll("[data-dir-filter]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var kind = btn.getAttribute("data-dir-filter") || "all";
+      document.querySelectorAll("[data-dir-filter]").forEach(function (other) {
+        other.classList.toggle("is-active", other === btn);
+      });
+      document.querySelectorAll(".dir-entry").forEach(function (entry) {
+        var entryKind = entry.getAttribute("data-kind") || "";
+        var show = kind === "all" || entryKind === kind;
+        entry.classList.toggle("is-hidden", !show);
+      });
+    });
+  });
 
   function navTo(selector) {
     var link = document.querySelector(selector);
@@ -608,8 +943,63 @@ def site_js() -> str:
 """
 
 
+def site_header_html(
+    *,
+    active: str,
+    daily_href: str,
+    monthly_href: str,
+) -> str:
+    """Build the four-link site header nav."""
+
+    def link(section: str, href: str, label: str) -> str:
+        classes = "site-header-link is-active" if section == active else "site-header-link"
+        return (
+            f'<a class="{classes}" data-site-nav="{_esc(section)}" '
+            f'href="{_esc(href)}">{_esc(label)}</a>'
+        )
+
+    return (
+        '<nav class="site-header" aria-label="முதன்மை வழிசெலுத்தல்">'
+        f'{link("daily", daily_href, "தினசரி")}'
+        f'{link("monthly", monthly_href, "மாதாந்திரம்")}'
+        f'{link("holidays", "/holidays/", "விடுமுறைகள்")}'
+        f'{link("muhurtham", "/muhurtham/", "முகூர்த்தம்")}'
+        "</nav>"
+    )
+
+
+def sheet_actions_html(*, href: str, download_name: str) -> str:
+    """Build Download / Print / Share controls for a sheet page."""
+    return f"""  <div class="sheet-actions">
+    <a class="sheet-action" data-sheet-download href="{_esc(href)}" download="{_esc(download_name)}">பதிவிறக்கு</a>
+    <button type="button" class="sheet-action" data-sheet-print>அச்சிடு</button>
+    <button type="button" class="sheet-action" data-sheet-share>பகிர்</button>
+  </div>
+  <div class="share-toast" data-share-toast role="status" aria-live="polite">இணைப்பு நகலெடுக்கப்பட்டது</div>
+"""
+
+
+def shell_head(*, title: str, canonical: str, description: str) -> str:
+    """Shared HTML head for shell pages."""
+    return f"""<!DOCTYPE html>
+<html lang="ta">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{_esc(title)}</title>
+<link rel="canonical" href="{_esc(canonical)}">
+<meta name="description" content="{_esc(description)}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="{GOOGLE_FONTS_HREF}" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+"""
+
+
 def root_html() -> str:
     """Build root ``index.html`` with local-date redirect."""
+    header = site_header_html(active="daily", daily_href="/", monthly_href="/monthly/")
     return f"""<!DOCTYPE html>
 <html lang="ta">
 <head>
@@ -647,6 +1037,7 @@ def root_html() -> str:
 </script>
 </head>
 <body>
+{header}
 <main class="root-card">
   <h1>நாள்மணி</h1>
   <p>2027 தமிழ் நாட்காட்டி</p>
@@ -662,24 +1053,86 @@ def root_html() -> str:
 
 def not_found_html() -> str:
     """Build ``404.html``."""
-    return f"""<!DOCTYPE html>
-<html lang="ta">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>நாள்மணி — கிடைக்கவில்லை</title>
-<link rel="canonical" href="{SITE_ORIGIN}/">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="{GOOGLE_FONTS_HREF}" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css">
-</head>
+    header = site_header_html(active="daily", daily_href="/", monthly_href="/monthly/")
+    return f"""{shell_head(title="நாள்மணி — கிடைக்கவில்லை", canonical=f"{SITE_ORIGIN}/", description="Page not found")}
 <body>
+{header}
 <main class="not-found">
   <h1>நாள் கிடைக்கவில்லை</h1>
   <p>2027 நாட்காட்டியில் இந்த முகவரி இல்லை.</p>
   <p><a href="/">முகப்பு</a></p>
 </main>
+</body>
+</html>
+"""
+
+
+def monthly_landing_html() -> str:
+    """Build ``web/monthly/index.html`` redirect landing."""
+    header = site_header_html(active="monthly", daily_href="/", monthly_href="/monthly/")
+    links = "".join(
+        f'<li><a href="/monthly/{key}/">{key}</a></li>' for key in month_keys()
+    )
+    return f"""<!DOCTYPE html>
+<html lang="ta">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>நாள்மணி — மாதாந்திரம்</title>
+<link rel="canonical" href="{SITE_ORIGIN}/monthly/">
+<meta name="description" content="Tamil monthly calendar index for 2027">
+<meta http-equiv="refresh" content="2; url=/monthly/2027-01/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="{GOOGLE_FONTS_HREF}" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+<script>
+(function () {{
+  var now = new Date();
+  var y = now.getFullYear();
+  var m = String(now.getMonth() + 1).padStart(2, "0");
+  var iso = y + "-" + m + "-" + String(now.getDate()).padStart(2, "0");
+  var target = "2027-01";
+  if (iso >= "2027-01-01" && iso <= "2027-12-31") {{
+    target = "2027-" + m;
+  }}
+  window.location.replace("/monthly/" + target + "/");
+}})();
+</script>
+</head>
+<body>
+{header}
+<main class="monthly-landing">
+  <h1>மாதாந்திர தாள்கள் · 2027</h1>
+  <p>உங்கள் மாதத்திற்கு அனுப்பப்படுகிறது…</p>
+  <noscript>
+    <p>JavaScript இல்லாமல் ஒரு மாதத்தைத் தேர்ந்தெடுக்கவும்:</p>
+  </noscript>
+  <ul class="monthly-landing-list">
+    {links}
+  </ul>
+</main>
+</body>
+</html>
+"""
+
+
+def directory_page_html(
+    *,
+    title: str,
+    canonical_path: str,
+    description: str,
+    active: str,
+    body: str,
+) -> str:
+    """Wrap directory body HTML in the site shell."""
+    header = site_header_html(active=active, daily_href="/", monthly_href="/monthly/")
+    canonical = f"{SITE_ORIGIN}{canonical_path}"
+    return f"""{shell_head(title=title, canonical=canonical, description=description)}
+<body>
+{header}
+{body}
+<script src="/assets/site.js"></script>
 </body>
 </html>
 """
@@ -723,24 +1176,28 @@ def month_html(
         f'<option value="{key}"{" selected" if key == month_key else ""}>{key}</option>'
         for key in month_keys()
     )
-    return f"""<!DOCTYPE html>
-<html lang="ta">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>நாள்மணி — {_esc(month_key)}</title>
-<link rel="canonical" href="{canonical}">
-<meta name="description" content="Tamil monthly calendar {_esc(month_key)}">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="{GOOGLE_FONTS_HREF}" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css">
-</head>
+    header = site_header_html(
+        active="monthly",
+        daily_href=f"/{first_iso}/",
+        monthly_href=f"/monthly/{month_key}/",
+    )
+    actions = sheet_actions_html(
+        href=monthly_image_href(month_key),
+        download_name=f"naalmani-{month_key}.webp",
+    )
+    head = shell_head(
+        title=f"நாள்மணி — {month_key}",
+        canonical=canonical,
+        description=f"Tamil monthly calendar {month_key}",
+    )
+    return f"""{head}
 <body>
+{header}
 <div
   class="page"
   data-page
   data-view="monthly"
+  data-print="landscape"
   data-date="{_esc(first_iso)}"
   data-month="{_esc(month_key)}"
   data-daily-src="{_esc(image_href(first_iso))}"
@@ -764,11 +1221,7 @@ def month_html(
     </div>
     <a class="nav-link nav-next" data-month-next href="#">பின்</a>
   </nav>
-  <div class="month-actions">
-    <a class="month-action" data-month-download href="{src}" download>பதிவிறக்கம்</a>
-    <button type="button" class="month-action" data-month-print>அச்சிடு</button>
-  </div>
-  <figure class="sheet-frame">
+{actions}  <figure class="sheet-frame">
     <img
       class="sheet-image"
       data-sheet-image
@@ -820,24 +1273,23 @@ def day_html(
         f'<option value="{key}"{" selected" if key == month_key else ""}>{key}</option>'
         for key in month_keys()
     )
-    return f"""<!DOCTYPE html>
-<html lang="ta">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>நாள்மணி — {_esc(iso)}</title>
-<link rel="canonical" href="{canonical}">
-<meta name="description" content="Tamil daily calendar {_esc(iso)}">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="{GOOGLE_FONTS_HREF}" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css">
-</head>
+    header = site_header_html(
+        active="daily",
+        daily_href=f"/{iso}/",
+        monthly_href=f"/monthly/{month_key}/",
+    )
+    actions = sheet_actions_html(
+        href=image_href(iso),
+        download_name=f"naalmani-{iso}.webp",
+    )
+    return f"""{shell_head(title=f"நாள்மணி — {iso}", canonical=canonical, description=f"Tamil daily calendar {iso}")}
 <body>
+{header}
 <div
   class="page"
   data-page
   data-view="daily"
+  data-print="portrait"
   data-date="{_esc(iso)}"
   data-month="{_esc(month_key)}"
   data-daily-src="{src}"
@@ -877,11 +1329,7 @@ def day_html(
     </div>
     <a class="nav-link nav-next" data-month-next href="#">பின்</a>
   </nav>
-  <div class="month-actions">
-    <a class="month-action" data-month-download href="{_esc(monthly_image_href(month_key))}" download>பதிவிறக்கம்</a>
-    <button type="button" class="month-action" data-month-print>அச்சிடு</button>
-  </div>
-  <p class="fallback-cue" data-fallback-cue>
+{actions}  <p class="fallback-cue" data-fallback-cue>
     உள்ளூர் தேதி 2027-க்கு வெளியே உள்ளது · அருகிலுள்ள நாள் காட்டப்படுகிறது
   </p>
   <figure class="sheet-frame">
@@ -964,6 +1412,9 @@ def build_web(
     (assets / "site.js").write_text(site_js(), encoding="utf-8", newline="\n")
     (destination / "index.html").write_text(root_html(), encoding="utf-8", newline="\n")
     (destination / "404.html").write_text(not_found_html(), encoding="utf-8", newline="\n")
+    (monthly / "index.html").write_text(
+        monthly_landing_html(), encoding="utf-8", newline="\n"
+    )
 
     documents: list[dict] = []
     for day in day_dates():
@@ -1000,6 +1451,36 @@ def build_web(
             encoding="utf-8",
             newline="\n",
         )
+
+    holidays_dir = destination / "holidays"
+    holidays_dir.mkdir(parents=True, exist_ok=True)
+    holiday_entries = extract_holiday_entries(documents)
+    (holidays_dir / "index.html").write_text(
+        directory_page_html(
+            title=f"நாள்மணி — விடுமுறைகள் {YEAR}",
+            canonical_path="/holidays/",
+            description=f"Tamil Nadu holidays and festivals {YEAR}",
+            active="holidays",
+            body=holidays_body_html(holiday_entries),
+        ),
+        encoding="utf-8",
+        newline="\n",
+    )
+
+    muhurtham_dir = destination / "muhurtham"
+    muhurtham_dir.mkdir(parents=True, exist_ok=True)
+    muhurtham_entries = extract_muhurtham_entries(documents)
+    (muhurtham_dir / "index.html").write_text(
+        directory_page_html(
+            title=f"நாள்மணி — முகூர்த்தம் {YEAR}",
+            canonical_path="/muhurtham/",
+            description=f"Subha muhurtham and viratham dates {YEAR}",
+            active="muhurtham",
+            body=muhurtham_body_html(muhurtham_entries),
+        ),
+        encoding="utf-8",
+        newline="\n",
+    )
 
     if render_images:
         worker_count = max(1, workers)

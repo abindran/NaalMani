@@ -11,11 +11,14 @@
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@700&family=Noto+Sans:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/site.css">
 </head>
+
 <body>
+<nav class="site-header" aria-label="முதன்மை வழிசெலுத்தல்"><a class="site-header-link is-active" data-site-nav="daily" href="/2027-11-07/">தினசரி</a><a class="site-header-link" data-site-nav="monthly" href="/monthly/2027-11/">மாதாந்திரம்</a><a class="site-header-link" data-site-nav="holidays" href="/holidays/">விடுமுறைகள்</a><a class="site-header-link" data-site-nav="muhurtham" href="/muhurtham/">முகூர்த்தம்</a></nav>
 <div
   class="page"
   data-page
   data-view="daily"
+  data-print="portrait"
   data-date="2027-11-07"
   data-month="2027-11"
   data-daily-src="/images/2027-11-07.webp"
@@ -55,10 +58,12 @@
     </div>
     <a class="nav-link nav-next" data-month-next href="#">பின்</a>
   </nav>
-  <div class="month-actions">
-    <a class="month-action" data-month-download href="/monthly/2027-11.webp" download>பதிவிறக்கம்</a>
-    <button type="button" class="month-action" data-month-print>அச்சிடு</button>
+  <div class="sheet-actions">
+    <a class="sheet-action" data-sheet-download href="/images/2027-11-07.webp" download="naalmani-2027-11-07.webp">பதிவிறக்கு</a>
+    <button type="button" class="sheet-action" data-sheet-print>அச்சிடு</button>
+    <button type="button" class="sheet-action" data-sheet-share>பகிர்</button>
   </div>
+  <div class="share-toast" data-share-toast role="status" aria-live="polite">இணைப்பு நகலெடுக்கப்பட்டது</div>
   <p class="fallback-cue" data-fallback-cue>
     உள்ளூர் தேதி 2027-க்கு வெளியே உள்ளது · அருகிலுள்ள நாள் காட்டப்படுகிறது
   </p>

@@ -23,6 +23,13 @@
     img.setAttribute("width", page.getAttribute("data-daily-width") || "");
     img.setAttribute("height", page.getAttribute("data-daily-height") || "");
     img.setAttribute("alt", page.getAttribute("data-daily-alt") || "");
+    var iso = page.getAttribute("data-date") || "";
+    var download = document.querySelector("[data-sheet-download]");
+    if (download && iso) {
+      download.setAttribute("href", "/images/" + iso + ".webp");
+      download.setAttribute("download", "naalmani-" + iso + ".webp");
+    }
+    page.setAttribute("data-print", "portrait");
   }
 
   function setMonthlyImage(month) {
@@ -67,8 +74,12 @@
         next.classList.remove("nav-link");
       }
     }
-    var download = document.querySelector("[data-month-download]");
-    if (download) download.setAttribute("href", "/monthly/" + month + ".webp");
+    var download = document.querySelector("[data-sheet-download]");
+    if (download) {
+      download.setAttribute("href", "/monthly/" + month + ".webp");
+      download.setAttribute("download", "naalmani-" + month + ".webp");
+    }
+    if (page) page.setAttribute("data-print", "landscape");
   }
 
   function setView(view, month) {
@@ -151,13 +162,74 @@
     });
   });
 
-  var printBtn = document.querySelector("[data-month-print]");
+  var printBtn = document.querySelector("[data-sheet-print]");
   if (printBtn) {
     printBtn.addEventListener("click", function (event) {
       event.preventDefault();
       window.print();
     });
   }
+
+  function showShareToast() {
+    var toast = document.querySelector("[data-share-toast]");
+    if (!toast) return;
+    toast.classList.add("is-visible");
+    window.setTimeout(function () {
+      toast.classList.remove("is-visible");
+    }, 1800);
+  }
+
+  function copyPageLink() {
+    var url = window.location.href;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(url).then(showShareToast);
+    }
+    return new Promise(function (resolve, reject) {
+      var input = document.createElement("input");
+      input.value = url;
+      document.body.appendChild(input);
+      input.select();
+      try {
+        document.execCommand("copy");
+        showShareToast();
+        resolve();
+      } catch (err) {
+        reject(err);
+      } finally {
+        document.body.removeChild(input);
+      }
+    });
+  }
+
+  var shareBtn = document.querySelector("[data-sheet-share]");
+  if (shareBtn) {
+    shareBtn.addEventListener("click", function (event) {
+      event.preventDefault();
+      var title = document.title || "நாள்மணி";
+      var url = window.location.href;
+      if (navigator.share) {
+        navigator.share({ title: title, url: url }).catch(function () {
+          copyPageLink();
+        });
+      } else {
+        copyPageLink();
+      }
+    });
+  }
+
+  document.querySelectorAll("[data-dir-filter]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var kind = btn.getAttribute("data-dir-filter") || "all";
+      document.querySelectorAll("[data-dir-filter]").forEach(function (other) {
+        other.classList.toggle("is-active", other === btn);
+      });
+      document.querySelectorAll(".dir-entry").forEach(function (entry) {
+        var entryKind = entry.getAttribute("data-kind") || "";
+        var show = kind === "all" || entryKind === kind;
+        entry.classList.toggle("is-hidden", !show);
+      });
+    });
+  });
 
   function navTo(selector) {
     var link = document.querySelector(selector);
