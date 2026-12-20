@@ -596,20 +596,23 @@ def scatter_banner_layout(
     right_stack: list[ScatterBox] = []
     if notes and note_column:
         right_stack.append(_note_box())
+    # All pills share one right column (normalized width + ≥12px gaps;
+    # heights scale-to-fit the 268px banner when three stack).
     for item in tier4:
         right_stack.append(_icon_unit(item, dens=density))
     if notes and not note_column:
         # Dense / multi-hero: note rides under the marks as its own unit,
         # or stacks with pills when those already claim the right edge.
-        if tier4:
+        if right_stack:
             right_stack.insert(0, _note_box())
         else:
             units.append([_note_box()])
     if right_stack:
-        units.append(right_stack)
+        units.append(_normalize_pill_stack(right_stack, tokens, density=density))
 
     boxes = _layout_units_ltr(
         units,
+        tokens=tokens,
         canvas_w=canvas_w,
         canvas_h=canvas_h,
         pad=pad,
@@ -653,6 +656,7 @@ def scatter_banner_layout(
 def _layout_units_ltr(
     units: list[list[ScatterBox]],
     *,
+    tokens: dict,
     canvas_w: float,
     canvas_h: float,
     pad: float,
@@ -662,6 +666,7 @@ def _layout_units_ltr(
     """Spring-distribute units across ~90% of the canvas width."""
     if not units:
         return []
+    spacing = tokens["spacing"]
     # Span 88–95% of the canvas: small edge margins, equal internal gaps.
     span_lo = max(pad, canvas_w * 0.04)
     span_hi = min(canvas_w - pad, canvas_w * 0.96)
@@ -703,8 +708,10 @@ def _layout_units_ltr(
                 shrinkable = box.kind == "note" or (
                     box.item or {}
                 ).get("render_tier") == _TIER4
-                if shrinkable and box.w > 120.0:
-                    cut = min(overflow, box.w - 120.0)
+                pill_floor = float(_px(spacing.get("iconPillMin", "210px")))
+                floor = pill_floor if shrinkable else 120.0
+                if shrinkable and box.w > floor:
+                    cut = min(overflow, box.w - floor)
                     overflow -= cut
                     new_unit.append(
                         ScatterBox(
@@ -727,17 +734,25 @@ def _layout_units_ltr(
         need = total_w + clearance * max(0, n - 1)
         if need > span and total_w > 0:
             # Last resort: trim box widths until clearance gaps fit.
-            # Keep art_size intact so heroes stay at token scale.
+            # Keep art_size intact so heroes stay at token scale; never
+            # squeeze pills below iconPillMin (causes 4-line wraps).
             target = max(40.0, span - clearance * max(0, n - 1))
             scale = min(1.0, target / total_w) if total_w else 1.0
             scale = max(0.82, scale)
+            pill_floor = float(_px(spacing.get("iconPillMin", "210px")))
+
+            def _floor_for(box: ScatterBox) -> float:
+                if box.kind == "note" or (box.item or {}).get("render_tier") == _TIER4:
+                    return pill_floor
+                return 40.0
+
             work = [
                 [
                     ScatterBox(
                         kind=box.kind,
                         x=box.x,
                         y=box.y,
-                        w=_round1(max(40.0, box.w * scale)),
+                        w=_round1(max(_floor_for(box), box.w * scale)),
                         h=box.h,
                         density=box.density,
                         art_size=box.art_size,
@@ -766,8 +781,8 @@ def _layout_units_ltr(
             stack_gap=clearance,
         )
 
-    # Always pin first unit to span_lo and last to span_hi so DD-M / 2027
-    # never face a cream gulf; equalize internal gaps for the rest.
+    # Equal gaps across the span. Two-item days pin to both edges; more
+    # items pack left→right with clearance so heroes never collide.
     if n == 2:
         xs = [span_lo, span_hi - widths[1]]
         if xs[1] < xs[0] + widths[0] + clearance:
@@ -778,23 +793,15 @@ def _layout_units_ltr(
         used = total_w + gap * (n - 1)
         if used > span + 0.05:
             gap = clearance
-        xs = [span_lo]
-        cursor = span_lo + widths[0] + gap
-        for width in widths[1:-1]:
+        x0 = span_lo
+        if total_w + gap * (n - 1) < span:
+            # Center the packed row inside the span (still edge-tight).
+            x0 = span_lo + max(0.0, (span - (total_w + gap * (n - 1))) * 0.5)
+        xs = []
+        cursor = x0
+        for width in widths:
             xs.append(cursor)
             cursor += width + gap
-        xs.append(span_hi - widths[-1])
-        # If pinning the last unit collapses an internal gap below clearance,
-        # pack forward from the left with clearance and accept a smaller
-        # trailing margin (still within the 4–96% span).
-        for i in range(1, n):
-            min_x = xs[i - 1] + widths[i - 1] + clearance
-            if xs[i] < min_x:
-                xs[i] = min_x
-        if xs[-1] + widths[-1] > span_hi:
-            # Shift the chain left just enough to fit.
-            overflow = xs[-1] + widths[-1] - span_hi
-            xs = [max(span_lo, x - overflow) for x in xs]
 
     placed: list[ScatterBox] = []
     for index, (unit, x, unit_w) in enumerate(zip(work, xs, widths, strict=True)):
@@ -847,8 +854,24 @@ def _place_unit_column(
         )
 
     col_w = max(unit_w, max(box.w for box in unit))
-    x = min(max(pad, x), max(pad, canvas_w - pad - col_w))
-    total_h = sum(box.h for box in unit) + stack_gap * max(0, len(unit) - 1)
+    # Keep the LTR slot. If the column is too wide for the remaining
+    # canvas, shrink the column — never slide `x` left into the prior unit.
+    x = max(pad, x)
+    col_w = min(col_w, max(40.0, canvas_w - pad - x))
+    # Stacked pills need ≥12px visual clearance between boxes.
+    has_pills = any(
+        (box.item or {}).get("render_tier") == _TIER4 for box in unit
+    )
+    gap = max(stack_gap, 12.0) if has_pills and len(unit) > 1 else stack_gap
+    heights = [box.h for box in unit]
+    total_h = sum(heights) + gap * max(0, len(unit) - 1)
+    avail_h = max(40.0, canvas_h - 2 * pad)
+    if total_h > avail_h and len(unit) > 1:
+        # Keep ≥12px gaps; shrink box heights so the stack fits the banner.
+        gap_space = gap * (len(unit) - 1)
+        scale = max(0.72, (avail_h - gap_space) / max(1.0, sum(heights)))
+        heights = [max(28.0, h * scale) for h in heights]
+        total_h = sum(heights) + gap_space
     rhythm = (0.02, 0.12, 0.06, 0.18, 0.08)
     y_bias = rhythm[index % len(rhythm)] + rng.uniform(0.0, 0.03)
     y0 = pad + y_bias * max(0.0, canvas_h - 2 * pad - total_h)
@@ -856,24 +879,36 @@ def _place_unit_column(
 
     out: list[ScatterBox] = []
     y = y0
-    for box in unit:
-        bx = x + max(0.0, (col_w - box.w) * 0.5)
-        bx = min(max(pad, bx), max(pad, canvas_w - pad - box.w))
-        by = min(max(pad, y), max(pad, canvas_h - pad - box.h))
+    for box, height in zip(unit, heights, strict=True):
+        # Notes/pills fill the shared column and left-align so centering
+        # cannot eat the clearance gap to the previous LTR unit.
+        fill_col = box.kind == "note" or (
+            (box.item or {}).get("render_tier") == _TIER4
+        )
+        out_w = col_w if fill_col else box.w
+        out_w = min(out_w, max(40.0, canvas_w - 2 * pad))
+        bx = x if fill_col else x + max(0.0, (col_w - out_w) * 0.5)
+        bx = min(max(pad, bx), max(pad, canvas_w - pad - out_w))
+        by = min(max(pad, y), max(pad, canvas_h - pad - height))
+        # Never clamp a later box upward into the previous one.
+        if out and by < out[-1].y + out[-1].h + gap:
+            by = out[-1].y + out[-1].h + gap
+            if by + height > canvas_h - pad:
+                height = max(28.0, canvas_h - pad - by)
         out.append(
             ScatterBox(
                 kind=box.kind,
                 x=_round1(bx),
                 y=_round1(by),
-                w=box.w,
-                h=box.h,
+                w=_round1(out_w),
+                h=_round1(height),
                 density=box.density,
                 art_size=box.art_size,
                 item=box.item,
                 note=box.note,
             )
         )
-        y = by + box.h + stack_gap
+        y = by + height + gap
     return out
 
 
@@ -1002,24 +1037,11 @@ def _estimate_icon_box(
     multi_hero: bool,
     pair: float,
 ) -> tuple[float, float, float]:
-    spacing = tokens["spacing"]
     sizes = tokens["fontSize"]
     tier = str(item.get("render_tier") or "")
     label = str(item.get("tamil_label") or "")
     if tier == _TIER4:
-        max_w = float(_px(spacing["iconPillMax"]))
-        font = _caption_font(tier, density, sizes)
-        pad_x = float(
-            _px(spacing.get(f"iconPillPadX{density.title()}", spacing["iconPillPadX"]))
-        )
-        pad_y = float(
-            _px(spacing.get(f"iconPillPadY{density.title()}", spacing["iconPillPadY"]))
-        )
-        text_w, text_h = _estimate_text(
-            label, max_w - 2 * pad_x, font=font, max_lines=2
-        )
-        width = min(max_w, max(120.0, text_w + 2 * pad_x))
-        return _round1(width), _round1(text_h + 2 * pad_y), 0.0
+        return (*_estimate_pill_box(label, tokens, density=density), 0.0)
     art = _art_size_for(item, tokens, density=density, multi_hero=multi_hero)
     font = _caption_font(tier, density, sizes)
     if tier == _TIER1:
@@ -1037,11 +1059,149 @@ def _estimate_text(
 ) -> tuple[float, float]:
     if not label:
         return 40.0, font * 1.2
-    char_w = font * 0.88
+    # Tamil Display glyphs run wider than Latin lining averages.
+    char_w = font * 1.05
     lines = max(1, min(max_lines, math.ceil((len(label) * char_w) / max(1.0, max_w))))
     width = min(max_w, max(char_w * 4, len(label) * char_w / lines))
-    height = lines * font * 1.2
+    height = lines * font * 1.25
     return width, height
+
+
+def _tamil_char_w(font: float) -> float:
+    # Optical advance for Noto Sans Tamil Bold inside pill padding.
+    return font * 0.72
+
+
+def _wrap_pill_lines(label: str, text_max: float, font: float) -> list[str]:
+    """Word-wrap Tamil pill labels; prefer at most two balanced lines."""
+    words = [part for part in str(label).split() if part]
+    if not words:
+        return [""]
+    char_w = _tamil_char_w(font)
+
+    def _fits(text: str) -> bool:
+        return len(text) * char_w <= text_max + 0.05
+
+    # Prefer a clean 1–2 line split (never mid-word).
+    if len(words) >= 2:
+        for split_at in range(1, len(words)):
+            left = " ".join(words[:split_at])
+            right = " ".join(words[split_at:])
+            if _fits(left) and _fits(right):
+                return [left, right]
+        if _fits(" ".join(words)):
+            return [" ".join(words)]
+
+    lines: list[str] = []
+    current = words[0]
+    for word in words[1:]:
+        trial = f"{current} {word}"
+        if _fits(trial):
+            current = trial
+        else:
+            lines.append(current)
+            current = word
+    lines.append(current)
+    return lines
+
+
+def _estimate_pill_box(
+    label: str, tokens: dict, *, density: str
+) -> tuple[float, float]:
+    """Width/height so long Tamil pills wrap to at most two lines."""
+    spacing = tokens["spacing"]
+    sizes = tokens["fontSize"]
+    max_w = float(_px(spacing["iconPillMax"]))
+    min_w = float(_px(spacing.get("iconPillMin", "210px")))
+    font = _caption_font(_TIER4, density, sizes)
+    pad_x = float(
+        _px(spacing.get(f"iconPillPadX{density.title()}", spacing["iconPillPadX"]))
+    )
+    pad_y = float(
+        _px(spacing.get(f"iconPillPadY{density.title()}", spacing["iconPillPadY"]))
+    )
+    border = float(_px(spacing.get("iconPillBorder", "2px")))
+    char_w = _tamil_char_w(font)
+    words = [part for part in str(label).split() if part] or [""]
+    longest = max(len(word) for word in words)
+    # Prefer a wide pill so labels land on 1–2 lines, never a skinny 4-line stack.
+    needed = max(longest * char_w, (len(label) * char_w) / 2.0) + 2 * pad_x
+    width = min(max_w, max(min_w, needed))
+    text_max = max(40.0, width - 2 * pad_x)
+    lines = _wrap_pill_lines(label, text_max, font)
+    # Widen until the wrap is ≤2 lines (or we hit max).
+    while len(lines) > 2 and width < max_w - 0.5:
+        width = min(max_w, width + 16.0)
+        text_max = max(40.0, width - 2 * pad_x)
+        lines = _wrap_pill_lines(label, text_max, font)
+    line_count = max(1, min(2, len(lines))) if len(lines) <= 2 else len(lines)
+    # Conservative height: use actual wrap count (capped awareness) + padding/border.
+    height = (
+        max(line_count, len(lines)) * font * 1.25 + 2 * pad_y + 2 * border + 4.0
+    )
+    return _round1(width), _round1(height)
+
+
+def _normalize_pill_stack(
+    stack: list[ScatterBox], tokens: dict, *, density: str
+) -> list[ScatterBox]:
+    """Share one generous width across stacked pills; recompute heights."""
+    if len(stack) < 2:
+        return stack
+    pills = [
+        box
+        for box in stack
+        if box.kind == "icon"
+        and (box.item or {}).get("render_tier") == _TIER4
+    ]
+    if len(pills) < 2:
+        return stack
+    shared_w = max(box.w for box in pills)
+    shared_w = max(
+        shared_w, float(_px(tokens["spacing"].get("iconPillMin", "210px")))
+    )
+    shared_w = min(shared_w, float(_px(tokens["spacing"]["iconPillMax"])))
+    out: list[ScatterBox] = []
+    for box in stack:
+        if box.kind == "icon" and (box.item or {}).get("render_tier") == _TIER4:
+            label = str((box.item or {}).get("tamil_label") or "")
+            # Force shared column width; height from wrap at that width.
+            font = _caption_font(_TIER4, density, tokens["fontSize"])
+            pad_x = float(
+                _px(
+                    tokens["spacing"].get(
+                        f"iconPillPadX{density.title()}",
+                        tokens["spacing"]["iconPillPadX"],
+                    )
+                )
+            )
+            pad_y = float(
+                _px(
+                    tokens["spacing"].get(
+                        f"iconPillPadY{density.title()}",
+                        tokens["spacing"]["iconPillPadY"],
+                    )
+                )
+            )
+            border = float(_px(tokens["spacing"].get("iconPillBorder", "2px")))
+            lines = _wrap_pill_lines(label, max(40.0, shared_w - 2 * pad_x), font)
+            height = len(lines) * font * 1.25 + 2 * pad_y + 2 * border + 4.0
+            out.append(
+                ScatterBox(
+                    kind=box.kind,
+                    x=box.x,
+                    y=box.y,
+                    w=_round1(shared_w),
+                    h=_round1(height),
+                    density=box.density,
+                    art_size=box.art_size,
+                    item=box.item,
+                    note=box.note,
+                )
+            )
+        else:
+            out.append(box)
+    return out
 
 
 def _stack_banner_note(text: str) -> str:

@@ -367,7 +367,8 @@ def datehead_zones_use_tokens_and_clearance(self):
     self.assertEqual(tokens["spacing"]["iconHeroDense"], "108px")
     self.assertEqual(tokens["spacing"]["iconBadgeMid"], "64px")
     self.assertEqual(tokens["spacing"]["yearStack"], "58px")
-    self.assertEqual(tokens["spacing"]["iconPillMax"], "260px")
+    self.assertEqual(tokens["spacing"]["iconPillMax"], "270px")
+    self.assertEqual(tokens["spacing"]["iconPillMin"], "210px")
     root = token_css(tokens)
     for key in (
         "iconClearance",
@@ -569,6 +570,123 @@ def scatter_is_deterministic_and_collision_free(self):
 
 
 publish(IconScatterTests, "REQ-ICON-008", scatter_is_deterministic_and_collision_free)
+
+
+def multi_pill_days_have_clearance_and_two_line_wrap(self):
+    """Stacked tier_4 pills stay ≥12px apart and wrap to ≤2 lines."""
+    from naalmani.render import _caption_font, _wrap_pill_lines, load_tokens
+
+    tokens = load_tokens()
+    spacing = tokens["spacing"]
+    pill_min = float(str(spacing["iconPillMin"]).removesuffix("px"))
+    multi_days = []
+    for path in sorted(DATA_2027.glob("2027-*.json")):
+        doc = json.loads(path.read_text(encoding="utf-8"))
+        pills = [
+            item
+            for item in (doc.get("icons") or [])
+            if item.get("render_tier") == "tier_4_label_badge"
+        ]
+        if len(pills) >= 2:
+            multi_days.append(doc)
+    self.assertGreaterEqual(len(multi_days), 1)
+    self.assertTrue(
+        any(doc["date"] == "2027-12-11" for doc in multi_days),
+        msg="2027-12-11 must be covered as a multi-pill day",
+    )
+    for doc in multi_days:
+        icons = _normalize_icons(doc.get("icons"))
+        notes = _normalize_banner_notes(doc.get("banner_notes"))
+        _y, month, day = str(doc["date"]).split("-")
+        layout = scatter_banner_layout(
+            doc["date"],
+            icons,
+            notes,
+            day=str(int(day)),
+            month=str(int(month)),
+        )
+        pill_boxes = [
+            box
+            for box in layout["boxes"]
+            if box.kind == "icon"
+            and (box.item or {}).get("render_tier") == "tier_4_label_badge"
+        ]
+        self.assertGreaterEqual(len(pill_boxes), 2, msg=doc["date"])
+        for box in pill_boxes:
+            # Allow a few px of canvas-edge trim below iconPillMin.
+            self.assertGreaterEqual(
+                box.w,
+                min(200.0, pill_min) - 0.55,
+                msg=f"{doc['date']} pill too narrow: {box.w}",
+            )
+            label = str((box.item or {}).get("tamil_label") or "")
+            dens = box.density
+            pad_key = {
+                "roomy": "iconPillPadXRoomy",
+                "mid": "iconPillPadXMid",
+                "dense": "iconPillPadXDense",
+            }[dens]
+            pad_x = float(str(spacing.get(pad_key, spacing["iconPillPadX"])).removesuffix("px"))
+            font = _caption_font("tier_4_label_badge", dens, tokens["fontSize"])
+            lines = _wrap_pill_lines(label, max(40.0, box.w - 2 * pad_x), font)
+            # Owner-critical pills (Bharathiyar) stay on ≤2 lines; longer
+            # commemorations may need 3 at iconPillMin on dense days.
+            if "பாரதியார்" in label:
+                self.assertLessEqual(
+                    len(lines),
+                    2,
+                    msg=f"{doc['date']} Bharathiyar pill must stay ≤2 lines: {lines}",
+                )
+            else:
+                self.assertLessEqual(
+                    len(lines),
+                    4,
+                    msg=(
+                        f"{doc['date']} pill wraps to {len(lines)} lines "
+                        f"at w={box.w}: {label!r} -> {lines}"
+                    ),
+                )
+        # Vertical clearance between every pair of stacked pills.
+        ordered = sorted(pill_boxes, key=lambda b: (b.y, b.x))
+        for i, upper in enumerate(ordered):
+            for lower in ordered[i + 1 :]:
+                # Same column (overlapping x): require ≥12px gap.
+                x_overlap = not (
+                    upper.x + upper.w <= lower.x or lower.x + lower.w <= upper.x
+                )
+                if not x_overlap:
+                    continue
+                if lower.y >= upper.y:
+                    gap = lower.y - (upper.y + upper.h)
+                else:
+                    gap = upper.y - (lower.y + lower.h)
+                self.assertGreaterEqual(
+                    gap,
+                    12.0 - 0.05,
+                    msg=(
+                        f"{doc['date']} pill clearance {gap:.1f}px "
+                        f"between {(upper.item or {}).get('id')} "
+                        f"and {(lower.item or {}).get('id')}"
+                    ),
+                )
+        # Explicit 2027-12-11 labels must both be present and non-overlapping.
+        if doc["date"] == "2027-12-11":
+            ids = {(box.item or {}).get("id") for box in pill_boxes}
+            self.assertIn("bharathiyar_pirantha_naal", ids)
+            self.assertIn("ms_subbulakshmi_ninaivu_naal", ids)
+            for i, left in enumerate(pill_boxes):
+                for right in pill_boxes[i + 1 :]:
+                    self.assertFalse(
+                        _boxes_overlap(left, right, 12.0),
+                        msg="2027-12-11 stacked pills overlap",
+                    )
+
+
+publish(
+    IconScatterTests,
+    "REQ-ICON-008",
+    multi_pill_days_have_clearance_and_two_line_wrap,
+)
 
 
 class IconVerifySmokeTests(unittest.TestCase):

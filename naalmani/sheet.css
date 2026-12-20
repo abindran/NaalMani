@@ -143,9 +143,20 @@ body {
   font-size: var(--size-iconCaptionHeroDense);
 }
 
+.icon-item.tier4.scatter {
+  min-width: 0;
+}
+
 .icon-item.tier4.scatter .icon-pill {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
   font-size: var(--size-iconCaptionPillMid);
   padding: var(--space-iconPillPadYMid) var(--space-iconPillPadXMid);
+  white-space: normal;
+  word-break: keep-all;
+  overflow-wrap: normal;
 }
 
 .density-roomy .icon-item.tier4.scatter .icon-pill {
@@ -272,6 +283,7 @@ body {
 .icon-pill {
   box-sizing: border-box;
   width: auto;
+  min-width: var(--space-iconPillMin);
   max-width: var(--space-iconPillMax);
   padding: var(--space-iconPillPadY) var(--space-iconPillPadX);
   border: var(--space-iconPillBorder) solid var(--color-primary);
@@ -281,12 +293,13 @@ body {
   font-family: var(--font-tamil), var(--font-latin), var(--font-generic);
   font-size: var(--size-iconCaptionPill);
   font-weight: 700;
-  line-height: 1.2;
+  line-height: 1.25;
   text-align: center;
   white-space: normal;
+  word-break: keep-all;
+  overflow-wrap: normal;
   overflow: visible;
   text-overflow: clip;
-  overflow-wrap: anywhere;
 }
 
 .banner-notes {
