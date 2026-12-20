@@ -72,7 +72,18 @@
     "iconCaptionNote": "20px",
     "iconCaptionNoteRoomy": "21px",
     "iconCaptionNoteMid": "20px",
-    "iconCaptionNoteDense": "19px"
+    "iconCaptionNoteDense": "19px",
+    "monthlyTitle": "36px",
+    "monthlySubtitle": "22px",
+    "monthlyWeekday": "18px",
+    "monthlyDay": "28px",
+    "monthlyDayDense": "24px",
+    "monthlyTamil": "16px",
+    "monthlyTamilDense": "14px",
+    "monthlyLabel": "13px",
+    "monthlyLabelDense": "11px",
+    "monthlyFooter": "14px",
+    "monthlyFooterDense": "12px"
   },
   "spacing": {
     "trackDate": "-0.03em",
@@ -164,7 +175,18 @@
     "iconPillBorder": "2px",
     "iconStackMax": "3",
     "iconRowMax": "4",
-    "digitAdvance": "0.55"
+    "digitAdvance": "0.55",
+    "monthlySheetWidth": "1800px",
+    "monthlySheetHeight": "1272px",
+    "monthlyPad": "28px",
+    "monthlyHeaderGap": "12px",
+    "monthlyGridGap": "2px",
+    "monthlyCellPad": "8px",
+    "monthlyCellPadDense": "4px",
+    "monthlyIconMax": "22px",
+    "monthlyIconDense": "16px",
+    "monthlyFooterMin": "160px",
+    "monthlyFooterGap": "16px"
   },
   "radius": {
     "sheet": "18px",

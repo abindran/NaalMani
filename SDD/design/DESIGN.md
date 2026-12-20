@@ -1,14 +1,14 @@
 ---
 version: alpha
 name: NaalMani
-description: Print-quality Tamil daily calendar sheet on warm paper, with vermilion, temple green, deep indigo, and marigold.
+description: Print-quality Tamil daily and monthly calendar sheets on warm paper, with vermilion, temple green, deep indigo, and marigold.
 ---
 
 # NaalMani
 
 ## Overview
 
-NaalMani prints one traditional Tamil daily tear-off sheet. The sheet should feel like a press calendar on warm paper: dense, ruled, and calm, with oversized date numerals, optional original holiday and observance marks in the date head, and a clear path from the quote down through the panchangam into the time boxes and the rasi sidebar. It is a print object, not a screen dashboard. Empty scraped fields stay as quiet ruled cells so a partial day still looks composed.
+NaalMani prints traditional Tamil calendar sheets on warm paper. The daily tear-off sheet is dense, ruled, and calm, with oversized date numerals, optional original holiday and observance marks in the date head, and a clear path from the quote down through the panchangam into the time boxes and the rasi sidebar. The monthly wall sheet is a second print object: a landscape Sun–Sat grid with a bilingual header, compact observance mini-icons, and a footer digest — not an interactive calendar app. Empty scraped fields stay as quiet ruled cells so a partial day still looks composed.
 
 ## Colors
 
@@ -211,11 +211,66 @@ typography:
     fontSize: 19px
     fontWeight: 700
     lineHeight: 1.25
+  monthly-title:
+    fontFamily: Noto Sans Tamil
+    fontSize: 36px
+    fontWeight: 700
+    lineHeight: 1.2
+  monthly-subtitle:
+    fontFamily: Noto Sans Tamil
+    fontSize: 22px
+    fontWeight: 700
+    lineHeight: 1.25
+  monthly-weekday:
+    fontFamily: Noto Sans Tamil
+    fontSize: 18px
+    fontWeight: 700
+    lineHeight: 1.2
+  monthly-day:
+    fontFamily: Noto Sans Display
+    fontSize: 28px
+    fontWeight: 700
+    lineHeight: 1.1
+  monthly-day-dense:
+    fontFamily: Noto Sans Display
+    fontSize: 24px
+    fontWeight: 700
+    lineHeight: 1.1
+  monthly-tamil:
+    fontFamily: Noto Sans Tamil
+    fontSize: 16px
+    fontWeight: 700
+    lineHeight: 1.2
+  monthly-tamil-dense:
+    fontFamily: Noto Sans Tamil
+    fontSize: 14px
+    fontWeight: 700
+    lineHeight: 1.15
+  monthly-label:
+    fontFamily: Noto Sans Tamil
+    fontSize: 13px
+    fontWeight: 700
+    lineHeight: 1.2
+  monthly-label-dense:
+    fontFamily: Noto Sans Tamil
+    fontSize: 11px
+    fontWeight: 700
+    lineHeight: 1.15
+  monthly-footer:
+    fontFamily: Noto Sans Tamil
+    fontSize: 14px
+    fontWeight: 700
+    lineHeight: 1.3
+  monthly-footer-dense:
+    fontFamily: Noto Sans Tamil
+    fontSize: 12px
+    fontWeight: 700
+    lineHeight: 1.25
 ```
 
 ## Layout
 
-The sheet is a fixed 1446 by 748 print. On days with holiday icons or banner notes, the datehead uses the classic Tamil banner: left `DD-M`, an open 2D artwork canvas bound tightly after the actual `DD-M` width and before the stacked year, and a far-right stacked year. Icons use a bold, density-scaled editorial composition that fills 88–95% of the canvas width and height: fewer marks get larger art and captions; micro-badges tuck near `DD-M`, hero festivals command the center, and pills or banner notes fill the right column so no large cream void sits beside `2027`. SVG assets use tight-cropped viewBoxes so the visible ink fills the art box. Placement is organic and asymmetric (ISO-date seeded), never one flat baseline, with tight icon-to-caption pairing. On empty-mark days, the date numerals stay centered as `D-M-YYYY`. Tamil captions print in full with no clipping. Tier-2/3 art sits unboxed on paper. A short gap follows before the quote. The lower time grid uses fixed row heights so the marigold boxes, the note, and the rasi chart stay compact and the chart cells stay near square. A 280px sidebar holds இராசி பலன் and சந்திராஷ்டமம். Spacing follows a 4, 8, 12, 18, 28 scale. The machine values live in `@tokens/sheet.json`.
+The daily sheet is a fixed 1446 by 748 print. The monthly sheet is a fixed landscape 1800 by 1272 print (A4 landscape proportion). See `@layouts/monthly-sheet.md` for the monthly wireframe, cell anatomy, and 5-row vs 6-row density rules. On days with holiday icons or banner notes, the datehead uses the classic Tamil banner: left `DD-M`, an open 2D artwork canvas bound tightly after the actual `DD-M` width and before the stacked year, and a far-right stacked year. Icons use a bold, density-scaled editorial composition that fills 88–95% of the canvas width and height: fewer marks get larger art and captions; micro-badges tuck near `DD-M`, hero festivals command the center, and pills or banner notes fill the right column so no large cream void sits beside `2027`. SVG assets use tight-cropped viewBoxes so the visible ink fills the art box. Placement is organic and asymmetric (ISO-date seeded), never one flat baseline, with tight icon-to-caption pairing. On empty-mark days, the date numerals stay centered as `D-M-YYYY`. Tamil captions print in full with no clipping. Tier-2/3 art sits unboxed on paper. A short gap follows before the quote. The lower time grid uses fixed row heights so the marigold boxes, the note, and the rasi chart stay compact and the chart cells stay near square. A 280px sidebar holds இராசி பலன் and சந்திராஷ்டமம். Spacing follows a 4, 8, 12, 18, 28 scale. The machine values live in `@tokens/sheet.json`.
 
 ```yaml
 spacing:
@@ -275,11 +330,22 @@ spacing:
   icon-stack-max: 3
   icon-row-max: 4
   digit-advance: 0.55
+  monthly-sheet-width: 1800px
+  monthly-sheet-height: 1272px
+  monthly-pad: 28px
+  monthly-header-gap: 12px
+  monthly-grid-gap: 2px
+  monthly-cell-pad: 8px
+  monthly-cell-pad-dense: 4px
+  monthly-icon-max: 22px
+  monthly-icon-dense: 16px
+  monthly-footer-min: 160px
+  monthly-footer-gap: 16px
 ```
 
 ## Web shell
 
-The public site at `https://naalmani.uyil.org` is a reading surface for one pre-rendered day. The outer page canvas is pure white. Navigation sits above the sheet on that white ground: previous, a compact date field, and next, kept indigo and legible without a cream strip behind the chrome. A fallback cue appears only when the root page clamped an out-of-2027 local date. The tear-off sheet image (`/images/YYYY-MM-DD.webp`) sits inside a warm paper frame with a crisp rounded indigo outer border and even cream padding around the image; padding tightens slightly on mobile so the column does not overflow horizontally. The image scales to the frame width so the tightened sheet layout stays exact. Breakpoints and web sizes live in `@tokens/sheet.json` under `breakpoint` and the `web*` keys. The stylesheet uses emitted custom properties only.
+The public site at `https://naalmani.uyil.org` is a reading surface for pre-rendered Tamil calendar sheets. The outer page canvas is pure white. A தினசரி / மாதாந்திரம் (Daily / Monthly) toggle sits with the navigation chrome. In Daily view, navigation is previous, a compact date field, and next; a fallback cue appears only when the root page clamped an out-of-2027 local date; the tear-off sheet image (`/images/YYYY-MM-DD.webp`) sits inside a warm paper frame with a crisp rounded indigo outer border and even cream padding. In Monthly view, navigation is previous month, a month picker for `2027-01`…`2027-12`, and next month, with download/print for `/monthly/2027-MM.webp` in the same cream frame pattern. Deep links may open Monthly view via `#monthly/2027-MM` or `?view=monthly&month=2027-MM`. Breakpoints and web sizes live in `@tokens/sheet.json` under `breakpoint` and the `web*` keys. The stylesheet uses emitted custom properties only.
 
 ## Elevation & Depth
 
@@ -336,8 +402,14 @@ motion:
 - **Rasi palan:** Twelve rows. Sign names in vermilion, notes in indigo. A missing note leaves the row.
 - **Chandirashtamam:** Marigold footer. Title in deep vermilion, value in temple green.
 - **Web nav:** Touch-sized previous and next links on the white page canvas, indigo text, temple-green when active.
-- **Web sheet frame:** Warm paper fill, indigo outer border, rounded corners, and cream padding around the day sheet image.
+- **Web view toggle:** தினசரி / மாதாந்திரம் control on the white page canvas; active view in temple green.
+- **Web sheet frame:** Warm paper fill, indigo outer border, rounded corners, and cream padding around the day or monthly sheet image.
 - **Web fallback cue:** Soft marigold bar, deep vermilion text, only with `?fallback=1`.
+- **Monthly header:** Bilingual month line and Tamil/Hijri span line on paper, indigo ink, marigold rule beneath.
+- **Monthly weekday:** Sunday in vermilion; other weekdays in indigo.
+- **Monthly cell:** Surface fill, indigo hairline; English date; temple-green Tamil date; Tier 1–2 mini-icons; optional festival label.
+- **Monthly cell holiday:** English date in vermilion on Sundays, `govt_holiday_emblem` days, and `tier_3_festival` days.
+- **Monthly footer:** Three-column digest on paper — festivals, viratham groups, symbol legend.
 
 ```yaml
 components:
@@ -472,6 +544,44 @@ components:
     textColor: "{colors.vermilion-deep}"
     typography: "{typography.web-body}"
     padding: 12px
+  web-view-toggle:
+    backgroundColor: "{colors.page}"
+    textColor: "{colors.primary}"
+    typography: "{typography.web-nav}"
+    rounded: "{rounded.web-sm}"
+    padding: 12px
+  monthly-header:
+    backgroundColor: "{colors.paper}"
+    textColor: "{colors.primary}"
+    typography: "{typography.monthly-title}"
+    padding: 12px
+  monthly-weekday:
+    backgroundColor: "{colors.paper}"
+    textColor: "{colors.primary}"
+    typography: "{typography.monthly-weekday}"
+  monthly-weekday-sunday:
+    backgroundColor: "{colors.paper}"
+    textColor: "{colors.vermilion}"
+    typography: "{typography.monthly-weekday}"
+  monthly-cell:
+    backgroundColor: "{colors.surface}"
+    textColor: "{colors.primary}"
+    typography: "{typography.monthly-day}"
+    padding: 8px
+  monthly-cell-holiday:
+    backgroundColor: "{colors.surface}"
+    textColor: "{colors.vermilion}"
+    typography: "{typography.monthly-day}"
+    padding: 8px
+  monthly-tamil:
+    backgroundColor: "{colors.surface}"
+    textColor: "{colors.temple-green}"
+    typography: "{typography.monthly-tamil}"
+  monthly-footer:
+    backgroundColor: "{colors.paper}"
+    textColor: "{colors.primary}"
+    typography: "{typography.monthly-footer}"
+    padding: 12px
 ```
 
 ## Do's and Don'ts
@@ -486,7 +596,12 @@ components:
 - Do use original badge and festival artwork only.
 - Do use marigold, not neon yellow.
 - Do keep text on marigold at the deep vermilion, indigo, or temple green.
+- Do keep the monthly sheet as one landscape composition: header, Sun–Sat grid, footer digest.
+- Do tighten type and icons on 6-row months before clipping Tamil.
+- Do derive monthly labels and digests from day JSON and the icon catalog only.
 - Don't invent panchangam, rasi palan, or chart marks the scrape did not provide.
 - Don't print another day's table on the requested date.
 - Don't scrape or paste copyrighted clipart into the datehead.
 - Don't hard-code a color or a length in the sheet stylesheet. Read `@tokens/sheet.json`.
+- Don't turn the monthly sheet into an interactive scheduler or card dashboard.
+- Don't hard-code per-month festival lists.
