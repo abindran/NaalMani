@@ -34,7 +34,8 @@ _TIER_ORDER = {
     "tier_4_label_badge": 3,
 }
 _TIER1 = "tier_1_badge"
-_TIER_RIGHT = ("tier_2_observance", "tier_3_festival", "tier_4_label_badge")
+_TIER_ART = ("tier_2_observance", "tier_3_festival")
+_TIER4 = "tier_4_label_badge"
 
 _FONT_NAMES = (
     "NotoSansTamil-Regular.ttf",
@@ -425,7 +426,7 @@ def _normalize_banner_notes(raw) -> list[str]:
 def _datehead_html(sheet: dict, year: str, month: str, day: str) -> str:
     icons = _normalize_icons(sheet.get("icons"))
     notes = _normalize_banner_notes(sheet.get("banner_notes"))
-    digits = (
+    full_digits = (
         f'<span class="digits day">{_esc(day)}</span>'
         f'<span class="hy">-</span>'
         f'<span class="digits month">{_esc(month)}</span>'
@@ -433,122 +434,64 @@ def _datehead_html(sheet: dict, year: str, month: str, day: str) -> str:
         f'<span class="digits year">{_esc(year)}</span>'
     )
     if not icons and not notes:
-        return f'<header class="datehead">{digits}</header>'
+        return f'<header class="datehead">{full_digits}</header>'
 
-    notes_html = ""
-    if notes:
-        place = "under-icons" if icons else "under-date"
-        blocks = "".join(
-            f'<div class="banner-note">{_esc(note)}</div>' for note in notes
-        )
-        notes_html = f'<div class="banner-notes {place}">{blocks}</div>'
-
-    if not icons:
-        return (
-            f'<header class="datehead has-banner">'
-            f'<div class="date-block">{digits}</div>'
-            f"{notes_html}"
-            f"</header>"
-        )
-
-    digit_count = len(str(day))
-    left_items, right_items = _place_icons(icons, digit_count)
-    left_html = _zone_html(left_items, digit_count, side="left")
-    right_html = _zone_html(right_items, digit_count, side="right")
-    digit_class = "digits-1" if digit_count == 1 else "digits-2"
-    left_wrap = (
-        f'<div class="icon-zone icon-zone-left">{left_html}</div>'
-        if left_html
-        else ""
+    dm = (
+        f'<span class="digits day">{_esc(day)}</span>'
+        f'<span class="hy">-</span>'
+        f'<span class="digits month">{_esc(month)}</span>'
     )
-    right_wrap = (
-        f'<div class="icon-zone icon-zone-right">{right_html}</div>'
-        if right_html
-        else ""
+    year_stack = "".join(
+        f'<span class="digits year">{_esc(ch)}</span>' for ch in str(year)
     )
+    count = len(icons)
+    density = "dense" if count >= 4 else "roomy" if count <= 2 else "mid"
+    banner = _banner_center_html(icons, notes, density)
+    mode = "has-icons" if icons else "has-banner"
     return (
-        f'<header class="datehead has-icons {digit_class}">'
-        f"{left_wrap}"
-        f'<div class="date-block">{digits}</div>'
-        f"{right_wrap}"
-        f"{notes_html}"
+        f'<header class="datehead {mode} icon-count-{count} density-{density}">'
+        f'<div class="date-block date-dm">{dm}</div>'
+        f'<div class="icon-banner">{banner}</div>'
+        f'<div class="year-stack" aria-label="{_esc(year)}">{year_stack}</div>'
         f"</header>"
     )
 
 
-def _place_icons(icons: list[dict], digit_count: int) -> tuple[list[dict], list[dict]]:
-    tokens = load_tokens()
-    stack_max = int(tokens["spacing"]["iconStackMax"])
-    left: list[dict] = []
-    right: list[dict] = []
-    tier1 = [item for item in icons if item.get("render_tier") == _TIER1]
-    others = [item for item in icons if item.get("render_tier") in _TIER_RIGHT]
-    others.sort(key=lambda item: _TIER_ORDER.get(str(item.get("render_tier")), 9))
-    for item in tier1:
-        if len(left) < stack_max:
-            left.append(item)
-        else:
-            right.append(item)
-    for item in others:
-        right.append(item)
-    row_max = int(tokens["spacing"]["iconRowMax"])
-    right_capacity = row_max * 2
-    while len(right) > right_capacity and len(left) < stack_max:
-        overflow = right.pop()
-        if overflow.get("render_tier") == _TIER1 or digit_count == 1:
-            left.append(overflow)
-        else:
-            right.insert(0, overflow)
-            break
-    return left, right
-
-
-def _zone_html(items: list[dict], digit_count: int, *, side: str) -> str:
-    if not items:
-        return ""
-    tokens = load_tokens()
-    row_max = int(tokens["spacing"]["iconRowMax"])
-    if side == "left":
-        rows = [[item] for item in items]
-    else:
-        rows = []
-        current: list[dict] = []
-        for item in items:
-            if len(current) >= row_max:
-                rows.append(current)
-                current = []
-            current.append(item)
-        if current:
-            rows.append(current)
-    parts = []
-    for row in rows:
-        cells = "".join(_icon_html(item, digit_count) for item in row)
+def _banner_center_html(icons: list[dict], notes: list[str], density: str) -> str:
+    parts: list[str] = []
+    if icons:
+        cells = "".join(_icon_html(item, density) for item in icons)
         parts.append(f'<div class="icon-row">{cells}</div>')
+    if notes:
+        blocks = "".join(
+            f'<div class="banner-note">{_esc(note)}</div>' for note in notes
+        )
+        place = "with-icons" if icons else "notes-only"
+        parts.append(f'<div class="banner-notes {place}">{blocks}</div>')
     return "".join(parts)
 
 
-def _icon_html(item: dict, digit_count: int) -> str:
+def _icon_html(item: dict, density: str) -> str:
     tier = str(item.get("render_tier") or "")
     label = _esc(item.get("tamil_label"))
+    title = _esc(item.get("english_label"))
     if tier == _TIER1:
         art = _svg_markup(item)
         return (
-            f'<div class="icon-item tier1" title="{_esc(item.get("english_label"))}">'
+            f'<div class="icon-item tier1" title="{title}">'
             f'<div class="icon-art">{art}</div>'
             f'<div class="icon-caption">{label}</div>'
             f"</div>"
         )
-    if tier == "tier_4_label_badge":
+    if tier == _TIER4:
         return (
-            f'<div class="icon-item tier4" title="{_esc(item.get("english_label"))}">'
+            f'<div class="icon-item tier4" title="{title}">'
             f'<div class="icon-pill">{label}</div>'
             f"</div>"
         )
-    width_class = "wide" if digit_count == 1 else "narrow"
     art = _svg_markup(item)
     return (
-        f'<div class="icon-item tier23 {width_class}" '
-        f'title="{_esc(item.get("english_label"))}">'
+        f'<div class="icon-item tier23 density-{density}" title="{title}">'
         f'<div class="icon-art">{art}</div>'
         f'<div class="icon-caption">{label}</div>'
         f"</div>"

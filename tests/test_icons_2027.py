@@ -338,43 +338,67 @@ class IconLayoutTests(unittest.TestCase):
 def datehead_zones_use_tokens_and_clearance(self):
     css = SHEET_CSS.read_text(encoding="utf-8")
     self.assertIsNone(re.search(r"#[0-9A-Fa-f]{3,8}", css))
+    self.assertNotIn("text-overflow: ellipsis", css)
+    self.assertNotIn("-webkit-line-clamp", css)
+    caption_rule = re.search(r"\.icon-caption\s*\{([^}]+)\}", css)
+    self.assertIsNotNone(caption_rule)
+    self.assertNotIn("overflow: hidden", caption_rule.group(1))
+    pill_rule = re.search(r"\.icon-pill\s*\{([^}]+)\}", css)
+    self.assertIsNotNone(pill_rule)
+    self.assertNotIn("overflow: hidden", pill_rule.group(1))
     tokens = json.loads(TOKENS.read_text(encoding="utf-8"))
     self.assertEqual(tokens["fontSize"]["date"], "286px")
     self.assertEqual(tokens["fontSize"]["hyphen"], "156px")
     self.assertEqual(tokens["spacing"]["iconClearance"], "16px")
+    self.assertEqual(tokens["spacing"]["iconBannerMin"], "500px")
+    self.assertEqual(tokens["spacing"]["iconBannerMax"], "650px")
+    self.assertEqual(tokens["spacing"]["yearStack"], "58px")
+    self.assertEqual(tokens["spacing"]["iconPillMax"], "260px")
     root = token_css(tokens)
-    self.assertEqual(tokens["spacing"]["iconZoneLeft"], "22px")
-    self.assertEqual(tokens["spacing"]["iconZoneRight"], "1424px")
     for key in (
         "iconClearance",
-        "iconZoneLeft",
-        "iconZoneRight",
-        "iconZoneLeftWidth",
-        "iconZoneRightWidth",
-        "iconIllustNarrow",
-        "iconIllustCompact",
+        "iconBannerMin",
+        "iconBannerMax",
+        "yearStack",
+        "iconIllustMin",
+        "iconIllustMax",
+        "iconIllustDense",
         "iconPillMax",
         "iconBadgeMin",
     ):
         self.assertIn(f"--space-{key}", root)
         self.assertIn(f"var(--space-{key}", css)
     single = build_html(_load_day("2027-01-03"))
-    self.assertIn('class="icon-zone icon-zone-right"', single)
-    self.assertIn("tier23 wide", single)
-    self.assertIn("digits-1", single)
+    self.assertIn('class="icon-banner"', single)
+    self.assertIn("year-stack", single)
+    self.assertIn("date-dm", single)
+    self.assertIn("tier23 density-roomy", single)
+    self.assertIn("density-roomy", single)
     both = build_html(_load_day("2027-01-01"))
-    self.assertIn('class="icon-zone icon-zone-left"', both)
-    self.assertIn("digits-1", both)
+    self.assertIn('class="icon-row"', both)
+    self.assertIn("icon-item tier1", both)
+    self.assertIn("has-icons", both)
     dense = build_html(_load_day("2027-10-28"))
-    self.assertIn("tier23 narrow", dense)
-    self.assertIn("digits-2", dense)
+    self.assertIn("density-dense", dense)
     self.assertIn("அரசு விடுமுறை", dense)
     self.assertIn("தீபாவளி", dense)
+    self.assertIn("year-stack", dense)
+    self.assertNotIn(
+        '<span class="hy">-</span><span class="digits year">2027</span>',
+        dense.split("date-dm", 1)[1].split("icon-banner", 1)[0],
+    )
+    for ch in "2027":
+        self.assertIn(f'<span class="digits year">{ch}</span>', dense)
     zero = build_html(_load_day("2027-01-02"))
     body = zero.split("<body>", 1)[1]
-    self.assertNotIn('class="icon-zone', body)
+    self.assertNotIn('class="icon-banner"', body)
     self.assertNotIn("has-icons", body)
+    self.assertNotIn("year-stack", body)
     self.assertIn('<header class="datehead">', body)
+    self.assertIn(
+        '<span class="digits year">2027</span>',
+        body.split("datehead", 1)[1].split("</header>", 1)[0],
+    )
 
 
 publish(IconLayoutTests, "REQ-ICON-008", datehead_zones_use_tokens_and_clearance)
@@ -386,8 +410,13 @@ class IconBannerTests(unittest.TestCase):
 
 def banner_notes_render_without_breaking_empty_days(self):
     page = build_html(_load_day("2027-01-15"))
-    self.assertIn('class="banner-notes under-icons"', page)
+    self.assertIn('class="banner-notes with-icons"', page)
     self.assertIn("பொங்கல் வைக்க நல்லநேரம் காலை 09.15 – 10.15", page)
+    self.assertIn("year-stack", page)
+    self.assertIn("icon-banner", page)
+    self.assertIn('class="icon-row"', page)
+    self.assertIn("கரிநாள்", page)
+    self.assertIn("தைப்பொங்கல்", page)
     zero = build_html(_load_day("2027-01-02"))
     body = zero.split("<body>", 1)[1]
     self.assertNotIn('class="banner-notes', body)
@@ -420,13 +449,15 @@ def dense_and_edge_days_smoke_render(self):
             self.assertIn(day, page)
             doc = _load_day(day)
             body = page.split("<body>", 1)[1]
-            if doc["icons"]:
-                self.assertIn('class="icon-zone', body)
+            if doc["icons"] or doc["banner_notes"]:
+                self.assertIn('class="icon-banner"', body)
+                self.assertIn("year-stack", body)
                 self.assertTrue(
-                    any(item["tamil_label"] in body for item in doc["icons"])
+                    all(item["tamil_label"] in body for item in doc["icons"])
                 )
             else:
-                self.assertNotIn('class="icon-zone', body)
+                self.assertNotIn('class="icon-banner"', body)
+                self.assertNotIn("year-stack", body)
             shot = Path("/opt/cursor/artifacts") / f"{day}.png"
             if shot.is_file():
                 self.assertGreater(shot.stat().st_size, 1000)

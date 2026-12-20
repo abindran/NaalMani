@@ -65,15 +65,15 @@ redeploy of `https://naalmani.uyil.org`.
   files against the catalog: no dangling ids, no null or empty
   labels, exact date and count parity with the verified coverage.
 - `REQ-ICON-004` added. Twelve `tier_1_badge` emblems render as
-  crisp original vector/SVG badges (44–56px) in the datehead left
-  zone first: `govt_holiday_emblem`, `tamilnadu_day_emblem`,
+  crisp original vector/SVG badges (44–56px) in the classic banner
+  center band: `govt_holiday_emblem`, `tamilnadu_day_emblem`,
   `karinaal_sun`, `navami_triangle`, `ashtami_square`,
   `karthigai_star`, `amavasai_disc`, `pournami_circle`,
   `chandra_darisanam`, `pradosham_nandi`, `ekadashi_icon`,
   `thiruvonam_icon`.
 - `REQ-ICON-005` added. Five `tier_2_observance` icons render as
-  crisp original illustrations in the right zone first:
-  `suba_muhurtham`, `sarva_ekadashi`, `pradosham`,
+  crisp original unboxed illustrations in the classic banner
+  center band: `suba_muhurtham`, `sarva_ekadashi`, `pradosham`,
   `chathurthi_viratham`, `sashti_viratham`.
 - `REQ-ICON-006` added. Thirty-one `tier_3_festival` icons render
   as bespoke original illustrations for major Tamil/Indian
@@ -82,21 +82,18 @@ redeploy of `https://naalmani.uyil.org`.
 - `REQ-ICON-007` added. Eighty `tier_4_label_badge` icons render
   as clean Tamil labelled pills matching the ink/paper palette,
   upgradeable to custom art later without a schema change.
-- `REQ-ICON-008` added. Inside `header.datehead`, date numerals
-  (286px), hyphens (156px), colors, and centering stay unchanged.
-  Icons keep at least 16px clearance from numerals. Left zone is
-  `x=22` to `(date left - 16)`; right zone is `(date right + 16)`
-  to `x=1424`. Tier 1 fills left first (stack up to 3); tiers 2–4
-  fill right first (tier 2/3 up to 120px on single-digit dates,
-  96px on two-digit dates, Tamil caption 16–18px; tier 4 pill up
-  to 110px, Tamil text 16–18px, max 2 lines). Overflow spills to
-  the opposite zone; max 2 items per row per side; never into the
-  quote line or ruled frame. Design tokens for zones and sizes
-  live in `SDD/design/`.
-- `REQ-ICON-009` added. `banner_notes` render beneath the icon
-  group or centered under the date block without overlapping
-  numerals. Days with `icons: []` render byte-for-byte / visually
-  unchanged versus the pre-feature sheet for the same inputs.
+- `REQ-ICON-008` added. On days with icons or banner notes,
+  `header.datehead` uses the classic Tamil banner: left `DD-M`
+  (286px day/month), far-right stacked year digits, and a wide
+  center artwork band with >=16px clearance from both numeral
+  groups. Tier 1 badges 44–56px; tier 2/3 unboxed illustrations
+  95–135px with full Tamil captions; tier 4 pills up to 260px
+  with full (non-clipped) Tamil text at most two wrapped lines.
+  Zero clipping or ellipsis on labels. Tokens live in `SDD/design/`.
+- `REQ-ICON-009` added. `banner_notes` sit in the center band
+  without covering numerals or icons. Days with empty `icons` and
+  empty `banner_notes` keep the pre-feature centered `D-M-YYYY`
+  datehead unchanged.
 - `REQ-ICON-010` added. Implementation verifies densest days
   (`2027-01-15`, `2027-01-16`, `2027-01-17`, `2027-12-11`,
   `2027-04-14`, `2027-10-28`), a single-digit date (`2027-01-01`),

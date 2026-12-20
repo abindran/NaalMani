@@ -187,58 +187,66 @@ schema.
 
 ### REQ-ICON-008
 
-WHEN icons are placed in `header.datehead` on the 1446×748 sheet,
-the system shall keep Gregorian date numerals at 286px, hyphens at
-156px, and their colors and centering unchanged. Icons MUST keep a
-minimum 16px clearance from the date numeral block. The left icon
-zone runs from `x=22` to `(date left - 16)`. The right icon zone
-runs from `(date right + 16)` to `x=1424`. Tier-1 badges fill the
-left zone first. Tiers 2–4 fill the right zone first, drawn in
-`render_tier` order (`tier_2_observance`, then `tier_3_festival`,
-then `tier_4_label_badge`) and then by array order within a tier:
-tier 2/3 illustrations are up to 120px wide on single-digit dates
-and 96px on two-digit dates, with a 16–18px Tamil caption; tier-4
-pills are up to 110px wide. Overflow spills to the opposite zone.
-Each side holds at most two items per row. Icons MUST NOT extend
-into the quote line or the ruled frame. Zone and size values MUST
-come from `SDD/design/tokens/sheet.json` and the narrative in
-`SDD/design/DESIGN.md`.
+WHEN `icons` or `banner_notes` is non-empty, the system shall render
+`header.datehead` in the classic Tamil daily calendar banner layout.
+Left: bold `DD-M` numerals (day vermilion, hyphen near-black, month
+temple green) with no trailing hyphen after the month. Far right:
+the four year digits stacked vertically top-to-bottom in primary
+navy, spanning the banner height. Center: a wide artwork band
+(~500–650px) between the month numeral and the stacked year. Icons
+and Tamil captions live only in that center band, ordered tier 1
+then tier 2 then tier 3 then tier 4, with at least 16px clearance
+from both the `DD-M` block and the stacked year. Tier-1 badges are
+44–56px with full Tamil captions. Tier-2/3 illustrations are
+unboxed on paper (no white framed card), 95–135px (larger on 1–2
+icon days, scaled down on dense 4–5 icon days) with 16–18px Tamil
+captions. Tier-4 pills are up to 260px wide with full Tamil text
+(at most two wrapped lines, never clipped or ellipsized). Captions
+MUST NOT use `overflow: hidden`, `text-overflow: ellipsis`, or
+line-clamp clipping. Icons MUST NOT enter the quote line or ruled
+frame. Numeral size tokens stay 286px (day/month) and the stacked
+year uses the year-stack token. Zone and size values MUST come
+from `SDD/design/tokens/sheet.json` and `SDD/design/DESIGN.md`.
 
-- Given any day with icons
-- When the datehead layout is measured
-- Then date numeral and hyphen token sizes are unchanged from the
-  pre-feature print tokens
-- Then every icon stays at least 16px clear of the date numerals
-- Then no icon overlaps the quote or the ruled frame
-- Given a single-digit Gregorian day such as `2027-01-01`
-- When a tier-2 or tier-3 illustration is shown
-- Then its width is at most 120px
-- Given a two-digit Gregorian day such as `2027-10-28`
-- When a tier-2 or tier-3 illustration is shown
-- Then its width is at most 96px
+- Given a day with icons such as `2027-10-28`
+- When the datehead is shown
+- Then the layout is left `DD-M`, center artwork, right stacked
+  `2027`
+- Then no icon or caption overlaps any numeral
+- Then every Tamil caption prints in full without clipping
+- Given `2027-01-16` with five icons
+- When the center band is shown
+- Then all five icons and captions fit in the center band with
+  clearance from both numeral groups
+- Given a tier-2 or tier-3 illustration
+- When it is drawn
+- Then it has no white rectangular frame/card behind the art
 
 ### REQ-ICON-009
 
-WHEN `banner_notes` is non-empty, the system shall render each
-note beneath the icon group when icons are present, otherwise
-centered under the date block, without overlapping date numerals.
-IF `icons` is empty, THEN the rendered sheet for that day SHALL be
-visually unchanged versus the same day inputs before this feature
-(byte-for-byte for identical capture settings where the pipeline is
-deterministic).
+WHEN `banner_notes` is non-empty on a classic-banner day, the
+system shall render each note in the right portion of the center
+artwork band or centered under the icon group above the quote,
+without touching numerals or icons. IF both `icons` and
+`banner_notes` are empty, THEN the datehead SHALL keep the
+pre-feature centered horizontal `D-M-YYYY` layout and the rendered
+sheet SHALL be visually unchanged versus the same day inputs before
+this feature (byte-for-byte for identical capture settings where
+the pipeline is deterministic).
 
 - Given `2027-01-15` with icons and its Pongal banner note
 - When the sheet is rendered
-- Then the banner text sits under the icon group without covering
-  numerals
+- Then the banner text sits in the center band without covering
+  numerals or icons
 - Given a day with `banner_notes` and `icons: []`
 - When the sheet is rendered
-- Then the banner text is centered under the date block without
-  covering numerals
+- Then the classic banner layout is used and the note sits in the
+  center band without covering numerals
 - Given a day with `icons: []` and `banner_notes: []`
 - When the sheet is rendered with the same capture settings as
   before this feature
-- Then the output matches the pre-feature sheet for that day
+- Then the output matches the pre-feature centered `D-M-YYYY`
+  sheet for that day
 
 ### REQ-ICON-010
 

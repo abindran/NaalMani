@@ -12,8 +12,9 @@ File: `SDD/specs/004-sheet-holiday-icons/status.md`.
 
 Current phase: Verify
 
-PRD, Spec, and Plan are Approved. Implementation and tests are done.
-Opening the pull request.
+PRD, Spec, and Plan are Approved. Classic Tamil banner layout
+landed for icon/`banner_notes` days. Opening/updating the pull
+request.
 
 ## Approvals
 
@@ -29,47 +30,21 @@ Opening the pull request.
 
 | Severity | Where | Finding | Resolution |
 | --- | --- | --- | --- |
-| Should-fix | `DESIGN.md` icon-caption | Only 17px documented; Spec needs 16–18px | Added `icon-caption-min` / `icon-caption-max` typography tokens. |
-| Should-fix | `DESIGN.md` spacing vs `sheet.json` | `iconStackMax` / `iconRowMax` only in JSON | Added `icon-stack-max` / `icon-row-max` to DESIGN spacing YAML. |
-| Should-fix | `spec.md` `REQ-ICON-006` | Tier-3 ids not listed | Listed all 31 snake_case festival ids. |
-| Should-fix | `spec.md` `REQ-ICON-003` | Catalog fields underspecified | Required `id`, `kind`, `render_tier`, labels, and `asset`. |
-| Should-fix | `spec.md` / `prd.md` order | Within-zone tier order unclear | Spec/PRD: kind group then `render_tier` ascending; right zone draws 2 then 3 then 4. |
-| Should-fix | `layouts/daily-sheet.md` | Status lagged at Draft | Set to Ready with the package. |
-| Should-fix | `status.md` Validation | design.md lint not recorded | Recorded as local after lint. |
-| Should-fix | `tasks.md` T1 | Design already edited | Marked T1 complete for SDD token work. |
-| Nit | `prd.md` ordering | Omitted `emblem` | Aligned to emblem and badge before illustration. |
-| Nit | `REQ-ICON-009` | Banner placement ambiguous | Prefer under icons when present, else centered under date. |
+| Should-fix | Classic banner SDD | Owner directed left/right zones → classic banner | Updated spec REQ-ICON-008/009, PRD Changes, layouts, DESIGN, tokens. |
+| Nit | `DESIGN.md` year-stack | Bound `{typography.date}` (286px) | Bound `{typography.icon-caption}`; CSS sizes digits with `{spacing.year-stack}`. |
 
 Verdict: Pass
 
-### Code review
+### Code review (classic banner)
 
 | Severity | Where | Finding | Resolution |
 | --- | --- | --- | --- |
-| Blocker | `sheet.css` zone geometry | Zone edges/sizes must come from tokens | Wired `iconZoneLeft`/`Right`, clearance, and width tokens into absolute zones. |
-| Blocker | `REQ-ICON-010` webp | Incomplete rebuild | Rebuilt all 365 `web/images/*.webp`; verification PNGs under `/opt/cursor/artifacts/`. Redeploy needs `CLOUDFLARE_API_TOKEN` or owner tag deploy. |
-| Should-fix | `render.py` banner-only | Empty `has-icons` zones | Banner-only days use `has-banner`; empty icon-zone wrappers omitted. |
-| Should-fix | `render.py` overflow | Spill only on single-digit | Overflow spill runs for capacity overflow; wide pills stay right on two-digit dates. |
-| Nit | `sheet.css` pill padding | Hard-coded px | Uses `--space-xs`. |
-| Nit | `tasks.md` | Tasks unchecked | Marked T2–T7 complete. |
+| Blocker | `sheet.css` tier-4 pills | Long Tamil labels wrapped past 2 lines / overflowed 160px | Raised `iconPillMax` to 260px in SDD+tokens; pills use `width:auto` + wrap; longest labels fit in ≤2 lines. |
+| Should-fix | Layout tests | Token/class checks only | Assert classic banner classes, stacked year digits, full captions, no ellipsis/line-clamp. |
+| Should-fix | `sheet.css` caption line-height | Was 1.15 vs DESIGN 1.2 | Set to 1.2. |
+| Nit | `sheet.json` `iconCaptionMax` | Unused in CSS | open (caption uses min/default sizes). |
 
-Verdict (prior pass on token/webp blockers): Pass
-
-### Code review (final)
-
-| Severity | Where | Finding | Resolution |
-| --- | --- | --- | --- |
-| Blocker | `data/icons/tier1\|tier2\|tier3/` | 48 SVG assets required by REQ-ICON-004/005/006 are untracked | open |
-| Should-fix | `naalmani/sheet.css:165-166` | Right-zone two-digit illustrations always force `iconIllustCompact`; `iconIllustNarrow` (96px) never wins; `flex` basis stays 96px | open |
-| Should-fix | `naalmani/sheet.css:179-180` | Right-zone tier4 width forced to `iconIllustCompact` while flex-basis stays `iconPillCompact` | open |
-| Should-fix | `tests/test_icons_2027.py` | Feature tests untracked while opening PR | open |
-| Nit | `SDD/design/tokens/sheet.json:55` | `iconCaptionMax` token unused in CSS | open |
-| Nit | `naalmani/render.py:498-502` | Two-digit non-tier1 overflow refuses opposite-zone spill (latent; no 2027 day hits) | open |
-| Nit | `tests/test_icons_2027.py:404` | REQ-ICON-010 smoke does not assert 365 `web/images/*.webp` | open |
-
-Prior token-wiring and 365-webp blockers: resolved (`sheet.css` uses zone tokens; `web/images` has 365 webps).
-
-Verdict: Changes needed
+Verdict: Pass
 
 ## Validation
 
@@ -77,8 +52,8 @@ Each check is one of `local`, `CI`, `unavailable`, or `not applicable`.
 
 | Check | Record |
 | --- | --- |
-| npx @google/design.md lint SDD/design/DESIGN.md | local |
-| ruff check naalmani tests | local |
-| python -m unittest discover -s tests -v | local |
+| npx @google/design.md lint SDD/design/DESIGN.md | local (0 errors, 0 warnings) |
+| python3 -m ruff check naalmani tests | local |
+| python3 -m unittest discover -s tests | local (45 OK) |
 
 NEVER record a check as passed that did not run.

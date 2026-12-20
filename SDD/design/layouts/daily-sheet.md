@@ -14,25 +14,41 @@ The narrative names live in `SDD/design/DESIGN.md`.
 
 ## Structure
 
-The page ground is paper. The Gregorian date numerals sit in
-`header.datehead`, centered, with optional holiday and observance
-icons in two side zones that never cover the numerals. The quote
-sits under the datehead. One ruled frame holds the identity row,
-the panchangam, the sunrise bar, and the lower grid. The sidebar is
-இராசி பலன் over சந்திராஷ்டமம். The lower grid places Gowri and
-Nalla Neram on marigold, Soolam beside them, the rasi chart at the
-right, Rahu under Gowri, and the note under the middle two columns.
+The page ground is paper. The Gregorian date sits in
+`header.datehead`. On days with holiday icons or banner notes, the
+datehead uses the classic Tamil banner: left `DD-M`, a wide center
+artwork band, and a far-right stacked year. On days with neither
+icons nor banner notes, the datehead stays the pre-feature centered
+`D-M-YYYY` line. The quote sits under the datehead. One ruled frame
+holds the identity row, the panchangam, the sunrise bar, and the
+lower grid. The sidebar is இராசி பலன் over சந்திராஷ்டமம். The lower
+grid places Gowri and Nalla Neram on marigold, Soolam beside them,
+the rasi chart at the right, Rahu under Gowri, and the note under
+the middle two columns.
 
-### Datehead icon zones
+### Classic banner datehead
 
-Left zone: from `{spacing.icon-zone-left}` to the date block minus
-`{spacing.icon-clearance}`. Right zone: from the date block plus
-`{spacing.icon-clearance}` to `{spacing.icon-zone-right}`.
-Tier-1 badges fill the left zone first (44–56px, stack up to three).
-Tiers 2–4 fill the right zone first. Overflow spills to the opposite
-zone. At most two items per row per side. Icons stay out of the
-quote and the ruled frame. Banner notes sit under the icon group or
-centered under the date without covering numerals.
+Used when `icons` or `banner_notes` is non-empty.
+
+- Left: `{typography.date}` day (vermilion) and month (temple green)
+  with a `{color.hyphen}` hyphen between; no trailing hyphen.
+- Far right: four year digits stacked top-to-bottom in
+  `{colors.primary}`, sized by `{spacing.year-stack}` so the stack
+  spans the banner height.
+- Center band: about 500–650px (`{spacing.icon-banner-min}` to
+  `{spacing.icon-banner-max}`) between the month and the year
+  stack, with `{spacing.icon-clearance}` from both numeral groups.
+- Icons fill one wrapping center row in tier order (1 then 2 then
+  3 then 4): tier-1 badges 44–56px, unboxed tier-2/3 illustrations
+  95–135px, tier-4 pills up to 260px (at most two wrapped lines),
+  each with a full Tamil caption (no clipping or ellipsis).
+- Banner notes sit under the icon row in the center band, above
+  the quote.
+
+### Zero-mark datehead
+
+When both `icons` and `banner_notes` are empty, keep the centered
+horizontal `D-M-YYYY` datehead from before holiday icons.
 
 ## States
 
