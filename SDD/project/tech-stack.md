@@ -17,6 +17,11 @@
 - `naalmani build-web` generates the committed static site under
   `web/` from `data/2027/`, including one WebP sheet image per day
   under `web/images/` via the print renderer.
+- `python3 -m naalmani.monthly_pdf` (and `naalmani render-monthly-pdf`)
+  builds the committed twelve-page A4 landscape PDF at
+  `web/downloads/naalmani-2027-monthly.pdf` from the refined monthly
+  sheet rasters (Pillow for JPEG embedding; deterministic PDF writer
+  in `naalmani/monthly_pdf.py`).
 - The daily page is
   `https://www.tamildailycalendar.com/tamil_daily_calendar.php`.
 - The form is GET. Fields are `day`, `month`, `year`, and `Submit`.

@@ -164,7 +164,7 @@ def _entry_row(entry: DirectoryEntry) -> str:
     )
 
 
-def holidays_body_html(entries: list[DirectoryEntry]) -> str:
+def holidays_body_html(entries: list[DirectoryEntry], *, pdf_cta: str = "") -> str:
     """Render holidays directory body markup."""
     filters = "".join(
         f'<button type="button" class="dir-filter{" is-active" if key == "all" else ""}" '
@@ -183,13 +183,14 @@ def holidays_body_html(entries: list[DirectoryEntry]) -> str:
     return (
         f'<div class="dir-page" data-dir="holidays">'
         f"<h1>விடுமுறைகள் &amp; பண்டிகைகள் · {YEAR}</h1>"
+        f"{pdf_cta}"
         f'<div class="dir-filters" role="tablist" aria-label="வகை">{filters}</div>'
         f'{"".join(sections)}'
         f"</div>"
     )
 
 
-def muhurtham_body_html(entries: list[DirectoryEntry]) -> str:
+def muhurtham_body_html(entries: list[DirectoryEntry], *, pdf_cta: str = "") -> str:
     """Render muhurtham directory body markup."""
     pills = [
         '<button type="button" class="dir-filter is-active" data-dir-filter="all">'
@@ -212,6 +213,7 @@ def muhurtham_body_html(entries: list[DirectoryEntry]) -> str:
     return (
         f'<div class="dir-page" data-dir="muhurtham">'
         f"<h1>சுபமுகூர்த்தம் &amp; விரதங்கள் · {YEAR}</h1>"
+        f"{pdf_cta}"
         f'<div class="dir-filters" role="tablist" aria-label="வகை">{"".join(pills)}</div>'
         f'{"".join(sections)}'
         f"</div>"

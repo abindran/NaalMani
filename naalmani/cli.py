@@ -8,6 +8,7 @@ import sys
 from datetime import datetime
 from pathlib import Path
 
+from naalmani.monthly_pdf import MonthlyPdfError
 from naalmani.render import RenderError, render_png
 from naalmani.scrape import ScrapeError, scrape
 from naalmani.sheet import document_to_sheet
@@ -63,6 +64,16 @@ def main(argv: list[str] | None = None) -> int:
     month_parser.add_argument("--scale", type=float, default=2)
     month_parser.add_argument("--root", help="Repository root override.")
 
+    pdf_parser = sub.add_parser(
+        "render-monthly-pdf",
+        help="Build the deterministic 12-page 2027 monthly A4 landscape PDF.",
+    )
+    pdf_parser.add_argument(
+        "--output",
+        help="PDF destination (default: web/downloads/naalmani-2027-monthly.pdf).",
+    )
+    pdf_parser.add_argument("--root", help="Repository root override.")
+
     args = parser.parse_args(argv)
     try:
         if args.command == "scrape":
@@ -92,7 +103,16 @@ def main(argv: list[str] | None = None) -> int:
                 monthly_argv.extend(["--root", args.root])
             monthly_argv.extend(["--scale", str(args.scale)])
             return monthly_main(monthly_argv)
-    except (ScrapeError, RenderError, ValueError, OSError, json.JSONDecodeError) as exc:
+        elif args.command == "render-monthly-pdf":
+            from naalmani.monthly_pdf import main as monthly_pdf_main
+
+            pdf_argv: list[str] = []
+            if args.output:
+                pdf_argv.extend(["--output", args.output])
+            if args.root:
+                pdf_argv.extend(["--root", args.root])
+            return monthly_pdf_main(pdf_argv)
+    except (ScrapeError, RenderError, MonthlyPdfError, ValueError, OSError, json.JSONDecodeError) as exc:
         print(f"naalmani: {exc}", file=sys.stderr)
         return 1
     return 0

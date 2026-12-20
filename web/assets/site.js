@@ -113,6 +113,11 @@
       setView("monthly", qMonth);
       return;
     }
+    var initialView = page ? page.getAttribute("data-view") : "";
+    if (initialView === "monthly") {
+      setView("monthly", page.getAttribute("data-month"));
+      return;
+    }
     setView("daily");
   }
 
