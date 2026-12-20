@@ -19,7 +19,9 @@ from naalmani.directories import (
     holidays_body_html,
     muhurtham_body_html,
 )
+from naalmani.monthly import clean_tithi, extract_nakshatra
 from naalmani.render import load_tokens, render_png, sheet_pixel_size
+from naalmani.scrape import MONTHS_TA
 from naalmani.sheet import document_to_sheet
 
 SITE_ORIGIN = "https://naalmani.uyil.org"
@@ -30,6 +32,26 @@ IMAGE_EXT = "webp"
 IMAGE_QUALITY = 82
 RENDER_SCALE = 2
 RENDER_WORKERS = 2
+OG_SITE_NAME = "நாள்மணி · NaalMani"
+OG_LOCALE = "ta_IN"
+OG_TYPE = "website"
+TWITTER_CARD = "summary_large_image"
+DAILY_SHEET_SIZE = (1446, 748)
+MONTHLY_SHEET_SIZE = (1800, 1272)
+MONTHS_EN = (
+    "January",
+    "February",
+    "March",
+    "April",
+    "May",
+    "June",
+    "July",
+    "August",
+    "September",
+    "October",
+    "November",
+    "December",
+)
 GOOGLE_FONTS_HREF = (
     "https://fonts.googleapis.com/css2"
     "?family=Noto+Sans+Tamil:wght@700"
@@ -1019,8 +1041,142 @@ def sheet_actions_html(*, href: str, download_name: str, include_pdf: bool = Fal
 """
 
 
-def shell_head(*, title: str, canonical: str, description: str) -> str:
-    """Shared HTML head for shell pages."""
+def absolute_image_url(path: str) -> str:
+    """Return an absolute site URL for a public image path."""
+    if path.startswith("http://") or path.startswith("https://"):
+        return path
+    if not path.startswith("/"):
+        path = f"/{path}"
+    return f"{SITE_ORIGIN}{path}"
+
+
+def day_alt_text(document: dict) -> str:
+    """Build bilingual alt text for the sheet image."""
+    iso = document["date"]
+    weekday = document.get("weekday_ta") or ""
+    month = document.get("month_ta") or ""
+    parts = [part for part in (weekday, month, iso) if part]
+    label = " ".join(parts) if parts else iso
+    return f"நாள்மணி நாட்காட்டி — {label} / NaalMani daily calendar sheet for {iso}"
+
+
+def day_title(document: dict) -> str:
+    """Build a bilingual HTML title for a daily page."""
+    iso = document["date"]
+    weekday = document.get("weekday_ta") or ""
+    tamil = document.get("tamil") or {}
+    tamil_month = tamil.get("month") or ""
+    tamil_day = tamil.get("day")
+    tamil_part = ""
+    if tamil_month and tamil_day is not None:
+        tamil_part = f" · {tamil_month} {tamil_day}"
+    weekday_part = f" · {weekday}" if weekday else ""
+    return f"நாள்மணி — {iso}{weekday_part}{tamil_part} · NaalMani"
+
+
+def day_description(document: dict) -> str:
+    """Build a concise bilingual meta description for a daily page."""
+    iso = document["date"]
+    weekday = document.get("weekday_ta") or ""
+    tamil = document.get("tamil") or {}
+    tamil_month = tamil.get("month") or ""
+    tamil_day = tamil.get("day")
+    tithi = clean_tithi((document.get("strip") or {}).get("thithi"))
+    nakshatra = extract_nakshatra(document.get("summary") or [])
+    labels: list[str] = []
+    for icon in document.get("icons") or []:
+        label = (icon.get("tamil_label") or "").strip()
+        if label and label not in labels:
+            labels.append(label)
+    parts: list[str] = [f"நாள்மணி · {iso}"]
+    if weekday:
+        parts.append(weekday)
+    if tamil_month and tamil_day is not None:
+        parts.append(f"{tamil_month} {tamil_day}")
+    if tithi:
+        parts.append(f"திதி: {tithi}")
+    if nakshatra:
+        parts.append(nakshatra)
+    if labels:
+        parts.append(" · ".join(labels[:4]))
+    tamil_side = " · ".join(parts)
+    return f"{tamil_side} / NaalMani Tamil daily calendar for {iso}"
+
+
+def month_title(month_key: str) -> str:
+    """Build a bilingual HTML title for a monthly page."""
+    month = int(month_key.split("-")[1])
+    en = MONTHS_EN[month - 1]
+    ta = MONTHS_TA[month - 1]
+    return f"நாள்மணி — {ta} {YEAR} · {en} {YEAR} · NaalMani"
+
+
+def month_festival_labels(documents: list[dict], month_key: str) -> list[str]:
+    """Return unique Tamil festival/holiday labels for one Gregorian month."""
+    labels: list[str] = []
+    for document in documents:
+        if not str(document.get("date", "")).startswith(month_key):
+            continue
+        for icon in document.get("icons") or []:
+            icon_id = icon.get("id") or ""
+            tier = icon.get("render_tier")
+            if icon_id != "govt_holiday_emblem" and tier != "tier_3_festival":
+                continue
+            label = (icon.get("tamil_label") or "").strip()
+            if icon_id == "govt_holiday_emblem":
+                label = label or "அரசு விடுமுறை"
+            if label and label not in labels:
+                labels.append(label)
+    return labels
+
+
+def month_description(month_key: str, documents: list[dict] | None = None) -> str:
+    """Build a bilingual meta description for a monthly page."""
+    month = int(month_key.split("-")[1])
+    en = MONTHS_EN[month - 1]
+    ta = MONTHS_TA[month - 1]
+    labels = month_festival_labels(documents or [], month_key)
+    festival_part = ""
+    if labels:
+        festival_part = f" · {' · '.join(labels[:6])}"
+    return (
+        f"நாள்மணி மாதாந்திர தாள் · {ta} {YEAR}{festival_part} / "
+        f"NaalMani monthly Tamil calendar for {en} {YEAR}"
+    )
+
+
+def website_json_ld() -> str:
+    """Return minified JSON-LD for the root WebSite entity."""
+    payload = {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "name": "நாள்மணி · NaalMani",
+        "url": f"{SITE_ORIGIN}/",
+        "inLanguage": "ta",
+        "description": "Tamil daily and monthly calendar sheets for 2027",
+    }
+    return json.dumps(payload, ensure_ascii=False, separators=(",", ":"))
+
+
+def shell_head(
+    *,
+    title: str,
+    canonical: str,
+    description: str,
+    image_url: str,
+    image_width: int,
+    image_height: int,
+    image_alt: str,
+    extra_head: str = "",
+    json_ld: str | None = None,
+) -> str:
+    """Shared HTML head for shell pages with Open Graph and Twitter tags."""
+    image = absolute_image_url(image_url)
+    json_block = ""
+    if json_ld:
+        json_block = (
+            f'<script type="application/ld+json">{json_ld}</script>\n'
+        )
     return f"""<!DOCTYPE html>
 <html lang="ta">
 <head>
@@ -1029,31 +1185,39 @@ def shell_head(*, title: str, canonical: str, description: str) -> str:
 <title>{_esc(title)}</title>
 <link rel="canonical" href="{_esc(canonical)}">
 <meta name="description" content="{_esc(description)}">
-<link rel="preconnect" href="https://fonts.googleapis.com">
+<meta property="og:type" content="{OG_TYPE}">
+<meta property="og:site_name" content="{_esc(OG_SITE_NAME)}">
+<meta property="og:locale" content="{OG_LOCALE}">
+<meta property="og:url" content="{_esc(canonical)}">
+<meta property="og:title" content="{_esc(title)}">
+<meta property="og:description" content="{_esc(description)}">
+<meta property="og:image" content="{_esc(image)}">
+<meta property="og:image:type" content="image/webp">
+<meta property="og:image:width" content="{image_width}">
+<meta property="og:image:height" content="{image_height}">
+<meta property="og:image:alt" content="{_esc(image_alt)}">
+<meta name="twitter:card" content="{TWITTER_CARD}">
+<meta name="twitter:title" content="{_esc(title)}">
+<meta name="twitter:description" content="{_esc(description)}">
+<meta name="twitter:image" content="{_esc(image)}">
+{json_block}<link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="{GOOGLE_FONTS_HREF}" rel="stylesheet">
 <link rel="stylesheet" href="/assets/site.css">
-</head>
+{extra_head}</head>
 """
 
 
 def root_html() -> str:
     """Build root ``index.html`` with local-date redirect."""
     header = site_header_html(active="daily", daily_href="/", monthly_href="/monthly/")
-    return f"""<!DOCTYPE html>
-<html lang="ta">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>நாள்மணி</title>
-<link rel="canonical" href="{SITE_ORIGIN}/">
-<meta name="description" content="Tamil daily calendar for 2027">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="{GOOGLE_FONTS_HREF}" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css">
-<script>
-(function () {{
+    title = "நாள்மணி · NaalMani"
+    description = (
+        "நாள்மணி 2027 தமிழ் தினசரி நாட்காட்டி / "
+        "NaalMani Tamil daily calendar sheets for 2027"
+    )
+    redirect_script = """<script>
+(function () {
   var now = new Date();
   var y = now.getFullYear();
   var m = String(now.getMonth() + 1).padStart(2, "0");
@@ -1061,21 +1225,33 @@ def root_html() -> str:
   var iso = y + "-" + m + "-" + d;
   var target = iso;
   var fallback = false;
-  if (iso < "2027-01-01") {{
+  if (iso < "2027-01-01") {
     target = "2027-01-01";
     fallback = true;
-  }} else if (iso > "2027-12-31") {{
+  } else if (iso > "2027-12-31") {
     target = "2027-12-31";
     fallback = true;
-  }}
+  }
   var url = "/" + target + "/";
-  if (fallback) {{
+  if (fallback) {
     url += "?fallback=1";
-  }}
+  }
   window.location.replace(url);
-}})();
+})();
 </script>
-</head>
+"""
+    head = shell_head(
+        title=title,
+        canonical=f"{SITE_ORIGIN}/",
+        description=description,
+        image_url=image_href("2027-01-01"),
+        image_width=DAILY_SHEET_SIZE[0],
+        image_height=DAILY_SHEET_SIZE[1],
+        image_alt="நாள்மணி நாட்காட்டி — 2027-01-01 / NaalMani daily calendar sheet",
+        extra_head=redirect_script,
+        json_ld=website_json_ld(),
+    )
+    return f"""{head}
 <body>
 {header}
 <main class="root-card">
@@ -1094,7 +1270,15 @@ def root_html() -> str:
 def not_found_html() -> str:
     """Build ``404.html``."""
     header = site_header_html(active="daily", daily_href="/", monthly_href="/monthly/")
-    return f"""{shell_head(title="நாள்மணி — கிடைக்கவில்லை", canonical=f"{SITE_ORIGIN}/", description="Page not found")}
+    return f"""{shell_head(
+        title="நாள்மணி — கிடைக்கவில்லை",
+        canonical=f"{SITE_ORIGIN}/",
+        description="Page not found",
+        image_url=image_href("2027-01-01"),
+        image_width=DAILY_SHEET_SIZE[0],
+        image_height=DAILY_SHEET_SIZE[1],
+        image_alt="நாள்மணி நாட்காட்டி — 2027-01-01 / NaalMani daily calendar sheet",
+    )}
 <body>
 {header}
 <main class="not-found">
@@ -1113,33 +1297,37 @@ def monthly_landing_html() -> str:
     links = "".join(
         f'<li><a href="/monthly/{key}/">{key}</a></li>' for key in month_keys()
     )
-    return f"""<!DOCTYPE html>
-<html lang="ta">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>நாள்மணி — மாதாந்திரம்</title>
-<link rel="canonical" href="{SITE_ORIGIN}/monthly/">
-<meta name="description" content="Tamil monthly calendar index for 2027">
-<meta http-equiv="refresh" content="2; url=/monthly/2027-01/">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="{GOOGLE_FONTS_HREF}" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css">
+    title = "நாள்மணி — மாதாந்திரம் 2027 · NaalMani"
+    description = (
+        "நாள்மணி 2027 மாதாந்திர தாள்கள் / "
+        "NaalMani Tamil monthly calendar index for 2027"
+    )
+    redirect = """<meta http-equiv="refresh" content="2; url=/monthly/2027-01/">
 <script>
-(function () {{
+(function () {
   var now = new Date();
   var y = now.getFullYear();
   var m = String(now.getMonth() + 1).padStart(2, "0");
   var iso = y + "-" + m + "-" + String(now.getDate()).padStart(2, "0");
   var target = "2027-01";
-  if (iso >= "2027-01-01" && iso <= "2027-12-31") {{
+  if (iso >= "2027-01-01" && iso <= "2027-12-31") {
     target = "2027-" + m;
-  }}
+  }
   window.location.replace("/monthly/" + target + "/");
-}})();
+})();
 </script>
-</head>
+"""
+    head = shell_head(
+        title=title,
+        canonical=f"{SITE_ORIGIN}/monthly/",
+        description=description,
+        image_url=monthly_image_href("2027-01"),
+        image_width=MONTHLY_SHEET_SIZE[0],
+        image_height=MONTHLY_SHEET_SIZE[1],
+        image_alt="நாள்மணி மாதாந்திர தாள் — 2027-01",
+        extra_head=redirect,
+    )
+    return f"""{head}
 <body>
 {header}
 <main class="monthly-landing">
@@ -1164,11 +1352,27 @@ def directory_page_html(
     description: str,
     active: str,
     body: str,
+    image_url: str | None = None,
+    image_width: int | None = None,
+    image_height: int | None = None,
+    image_alt: str | None = None,
 ) -> str:
     """Wrap directory body HTML in the site shell."""
     header = site_header_html(active=active, daily_href="/", monthly_href="/monthly/")
     canonical = f"{SITE_ORIGIN}{canonical_path}"
-    return f"""{shell_head(title=title, canonical=canonical, description=description)}
+    og_image = image_url or monthly_image_href("2027-01")
+    width = image_width if image_width is not None else MONTHLY_SHEET_SIZE[0]
+    height = image_height if image_height is not None else MONTHLY_SHEET_SIZE[1]
+    alt = image_alt or "நாள்மணி மாதாந்திர தாள் — 2027-01"
+    return f"""{shell_head(
+        title=title,
+        canonical=canonical,
+        description=description,
+        image_url=og_image,
+        image_width=width,
+        image_height=height,
+        image_alt=alt,
+    )}
 <body>
 {header}
 {body}
@@ -1176,16 +1380,6 @@ def directory_page_html(
 </body>
 </html>
 """
-
-
-def day_alt_text(document: dict) -> str:
-    """Build bilingual alt text for the sheet image."""
-    iso = document["date"]
-    weekday = document.get("weekday_ta") or ""
-    month = document.get("month_ta") or ""
-    parts = [part for part in (weekday, month, iso) if part]
-    label = " ".join(parts) if parts else iso
-    return f"நாள்மணி நாட்காட்டி — {label} / NaalMani daily calendar sheet for {iso}"
 
 
 def month_keys() -> list[str]:
@@ -1205,13 +1399,15 @@ def month_html(
     daily_height: int,
     monthly_width: int,
     monthly_height: int,
+    documents: list[dict] | None = None,
 ) -> str:
     """Build a static monthly page that can toggle back to Daily view."""
     year_s, month_s = month_key.split("-")
     first_iso = f"{year_s}-{month_s}-01"
     canonical = f"{SITE_ORIGIN}/monthly/{month_key}/"
     src = _esc(monthly_image_href(month_key))
-    alt = _esc(f"நாள்மணி மாதாந்திர தாள் — {month_key}")
+    alt_text = f"நாள்மணி மாதாந்திர தாள் — {month_key}"
+    alt = _esc(alt_text)
     options = "".join(
         f'<option value="{key}"{" selected" if key == month_key else ""}>{key}</option>'
         for key in month_keys()
@@ -1227,9 +1423,13 @@ def month_html(
         include_pdf=True,
     )
     head = shell_head(
-        title=f"நாள்மணி — {month_key}",
+        title=month_title(month_key),
         canonical=canonical,
-        description=f"Tamil monthly calendar {month_key}",
+        description=month_description(month_key, documents),
+        image_url=monthly_image_href(month_key),
+        image_width=monthly_width,
+        image_height=monthly_height,
+        image_alt=alt_text,
     )
     return f"""{head}
 <body>
@@ -1323,7 +1523,16 @@ def day_html(
         href=image_href(iso),
         download_name=f"naalmani-{iso}.webp",
     )
-    return f"""{shell_head(title=f"நாள்மணி — {iso}", canonical=canonical, description=f"Tamil daily calendar {iso}")}
+    head = shell_head(
+        title=day_title(document),
+        canonical=canonical,
+        description=day_description(document),
+        image_url=image_href(iso),
+        image_width=width,
+        image_height=height,
+        image_alt=day_alt_text(document),
+    )
+    return f"""{head}
 <body>
 {header}
 <div
@@ -1389,6 +1598,46 @@ def day_html(
 </body>
 </html>
 """
+
+
+def sitemap_xml() -> str:
+    """Build a deterministic sitemap for every canonical HTML URL."""
+    entries: list[tuple[str, str, str]] = [
+        (f"{SITE_ORIGIN}/", "weekly", "1.0"),
+        (f"{SITE_ORIGIN}/monthly/", "weekly", "0.8"),
+        (f"{SITE_ORIGIN}/holidays/", "weekly", "0.8"),
+        (f"{SITE_ORIGIN}/muhurtham/", "weekly", "0.8"),
+    ]
+    for month_key in month_keys():
+        entries.append((f"{SITE_ORIGIN}/monthly/{month_key}/", "monthly", "0.7"))
+    for day in day_dates():
+        entries.append((f"{SITE_ORIGIN}/{day.isoformat()}/", "monthly", "0.6"))
+    lines = [
+        '<?xml version="1.0" encoding="UTF-8"?>',
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+    ]
+    for loc, changefreq, priority in entries:
+        lines.extend(
+            [
+                "  <url>",
+                f"    <loc>{_esc(loc)}</loc>",
+                f"    <changefreq>{changefreq}</changefreq>",
+                f"    <priority>{priority}</priority>",
+                "  </url>",
+            ]
+        )
+    lines.append("</urlset>")
+    lines.append("")
+    return "\n".join(lines)
+
+
+def robots_txt() -> str:
+    """Build deterministic robots.txt pointing at the sitemap."""
+    return (
+        "User-agent: *\n"
+        "Allow: /\n"
+        f"Sitemap: {SITE_ORIGIN}/sitemap.xml\n"
+    )
 
 
 def encode_sheet_webp(png_path: Path, webp_path: Path, *, width: int, height: int) -> None:
@@ -1495,6 +1744,7 @@ def build_web(
                 daily_height=height,
                 monthly_width=monthly_width,
                 monthly_height=monthly_height,
+                documents=documents,
             ),
             encoding="utf-8",
             newline="\n",
@@ -1505,11 +1755,18 @@ def build_web(
     holiday_entries = extract_holiday_entries(documents)
     (holidays_dir / "index.html").write_text(
         directory_page_html(
-            title=f"நாள்மணி — விடுமுறைகள் {YEAR}",
+            title=f"நாள்மணி — விடுமுறைகள் {YEAR} · NaalMani",
             canonical_path="/holidays/",
-            description=f"Tamil Nadu holidays and festivals {YEAR}",
+            description=(
+                f"நாள்மணி · 2027 அரசு விடுமுறைகள் மற்றும் பண்டிகைகள் / "
+                f"Tamil Nadu holidays and festivals {YEAR}"
+            ),
             active="holidays",
             body=holidays_body_html(holiday_entries, pdf_cta=pdf_download_cta_html()),
+            image_url=monthly_image_href("2027-01"),
+            image_width=monthly_width,
+            image_height=monthly_height,
+            image_alt="நாள்மணி மாதாந்திர தாள் — 2027-01",
         ),
         encoding="utf-8",
         newline="\n",
@@ -1520,15 +1777,25 @@ def build_web(
     muhurtham_entries = extract_muhurtham_entries(documents)
     (muhurtham_dir / "index.html").write_text(
         directory_page_html(
-            title=f"நாள்மணி — முகூர்த்தம் {YEAR}",
+            title=f"நாள்மணி — முகூர்த்தம் {YEAR} · NaalMani",
             canonical_path="/muhurtham/",
-            description=f"Subha muhurtham and viratham dates {YEAR}",
+            description=(
+                f"நாள்மணி · 2027 சுபமுகூர்த்தம் மற்றும் விரத நாட்கள் / "
+                f"Subha muhurtham and viratham dates {YEAR}"
+            ),
             active="muhurtham",
             body=muhurtham_body_html(muhurtham_entries, pdf_cta=pdf_download_cta_html()),
+            image_url=monthly_image_href("2027-01"),
+            image_width=monthly_width,
+            image_height=monthly_height,
+            image_alt="நாள்மணி மாதாந்திர தாள் — 2027-01",
         ),
         encoding="utf-8",
         newline="\n",
     )
+
+    (destination / "sitemap.xml").write_text(sitemap_xml(), encoding="utf-8", newline="\n")
+    (destination / "robots.txt").write_text(robots_txt(), encoding="utf-8", newline="\n")
 
     if render_images:
         worker_count = max(1, workers)
