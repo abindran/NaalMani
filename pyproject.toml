@@ -12,6 +12,11 @@ dependencies = [
 [project.scripts]
 naalmani = "naalmani.cli:main"
 
+[project.optional-dependencies]
+dev = [
+  "ruff==0.8.6",
+]
+
 [tool.setuptools.packages.find]
 include = ["naalmani*"]
 
