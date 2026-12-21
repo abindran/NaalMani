@@ -10,37 +10,37 @@ from pathlib import Path
 
 YEAR = 2027
 
-MONTH_TA = (
+MONTH_EN = (
     "",
-    "ஜனவரி",
-    "பிப்ரவரி",
-    "மார்ச்",
-    "ஏப்ரல்",
-    "மே",
-    "ஜூன்",
-    "ஜூலை",
-    "ஆகஸ்ட்",
-    "செப்டம்பர்",
-    "அக்டோபர்",
-    "நவம்பர்",
-    "டிசம்பர்",
+    "January",
+    "February",
+    "March",
+    "April",
+    "May",
+    "June",
+    "July",
+    "August",
+    "September",
+    "October",
+    "November",
+    "December",
 )
 
 HOLIDAY_FILTERS = (
-    ("all", "அனைத்தும்"),
-    ("govt", "அரசு விடுமுறை"),
-    ("festival", "பண்டிகைகள்"),
+    ("all", "All", "dir.filter.all"),
+    ("govt", "Government Holidays", "dir.filter.govt"),
+    ("festival", "Festivals", "dir.filter.festival"),
 )
 
 MUHURTHAM_CATEGORIES = (
-    ("suba_muhurtham", "சுபமுகூர்த்தம்"),
-    ("amavasai", "அமாவாசை"),
-    ("pournami", "பௌர்ணமி"),
-    ("pradosham", "பிரதோஷம்"),
-    ("ekadash", "ஏகாதசி"),
-    ("sashti", "சஷ்டி"),
-    ("chathurthi", "சதுர்த்தி"),
-    ("karthigai", "கார்த்திகை"),
+    ("suba_muhurtham", "சுபமுகூர்த்தம்", "Subha Muhurtham", "dir.filter.suba_muhurtham"),
+    ("amavasai", "அமாவாசை", "Amavasai", "dir.filter.amavasai"),
+    ("pournami", "பௌர்ணமி", "Pournami", "dir.filter.pournami"),
+    ("pradosham", "பிரதோஷம்", "Pradosham", "dir.filter.pradosham"),
+    ("ekadash", "ஏகாதசி", "Ekadasi", "dir.filter.ekadash"),
+    ("sashti", "சஷ்டி", "Sashti", "dir.filter.sashti"),
+    ("chathurthi", "சதுர்த்தி", "Chathurthi", "dir.filter.chathurthi"),
+    ("karthigai", "கார்த்திகை", "Karthigai", "dir.filter.karthigai"),
 )
 
 
@@ -64,7 +64,7 @@ def muhurtham_kind_for_icon_id(icon_id: str) -> str | None:
     """Return the muhurtham/viratham category key for an icon id."""
     if icon_id == "suba_muhurtham":
         return "suba_muhurtham"
-    for key, _label in MUHURTHAM_CATEGORIES[1:]:
+    for key, _label_ta, _label_en, _i18n in MUHURTHAM_CATEGORIES[1:]:
         if key in icon_id:
             return key
     return None
@@ -103,7 +103,7 @@ def extract_muhurtham_entries(documents: list[dict]) -> list[DirectoryEntry]:
     """Build sorted muhurtham/viratham entries from day documents."""
     seen: set[tuple[str, str, str]] = set()
     entries: list[DirectoryEntry] = []
-    label_by_kind = dict(MUHURTHAM_CATEGORIES)
+    label_by_kind = {key: label_ta for key, label_ta, _en, _i18n in MUHURTHAM_CATEGORIES}
     for document in documents:
         iso = document["date"]
         month_key = iso[:7]
@@ -147,9 +147,14 @@ def _group_by_month(entries: list[DirectoryEntry]) -> dict[str, list[DirectoryEn
     return dict(sorted(grouped.items()))
 
 
-def _month_heading(month_key: str) -> str:
+def _month_heading_en(month_key: str) -> str:
     month = int(month_key.split("-")[1])
-    return f"{MONTH_TA[month]} {YEAR}"
+    return f"{MONTH_EN[month]} {YEAR}"
+
+
+def _month_i18n_key(month_key: str) -> str:
+    month = int(month_key.split("-")[1])
+    return f"month.{month:02d}"
 
 
 def _entry_row(entry: DirectoryEntry) -> str:
@@ -164,27 +169,34 @@ def _entry_row(entry: DirectoryEntry) -> str:
     )
 
 
-def holidays_body_html(entries: list[DirectoryEntry], *, pdf_cta: str = "") -> str:
-    """Render holidays directory body markup."""
-    filters = "".join(
-        f'<button type="button" class="dir-filter{" is-active" if key == "all" else ""}" '
-        f'data-dir-filter="{_esc(key)}">{_esc(label)}</button>'
-        for key, label in HOLIDAY_FILTERS
-    )
+def _month_sections(entries: list[DirectoryEntry]) -> list[str]:
     sections: list[str] = []
     for month_key, month_entries in _group_by_month(entries).items():
         rows = "".join(_entry_row(entry) for entry in month_entries)
         sections.append(
             f'<section class="dir-month-block" data-month="{_esc(month_key)}">'
-            f"<h2>{_esc(_month_heading(month_key))}</h2>"
+            f'<h2 data-i18n="{_esc(_month_i18n_key(month_key))}">'
+            f"{_esc(_month_heading_en(month_key))}</h2>"
             f'<ul class="dir-list">{rows}</ul>'
             f"</section>"
         )
+    return sections
+
+
+def holidays_body_html(entries: list[DirectoryEntry], *, pdf_cta: str = "") -> str:
+    """Render holidays directory body markup."""
+    filters = "".join(
+        f'<button type="button" class="dir-filter{" is-active" if key == "all" else ""}" '
+        f'data-dir-filter="{_esc(key)}" data-i18n="{_esc(i18n)}">{_esc(label)}</button>'
+        for key, label, i18n in HOLIDAY_FILTERS
+    )
+    sections = _month_sections(entries)
     return (
         f'<div class="dir-page" data-dir="holidays">'
-        f"<h1>விடுமுறைகள் &amp; பண்டிகைகள் · {YEAR}</h1>"
+        f'<h1 data-i18n="dir.holidays_title">Holidays &amp; Festivals · {YEAR}</h1>'
         f"{pdf_cta}"
-        f'<div class="dir-filters" role="tablist" aria-label="வகை">{filters}</div>'
+        f'<div class="dir-filters" role="tablist" data-i18n-aria="dir.filter_aria" '
+        f'aria-label="Category">{filters}</div>'
         f'{"".join(sections)}'
         f"</div>"
     )
@@ -193,28 +205,22 @@ def holidays_body_html(entries: list[DirectoryEntry], *, pdf_cta: str = "") -> s
 def muhurtham_body_html(entries: list[DirectoryEntry], *, pdf_cta: str = "") -> str:
     """Render muhurtham directory body markup."""
     pills = [
-        '<button type="button" class="dir-filter is-active" data-dir-filter="all">'
-        "அனைத்தும்</button>"
+        '<button type="button" class="dir-filter is-active" data-dir-filter="all" '
+        'data-i18n="dir.filter.all">All</button>'
     ]
-    for key, label in MUHURTHAM_CATEGORIES:
+    for key, _label_ta, label_en, i18n in MUHURTHAM_CATEGORIES:
         pills.append(
-            f'<button type="button" class="dir-filter" data-dir-filter="{_esc(key)}">'
-            f"{_esc(label)}</button>"
+            f'<button type="button" class="dir-filter" data-dir-filter="{_esc(key)}" '
+            f'data-i18n="{_esc(i18n)}">{_esc(label_en)}</button>'
         )
-    sections: list[str] = []
-    for month_key, month_entries in _group_by_month(entries).items():
-        rows = "".join(_entry_row(entry) for entry in month_entries)
-        sections.append(
-            f'<section class="dir-month-block" data-month="{_esc(month_key)}">'
-            f"<h2>{_esc(_month_heading(month_key))}</h2>"
-            f'<ul class="dir-list">{rows}</ul>'
-            f"</section>"
-        )
+    sections = _month_sections(entries)
     return (
         f'<div class="dir-page" data-dir="muhurtham">'
-        f"<h1>சுபமுகூர்த்தம் &amp; விரதங்கள் · {YEAR}</h1>"
+        f'<h1 data-i18n="dir.muhurtham_title">'
+        f"Subha Muhurtham &amp; Observances · {YEAR}</h1>"
         f"{pdf_cta}"
-        f'<div class="dir-filters" role="tablist" aria-label="வகை">{"".join(pills)}</div>'
+        f'<div class="dir-filters" role="tablist" data-i18n-aria="dir.filter_aria" '
+        f'aria-label="Category">{"".join(pills)}</div>'
         f'{"".join(sections)}'
         f"</div>"
     )
