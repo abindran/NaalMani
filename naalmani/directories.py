@@ -183,7 +183,9 @@ def _month_sections(entries: list[DirectoryEntry]) -> list[str]:
     return sections
 
 
-def holidays_body_html(entries: list[DirectoryEntry], *, pdf_cta: str = "") -> str:
+def holidays_body_html(
+    entries: list[DirectoryEntry], *, pdf_cta: str = "", feeds_cta: str = ""
+) -> str:
     """Render holidays directory body markup."""
     filters = "".join(
         f'<button type="button" class="dir-filter{" is-active" if key == "all" else ""}" '
@@ -195,6 +197,7 @@ def holidays_body_html(entries: list[DirectoryEntry], *, pdf_cta: str = "") -> s
         f'<div class="dir-page" data-dir="holidays">'
         f'<h1 data-i18n="dir.holidays_title">Holidays &amp; Festivals · {YEAR}</h1>'
         f"{pdf_cta}"
+        f"{feeds_cta}"
         f'<div class="dir-filters" role="tablist" data-i18n-aria="dir.filter_aria" '
         f'aria-label="Category">{filters}</div>'
         f'{"".join(sections)}'
@@ -202,7 +205,9 @@ def holidays_body_html(entries: list[DirectoryEntry], *, pdf_cta: str = "") -> s
     )
 
 
-def muhurtham_body_html(entries: list[DirectoryEntry], *, pdf_cta: str = "") -> str:
+def muhurtham_body_html(
+    entries: list[DirectoryEntry], *, pdf_cta: str = "", feeds_cta: str = ""
+) -> str:
     """Render muhurtham directory body markup."""
     pills = [
         '<button type="button" class="dir-filter is-active" data-dir-filter="all" '
@@ -219,6 +224,7 @@ def muhurtham_body_html(entries: list[DirectoryEntry], *, pdf_cta: str = "") -> 
         f'<h1 data-i18n="dir.muhurtham_title">'
         f"Subha Muhurtham &amp; Observances · {YEAR}</h1>"
         f"{pdf_cta}"
+        f"{feeds_cta}"
         f'<div class="dir-filters" role="tablist" data-i18n-aria="dir.filter_aria" '
         f'aria-label="Category">{"".join(pills)}</div>'
         f'{"".join(sections)}'

@@ -59,7 +59,11 @@ directory pages expose the same PDF download CTA
 (`href="/downloads/naalmani-2027-monthly.pdf"`,
 `download="naalmani-2027-monthly.pdf"`) as a banner or footer
 link so visitors can fetch the twelve-page A4 landscape bundle
-without opening each month.
+without opening each month. `/holidays/` exposes Subscribe / Download / Copy URL for the
+combined All feed plus government-holidays and festivals `.ics`
+feeds; `/muhurtham/` exposes All plus Subha Muhurtham; the homepage
+feeds section also lists all four under `/feeds/` for noscript and
+crawlers (`webcal://` subscribe plus HTTPS download).
 
 In Daily view, local nav is previous / date picker / next for civil
 days. The image is `/images/YYYY-MM-DD.webp`. Day bands live inside

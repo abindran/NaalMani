@@ -324,6 +324,7 @@ def deploy_wrangler_guard_and_smoke(test: unittest.TestCase) -> None:
         "https://naalmani.uyil.org/monthly/",
         "https://naalmani.uyil.org/sitemap.xml",
         "https://naalmani.uyil.org/downloads/naalmani-2027-monthly.pdf",
+        "https://naalmani.uyil.org/feeds/naalmani-2027-holidays.ics",
     ):
         test.assertIn(url, commands)
     test.assertIn("secrets.CLOUDFLARE_ACCOUNT_ID", text)
