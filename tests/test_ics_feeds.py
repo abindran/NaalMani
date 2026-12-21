@@ -257,7 +257,8 @@ def headers_and_html_rebuild(self):
         feeds = web / "feeds"
         for name in FEED_FILES:
             self.assertTrue((feeds / name).is_file(), name)
-        self.assertEqual((web / "_headers").read_text(encoding="utf-8"), headers)
+        built_headers = (web / "_headers").read_text(encoding="utf-8")
+        self.assertIn(headers.strip(), built_headers)
         holidays_html = (web / "holidays" / "index.html").read_text(encoding="utf-8")
         self.assertIn("naalmani-2027-holidays.ics", holidays_html)
         self.assertIn("naalmani-2027-festivals.ics", holidays_html)

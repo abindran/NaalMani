@@ -62,6 +62,8 @@ jobs:
             "https://naalmani.uyil.org/sitemap.xml"
             "https://naalmani.uyil.org/downloads/naalmani-2027-monthly.pdf"
             "https://naalmani.uyil.org/feeds/naalmani-2027-holidays.ics"
+            "https://naalmani.uyil.org/manifest.webmanifest"
+            "https://naalmani.uyil.org/sw.js"
           )
           for url in "${urls[@]}"; do
             code="$(curl -sS -o /dev/null -w "%{http_code}" --retry 3 --retry-delay 2 "${url}")"

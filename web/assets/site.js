@@ -73,7 +73,15 @@
       "month.09": "September 2027",
       "month.10": "October 2027",
       "month.11": "November 2027",
-      "month.12": "December 2027"
+      "month.12": "December 2027",
+      "install.app": "Install App",
+      "install.app_aria": "Install NaalMani app",
+      "offline.title": "You are offline",
+      "offline.body": "This page is not in your cache. Open a cached view below, or reconnect and try again.",
+      "offline.link_today": "Today",
+      "offline.link_monthly": "Monthly",
+      "offline.link_holidays": "Holidays",
+      "offline.link_muhurtham": "Muhurtham"
     },
     ta: {
       "nav.aria": "முதன்மை வழிசெலுத்தல்",
@@ -148,7 +156,15 @@
       "month.09": "செப்டம்பர் 2027",
       "month.10": "அக்டோபர் 2027",
       "month.11": "நவம்பர் 2027",
-      "month.12": "டிசம்பர் 2027"
+      "month.12": "டிசம்பர் 2027",
+      "install.app": "நிறுவு",
+      "install.app_aria": "நாள்மணி செயலியை நிறுவு",
+      "offline.title": "நீங்கள் ஆஃப்லைனில் உள்ளீர்கள்",
+      "offline.body": "இந்தப் பக்கம் தற்காலிக சேமிப்பில் இல்லை. கீழுள்ள சேமிக்கப்பட்ட காட்சியைத் திறக்கவும், அல்லது இணைப்பை மீண்டும் முயலவும்.",
+      "offline.link_today": "இன்று",
+      "offline.link_monthly": "மாதாந்திரம்",
+      "offline.link_holidays": "விடுமுறைகள்",
+      "offline.link_muhurtham": "முகூர்த்தம்"
     }
   };
 
@@ -529,4 +545,35 @@
 
   window.addEventListener("hashchange", applyLocation);
   applyLocation();
+
+  var deferredInstall = null;
+  var installBtn = document.querySelector("[data-install-app]");
+  window.addEventListener("beforeinstallprompt", function (event) {
+    event.preventDefault();
+    deferredInstall = event;
+    if (installBtn) {
+      installBtn.classList.add("is-visible");
+    }
+  });
+  if (installBtn) {
+    installBtn.addEventListener("click", function () {
+      if (!deferredInstall) return;
+      var promptEvent = deferredInstall;
+      deferredInstall = null;
+      installBtn.classList.remove("is-visible");
+      promptEvent.prompt();
+    });
+  }
+  window.addEventListener("appinstalled", function () {
+    deferredInstall = null;
+    if (installBtn) {
+      installBtn.classList.remove("is-visible");
+    }
+  });
+
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", function () {
+      navigator.serviceWorker.register("/sw.js").catch(function () {});
+    });
+  }
 })();

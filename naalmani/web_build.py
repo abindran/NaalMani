@@ -21,6 +21,12 @@ from naalmani.directories import (
 )
 from naalmani.ics_feeds import headers_file, write_feeds
 from naalmani.monthly import clean_tithi, extract_nakshatra
+from naalmani.pwa import (
+    THEME_COLOR,
+    offline_body_html,
+    pwa_headers,
+    write_pwa_assets,
+)
 from naalmani.render import load_tokens, render_png, sheet_pixel_size
 from naalmani.scrape import MONTHS_TA
 from naalmani.sheet import document_to_sheet
@@ -283,6 +289,80 @@ a {{
   outline: var(--space-webLine) solid var(--color-templeGreen);
   outline-offset: calc(var(--space-webGapSm) * -1);
   z-index: 1;
+}}
+
+.header-tools {{
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-webHeaderGap);
+}}
+
+.install-app-btn {{
+  display: none;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--space-webNavMin);
+  padding: var(--space-webActionPadY) var(--space-webActionPadX);
+  border: var(--space-webLine) solid var(--color-primary);
+  border-radius: var(--radius-webSm);
+  background: var(--color-surface);
+  color: var(--color-primary);
+  font-family: var(--font-tamil), var(--font-latin), var(--font-generic);
+  font-size: var(--size-webAction);
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}}
+
+.install-app-btn.is-visible {{
+  display: inline-flex;
+}}
+
+.install-app-btn:focus-visible {{
+  outline: var(--space-webLine) solid var(--color-templeGreen);
+  outline-offset: var(--space-webGapSm);
+}}
+
+.offline-page {{
+  width: min(var(--space-webFull), var(--space-webMax));
+  margin: 0 auto;
+  padding: var(--space-webPadLg);
+  background: var(--color-paper);
+  color: var(--color-primary);
+  border-top: var(--space-webFrameLine) solid var(--color-vermilion);
+}}
+
+.offline-page h1 {{
+  margin: 0 0 var(--space-webGap);
+  font-size: var(--size-webDirTitle);
+}}
+
+.offline-page p {{
+  margin: 0 0 var(--space-webDirGap);
+}}
+
+.offline-links {{
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-webActionGap);
+}}
+
+.offline-links a {{
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--space-webNavMin);
+  padding: var(--space-webActionPadY) var(--space-webActionPadX);
+  border: var(--space-webLine) solid var(--color-primary);
+  border-radius: var(--radius-webSm);
+  background: var(--color-surface);
+  color: var(--color-templeGreen);
+  text-decoration: none;
 }}
 
 .view-toggle {{
@@ -718,12 +798,18 @@ a {{
   .lang-toggle {{
     align-self: center;
   }}
+
+  .header-tools {{
+    align-self: center;
+  }}
 }}
 
 @media print {{
   .site-header-bar,
   .site-header,
   .lang-toggle,
+  .header-tools,
+  .install-app-btn,
   .view-toggle,
   .nav,
   .sheet-actions,
@@ -734,7 +820,8 @@ a {{
   .share-toast,
   .root-card,
   .not-found,
-  .monthly-landing {{
+  .monthly-landing,
+  .offline-page {{
     display: none !important;
   }}
 
@@ -876,7 +963,15 @@ def site_js() -> str:
       "month.09": "September 2027",
       "month.10": "October 2027",
       "month.11": "November 2027",
-      "month.12": "December 2027"
+      "month.12": "December 2027",
+      "install.app": "Install App",
+      "install.app_aria": "Install NaalMani app",
+      "offline.title": "You are offline",
+      "offline.body": "This page is not in your cache. Open a cached view below, or reconnect and try again.",
+      "offline.link_today": "Today",
+      "offline.link_monthly": "Monthly",
+      "offline.link_holidays": "Holidays",
+      "offline.link_muhurtham": "Muhurtham"
     },
     ta: {
       "nav.aria": "முதன்மை வழிசெலுத்தல்",
@@ -951,7 +1046,15 @@ def site_js() -> str:
       "month.09": "செப்டம்பர் 2027",
       "month.10": "அக்டோபர் 2027",
       "month.11": "நவம்பர் 2027",
-      "month.12": "டிசம்பர் 2027"
+      "month.12": "டிசம்பர் 2027",
+      "install.app": "நிறுவு",
+      "install.app_aria": "நாள்மணி செயலியை நிறுவு",
+      "offline.title": "நீங்கள் ஆஃப்லைனில் உள்ளீர்கள்",
+      "offline.body": "இந்தப் பக்கம் தற்காலிக சேமிப்பில் இல்லை. கீழுள்ள சேமிக்கப்பட்ட காட்சியைத் திறக்கவும், அல்லது இணைப்பை மீண்டும் முயலவும்.",
+      "offline.link_today": "இன்று",
+      "offline.link_monthly": "மாதாந்திரம்",
+      "offline.link_holidays": "விடுமுறைகள்",
+      "offline.link_muhurtham": "முகூர்த்தம்"
     }
   };
 
@@ -1332,6 +1435,37 @@ def site_js() -> str:
 
   window.addEventListener("hashchange", applyLocation);
   applyLocation();
+
+  var deferredInstall = null;
+  var installBtn = document.querySelector("[data-install-app]");
+  window.addEventListener("beforeinstallprompt", function (event) {
+    event.preventDefault();
+    deferredInstall = event;
+    if (installBtn) {
+      installBtn.classList.add("is-visible");
+    }
+  });
+  if (installBtn) {
+    installBtn.addEventListener("click", function () {
+      if (!deferredInstall) return;
+      var promptEvent = deferredInstall;
+      deferredInstall = null;
+      installBtn.classList.remove("is-visible");
+      promptEvent.prompt();
+    });
+  }
+  window.addEventListener("appinstalled", function () {
+    deferredInstall = null;
+    if (installBtn) {
+      installBtn.classList.remove("is-visible");
+    }
+  });
+
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", function () {
+      navigator.serviceWorker.register("/sw.js").catch(function () {});
+    });
+  }
 })();
 """
 
@@ -1346,6 +1480,15 @@ def lang_toggle_html() -> str:
         '<button type="button" class="lang-toggle-btn" data-lang="ta" '
         'aria-pressed="false">தமிழ்</button>'
         "</div>"
+    )
+
+
+def install_app_button_html() -> str:
+    """Build the hidden Install App control (revealed by beforeinstallprompt)."""
+    return (
+        '<button type="button" class="install-app-btn" data-install-app '
+        'data-i18n="install.app" data-i18n-aria="install.app_aria" '
+        'aria-label="Install NaalMani app">Install App</button>'
     )
 
 
@@ -1372,7 +1515,10 @@ def site_header_html(
         f'{link("holidays", "/holidays/", "Holidays", "nav.holidays")}'
         f'{link("muhurtham", "/muhurtham/", "Muhurtham", "nav.muhurtham")}'
         "</nav>"
+        '<div class="header-tools">'
         f"{lang_toggle_html()}"
+        f"{install_app_button_html()}"
+        "</div>"
         "</div>"
     )
 
@@ -1645,7 +1791,12 @@ def shell_head(
 <meta name="twitter:title" content="{_esc(title)}">
 <meta name="twitter:description" content="{_esc(description)}">
 <meta name="twitter:image" content="{_esc(image)}">
-{json_block}<link rel="preconnect" href="https://fonts.googleapis.com">
+{json_block}<meta name="theme-color" content="{THEME_COLOR}">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="NaalMani">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="{GOOGLE_FONTS_HREF}" rel="stylesheet">
 <link rel="stylesheet" href="/assets/site.css">
@@ -1736,6 +1887,31 @@ def not_found_html() -> str:
 </body>
 </html>
 """
+
+
+def offline_html() -> str:
+    """Build ``web/offline/index.html``."""
+    header = site_header_html(active="", daily_href="/", monthly_href="/monthly/")
+    return f"""{shell_head(
+        title="NaalMani — Offline",
+        canonical=f"{SITE_ORIGIN}/offline/",
+        description="Offline fallback for NaalMani",
+        image_url=image_href("2027-01-01"),
+        image_width=DAILY_SHEET_SIZE[0],
+        image_height=DAILY_SHEET_SIZE[1],
+        image_alt="நாள்மணி நாட்காட்டி — 2027-01-01 / NaalMani daily calendar sheet",
+    )}
+<body>
+{header}
+{offline_body_html()}<script src="/assets/site.js"></script>
+</body>
+</html>
+"""
+
+
+def web_headers() -> str:
+    """Combine ICS feed and PWA Cloudflare ``_headers`` rules."""
+    return headers_file().rstrip("\n") + "\n" + pwa_headers()
 
 
 def monthly_landing_html() -> str:
@@ -2272,7 +2448,13 @@ def build_web(
     )
 
     write_feeds(destination, documents)
-    (destination / "_headers").write_text(headers_file(), encoding="utf-8", newline="\n")
+    write_pwa_assets(destination)
+    offline_dir = destination / "offline"
+    offline_dir.mkdir(parents=True, exist_ok=True)
+    (offline_dir / "index.html").write_text(
+        offline_html(), encoding="utf-8", newline="\n"
+    )
+    (destination / "_headers").write_text(web_headers(), encoding="utf-8", newline="\n")
     (destination / "sitemap.xml").write_text(sitemap_xml(), encoding="utf-8", newline="\n")
     (destination / "robots.txt").write_text(robots_txt(), encoding="utf-8", newline="\n")
 

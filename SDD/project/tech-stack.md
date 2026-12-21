@@ -5,7 +5,8 @@
 - MUST use Python 3.11 or newer.
 - The scraper and the sheet model use the standard library only.
 - `naalmani build-web` may use Pillow to encode committed WebP
-  sheet images after Chrome captures the print sheet.
+  sheet images after Chrome captures the print sheet, and to
+  generate deterministic PWA icon PNGs under `web/assets/icons/`.
 - MUST NOT add a web framework or a calculation engine.
 
 ## App
@@ -57,9 +58,12 @@
 - `build_web` also writes deterministic `web/sitemap.xml` and
   `web/robots.txt` for crawlers, every HTML head carries Open
   Graph / Twitter Card tags pointing at committed WebP sheet images,
-  deterministic RFC 5545 feeds under `web/feeds/*.ics`, and
-  `web/_headers` so `/feeds/*.ics` is served as
-  `text/calendar; charset=utf-8`.
+  deterministic RFC 5545 feeds under `web/feeds/*.ics`,
+  `web/manifest.webmanifest`, `web/sw.js`, `web/offline/`, PWA
+  icons under `web/assets/icons/`, and `web/_headers` so
+  `/feeds/*.ics` is `text/calendar; charset=utf-8`, `/sw.js` is
+  `Cache-Control: no-cache`, and `/manifest.webmanifest` is
+  `application/manifest+json; charset=utf-8`.
 - Browser fonts load from Google Fonts with system fallbacks for
   the navigation chrome.
 - `wrangler.jsonc` deploys `web/` with Cloudflare Workers Static
