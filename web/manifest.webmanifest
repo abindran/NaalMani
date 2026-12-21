@@ -1,0 +1,58 @@
+{
+  "name": "நாள்மணி · NaalMani",
+  "short_name": "NaalMani",
+  "description": "Tamil daily and monthly calendar sheets for 2027",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#FBF4E6",
+  "theme_color": "#C4352A",
+  "lang": "en",
+  "dir": "ltr",
+  "icons": [
+    {
+      "src": "/assets/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/assets/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/assets/icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Today",
+      "short_name": "Today",
+      "url": "/",
+      "description": "Open today's daily sheet"
+    },
+    {
+      "name": "Monthly",
+      "short_name": "Monthly",
+      "url": "/monthly/",
+      "description": "Open monthly sheets"
+    },
+    {
+      "name": "Holidays",
+      "short_name": "Holidays",
+      "url": "/holidays/",
+      "description": "Open holidays and festivals"
+    },
+    {
+      "name": "Muhurtham",
+      "short_name": "Muhurtham",
+      "url": "/muhurtham/",
+      "description": "Open Subha Muhurtham dates"
+    }
+  ]
+}

@@ -424,6 +424,80 @@ a {
   z-index: 1;
 }
 
+.header-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-webHeaderGap);
+}
+
+.install-app-btn {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--space-webNavMin);
+  padding: var(--space-webActionPadY) var(--space-webActionPadX);
+  border: var(--space-webLine) solid var(--color-primary);
+  border-radius: var(--radius-webSm);
+  background: var(--color-surface);
+  color: var(--color-primary);
+  font-family: var(--font-tamil), var(--font-latin), var(--font-generic);
+  font-size: var(--size-webAction);
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.install-app-btn.is-visible {
+  display: inline-flex;
+}
+
+.install-app-btn:focus-visible {
+  outline: var(--space-webLine) solid var(--color-templeGreen);
+  outline-offset: var(--space-webGapSm);
+}
+
+.offline-page {
+  width: min(var(--space-webFull), var(--space-webMax));
+  margin: 0 auto;
+  padding: var(--space-webPadLg);
+  background: var(--color-paper);
+  color: var(--color-primary);
+  border-top: var(--space-webFrameLine) solid var(--color-vermilion);
+}
+
+.offline-page h1 {
+  margin: 0 0 var(--space-webGap);
+  font-size: var(--size-webDirTitle);
+}
+
+.offline-page p {
+  margin: 0 0 var(--space-webDirGap);
+}
+
+.offline-links {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-webActionGap);
+}
+
+.offline-links a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--space-webNavMin);
+  padding: var(--space-webActionPadY) var(--space-webActionPadX);
+  border: var(--space-webLine) solid var(--color-primary);
+  border-radius: var(--radius-webSm);
+  background: var(--color-surface);
+  color: var(--color-templeGreen);
+  text-decoration: none;
+}
+
 .view-toggle {
   display: flex;
   justify-content: center;
@@ -857,12 +931,18 @@ a {
   .lang-toggle {
     align-self: center;
   }
+
+  .header-tools {
+    align-self: center;
+  }
 }
 
 @media print {
   .site-header-bar,
   .site-header,
   .lang-toggle,
+  .header-tools,
+  .install-app-btn,
   .view-toggle,
   .nav,
   .sheet-actions,
@@ -873,7 +953,8 @@ a {
   .share-toast,
   .root-card,
   .not-found,
-  .monthly-landing {
+  .monthly-landing,
+  .offline-page {
     display: none !important;
   }
 

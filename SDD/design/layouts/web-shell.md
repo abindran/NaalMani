@@ -9,7 +9,9 @@ Daily view behavior from `003` and Monthly view from `005` stay;
 polish surfaces from `006` (site header, sheet action bar,
 `/monthly/` landing, `/holidays/`, `/muhurtham/`) land here;
 English-default chrome and the `EN | தமிழ்` toggle from `011`
-land here. Follow [design source](../README.md) and
+land here; installable PWA manifest, icons, Install App control,
+service worker offline behavior, and `/offline/` from `013` land
+here. Follow [design source](../README.md) and
 [DESIGN.md](../DESIGN.md).
 
 ## Tokens used
@@ -82,14 +84,24 @@ Calendar sheet WebPs and the monthly PDF stay authentic Sivakasi
 Tamil and are never rewritten by the language toggle.
 
 Every shell HTML page head includes absolute canonical URL, meta
-description, Open Graph, and Twitter Card tags. Daily pages use
+description, Open Graph, and Twitter Card tags, plus PWA tags:
+`manifest.webmanifest`, apple-touch-icon, vermilion `theme-color`,
+and apple-mobile-web-app capable/title. Daily pages use
 `/images/YYYY-MM-DD.webp` at the locked daily sheet size. Monthly
 pages use `/monthly/YYYY-MM.webp` at the locked monthly size. Root
 `/` uses `/images/2027-01-01.webp`. `/monthly/`, `/holidays/`, and
 `/muhurtham/` use `/monthly/2027-01.webp`. Root `/` also includes
 JSON-LD `WebSite`. The build writes deterministic `sitemap.xml`
 (every canonical HTML URL) and `robots.txt` (`Allow: /` plus the
-sitemap URL) at the site root.
+sitemap URL) at the site root, plus `manifest.webmanifest`,
+`sw.js`, PWA icons under `/assets/icons/`, and `/offline/`.
+
+The header may show an **Install App** control only after
+`beforeinstallprompt`. The service worker precaches a light shell
+(`/`, `/monthly/`, `/holidays/`, `/muhurtham/`, `/offline/`, CSS,
+JS, manifest, icon-192), uses network-first HTML with `/offline/`
+fallback, and cache-first / SWR for visited static assets. It does
+not precache all daily WebPs or the monthly PDF on install.
 
 ## States
 
@@ -103,8 +115,12 @@ sitemap URL) at the site root.
 - Language toggle pressed segment uses temple green; inactive
   segment stays navy on cream.
 - Share toast shows briefly after clipboard copy fallback.
-- Print media hides chrome (including the language toggle) and
-  prints only the sheet (portrait daily, landscape monthly).
+- Install App control stays hidden until `beforeinstallprompt`.
+- Offline fallback page is used when a navigation misses network
+  and cache.
+- Print media hides chrome (including the language toggle and
+  install control) and prints only the sheet (portrait daily,
+  landscape monthly).
 - A missing day or monthly image path is a build failure; the site
   does not invent a substitute.
 
