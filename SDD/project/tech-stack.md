@@ -55,8 +55,11 @@
   Chrome worker count for sheet images. Those flags are on
   `python3 -m naalmani.web_build`, not on `naalmani build-web`.
 - `build_web` also writes deterministic `web/sitemap.xml` and
-  `web/robots.txt` for crawlers, and every HTML head carries Open
-  Graph / Twitter Card tags pointing at committed WebP sheet images.
+  `web/robots.txt` for crawlers, every HTML head carries Open
+  Graph / Twitter Card tags pointing at committed WebP sheet images,
+  deterministic RFC 5545 feeds under `web/feeds/*.ics`, and
+  `web/_headers` so `/feeds/*.ics` is served as
+  `text/calendar; charset=utf-8`.
 - Browser fonts load from Google Fonts with system fallbacks for
   the navigation chrome.
 - `wrangler.jsonc` deploys `web/` with Cloudflare Workers Static

@@ -19,6 +19,7 @@ from naalmani.directories import (
     holidays_body_html,
     muhurtham_body_html,
 )
+from naalmani.ics_feeds import headers_file, write_feeds
 from naalmani.monthly import clean_tithi, extract_nakshatra
 from naalmani.render import load_tokens, render_png, sheet_pixel_size
 from naalmani.scrape import MONTHS_TA
@@ -386,6 +387,68 @@ a {{
   margin: 0 0 var(--space-webDirGap);
 }}
 
+.feeds-cta {{
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-webGapSm);
+  margin: 0 0 var(--space-webDirGap);
+  padding: var(--space-webActionPadY) var(--space-webActionPadX);
+  border: var(--space-webLine) solid var(--color-primary);
+  border-left: var(--space-webFrameLine) solid var(--color-vermilion);
+  border-radius: var(--radius-webSm);
+  background: var(--color-surface);
+}}
+
+.feeds-cta h2 {{
+  margin: 0;
+  color: var(--color-primary);
+  font-family: var(--font-tamil), var(--font-latin), var(--font-generic);
+  font-size: var(--size-webAction);
+  font-weight: 700;
+}}
+
+.feeds-cta p {{
+  margin: 0;
+  color: var(--color-mutedInk);
+  font-family: var(--font-tamil), var(--font-latin), var(--font-generic);
+  font-size: var(--size-webCue);
+  font-weight: 700;
+}}
+
+.feeds-list {{
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-webGapSm);
+}}
+
+.feeds-item {{
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-webGapSm);
+}}
+
+.feeds-name {{
+  color: var(--color-primary);
+  font-family: var(--font-tamil), var(--font-latin), var(--font-generic);
+  font-size: var(--size-webFilter);
+  font-weight: 700;
+}}
+
+.feeds-actions {{
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-webGapSm);
+}}
+
+.feeds-action {{
+  min-height: var(--space-webNavMin);
+}}
+
 .share-toast {{
   display: none;
   position: fixed;
@@ -665,6 +728,7 @@ a {{
   .nav,
   .sheet-actions,
   .pdf-download-cta,
+  .feeds-cta,
   .fallback-cue,
   .dir-filters,
   .share-toast,
@@ -789,6 +853,18 @@ def site_js() -> str:
       "dir.filter.sashti": "Sashti",
       "dir.filter.chathurthi": "Chathurthi",
       "dir.filter.karthigai": "Karthigai",
+      "feeds.title": "Calendar feeds (.ics)",
+      "feeds.blurb": "Subscribe in Apple Calendar, Google Calendar, or Outlook.",
+      "feeds.all": "All events",
+      "feeds.holidays": "Government Holidays",
+      "feeds.festivals": "Festivals & Observances",
+      "feeds.muhurtham": "Subha Muhurtham",
+      "feeds.subscribe": "Subscribe (.ics)",
+      "feeds.download": "Download .ics",
+      "feeds.copy": "Copy URL",
+      "feeds.subscribe_aria": "Subscribe to calendar feed",
+      "feeds.download_aria": "Download calendar feed",
+      "feeds.copy_aria": "Copy calendar feed URL",
       "month.01": "January 2027",
       "month.02": "February 2027",
       "month.03": "March 2027",
@@ -852,6 +928,18 @@ def site_js() -> str:
       "dir.filter.sashti": "சஷ்டி",
       "dir.filter.chathurthi": "சதுர்த்தி",
       "dir.filter.karthigai": "கார்த்திகை",
+      "feeds.title": "நாட்காட்டி ஊட்டங்கள் (.ics)",
+      "feeds.blurb": "Apple Calendar, Google Calendar அல்லது Outlook-இல் சந்தா செய்யவும்.",
+      "feeds.all": "அனைத்து நிகழ்வுகள்",
+      "feeds.holidays": "அரசு விடுமுறை",
+      "feeds.festivals": "பண்டிகைகள் & விரதங்கள்",
+      "feeds.muhurtham": "சுபமுகூர்த்தம்",
+      "feeds.subscribe": "சந்தா (.ics)",
+      "feeds.download": ".ics பதிவிறக்கு",
+      "feeds.copy": "URL நகலெடு",
+      "feeds.subscribe_aria": "நாட்காட்டி ஊட்டத்திற்கு சந்தா",
+      "feeds.download_aria": "நாட்காட்டி ஊட்டத்தைப் பதிவிறக்கு",
+      "feeds.copy_aria": "நாட்காட்டி ஊட்ட URL-ஐ நகலெடு",
       "month.01": "ஜனவரி 2027",
       "month.02": "பிப்ரவரி 2027",
       "month.03": "மார்ச் 2027",
@@ -1115,8 +1203,7 @@ def site_js() -> str:
     }, 1800);
   }
 
-  function copyPageLink() {
-    var url = window.location.href;
+  function copyText(url) {
     if (navigator.clipboard && navigator.clipboard.writeText) {
       return navigator.clipboard.writeText(url).then(showShareToast);
     }
@@ -1137,6 +1224,10 @@ def site_js() -> str:
     });
   }
 
+  function copyPageLink() {
+    return copyText(window.location.href);
+  }
+
   var shareBtn = document.querySelector("[data-sheet-share]");
   if (shareBtn) {
     shareBtn.addEventListener("click", function (event) {
@@ -1152,6 +1243,16 @@ def site_js() -> str:
       }
     });
   }
+
+  document.querySelectorAll("[data-ics-copy]").forEach(function (btn) {
+    btn.addEventListener("click", function (event) {
+      event.preventDefault();
+      var feedUrl = btn.getAttribute("data-ics-url") || "";
+      if (feedUrl) {
+        copyText(feedUrl);
+      }
+    });
+  });
 
   document.querySelectorAll("[data-dir-filter]").forEach(function (btn) {
     btn.addEventListener("click", function () {
@@ -1295,6 +1396,76 @@ def pdf_download_cta_html() -> str:
     return (
         f'  <div class="pdf-download-cta">'
         f"{pdf_download_anchor(class_name='sheet-action sheet-action-pdf')}"
+        f"</div>\n"
+    )
+
+
+FEED_CATALOG = (
+    (
+        "all",
+        "naalmani-2027-all.ics",
+        "All events",
+        "feeds.all",
+    ),
+    (
+        "holidays",
+        "naalmani-2027-holidays.ics",
+        "Government Holidays",
+        "feeds.holidays",
+    ),
+    (
+        "festivals",
+        "naalmani-2027-festivals.ics",
+        "Festivals & Observances",
+        "feeds.festivals",
+    ),
+    (
+        "muhurtham",
+        "naalmani-2027-muhurtham.ics",
+        "Subha Muhurtham",
+        "feeds.muhurtham",
+    ),
+)
+
+
+def _feed_item_html(filename: str, label_en: str, i18n_key: str) -> str:
+    path = f"/feeds/{filename}"
+    https_url = f"{SITE_ORIGIN}{path}"
+    webcal_url = f"webcal://naalmani.uyil.org{path}"
+    return (
+        f'<li class="feeds-item">'
+        f'<span class="feeds-name" data-i18n="{_esc(i18n_key)}">{_esc(label_en)}</span>'
+        f'<span class="feeds-actions">'
+        f'<a class="sheet-action feeds-action" data-i18n="feeds.subscribe" '
+        f'data-i18n-aria="feeds.subscribe_aria" aria-label="Subscribe to calendar feed" '
+        f'href="{_esc(webcal_url)}">Subscribe (.ics)</a>'
+        f'<a class="sheet-action feeds-action" data-i18n="feeds.download" '
+        f'data-i18n-aria="feeds.download_aria" aria-label="Download calendar feed" '
+        f'href="{_esc(path)}" download="{_esc(filename)}">Download .ics</a>'
+        f'<button type="button" class="sheet-action feeds-action" data-ics-copy '
+        f'data-ics-url="{_esc(https_url)}" data-i18n="feeds.copy" '
+        f'data-i18n-aria="feeds.copy_aria" aria-label="Copy calendar feed URL">'
+        f"Copy URL</button>"
+        f"</span>"
+        f"</li>"
+    )
+
+
+def feeds_cta_html(*, keys: tuple[str, ...]) -> str:
+    """Build Subscribe / Download / Copy controls for selected ICS feeds."""
+    wanted = set(keys)
+    items = "".join(
+        _feed_item_html(filename, label_en, i18n_key)
+        for key, filename, label_en, i18n_key in FEED_CATALOG
+        if key in wanted
+    )
+    return (
+        f'<div class="feeds-cta" data-feeds-cta>'
+        f'<h2 data-i18n="feeds.title">Calendar feeds (.ics)</h2>'
+        f'<p data-i18n="feeds.blurb">Subscribe in Apple Calendar, Google Calendar, or Outlook.</p>'
+        f'<ul class="feeds-list">{items}</ul>'
+        f'<div class="share-toast" data-share-toast data-i18n="toast.link_copied" '
+        f'role="status" aria-live="polite">Link copied</div>'
         f"</div>\n"
     )
 
@@ -1535,7 +1706,7 @@ def root_html() -> str:
     <p><a href="/2027-01-01/" data-i18n="root.noscript">2027-01-01 day page</a></p>
   </noscript>
   <p><a href="/2027-01-01/" data-i18n="root.open">Open</a></p>
-</main>
+{feeds_cta_html(keys=("all", "holidays", "festivals", "muhurtham"))}</main>
 <script src="/assets/site.js"></script>
 </body>
 </html>
@@ -2060,7 +2231,11 @@ def build_web(
                 f"Tamil Nadu holidays and festivals {YEAR}"
             ),
             active="holidays",
-            body=holidays_body_html(holiday_entries, pdf_cta=pdf_download_cta_html()),
+            body=holidays_body_html(
+                holiday_entries,
+                pdf_cta=pdf_download_cta_html(),
+                feeds_cta=feeds_cta_html(keys=("all", "holidays", "festivals")),
+            ),
             image_url=monthly_image_href("2027-01"),
             image_width=monthly_width,
             image_height=monthly_height,
@@ -2082,7 +2257,11 @@ def build_web(
                 f"Subha muhurtham and viratham dates {YEAR}"
             ),
             active="muhurtham",
-            body=muhurtham_body_html(muhurtham_entries, pdf_cta=pdf_download_cta_html()),
+            body=muhurtham_body_html(
+                muhurtham_entries,
+                pdf_cta=pdf_download_cta_html(),
+                feeds_cta=feeds_cta_html(keys=("all", "muhurtham")),
+            ),
             image_url=monthly_image_href("2027-01"),
             image_width=monthly_width,
             image_height=monthly_height,
@@ -2092,6 +2271,8 @@ def build_web(
         newline="\n",
     )
 
+    write_feeds(destination, documents)
+    (destination / "_headers").write_text(headers_file(), encoding="utf-8", newline="\n")
     (destination / "sitemap.xml").write_text(sitemap_xml(), encoding="utf-8", newline="\n")
     (destination / "robots.txt").write_text(robots_txt(), encoding="utf-8", newline="\n")
 

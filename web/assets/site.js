@@ -50,6 +50,18 @@
       "dir.filter.sashti": "Sashti",
       "dir.filter.chathurthi": "Chathurthi",
       "dir.filter.karthigai": "Karthigai",
+      "feeds.title": "Calendar feeds (.ics)",
+      "feeds.blurb": "Subscribe in Apple Calendar, Google Calendar, or Outlook.",
+      "feeds.all": "All events",
+      "feeds.holidays": "Government Holidays",
+      "feeds.festivals": "Festivals & Observances",
+      "feeds.muhurtham": "Subha Muhurtham",
+      "feeds.subscribe": "Subscribe (.ics)",
+      "feeds.download": "Download .ics",
+      "feeds.copy": "Copy URL",
+      "feeds.subscribe_aria": "Subscribe to calendar feed",
+      "feeds.download_aria": "Download calendar feed",
+      "feeds.copy_aria": "Copy calendar feed URL",
       "month.01": "January 2027",
       "month.02": "February 2027",
       "month.03": "March 2027",
@@ -113,6 +125,18 @@
       "dir.filter.sashti": "சஷ்டி",
       "dir.filter.chathurthi": "சதுர்த்தி",
       "dir.filter.karthigai": "கார்த்திகை",
+      "feeds.title": "நாட்காட்டி ஊட்டங்கள் (.ics)",
+      "feeds.blurb": "Apple Calendar, Google Calendar அல்லது Outlook-இல் சந்தா செய்யவும்.",
+      "feeds.all": "அனைத்து நிகழ்வுகள்",
+      "feeds.holidays": "அரசு விடுமுறை",
+      "feeds.festivals": "பண்டிகைகள் & விரதங்கள்",
+      "feeds.muhurtham": "சுபமுகூர்த்தம்",
+      "feeds.subscribe": "சந்தா (.ics)",
+      "feeds.download": ".ics பதிவிறக்கு",
+      "feeds.copy": "URL நகலெடு",
+      "feeds.subscribe_aria": "நாட்காட்டி ஊட்டத்திற்கு சந்தா",
+      "feeds.download_aria": "நாட்காட்டி ஊட்டத்தைப் பதிவிறக்கு",
+      "feeds.copy_aria": "நாட்காட்டி ஊட்ட URL-ஐ நகலெடு",
       "month.01": "ஜனவரி 2027",
       "month.02": "பிப்ரவரி 2027",
       "month.03": "மார்ச் 2027",
@@ -376,8 +400,7 @@
     }, 1800);
   }
 
-  function copyPageLink() {
-    var url = window.location.href;
+  function copyText(url) {
     if (navigator.clipboard && navigator.clipboard.writeText) {
       return navigator.clipboard.writeText(url).then(showShareToast);
     }
@@ -398,6 +421,10 @@
     });
   }
 
+  function copyPageLink() {
+    return copyText(window.location.href);
+  }
+
   var shareBtn = document.querySelector("[data-sheet-share]");
   if (shareBtn) {
     shareBtn.addEventListener("click", function (event) {
@@ -413,6 +440,16 @@
       }
     });
   }
+
+  document.querySelectorAll("[data-ics-copy]").forEach(function (btn) {
+    btn.addEventListener("click", function (event) {
+      event.preventDefault();
+      var feedUrl = btn.getAttribute("data-ics-url") || "";
+      if (feedUrl) {
+        copyText(feedUrl);
+      }
+    });
+  });
 
   document.querySelectorAll("[data-dir-filter]").forEach(function (btn) {
     btn.addEventListener("click", function () {

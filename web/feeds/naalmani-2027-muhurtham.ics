@@ -1,0 +1,763 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//NaalMani//2027 Tamil Calendar//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:NaalMani 2027 Subha Muhurtham
+X-WR-TIMEZONE:Asia/Kolkata
+BEGIN:VEVENT
+UID:suba_muhurtham-20270120@naalmani.uyil.org
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270120
+DTEND;VALUE=DATE:20270121
+SUMMARY:சுபமுகூர்த்தம்
+URL:https://naalmani.uyil.org/2027-01-20/
+DESCRIPTION:மகர லக்கனம் இருப்பு நா. 4
+  வி. 21\nநல்ல நேரம்: காலை 9.30 - 10.30\; ம
+ ாலை 4.30 - 5.30\nகௌரி நல்ல நேரம்: கா
+ லை 10.30 - 11.30\; மாலை 6.30 - 7.30
+END:VEVENT
+BEGIN:VEVENT
+UID:suba_muhurtham-20270128@naalmani.uyil.org
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270128
+DTEND;VALUE=DATE:20270129
+SUMMARY:சுபமுகூர்த்தம்
+URL:https://naalmani.uyil.org/2027-01-28/
+DESCRIPTION:மகர லக்கனம் இருப்பு நா. 2
+  வி. 54\nநல்ல நேரம்: காலை 10.30-11.30\; ம
+ ாலை ------------\nகௌரி நல்ல நேரம்: கா
+ லை 12.30-1.30\; மாலை 6.30-7.30
+END:VEVENT
+BEGIN:VEVENT
+UID:suba_muhurtham-20270201@naalmani.uyil.org
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270201
+DTEND;VALUE=DATE:20270202
+SUMMARY:சுபமுகூர்த்தம்
+URL:https://naalmani.uyil.org/2027-02-01/
+DESCRIPTION:மகர லக்கனம் இருப்பு நா. 2
+  வி. 10\nநல்ல நேரம்: காலை 6.30-7.30\; மா
+ லை 4.30-5.30\nகௌரி நல்ல நேரம்: காலை 
+ 9.30-10.30\; மாலை 7.30-8.30
+END:VEVENT
+BEGIN:VEVENT
+UID:suba_muhurtham-20270205@naalmani.uyil.org
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270205
+DTEND;VALUE=DATE:20270206
+SUMMARY:சுபமுகூர்த்தம்
+URL:https://naalmani.uyil.org/2027-02-05/
+DESCRIPTION:மகர லக்ன இருப்பு நாழிகை
+  வினாடி 1.27\nநல்ல நேரம்: காலை 9.30 
+ - 10.30\; மாலை 4.30 - 5.30\nகௌரி நல்ல நேரம
+ ்: காலை 12.30 - 1.30\; மாலை 6.30 - 7.30
+END:VEVENT
+BEGIN:VEVENT
+UID:suba_muhurtham-20270208@naalmani.uyil.org
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270208
+DTEND;VALUE=DATE:20270209
+SUMMARY:சுபமுகூர்த்தம்
+URL:https://naalmani.uyil.org/2027-02-08/
+DESCRIPTION:மகர லக்கனம் இருப்பு நா. 0
+  வி. 54\nநல்ல நேரம்: காலை 9.30-10.30\; ம
+ ாலை 4.30-5.30\nகௌரி நல்ல நேரம்: கால
+ ை 1.30-2.30\; மாலை 7.30-8.30
+END:VEVENT
+BEGIN:VEVENT
+UID:suba_muhurtham-20270210@naalmani.uyil.org
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270210
+DTEND;VALUE=DATE:20270211
+SUMMARY:சுபமுகூர்த்தம்
+URL:https://naalmani.uyil.org/2027-02-10/
+DESCRIPTION:மகர லக்கனம் இருப்பு நா. 0
+  வி. 33\nநல்ல நேரம்: காலை 9.30 - 10.30\; ம
+ ாலை 4.30 - 5.30\nகௌரி நல்ல நேரம்: கா
+ லை 10.30 - 11.30\; மாலை 6.30 - 7.30
+END:VEVENT
+BEGIN:VEVENT
+UID:suba_muhurtham-20270211@naalmani.uyil.org
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270211
+DTEND;VALUE=DATE:20270212
+SUMMARY:சுபமுகூர்த்தம்
+URL:https://naalmani.uyil.org/2027-02-11/
+DESCRIPTION:மகர லக்கனம் இருப்பு நா. 0
+  வி. 22\nநல்ல நேரம்: காலை 10.30-11.30\; ம
+ ாலை ------------\nகௌரி நல்ல நேரம்: கா
+ லை 12.30-1.30\; மாலை 6.30-7.30
+END:VEVENT
+BEGIN:VEVENT
+UID:suba_muhurtham-20270218@naalmani.uyil.org
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270218
+DTEND;VALUE=DATE:20270219
+SUMMARY:சுபமுகூர்த்தம்
+URL:https://naalmani.uyil.org/2027-02-18/
+DESCRIPTION:கும்ப லக்கனம் இருப்பு ந
+ ா. 3 வி. 57\nநல்ல நேரம்: காலை 10.30 - 11.3
+ 0\nகௌரி நல்ல நேரம்: காலை 12.30 - 1.30\; 
+ மாலை 6.30 - 7.30
+END:VEVENT
+BEGIN:VEVENT
+UID:suba_muhurtham-20270225@naalmani.uyil.org
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270225
+DTEND;VALUE=DATE:20270226
+SUMMARY:சுபமுகூர்த்தம்
+URL:https://naalmani.uyil.org/2027-02-25/
+DESCRIPTION:கும்ப லக்னம் இருப்பு நா
+ . 2 வி. 51\nநல்ல நேரம்: காலை 10.30 - 11.30\;
+  மாலை ------------\nகௌரி நல்ல நேரம்: க
+ ாலை 12.30 - 1.30\; மாலை 6.30 - 7.30
+END:VEVENT
+BEGIN:VEVENT
+UID:suba_muhurtham-20270226@naalmani.uyil.org
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270226
+DTEND;VALUE=DATE:20270227
+SUMMARY:சுபமுகூர்த்தம்
+URL:https://naalmani.uyil.org/2027-02-26/
+DESCRIPTION:கும்ப லக்கனம் இருப்பு ந
+ ா. 2 வி. 41\nநல்ல நேரம்: காலை 9.30 - 10.30
+ \; மாலை 4.30 - 5.30\nகௌரி நல்ல நேரம்: 
+ காலை 12.30 - 1.30\; மாலை 6.30 - 7.30
+END:VEVENT
+BEGIN:VEVENT
+UID:suba_muhurtham-20270304@naalmani.uyil.org
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270304
+DTEND;VALUE=DATE:20270305
+SUMMARY:சுபமுகூர்த்தம்
+URL:https://naalmani.uyil.org/2027-03-04/
+DESCRIPTION:கும்ப லக்கனம் இருப்பு ந
+ ா. 1 வி. 44\nநல்ல நேரம்: காலை 11.15 - 12.0
+ 0\nகௌரி நல்ல நேரம்: காலை 12.00 - 1.00\; 
+ மாலை 6.30 - 7.30
+END:VEVENT
+BEGIN:VEVENT
+UID:suba_muhurtham-20270310@naalmani.uyil.org
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270310
+DTEND;VALUE=DATE:20270311
+SUMMARY:சுபமுகூர்த்தம்
+URL:https://naalmani.uyil.org/2027-03-10/
+DESCRIPTION:கும்ப லக்னம் இருப்பு நா
+ . 0 வி. 47\nநல்ல நேரம்: காலை 9.30 - 10.30\; 
+ மாலை 4.30 - 5.30\nகௌரி நல்ல நேரம்: க
+ ாலை 10.30 - 11.30\; மாலை 6.30 - 7.30
+END:VEVENT
+BEGIN:VEVENT
+UID:suba_muhurtham-20270311@naalmani.uyil.org
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270311
+DTEND;VALUE=DATE:20270312
+SUMMARY:சுபமுகூர்த்தம்
+URL:https://naalmani.uyil.org/2027-03-11/
+DESCRIPTION:கும்ப லக்கனம் இருப்பு ந
+ ா. 0 வி. 38\nநல்ல நேரம்: காலை 10.30 - 11.3
+ 0\nகௌரி நல்ல நேரம்: காலை 12.30 - 1.30\; 
+ மாலை 6.30 - 7.30
+END:VEVENT
+BEGIN:VEVENT
+UID:suba_muhurtham-20270317@naalmani.uyil.org
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270317
+DTEND;VALUE=DATE:20270318
+SUMMARY:சுபமுகூர்த்தம்
+URL:https://naalmani.uyil.org/2027-03-17/
+DESCRIPTION:மீன லக்கனம் இருப்பு நா. 3
+  வி. 58\nநல்ல நேரம்: காலை 9.30 - 10.30\; ம
+ ாலை 2.00 - 3.00\nகௌரி நல்ல நேரம்: கா
+ லை 10.30 - 11.30\; மாலை 6.30 - 7.30
+END:VEVENT
+BEGIN:VEVENT
+UID:suba_muhurtham-20270318@naalmani.uyil.org
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270318
+DTEND;VALUE=DATE:20270319
+SUMMARY:சுபமுகூர்த்தம்
+URL:https://naalmani.uyil.org/2027-03-18/
+DESCRIPTION:மீன லக்கனம் இருப்பு நா. 3
+  வி. 49\nநல்ல நேரம்: காலை 12.30-1.30\nகௌ
+ ரி நல்ல நேரம்: காலை 12.30-1.30\; மால
+ ை 6.30-7.30
+END:VEVENT
+BEGIN:VEVENT
+UID:suba_muhurtham-20270324@naalmani.uyil.org
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270324
+DTEND;VALUE=DATE:20270325
+SUMMARY:சுபமுகூர்த்தம்
+URL:https://naalmani.uyil.org/2027-03-24/
+DESCRIPTION:மீன லக்கனம் இருப்பு நா. 2
+  வி. 58\nநல்ல நேரம்: காலை 9.30 - 10.30\; ம
+ ாலை 4.30 - 5.30\nகௌரி நல்ல நேரம்: கா
+ லை 10.30 - 11.30\; மாலை 6.30 - 7.30
+END:VEVENT
+BEGIN:VEVENT
+UID:suba_muhurtham-20270325@naalmani.uyil.org
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270325
+DTEND;VALUE=DATE:20270326
+SUMMARY:சுபமுகூர்த்தம்
+URL:https://naalmani.uyil.org/2027-03-25/
+DESCRIPTION:மீன லக்கனம் இருப்பு நா. 2
+  வி. 50\nநல்ல நேரம்: காலை 10.30 - 11.30\nக
+ ௌரி நல்ல நேரம்: காலை 12.30 - 1.30\; மா
+ லை 6.30 - 7.30
+END:VEVENT
+BEGIN:VEVENT
+UID:suba_muhurtham-20270401@naalmani.uyil.org
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270401
+DTEND;VALUE=DATE:20270402
+SUMMARY:சுபமுகூர்த்தம்
+URL:https://naalmani.uyil.org/2027-04-01/
+DESCRIPTION:மீன லக்கனம் இருப்பு நா. 1
+  வி. 50\nநல்ல நேரம்: காலை 10.03-11.30\nக
+ ௌரி நல்ல நேரம்: காலை 12.30-1.30\; மா
+ லை 6.30-7.30
+END:VEVENT
+BEGIN:VEVENT
+UID:suba_muhurtham-20270404@naalmani.uyil.org
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270404
+DTEND;VALUE=DATE:20270405
+SUMMARY:சுபமுகூர்த்தம்
+URL:https://naalmani.uyil.org/2027-04-04/
+DESCRIPTION:மீன லக்னம் இருப்பு நா. 1 
+ வி. 25\nநல்ல நேரம்: காலை 7.30 - 8.30\; ம
+ ாலை 3.30 - 4.30\nகௌரி நல்ல நேரம்: கா
+ லை 10.30 - 11.30\; மாலை 1.30 - 2.30
+END:VEVENT
+BEGIN:VEVENT
+UID:suba_muhurtham-20270411@naalmani.uyil.org
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270411
+DTEND;VALUE=DATE:20270412
+SUMMARY:சுபமுகூர்த்தம்
+URL:https://naalmani.uyil.org/2027-04-11/
+DESCRIPTION:மீன லக்கனம் இருப்பு நா. 0
+  வி. 25\nநல்ல நேரம்: காலை 7.00 - 8.00\; ம
+ ாலை 3.30 - 4.30\nகௌரி நல்ல நேரம்: கா
+ லை 10.30 - 11.30\; மாலை 1.30 - 2.30
+END:VEVENT
+BEGIN:VEVENT
+UID:suba_muhurtham-20270412@naalmani.uyil.org
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270412
+DTEND;VALUE=DATE:20270413
+SUMMARY:சுபமுகூர்த்தம்
+URL:https://naalmani.uyil.org/2027-04-12/
+DESCRIPTION:மீன லக்கனம் இருப்பு நா. 0
+  வி. 17\nநல்ல நேரம்: காலை 6.30-7.30\; மா
+ லை 4.30-5.30\nகௌரி நல்ல நேரம்: காலை 
+ 9.30-10.30\; மாலை 7.30-8.30
+END:VEVENT
+BEGIN:VEVENT
+UID:suba_muhurtham-20270418@naalmani.uyil.org
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270418
+DTEND;VALUE=DATE:20270419
+SUMMARY:சுபமுகூர்த்தம்
+URL:https://naalmani.uyil.org/2027-04-18/
+DESCRIPTION:மேஷ லக்கனம் இருப்பு நா. 3
+  வி. 42\nநல்ல நேரம்: காலை 7.30 - 8.30\; ம
+ ாலை 3.30 - 4.30\nகௌரி நல்ல நேரம்: கா
+ லை 10.30 - 11.30\; மாலை 1.30 - 2.30
+END:VEVENT
+BEGIN:VEVENT
+UID:suba_muhurtham-20270423@naalmani.uyil.org
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270423
+DTEND;VALUE=DATE:20270424
+SUMMARY:சுபமுகூர்த்தம்
+URL:https://naalmani.uyil.org/2027-04-23/
+DESCRIPTION:மேஷ லக்கனம் இருப்பு நா. 3
+  வி. 01\nநல்ல நேரம்: காலை 9.00 - 10.00\; ம
+ ாலை 4.30 - 5.30\nகௌரி நல்ல நேரம்: கா
+ லை 12.30 - 1.30\; மாலை 6.30 - 7.30
+END:VEVENT
+BEGIN:VEVENT
+UID:suba_muhurtham-20270426@naalmani.uyil.org
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270426
+DTEND;VALUE=DATE:20270427
+SUMMARY:சுபமுகூர்த்தம்
+URL:https://naalmani.uyil.org/2027-04-26/
+DESCRIPTION:மேஷ லக்கனம் இருப்பு நா. 2
+  வி. 36\nநல்ல நேரம்: காலை 6.30 - 7.30\; ம
+ ாலை 4.30 - 5.30\nகௌரி நல்ல நேரம்: கா
+ லை 9.00 - 10.00\; மாலை 7.30 - 8.30
+END:VEVENT
+BEGIN:VEVENT
+UID:suba_muhurtham-20270503@naalmani.uyil.org
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270503
+DTEND;VALUE=DATE:20270504
+SUMMARY:சுபமுகூர்த்தம்
+URL:https://naalmani.uyil.org/2027-05-03/
+DESCRIPTION:மேஷ லக்கனம் இருப்பு நா. 1
+  வி. 39\nநல்ல நேரம்: காலை 6.30-7.30\; மா
+ லை 4.30-5.30\nகௌரி நல்ல நேரம்: காலை 
+ 9.00-10.30\; மாலை 7.30-8.30
+END:VEVENT
+BEGIN:VEVENT
+UID:suba_muhurtham-20270509@naalmani.uyil.org
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270509
+DTEND;VALUE=DATE:20270510
+SUMMARY:சுபமுகூர்த்தம்
+URL:https://naalmani.uyil.org/2027-05-09/
+DESCRIPTION:மேஷ லக்கனம் இருப்பு நா. 0
+  வி. 49\nநல்ல நேரம்: காலை 6.00 - 7.00\; ம
+ ாலை 3.30 - 4.30\nகௌரி நல்ல நேரம்: கா
+ லை 10.30 - 11.30\; மாலை 1.30 - 2.30
+END:VEVENT
+BEGIN:VEVENT
+UID:suba_muhurtham-20270512@naalmani.uyil.org
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270512
+DTEND;VALUE=DATE:20270513
+SUMMARY:சுபமுகூர்த்தம்
+URL:https://naalmani.uyil.org/2027-05-12/
+DESCRIPTION:மேஷ லக்கனம் இருப்பு நா. 0
+  வி. 25\nநல்ல நேரம்: காலை 9.30 - 10.30\; ம
+ ாலை 4.30 - 5.30\nகௌரி நல்ல நேரம்: கா
+ லை 10.30 - 11.30\; மாலை 6.30 - 7.30
+END:VEVENT
+BEGIN:VEVENT
+UID:suba_muhurtham-20270516@naalmani.uyil.org
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270516
+DTEND;VALUE=DATE:20270517
+SUMMARY:சுபமுகூர்த்தம்
+URL:https://naalmani.uyil.org/2027-05-16/
+DESCRIPTION:ரிஷப லக்கனம் இருப்பு நா
+ . 4 வி. 36\nநல்ல நேரம்: காலை 7.30-8.30\; ம
+ ாலை 3.30-4.30\nகௌரி நல்ல நேரம்: கால
+ ை 10.30-11.30\; மாலை 1.30-2.30
+END:VEVENT
+BEGIN:VEVENT
+UID:suba_muhurtham-20270517@naalmani.uyil.org
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270517
+DTEND;VALUE=DATE:20270518
+SUMMARY:சுபமுகூர்த்தம்
+URL:https://naalmani.uyil.org/2027-05-17/
+DESCRIPTION:ரிஷப லக்கனம் இருப்பு நா
+ . 4 வி. 27\nநல்ல நேரம்: காலை 9.30 - 10.30\; 
+ மாலை 4.30 - 5.30\nகௌரி நல்ல நேரம்: க
+ ாலை 1.30 - 2.30\; மாலை 7.30 - 8.30
+END:VEVENT
+BEGIN:VEVENT
+UID:suba_muhurtham-20270519@naalmani.uyil.org
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270519
+DTEND;VALUE=DATE:20270520
+SUMMARY:சுபமுகூர்த்தம்
+URL:https://naalmani.uyil.org/2027-05-19/
+DESCRIPTION:ரிஷப லக்கனம் இருப்பு நா
+ . 4 வி. 09\nநல்ல நேரம்: காலை 9.30 - 10.30\; 
+ மாலை 4.30 - 5.30\nகௌரி நல்ல நேரம்: க
+ ாலை 10.30 - 11.30\; மாலை 6.30 - 7.30
+END:VEVENT
+BEGIN:VEVENT
+UID:suba_muhurtham-20270523@naalmani.uyil.org
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270523
+DTEND;VALUE=DATE:20270524
+SUMMARY:சுபமுகூர்த்தம்
+URL:https://naalmani.uyil.org/2027-05-23/
+DESCRIPTION:ரிஷப லக்கனம் இருப்பு நா
+ . 3 வி. 34\nநல்ல நேரம்: காலை 7.30 - 8.30\; 
+ மாலை 3.30 - 4.30\nகௌரி நல்ல நேரம்: க
+ ாலை 10.30 - 11.30\; மாலை 1.30 - 2.30
+END:VEVENT
+BEGIN:VEVENT
+UID:suba_muhurtham-20270526@naalmani.uyil.org
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270526
+DTEND;VALUE=DATE:20270527
+SUMMARY:சுபமுகூர்த்தம்
+URL:https://naalmani.uyil.org/2027-05-26/
+DESCRIPTION:ரிஷப லக்கனம் இருப்பு நா
+ . 3 வி. 07\nநல்ல நேரம்: காலை 9.30 - 10.30\; 
+ மாலை 4.30 - 5.30\nகௌரி நல்ல நேரம்: க
+ ாலை 10.30 - 11.30\; மாலை 6.30 - 7.30
+END:VEVENT
+BEGIN:VEVENT
+UID:suba_muhurtham-20270527@naalmani.uyil.org
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270527
+DTEND;VALUE=DATE:20270528
+SUMMARY:சுபமுகூர்த்தம்
+URL:https://naalmani.uyil.org/2027-05-27/
+DESCRIPTION:ரிஷப லக்னம் இருப்பு நா. 2
+  வி. 58\nநல்ல நேரம்: காலை 10.30 - 11.30\nக
+ ௌரி நல்ல நேரம்: காலை 12.30 - 1.30\; மா
+ லை 6.30 - 7.30
+END:VEVENT
+BEGIN:VEVENT
+UID:suba_muhurtham-20270607@naalmani.uyil.org
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270607
+DTEND;VALUE=DATE:20270608
+SUMMARY:சுபமுகூர்த்தம்
+URL:https://naalmani.uyil.org/2027-06-07/
+DESCRIPTION:ரிஷப லக்கனம் இருப்பு நா
+ . 1 வி. 20\nநல்ல நேரம்: காலை 6.30-7.30\; ம
+ ாலை 2.00-3.00\nகௌரி நல்ல நேரம்: கால
+ ை 9.30-10.30\; மாலை 7.30-8.30
+END:VEVENT
+BEGIN:VEVENT
+UID:suba_muhurtham-20270610@naalmani.uyil.org
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270610
+DTEND;VALUE=DATE:20270611
+SUMMARY:சுபமுகூர்த்தம்
+URL:https://naalmani.uyil.org/2027-06-10/
+DESCRIPTION:ரிஷப லக்கணம் இருப்பு நா
+ . 0 வி. 53\nநல்ல நேரம்: காலை 10.30 - 11.30\;
+  மாலை ------------\nகௌரி நல்ல நேரம்: க
+ ாலை 11.30 - 12.00\; மாலை 6.30 - 7.30
+END:VEVENT
+BEGIN:VEVENT
+UID:suba_muhurtham-20270613@naalmani.uyil.org
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270613
+DTEND;VALUE=DATE:20270614
+SUMMARY:சுபமுகூர்த்தம்
+URL:https://naalmani.uyil.org/2027-06-13/
+DESCRIPTION:ரிஷப லக்கணம் இருப்பு நா
+ . 0 வி. 27\nநல்ல நேரம்: காலை 6.00 - 7.00\; 
+ மாலை 3.30 - 4.30\nகௌரி நல்ல நேரம்: க
+ ாலை 10.30 - 11.30\; மாலை 1.30 - 2.30
+END:VEVENT
+BEGIN:VEVENT
+UID:suba_muhurtham-20270617@naalmani.uyil.org
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270617
+DTEND;VALUE=DATE:20270618
+SUMMARY:சுபமுகூர்த்தம்
+URL:https://naalmani.uyil.org/2027-06-17/
+DESCRIPTION:மிதுன லக்கனம் இருப்பு ந
+ ா. 5 வி. 05\nநல்ல நேரம்: காலை 10.30 - 11.3
+ 0\nகௌரி நல்ல நேரம்: காலை 12.30 - 1.30\; 
+ மாலை 6.30 - 7.30
+END:VEVENT
+BEGIN:VEVENT
+UID:suba_muhurtham-20270624@naalmani.uyil.org
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270624
+DTEND;VALUE=DATE:20270625
+SUMMARY:சுபமுகூர்த்தம்
+URL:https://naalmani.uyil.org/2027-06-24/
+DESCRIPTION:மிதுன லக்கனம் இருப்பு ந
+ ா. 3 வி. 54\nநல்ல நேரம்: காலை 10.30 - 11.3
+ 0\; மாலை ------------\nகௌரி நல்ல நேரம்: 
+ காலை 12.30 - 1.30\; மாலை 6.30 - 7.30
+END:VEVENT
+BEGIN:VEVENT
+UID:suba_muhurtham-20270625@naalmani.uyil.org
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270625
+DTEND;VALUE=DATE:20270626
+SUMMARY:சுபமுகூர்த்தம்
+URL:https://naalmani.uyil.org/2027-06-25/
+DESCRIPTION:மிதுன லக்னம் இருப்பு நா
+ . 3 வி. 43\nநல்ல நேரம்: காலை 9.30 - 10.30\; 
+ மாலை 4.30 - 5.30\nகௌரி நல்ல நேரம்: க
+ ாலை 12.30 - 1.30\; மாலை 6.30 - 7.30
+END:VEVENT
+BEGIN:VEVENT
+UID:suba_muhurtham-20270705@naalmani.uyil.org
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270705
+DTEND;VALUE=DATE:20270706
+SUMMARY:சுபமுகூர்த்தம்
+URL:https://naalmani.uyil.org/2027-07-05/
+DESCRIPTION:மிதுன லக்கனம் இருப்பு ந
+ ா. 2 வி. 02\nநல்ல நேரம்: காலை 6.15 - 7.15\
+ ; மாலை 4.45 - 5.45\nகௌரி நல்ல நேரம்: க
+ ாலை 9.15 - 10.15\; மாலை 7.30 - 8.30
+END:VEVENT
+BEGIN:VEVENT
+UID:suba_muhurtham-20270709@naalmani.uyil.org
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270709
+DTEND;VALUE=DATE:20270710
+SUMMARY:சுபமுகூர்த்தம்
+URL:https://naalmani.uyil.org/2027-07-09/
+DESCRIPTION:மிதுன லக்கனம் இருப்பு ந
+ ா. 1 வி. 21\nநல்ல நேரம்: காலை 9.15-10.15\;
+  மாலை 4.45-5.45\nகௌரி நல்ல நேரம்: கா
+ லை 2.30-3.00\; மாலை 6.30-7.30
+END:VEVENT
+BEGIN:VEVENT
+UID:suba_muhurtham-20270714@naalmani.uyil.org
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270714
+DTEND;VALUE=DATE:20270715
+SUMMARY:சுபமுகூர்த்தம்
+URL:https://naalmani.uyil.org/2027-07-14/
+DESCRIPTION:மிதுன லக்கனம் இருப்பு ந
+ ா. 0 வி. 30\nநல்ல நேரம்: காலை 11.15-12.00\
+ ; மாலை 4.45-5.45\nகௌரி நல்ல நேரம்: க
+ ாலை 1.45-2.45\; மாலை 6.30-7.30
+END:VEVENT
+BEGIN:VEVENT
+UID:suba_muhurtham-20270820@naalmani.uyil.org
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270820
+DTEND;VALUE=DATE:20270821
+SUMMARY:சுபமுகூர்த்தம்
+URL:https://naalmani.uyil.org/2027-08-20/
+DESCRIPTION:சிம்ம லக்கனம் இருப்பு ந
+ ா. 4 வி. 55\nநல்ல நேரம்: காலை 9.15-10.15\;
+  மாலை 4.30-5.00\nகௌரி நல்ல நேரம்: கா
+ லை 12.15-1.15\; மாலை 6.30-7.30
+END:VEVENT
+BEGIN:VEVENT
+UID:suba_muhurtham-20270829@naalmani.uyil.org
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270829
+DTEND;VALUE=DATE:20270830
+SUMMARY:சுபமுகூர்த்தம்
+URL:https://naalmani.uyil.org/2027-08-29/
+DESCRIPTION:சிம்ம லக்கனம் இருப்பு ந
+ ா. 3 வி. 23\nநல்ல நேரம்: காலை 7.45 - 8.45\
+ ; மாலை 3.15 - 4.15\nகௌரி நல்ல நேரம்: க
+ ாலை 10.45 - 11.45\; மாலை 1.30 - 2.30
+END:VEVENT
+BEGIN:VEVENT
+UID:suba_muhurtham-20270903@naalmani.uyil.org
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270903
+DTEND;VALUE=DATE:20270904
+SUMMARY:சுபமுகூர்த்தம்
+URL:https://naalmani.uyil.org/2027-09-03/
+DESCRIPTION:சிம்ம லக்கனம் இருப்பு ந
+ ா. 2 வி. 32\nநல்ல நேரம்: காலை 9.15 - 10.15
+ \; மாலை 4.45 - 5.45\nகௌரி நல்ல நேரம்: 
+ காலை 12.15 - 1.15\; மாலை 6.30 - 7.30
+END:VEVENT
+BEGIN:VEVENT
+UID:suba_muhurtham-20270905@naalmani.uyil.org
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270905
+DTEND;VALUE=DATE:20270906
+SUMMARY:சுபமுகூர்த்தம்
+URL:https://naalmani.uyil.org/2027-09-05/
+DESCRIPTION:சிம்ம லக்கனம் இருப்பு ந
+ ா. 2 வி. 12\nநல்ல நேரம்: காலை 7.45 - 8.45\
+ ; மாலை 3.15 - 4.15\nகௌரி நல்ல நேரம்: க
+ ாலை 10.45 - 11.45\; மாலை 1.30 - 2.30
+END:VEVENT
+BEGIN:VEVENT
+UID:suba_muhurtham-20270912@naalmani.uyil.org
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270912
+DTEND;VALUE=DATE:20270913
+SUMMARY:சுபமுகூர்த்தம்
+URL:https://naalmani.uyil.org/2027-09-12/
+DESCRIPTION:சிம்ம லக்கனம் இருப்பு ந
+ ா. 1 வி. 01\nநல்ல நேரம்: காலை 7.45-8.45\; 
+ மாலை 3.15-4.15\nகௌரி நல்ல நேரம்: கா
+ லை 1.45-2.45\; மாலை 1.30-2.30
+END:VEVENT
+BEGIN:VEVENT
+UID:suba_muhurtham-20270913@naalmani.uyil.org
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270913
+DTEND;VALUE=DATE:20270914
+SUMMARY:சுபமுகூர்த்தம்
+URL:https://naalmani.uyil.org/2027-09-13/
+DESCRIPTION:சிம்ம லக்கனம் இருப்பு ந
+ ா. 0 வி. 51\nநல்ல நேரம்: காலை 6.15-7.15\; 
+ மாலை 4.45-5.45\nகௌரி நல்ல நேரம்: கா
+ லை 9.15-10.15\; மாலை 7.30-8.30
+END:VEVENT
+BEGIN:VEVENT
+UID:suba_muhurtham-20270917@naalmani.uyil.org
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270917
+DTEND;VALUE=DATE:20270918
+SUMMARY:சுபமுகூர்த்தம்
+URL:https://naalmani.uyil.org/2027-09-17/
+DESCRIPTION:சிம்ம லக்கனம் இருப்பு ந
+ ா. 0 வி. 10\nநல்ல நேரம்: காலை 9.15 - 10.15
+ \; மாலை 4.45 - 5.45\nகௌரி நல்ல நேரம்: 
+ காலை 12.15 - 1.15\; மாலை 6.30 - 7.30
+END:VEVENT
+BEGIN:VEVENT
+UID:suba_muhurtham-20271020@naalmani.uyil.org
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20271020
+DTEND;VALUE=DATE:20271021
+SUMMARY:சுபமுகூர்த்தம்
+URL:https://naalmani.uyil.org/2027-10-20/
+DESCRIPTION:துலா லக். இரு. நா. 4 வி. 40\nநல
+ ்ல நேரம்: காலை 9.15-10.15\; மாலை 4.45-5.45\n
+ கௌரி நல்ல நேரம்: காலை 10.45-11.45\; ம
+ ாலை 6.30-7.30
+END:VEVENT
+BEGIN:VEVENT
+UID:suba_muhurtham-20271022@naalmani.uyil.org
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20271022
+DTEND;VALUE=DATE:20271023
+SUMMARY:சுபமுகூர்த்தம்
+URL:https://naalmani.uyil.org/2027-10-22/
+DESCRIPTION:துலா லக். இரு. நா. 4 வி. 20\nநல
+ ்ல நேரம்: காலை 12.15-1.15\; மாலை 4.45-5.45\n
+ கௌரி நல்ல நேரம்: காலை 1.45-2.45\; மா
+ லை 6.30-7.30
+END:VEVENT
+BEGIN:VEVENT
+UID:suba_muhurtham-20271027@naalmani.uyil.org
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20271027
+DTEND;VALUE=DATE:20271028
+SUMMARY:சுபமுகூர்த்தம்
+URL:https://naalmani.uyil.org/2027-10-27/
+DESCRIPTION:துலா லக். இரு. நா. 3 வி. 30\nநல
+ ்ல நேரம்: காலை 9.15 - 10.15\; மாலை 4.45 - 5.
+ 45\nகௌரி நல்ல நேரம்: காலை 10.45 - 11.45\
+ ; மாலை 6.30 - 7.30
+END:VEVENT
+BEGIN:VEVENT
+UID:suba_muhurtham-20271028@naalmani.uyil.org
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20271028
+DTEND;VALUE=DATE:20271029
+SUMMARY:சுபமுகூர்த்தம்
+URL:https://naalmani.uyil.org/2027-10-28/
+DESCRIPTION:துலா லக். இரு. நா. 3 வி. 20\nநல
+ ்ல நேரம்: காலை 10.45 - 11.45\nகௌரி நல்
+ ல நேரம்: காலை 12.15 - 1.15\; மாலை 6.30 - 7.30
+END:VEVENT
+BEGIN:VEVENT
+UID:suba_muhurtham-20271101@naalmani.uyil.org
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20271101
+DTEND;VALUE=DATE:20271102
+SUMMARY:சுபமுகூர்த்தம்
+URL:https://naalmani.uyil.org/2027-11-01/
+DESCRIPTION:துலா லக். இரு. நா. 2 வி. 40\nநல
+ ்ல நேரம்: காலை 6.15 - 7.15\; மாலை 4.45 - 5.4
+ 5\nகௌரி நல்ல நேரம்: காலை 9.15 - 10.15\; 
+ மாலை 7.30 - 8.30
+END:VEVENT
+BEGIN:VEVENT
+UID:suba_muhurtham-20271105@naalmani.uyil.org
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20271105
+DTEND;VALUE=DATE:20271106
+SUMMARY:சுபமுகூர்த்தம்
+URL:https://naalmani.uyil.org/2027-11-05/
+DESCRIPTION:துலா லக். இரு. நா. 2 வி. 0\nநல
+ ்ல நேரம்: காலை 9.15 - 10.15\; மாலை 4.45 - 5.
+ 45\nகௌரி நல்ல நேரம்: காலை 12.15 - 1.15\;
+  மாலை 6.30 - 7.30
+END:VEVENT
+BEGIN:VEVENT
+UID:suba_muhurtham-20271110@naalmani.uyil.org
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20271110
+DTEND;VALUE=DATE:20271111
+SUMMARY:சுபமுகூர்த்தம்
+URL:https://naalmani.uyil.org/2027-11-10/
+DESCRIPTION:துலா லக். இரு. நா. 1 வி. 10\nநல
+ ்ல நேரம்: காலை 9.15 - 10.15\; மாலை 2.00 - 3.
+ 00\nகௌரி நல்ல நேரம்: காலை 10.45 - 11.45\
+ ; மாலை 6.30 - 7.30
+END:VEVENT
+BEGIN:VEVENT
+UID:suba_muhurtham-20271111@naalmani.uyil.org
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20271111
+DTEND;VALUE=DATE:20271112
+SUMMARY:சுபமுகூர்த்தம்
+URL:https://naalmani.uyil.org/2027-11-11/
+DESCRIPTION:துலா லக். இரு. நா. 1 வி. 0\nநல
+ ்ல நேரம்: காலை 10.45 - 11.45\; மாலை --------
+ --\nகௌரி நல்ல நேரம்: காலை 12.15 - 1.15\;
+  மாலை 6.30 - 7.30
+END:VEVENT
+BEGIN:VEVENT
+UID:suba_muhurtham-20271118@naalmani.uyil.org
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20271118
+DTEND;VALUE=DATE:20271119
+SUMMARY:சுபமுகூர்த்தம்
+URL:https://naalmani.uyil.org/2027-11-18/
+DESCRIPTION:விருச்சிக லக். இரு. நா. 5 வ
+ ி. 4\nநல்ல நேரம்: காலை 10.45 - 11.45\; மா
+ லை ----------\nகௌரி நல்ல நேரம்: காலை
+  12.15 - 1.15\; மாலை 6.30 - 7.30
+END:VEVENT
+BEGIN:VEVENT
+UID:suba_muhurtham-20271125@naalmani.uyil.org
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20271125
+DTEND;VALUE=DATE:20271126
+SUMMARY:சுபமுகூர்த்தம்
+URL:https://naalmani.uyil.org/2027-11-25/
+DESCRIPTION:விருச்சிக லக். இரு. நா. 3 வ
+ ி. 51\nநல்ல நேரம்: காலை 10.45-11.45\nகௌர
+ ி நல்ல நேரம்: காலை 12.15-1.15\; மாலை 6
+ .30-7.30
+END:VEVENT
+BEGIN:VEVENT
+UID:suba_muhurtham-20271202@naalmani.uyil.org
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20271202
+DTEND;VALUE=DATE:20271203
+SUMMARY:சுபமுகூர்த்தம்
+URL:https://naalmani.uyil.org/2027-12-02/
+DESCRIPTION:விருச்சிக லக். இரு. நா. 2 வ
+ ி. 37\nநல்ல நேரம்: காலை 10.45 - 11.45\; மா
+ லை ----------\nகௌரி நல்ல நேரம்: காலை
+  12.15 - 1.15\; மாலை 6.30 - 7.30
+END:VEVENT
+BEGIN:VEVENT
+UID:suba_muhurtham-20271208@naalmani.uyil.org
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20271208
+DTEND;VALUE=DATE:20271209
+SUMMARY:சுபமுகூர்த்தம்
+URL:https://naalmani.uyil.org/2027-12-08/
+DESCRIPTION:விருச்சிக லக். இரு. நா. 1 வ
+ ி. 34\nநல்ல நேரம்: காலை 9.15 - 10.15\; மா
+ லை 4.45 - 5.45\nகௌரி நல்ல நேரம்: கால
+ ை 10.45 - 11.45\; மாலை 6.30 - 7.30
+END:VEVENT
+BEGIN:VEVENT
+UID:suba_muhurtham-20271209@naalmani.uyil.org
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20271209
+DTEND;VALUE=DATE:20271210
+SUMMARY:சுபமுகூர்த்தம்
+URL:https://naalmani.uyil.org/2027-12-09/
+DESCRIPTION:விருச்சிக லக். இரு. நா. 1 வ
+ ி. 24\nநல்ல நேரம்: காலை 10.45-11.45\; மா
+ லை ----------\nகௌரி நல்ல நேரம்: காலை
+  12.15-1.15\; மாலை 6.30-7.30
+END:VEVENT
+BEGIN:VEVENT
+UID:suba_muhurtham-20271216@naalmani.uyil.org
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20271216
+DTEND;VALUE=DATE:20271217
+SUMMARY:சுபமுகூர்த்தம்
+URL:https://naalmani.uyil.org/2027-12-16/
+DESCRIPTION:விருச்சிக லக். இரு. நா. 0 வ
+ ி. 10\nநல்ல நேரம்: காலை 10.45-11.45\nகௌர
+ ி நல்ல நேரம்: காலை 12.15-1.15\; மாலை 6
+ .30-7.30
+END:VEVENT
+END:VCALENDAR
