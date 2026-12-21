@@ -1,0 +1,71 @@
+name: Deploy
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "web/**"
+      - "wrangler.jsonc"
+      - ".github/workflows/deploy.yml"
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    name: deploy-production
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check Cloudflare credentials
+        id: creds
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          if [ -z "${CLOUDFLARE_API_TOKEN}" ] || [ -z "${CLOUDFLARE_ACCOUNT_ID}" ]; then
+            if [ "${{ github.repository }}" = "abindran/NaalMani" ]; then
+              echo "::error::CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID are required to deploy abindran/NaalMani"
+              exit 1
+            fi
+            echo "CLOUDFLARE_API_TOKEN / CLOUDFLARE_ACCOUNT_ID are not configured on this fork; skipping deploy."
+            echo "skip=true" >> "${GITHUB_OUTPUT}"
+          else
+            echo "skip=false" >> "${GITHUB_OUTPUT}"
+          fi
+
+      - name: Check out repository
+        if: steps.creds.outputs.skip != 'true'
+        uses: actions/checkout@v4
+
+      - name: Deploy with Wrangler
+        if: steps.creds.outputs.skip != 'true'
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: deploy
+
+      - name: Smoke check production URLs
+        if: steps.creds.outputs.skip != 'true'
+        run: |
+          set -euo pipefail
+          urls=(
+            "https://naalmani.uyil.org/"
+            "https://naalmani.uyil.org/monthly/"
+            "https://naalmani.uyil.org/sitemap.xml"
+            "https://naalmani.uyil.org/downloads/naalmani-2027-monthly.pdf"
+          )
+          for url in "${urls[@]}"; do
+            code="$(curl -sS -o /dev/null -w "%{http_code}" --retry 3 --retry-delay 2 "${url}")"
+            if [ "${code}" != "200" ]; then
+              echo "::error::Smoke check failed for ${url} (HTTP ${code})"
+              exit 1
+            fi
+            echo "OK ${url} -> ${code}"
+          done

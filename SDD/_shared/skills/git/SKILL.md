@@ -129,18 +129,22 @@ This section is the only home for tagging and version
 bump rules. Host and deploy pins live in
 [tech stack](../../../project/tech-stack.md).
 
-- Production deploys ONLY for a semantic version tag
-  `vMAJOR.MINOR.PATCH` created by the release workflow below.
-  A merge to `main` does NOT deploy. A tag the owner pushes
-  by hand does NOT deploy.
-- The owner starts a release by manual workflow dispatch on a
-  commit reachable from `main` (default: `main` HEAD). That
-  workflow verifies the full CI check suite has already
-  passed on that commit, computes the next version, creates
-  an annotated tag `vMAJOR.MINOR.PATCH` on that commit, and
-  deploys that tag in the same workflow. A tag pushed with
-  `GITHUB_TOKEN` does not trigger other workflows, so the
-  deploy MUST run in this workflow.
+- Continuous integration runs from
+  `.github/workflows/ci.yml` on pull requests to `main`,
+  pushes to `main`, and manual dispatch. CI MUST be green
+  before the owner merges.
+- Production static-site deploy for
+  `https://naalmani.uyil.org` runs from
+  `.github/workflows/deploy.yml` on pushes to `main` that
+  touch `web/**`, `wrangler.jsonc`, or that workflow, and on
+  manual `workflow_dispatch`. A merge to `main` that changes
+  those paths deploys. Local or manual `wrangler deploy` is
+  for operator verification only.
+- Semantic version tags `vMAJOR.MINOR.PATCH` remain the
+  package release markers. The owner may create an annotated
+  tag on a commit reachable from `main` when a version bump
+  is needed. A tag the owner pushes by hand does NOT by
+  itself deploy the site; site deploy follows `deploy.yml`.
 - The next version is computed from the official change types
   of pull requests merged since the last tag. Read each
   change type from the squash commit title, which is the
@@ -164,10 +168,6 @@ bump rules. Host and deploy pins live in
 - When no release tag exists yet and the computed bump is not
   `none`, the first release version is `v0.1.0` unless the
   owner picks another.
-- IF the dispatch names an existing release tag, THEN the
-  workflow redeploys that tag without creating a new tag and
-  without recomputing the version. Otherwise it computes the
-  next version as above.
 - Tags are immutable. NEVER move or delete a tag.
 
 ## Merge before cleanup

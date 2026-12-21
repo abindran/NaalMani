@@ -33,11 +33,12 @@ NEVER name a tool or version that the stack file does not list.
 9. MUST add a CI workflow that runs every check on each pull request.
    That workflow MUST pass before the owner merges. Follow
    [git](../git/SKILL.md).
-10. MUST add the owner-triggered release workflow from
-    [git](../git/SKILL.md), deploying with the stack's wrangler
-    pin to the host named in the stack.
+10. MUST add the production deploy workflow from
+    [git](../git/SKILL.md) and [tech stack](../../../project/tech-stack.md),
+    deploying with the stack's wrangler pin to the host named in
+    the stack (for NaalMani: `.github/workflows/deploy.yml` on
+    qualifying `main` pushes).
 11. MUST list owner-only steps in the pull request, and NEVER work
     around them: the repository merge settings named in
-    [git](../git/SKILL.md), turning off the host's Git auto-deploy
-    for `main`, tag protection with a release-workflow bypass,
-    connecting the host, and the secrets named in the stack.
+    [git](../git/SKILL.md), connecting the host, and the secrets
+    named in the stack.

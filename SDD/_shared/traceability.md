@@ -9,4 +9,5 @@
 - Every test references a requirement.
 - Opening that pull request follows [git](skills/git/SKILL.md).
 
-A CI check for this is planned. It is not built yet.
+CI in `.github/workflows/ci.yml` runs Ruff, unittest, and
+design.md lint on pull requests and on `main`.

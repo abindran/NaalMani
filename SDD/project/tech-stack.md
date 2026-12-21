@@ -61,7 +61,8 @@
   the navigation chrome.
 - `wrangler.jsonc` deploys `web/` with Cloudflare Workers Static
   Assets to `https://naalmani.uyil.org`.
-- Deploy uses `wrangler deploy` with no Cloudflare build that
+- Deploy uses `wrangler deploy` (locally or via
+  `.github/workflows/deploy.yml`) with no Cloudflare build that
   regenerates pages.
 
 ## Tests
@@ -86,10 +87,25 @@
 - The repo root `LICENSE` file is that license text.
 - `pyproject.toml` `license` MUST be `AGPL-3.0-only`.
 
+## CI
+
+- GitHub Actions workflow `.github/workflows/ci.yml` runs on
+  pull requests to `main`, pushes to `main`, and manual
+  dispatch.
+- CI installs the package with `pip install -e ".[dev]"`
+  (Ruff 0.8.6 via optional `dev` extras), runs
+  `ruff check naalmani tests`, runs
+  `python3 -m unittest discover -s tests -v`, and runs
+  `npx --yes @google/design.md lint SDD/design/DESIGN.md`.
+- CI MUST pass before the owner merges.
+
 ## Release
 
 Tagging and version bumps live only in
 [git](../_shared/skills/git/SKILL.md).
-Production site deploys follow that release path for tagged
-versions. Local or manual `wrangler deploy` from `web/` is for
+Production static-site deploy for `https://naalmani.uyil.org`
+runs from `.github/workflows/deploy.yml` on qualifying pushes
+to `main` (and manual dispatch) using repository secrets
+`CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`.
+Local or manual `wrangler deploy` from `web/` is for
 operators verifying the static assets.
