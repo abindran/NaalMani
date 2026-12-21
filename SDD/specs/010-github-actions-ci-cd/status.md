@@ -50,4 +50,4 @@ Verdict: Pass
 | `python3 -m unittest discover -s tests -v` | local |
 | `python3 -m ruff check naalmani tests` | local |
 | `npx @google/design.md lint SDD/design/DESIGN.md` | local (0 errors / 0 warnings) |
-| GitHub Actions CI on the feature PR | not applicable |
+| GitHub Actions CI on the feature PR | CI (`python-checks` and `design-lint` passed on #46) |
