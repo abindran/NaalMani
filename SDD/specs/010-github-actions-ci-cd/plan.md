@@ -17,9 +17,9 @@ status: Approved
    `design-lint` jobs.
 3. Author `.github/workflows/deploy.yml` with path-filtered `main`
    push + `workflow_dispatch`, `deploy-production` concurrency,
-   credential guard, `cloudflare/wrangler-action@v3`, and curl
-   smoke checks. Leave `wrangler.jsonc` bindings and routes
-   unchanged.
+   credential guard, `cloudflare/wrangler-action@v3` with
+   `wranglerVersion: "4"`, and curl smoke checks. Leave
+   `wrangler.jsonc` bindings and routes unchanged.
 4. Update `SDD/project/tech-stack.md`,
    `SDD/_shared/skills/git/SKILL.md` Release section,
    `SDD/_shared/traceability.md`, and

@@ -19,6 +19,7 @@ Current phase: Verify
 | 2026-12-21 | PRD | Implement feature `010-github-actions-ci-cd` … DO NOT stop at intermediate PRD/Spec approval gates. Author the complete SDD docs AND implement, test, verify, and open a single clean PR against `main` (do not merge). |
 | 2026-12-21 | Spec | (same end-to-end approval) |
 | 2026-12-21 | Plan | (same end-to-end approval) |
+| 2026-12-21 | Spec patch (Wrangler v4) | Fix `.github/workflows/deploy.yml` so Cloudflare Workers Static Assets deployment succeeds … keep SDD and code strictly in sync; do not pause for intermediate approvals |
 
 ## Review
 
@@ -43,11 +44,21 @@ Verdict: Pass
 
 Verdict: Pass
 
+### Code review (Wrangler v4 pin)
+
+| Severity | Where | Finding | Resolution |
+| --- | --- | --- | --- |
+| Blocker | `deploy.yml` / `REQ-CICD-002` | Deploy action omitted `wranglerVersion`, so Wrangler 3.90.0 failed on `wrangler.jsonc` Static Assets | Set `wranglerVersion: "4"`; updated spec, tech-stack, and cicd tests |
+| Nit | `tests/test_cicd_workflows.py` | Parsed v4 assert and raw-text assert disagreed on allowed pins | One regex accepts `"4"` or `4.x` for both parsed and raw checks |
+| Nit | `tests/test_cicd_workflows.py` / `REQ-CICD-005` | Tech-stack pin assert was tagged 005 while spec omitted the pin | Extended REQ-CICD-005 to require the tech-stack Wrangler v4 note |
+
+Verdict: Pass
+
 ## Validation
 
 | Check | Record |
 | --- | --- |
-| `python3 -m unittest discover -s tests -v` | local |
+| `python3 -m unittest discover -s tests -v` | local (123 tests, 1 skipped) |
 | `python3 -m ruff check naalmani tests` | local |
 | `npx @google/design.md lint SDD/design/DESIGN.md` | local (0 errors / 0 warnings) |
-| GitHub Actions CI on the feature PR | CI (`python-checks` and `design-lint` passed on #46) |
+| GitHub Actions CI on the feature PR | pending |

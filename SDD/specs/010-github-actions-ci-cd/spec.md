@@ -68,7 +68,11 @@ deploy workflow, the system shall run
 4. A deploy step using `cloudflare/wrangler-action@v3` (or
    equivalent `npx wrangler deploy`) with
    `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` from
-   repository secrets.
+   repository secrets, and `wranglerVersion: "4"` (or another
+   Wrangler v4 pin such as `4.x`) so the action installs
+   Wrangler 4 and can read `wrangler.jsonc` Workers Static
+   Assets config. Wrangler 3 does not support that config
+   shape and fails with a missing entry-point error.
 5. A post-deploy smoke check that each of these URLs returns
    HTTP 200:
    - `https://naalmani.uyil.org/`
@@ -78,8 +82,8 @@ deploy workflow, the system shall run
 
 - Given a push to `main` that changes `web/index.html`
 - When the deploy workflow runs with secrets present
-- Then Wrangler deploys the Worker and the four smoke URLs return
-  200
+- Then Wrangler 4 deploys the Worker from `wrangler.jsonc` and
+  the four smoke URLs return 200
 - Given a fork without `CLOUDFLARE_API_TOKEN` or
   `CLOUDFLARE_ACCOUNT_ID`
 - When the deploy workflow runs
@@ -122,8 +126,9 @@ WHEN tests for this feature run, the system shall prove under
    and `@google/design.md lint`.
 3. Deploy declares the required triggers and path filters,
    `contents: read`, `deploy-production` concurrency with
-   `cancel-in-progress: false`, Wrangler deploy usage, credential
-   guard messaging, and the four smoke URLs.
+   `cancel-in-progress: false`, Wrangler deploy usage with
+   `wranglerVersion` set to Wrangler v4 (`"4"` or `4.x`),
+   credential guard messaging, and the four smoke URLs.
 4. `wrangler.jsonc` satisfies `REQ-CICD-003`.
 
 Each assertion method name carries `[REQ-CICD-00N]` per
@@ -144,7 +149,9 @@ record that:
 2. Production static-site deploy for `https://naalmani.uyil.org`
    runs from `.github/workflows/deploy.yml` on qualifying pushes
    to `main` (and manual dispatch), not from a tag-only release
-   path.
+   path, and tech-stack records that the deploy action sets
+   `wranglerVersion: "4"` for `wrangler.jsonc` Workers Static
+   Assets.
 3. Traceability notes that CI is implemented.
 4. Bootstrap harness release/deploy steps match the git skill and
    tech stack (CI workflow + `deploy.yml` on `main`, no
@@ -156,8 +163,9 @@ record that:
   `SDD/_shared/skills/bootstrap-harness/SKILL.md`
 - When those docs are read after this feature
 - Then they describe CI as present and production web deploy via
-  `deploy.yml` on `main`, and bootstrap-harness does not require
-  a removed tag-only release workflow
+  `deploy.yml` on `main` with Wrangler v4 pinned, and
+  bootstrap-harness does not require a removed tag-only release
+  workflow
 
 ## Out of scope
 

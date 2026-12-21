@@ -300,6 +300,20 @@ def deploy_wrangler_guard_and_smoke(test: unittest.TestCase) -> None:
     data = _load_workflow(DEPLOY_WORKFLOW)
     uses = _collect_uses(data)
     test.assertTrue(any(item.startswith("cloudflare/wrangler-action@v3") for item in uses))
+    wrangler_steps = [
+        step
+        for job in data["jobs"].values()
+        for step in job.get("steps", [])
+        if isinstance(step, dict)
+        and str(step.get("uses", "")).startswith("cloudflare/wrangler-action@v3")
+    ]
+    test.assertTrue(wrangler_steps)
+    wrangler_version = str(wrangler_steps[0]["with"]["wranglerVersion"])
+    test.assertRegex(
+        wrangler_version,
+        r"^(?:4|4\.\d+(?:\.\d+)?)$",
+        msg=f"expected Wrangler v4 pin, got {wrangler_version!r}",
+    )
     commands = "\n".join(_collect_run_commands(data))
     test.assertIn("CLOUDFLARE_API_TOKEN", commands)
     test.assertIn("CLOUDFLARE_ACCOUNT_ID", commands)
@@ -314,6 +328,7 @@ def deploy_wrangler_guard_and_smoke(test: unittest.TestCase) -> None:
         test.assertIn(url, commands)
     test.assertIn("secrets.CLOUDFLARE_ACCOUNT_ID", text)
     test.assertIn("command: deploy", text)
+    test.assertRegex(text, r'wranglerVersion:\s*["\']?(?:4|4\.\d+(?:\.\d+)?)["\']?')
 
 
 def wrangler_jsonc_contract(test: unittest.TestCase) -> None:
@@ -342,6 +357,7 @@ def project_docs_record_ci_and_deploy(test: unittest.TestCase) -> None:
     ).read_text(encoding="utf-8")
     test.assertIn(".github/workflows/ci.yml", tech)
     test.assertIn(".github/workflows/deploy.yml", tech)
+    test.assertIn('wranglerVersion: "4"', tech)
     test.assertIn("deploy.yml", git_skill)
     test.assertIn("ci.yml", git_skill)
     test.assertIn(".github/workflows/ci.yml", trace)
