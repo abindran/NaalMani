@@ -63,7 +63,9 @@
   Assets to `https://naalmani.uyil.org`.
 - Deploy uses `wrangler deploy` (locally or via
   `.github/workflows/deploy.yml`) with no Cloudflare build that
-  regenerates pages.
+  regenerates pages. The GitHub Actions deploy step MUST set
+  `wranglerVersion: "4"` on `cloudflare/wrangler-action@v3`
+  so Wrangler 4 reads `wrangler.jsonc` Workers Static Assets.
 
 ## Tests
 
@@ -106,6 +108,7 @@ Tagging and version bumps live only in
 Production static-site deploy for `https://naalmani.uyil.org`
 runs from `.github/workflows/deploy.yml` on qualifying pushes
 to `main` (and manual dispatch) using repository secrets
-`CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`.
-Local or manual `wrangler deploy` from `web/` is for
-operators verifying the static assets.
+`CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`, with
+`wranglerVersion: "4"` so Workers Static Assets deploy from
+`wrangler.jsonc` succeeds. Local or manual `wrangler deploy`
+from `web/` is for operators verifying the static assets.
