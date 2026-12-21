@@ -6,6 +6,7 @@
       "nav.monthly": "Monthly",
       "nav.holidays": "Holidays",
       "nav.muhurtham": "Muhurtham",
+      "nav.search": "Search",
       "lang.aria": "Language",
       "view.aria": "View",
       "view.daily": "Daily",
@@ -50,6 +51,21 @@
       "dir.filter.sashti": "Sashti",
       "dir.filter.chathurthi": "Chathurthi",
       "dir.filter.karthigai": "Karthigai",
+      "dir.search_label": "Search",
+      "dir.search_aria": "Search observances",
+      "dir.search_placeholder_holidays": "Search festivals and holidays",
+      "dir.search_placeholder_muhurtham": "Search muhurtham and observances",
+      "dir.search_empty": "No matching observances.",
+      "search.title": "Search · 2027",
+      "search.blurb": "Find holidays, festivals, and Subha Muhurtham dates.",
+      "search.label": "Search",
+      "search.aria": "Search the 2027 calendar",
+      "search.placeholder": "Try pongal, deepavali, amavasai, muhurtham…",
+      "search.empty": "No matching dates.",
+      "search.loading": "Loading search index…",
+      "search.category.holiday": "Holiday",
+      "search.category.festival": "Festival",
+      "search.category.muhurtham": "Muhurtham",
       "feeds.title": "Calendar feeds (.ics)",
       "feeds.blurb": "Subscribe in Apple Calendar, Google Calendar, or Outlook.",
       "feeds.all": "All events",
@@ -81,7 +97,8 @@
       "offline.link_today": "Today",
       "offline.link_monthly": "Monthly",
       "offline.link_holidays": "Holidays",
-      "offline.link_muhurtham": "Muhurtham"
+      "offline.link_muhurtham": "Muhurtham",
+      "offline.link_search": "Search"
     },
     ta: {
       "nav.aria": "முதன்மை வழிசெலுத்தல்",
@@ -89,6 +106,7 @@
       "nav.monthly": "மாதாந்திரம்",
       "nav.holidays": "விடுமுறைகள்",
       "nav.muhurtham": "முகூர்த்தம்",
+      "nav.search": "தேடல்",
       "lang.aria": "மொழி",
       "view.aria": "காட்சி",
       "view.daily": "தினசரி",
@@ -133,6 +151,21 @@
       "dir.filter.sashti": "சஷ்டி",
       "dir.filter.chathurthi": "சதுர்த்தி",
       "dir.filter.karthigai": "கார்த்திகை",
+      "dir.search_label": "தேடல்",
+      "dir.search_aria": "விரதங்களைத் தேடு",
+      "dir.search_placeholder_holidays": "பண்டிகைகள் மற்றும் விடுமுறைகளைத் தேடு",
+      "dir.search_placeholder_muhurtham": "முகூர்த்தம் மற்றும் விரதங்களைத் தேடு",
+      "dir.search_empty": "பொருத்தமான விரதங்கள் இல்லை.",
+      "search.title": "தேடல் · 2027",
+      "search.blurb": "விடுமுறைகள், பண்டிகைகள் மற்றும் சுபமுகூர்த்த நாட்களைக் கண்டறியவும்.",
+      "search.label": "தேடல்",
+      "search.aria": "2027 நாட்காட்டியைத் தேடு",
+      "search.placeholder": "பொங்கல், தீபாவளி, அமாவாசை, முகூர்த்தம்…",
+      "search.empty": "பொருத்தமான தேதிகள் இல்லை.",
+      "search.loading": "தேடல் அட்டவணை ஏற்றப்படுகிறது…",
+      "search.category.holiday": "விடுமுறை",
+      "search.category.festival": "பண்டிகை",
+      "search.category.muhurtham": "முகூர்த்தம்",
       "feeds.title": "நாட்காட்டி ஊட்டங்கள் (.ics)",
       "feeds.blurb": "Apple Calendar, Google Calendar அல்லது Outlook-இல் சந்தா செய்யவும்.",
       "feeds.all": "அனைத்து நிகழ்வுகள்",
@@ -164,7 +197,8 @@
       "offline.link_today": "இன்று",
       "offline.link_monthly": "மாதாந்திரம்",
       "offline.link_holidays": "விடுமுறைகள்",
-      "offline.link_muhurtham": "முகூர்த்தம்"
+      "offline.link_muhurtham": "முகூர்த்தம்",
+      "offline.link_search": "தேடல்"
     }
   };
 
@@ -211,6 +245,12 @@
       var key = el.getAttribute("data-i18n-title");
       if (key && Object.prototype.hasOwnProperty.call(dict, key)) {
         el.setAttribute("title", dict[key]);
+      }
+    });
+    document.querySelectorAll("[data-i18n-placeholder]").forEach(function (el) {
+      var key = el.getAttribute("data-i18n-placeholder");
+      if (key && Object.prototype.hasOwnProperty.call(dict, key)) {
+        el.setAttribute("placeholder", dict[key]);
       }
     });
     document.querySelectorAll("[data-lang]").forEach(function (btn) {
@@ -467,19 +507,159 @@
     });
   });
 
+  function normalizeSearchQuery(value) {
+    return (value || "").trim();
+  }
+
+  function haystackMatches(haystack, query) {
+    if (!query) return true;
+    if (haystack.indexOf(query) !== -1) return true;
+    return haystack.toLowerCase().indexOf(query.toLowerCase()) !== -1;
+  }
+
+  function entryMatchesQuery(entry, query) {
+    if (!query) return true;
+    var haystack = entry.getAttribute("data-search") || "";
+    return haystackMatches(haystack, query);
+  }
+
+  function applyDirectoryFilters() {
+    var dirPage = document.querySelector("[data-dir]");
+    if (!dirPage) return;
+    var active = document.querySelector("[data-dir-filter].is-active");
+    var kind = (active && active.getAttribute("data-dir-filter")) || "all";
+    var input = document.querySelector("[data-dir-search]");
+    var query = normalizeSearchQuery(input && input.value);
+    var visible = 0;
+    document.querySelectorAll(".dir-entry").forEach(function (entry) {
+      var entryKind = entry.getAttribute("data-kind") || "";
+      var kindOk = kind === "all" || entryKind === kind;
+      var queryOk = entryMatchesQuery(entry, query);
+      var show = kindOk && queryOk;
+      entry.classList.toggle("is-hidden", !show);
+      if (show) visible += 1;
+    });
+    document.querySelectorAll(".dir-month-block").forEach(function (block) {
+      var any = false;
+      block.querySelectorAll(".dir-entry").forEach(function (entry) {
+        if (!entry.classList.contains("is-hidden")) any = true;
+      });
+      block.classList.toggle("is-hidden", !any);
+    });
+    var empty = document.querySelector("[data-dir-search-empty]");
+    if (empty) {
+      empty.hidden = visible !== 0;
+    }
+  }
+
   document.querySelectorAll("[data-dir-filter]").forEach(function (btn) {
     btn.addEventListener("click", function () {
-      var kind = btn.getAttribute("data-dir-filter") || "all";
       document.querySelectorAll("[data-dir-filter]").forEach(function (other) {
         other.classList.toggle("is-active", other === btn);
       });
-      document.querySelectorAll(".dir-entry").forEach(function (entry) {
-        var entryKind = entry.getAttribute("data-kind") || "";
-        var show = kind === "all" || entryKind === kind;
-        entry.classList.toggle("is-hidden", !show);
-      });
+      applyDirectoryFilters();
     });
   });
+
+  var dirSearch = document.querySelector("[data-dir-search]");
+  if (dirSearch) {
+    dirSearch.addEventListener("input", applyDirectoryFilters);
+  }
+
+  function categoryLabel(category, dict) {
+    var key = "search.category." + category;
+    if (dict && Object.prototype.hasOwnProperty.call(dict, key)) {
+      return dict[key];
+    }
+    return category;
+  }
+
+  function renderSearchResults(entries, query, mount, emptyEl, dict) {
+    if (!mount) return;
+    mount.innerHTML = "";
+    var needle = normalizeSearchQuery(query);
+    var matches = [];
+    entries.forEach(function (entry) {
+      var haystack = (entry.keywords || []).join(" ");
+      var ok = !needle ||
+        haystackMatches(haystack, needle) ||
+        haystackMatches(entry.title_ta || "", needle) ||
+        haystackMatches(entry.date_en || "", needle) ||
+        haystackMatches(entry.iso || "", needle);
+      if (ok) matches.push(entry);
+    });
+    if (emptyEl) emptyEl.hidden = matches.length !== 0;
+    matches.forEach(function (entry) {
+      var card = document.createElement("a");
+      card.className = "search-result";
+      var href = entry.href || "";
+      if (!/^\/\d{4}-\d{2}-\d{2}\/$/.test(href)) {
+        href = entry.iso && /^\d{4}-\d{2}-\d{2}$/.test(entry.iso)
+          ? ("/" + entry.iso + "/")
+          : "/";
+      }
+      card.href = href;
+      var title = document.createElement("span");
+      title.className = "search-result-title";
+      title.textContent = entry.title_ta || "";
+      var meta = document.createElement("span");
+      meta.className = "search-result-meta";
+      meta.textContent = (entry.date_en || entry.iso || "") +
+        " · " + categoryLabel(entry.category || "", dict);
+      card.appendChild(title);
+      card.appendChild(meta);
+      if (entry.details) {
+        var details = document.createElement("span");
+        details.className = "search-result-details";
+        details.textContent = entry.details;
+        card.appendChild(details);
+      }
+      mount.appendChild(card);
+    });
+  }
+
+  var searchPage = document.querySelector("[data-search-page]");
+  if (searchPage) {
+    var searchInput = searchPage.querySelector("[data-site-search]");
+    var searchResults = searchPage.querySelector("[data-search-results]");
+    var searchEmpty = searchPage.querySelector("[data-search-empty]");
+    var searchStatus = searchPage.querySelector("[data-search-status]");
+    var searchIndex = null;
+    function currentDict() {
+      var lang = document.documentElement.lang || "en";
+      return I18N[lang] || I18N.en;
+    }
+    function runSiteSearch() {
+      if (!searchIndex) return;
+      renderSearchResults(
+        searchIndex,
+        searchInput ? searchInput.value : "",
+        searchResults,
+        searchEmpty,
+        currentDict()
+      );
+    }
+    fetch("/assets/search-index-2027.json")
+      .then(function (response) { return response.json(); })
+      .then(function (data) {
+        searchIndex = Array.isArray(data) ? data : [];
+        if (searchStatus) searchStatus.hidden = true;
+        runSiteSearch();
+      })
+      .catch(function () {
+        searchIndex = [];
+        if (searchStatus) searchStatus.hidden = true;
+        runSiteSearch();
+      });
+    if (searchInput) {
+      searchInput.addEventListener("input", runSiteSearch);
+    }
+    document.querySelectorAll("[data-lang]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        window.setTimeout(runSiteSearch, 0);
+      });
+    });
+  }
 
   function navTo(selector) {
     var link = document.querySelector(selector);

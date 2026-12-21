@@ -14,16 +14,18 @@ VERMILION = "#C4352A"
 MARIGOLD = "#F6C85A"
 PAPER = "#FBF4E6"
 SURFACE = "#FFFDF8"
-CACHE_NAME = "naalmani-v1-013"
+CACHE_NAME = "naalmani-v1-014"
 
 PRECACHE_URLS = (
     "/",
     "/monthly/",
     "/holidays/",
     "/muhurtham/",
+    "/search/",
     "/offline/",
     "/assets/site.css",
     "/assets/site.js",
+    "/assets/search-index-2027.json",
     "/manifest.webmanifest",
     "/assets/icons/icon-192.png",
 )
@@ -164,6 +166,12 @@ def manifest_document() -> dict:
                 "url": "/muhurtham/",
                 "description": "Open Subha Muhurtham dates",
             },
+            {
+                "name": "Search",
+                "short_name": "Search",
+                "url": "/search/",
+                "description": "Search festivals, holidays, and muhurtham",
+            },
         ],
     }
 
@@ -216,7 +224,7 @@ function isNavigationRequest(request) {{
 }}
 
 function isStaticAsset(url) {{
-  return /\\.(?:webp|png|css|js|ics|woff2?|ttf|otf)(?:\\?|$)/i.test(url.pathname) ||
+  return /\\.(?:webp|png|css|js|json|ics|woff2?|ttf|otf)(?:\\?|$)/i.test(url.pathname) ||
     url.pathname === "/manifest.webmanifest";
 }}
 
@@ -303,6 +311,7 @@ def offline_body_html() -> str:
         '<li><a href="/monthly/" data-i18n="offline.link_monthly">Monthly</a></li>'
         '<li><a href="/holidays/" data-i18n="offline.link_holidays">Holidays</a></li>'
         '<li><a href="/muhurtham/" data-i18n="offline.link_muhurtham">Muhurtham</a></li>'
+        '<li><a href="/search/" data-i18n="offline.link_search">Search</a></li>'
         "</ul>"
         "</main>\n"
     )

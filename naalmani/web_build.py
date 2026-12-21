@@ -29,6 +29,7 @@ from naalmani.pwa import (
 )
 from naalmani.render import load_tokens, render_png, sheet_pixel_size
 from naalmani.scrape import MONTHS_TA
+from naalmani.search_index import SEARCH_INDEX_HREF, write_search_index
 from naalmani.sheet import document_to_sheet
 
 SITE_ORIGIN = "https://naalmani.uyil.org"
@@ -595,6 +596,86 @@ a {{
   background: var(--color-paper);
 }}
 
+.dir-search {{
+  display: grid;
+  gap: var(--space-webGapSm);
+  margin: 0 0 var(--space-webDirGap);
+}}
+
+.dir-search-input,
+.search-input {{
+  width: var(--space-webFull);
+  min-height: var(--space-webNavMin);
+  padding: var(--space-webFilterPadY) var(--space-webFilterPadX);
+  border: var(--space-webLine) solid var(--color-primary);
+  border-radius: var(--radius-webSm);
+  background: var(--color-surface);
+  color: var(--color-primary);
+  font-family: var(--font-tamil), var(--font-latin), var(--font-generic);
+  font-size: var(--size-webFilter);
+}}
+
+.dir-search-empty,
+.search-empty,
+.search-status {{
+  margin: 0;
+  color: var(--color-vermilionDeep);
+  font-size: var(--size-webDirMeta);
+}}
+
+.dir-month-block.is-hidden {{
+  display: none;
+}}
+
+.search-page {{
+  max-width: var(--space-webMax);
+  margin: var(--space-webPadLg) auto;
+  padding: var(--space-webPadLg);
+}}
+
+.search-page h1 {{
+  margin: 0 0 var(--space-webGapSm);
+  font-size: var(--size-webDirTitle);
+  color: var(--color-primary);
+  text-align: center;
+}}
+
+.search-page .search-blurb {{
+  margin: 0 0 var(--space-webDirGap);
+  text-align: center;
+  color: var(--color-primary);
+  font-size: var(--size-webDirMeta);
+}}
+
+.search-results {{
+  display: grid;
+  gap: var(--space-webDirEntryGap);
+  margin-top: var(--space-webDirGap);
+}}
+
+.search-result {{
+  display: grid;
+  gap: var(--space-webGapSm);
+  padding: var(--space-webDirEntryGap);
+  border-bottom: var(--space-webHair) solid var(--color-hairline);
+  color: var(--color-primary);
+  text-decoration: none;
+}}
+
+.search-result:hover {{
+  color: var(--color-templeGreen);
+}}
+
+.search-result-title {{
+  font-size: var(--size-webTitle);
+  font-weight: 700;
+}}
+
+.search-result-meta,
+.search-result-details {{
+  font-size: var(--size-webDirMeta);
+}}
+
 .dir-list {{
   list-style: none;
   margin: 0;
@@ -896,6 +977,7 @@ def site_js() -> str:
       "nav.monthly": "Monthly",
       "nav.holidays": "Holidays",
       "nav.muhurtham": "Muhurtham",
+      "nav.search": "Search",
       "lang.aria": "Language",
       "view.aria": "View",
       "view.daily": "Daily",
@@ -940,6 +1022,21 @@ def site_js() -> str:
       "dir.filter.sashti": "Sashti",
       "dir.filter.chathurthi": "Chathurthi",
       "dir.filter.karthigai": "Karthigai",
+      "dir.search_label": "Search",
+      "dir.search_aria": "Search observances",
+      "dir.search_placeholder_holidays": "Search festivals and holidays",
+      "dir.search_placeholder_muhurtham": "Search muhurtham and observances",
+      "dir.search_empty": "No matching observances.",
+      "search.title": "Search · 2027",
+      "search.blurb": "Find holidays, festivals, and Subha Muhurtham dates.",
+      "search.label": "Search",
+      "search.aria": "Search the 2027 calendar",
+      "search.placeholder": "Try pongal, deepavali, amavasai, muhurtham…",
+      "search.empty": "No matching dates.",
+      "search.loading": "Loading search index…",
+      "search.category.holiday": "Holiday",
+      "search.category.festival": "Festival",
+      "search.category.muhurtham": "Muhurtham",
       "feeds.title": "Calendar feeds (.ics)",
       "feeds.blurb": "Subscribe in Apple Calendar, Google Calendar, or Outlook.",
       "feeds.all": "All events",
@@ -971,7 +1068,8 @@ def site_js() -> str:
       "offline.link_today": "Today",
       "offline.link_monthly": "Monthly",
       "offline.link_holidays": "Holidays",
-      "offline.link_muhurtham": "Muhurtham"
+      "offline.link_muhurtham": "Muhurtham",
+      "offline.link_search": "Search"
     },
     ta: {
       "nav.aria": "முதன்மை வழிசெலுத்தல்",
@@ -979,6 +1077,7 @@ def site_js() -> str:
       "nav.monthly": "மாதாந்திரம்",
       "nav.holidays": "விடுமுறைகள்",
       "nav.muhurtham": "முகூர்த்தம்",
+      "nav.search": "தேடல்",
       "lang.aria": "மொழி",
       "view.aria": "காட்சி",
       "view.daily": "தினசரி",
@@ -1023,6 +1122,21 @@ def site_js() -> str:
       "dir.filter.sashti": "சஷ்டி",
       "dir.filter.chathurthi": "சதுர்த்தி",
       "dir.filter.karthigai": "கார்த்திகை",
+      "dir.search_label": "தேடல்",
+      "dir.search_aria": "விரதங்களைத் தேடு",
+      "dir.search_placeholder_holidays": "பண்டிகைகள் மற்றும் விடுமுறைகளைத் தேடு",
+      "dir.search_placeholder_muhurtham": "முகூர்த்தம் மற்றும் விரதங்களைத் தேடு",
+      "dir.search_empty": "பொருத்தமான விரதங்கள் இல்லை.",
+      "search.title": "தேடல் · 2027",
+      "search.blurb": "விடுமுறைகள், பண்டிகைகள் மற்றும் சுபமுகூர்த்த நாட்களைக் கண்டறியவும்.",
+      "search.label": "தேடல்",
+      "search.aria": "2027 நாட்காட்டியைத் தேடு",
+      "search.placeholder": "பொங்கல், தீபாவளி, அமாவாசை, முகூர்த்தம்…",
+      "search.empty": "பொருத்தமான தேதிகள் இல்லை.",
+      "search.loading": "தேடல் அட்டவணை ஏற்றப்படுகிறது…",
+      "search.category.holiday": "விடுமுறை",
+      "search.category.festival": "பண்டிகை",
+      "search.category.muhurtham": "முகூர்த்தம்",
       "feeds.title": "நாட்காட்டி ஊட்டங்கள் (.ics)",
       "feeds.blurb": "Apple Calendar, Google Calendar அல்லது Outlook-இல் சந்தா செய்யவும்.",
       "feeds.all": "அனைத்து நிகழ்வுகள்",
@@ -1054,7 +1168,8 @@ def site_js() -> str:
       "offline.link_today": "இன்று",
       "offline.link_monthly": "மாதாந்திரம்",
       "offline.link_holidays": "விடுமுறைகள்",
-      "offline.link_muhurtham": "முகூர்த்தம்"
+      "offline.link_muhurtham": "முகூர்த்தம்",
+      "offline.link_search": "தேடல்"
     }
   };
 
@@ -1101,6 +1216,12 @@ def site_js() -> str:
       var key = el.getAttribute("data-i18n-title");
       if (key && Object.prototype.hasOwnProperty.call(dict, key)) {
         el.setAttribute("title", dict[key]);
+      }
+    });
+    document.querySelectorAll("[data-i18n-placeholder]").forEach(function (el) {
+      var key = el.getAttribute("data-i18n-placeholder");
+      if (key && Object.prototype.hasOwnProperty.call(dict, key)) {
+        el.setAttribute("placeholder", dict[key]);
       }
     });
     document.querySelectorAll("[data-lang]").forEach(function (btn) {
@@ -1357,19 +1478,159 @@ def site_js() -> str:
     });
   });
 
+  function normalizeSearchQuery(value) {
+    return (value || "").trim();
+  }
+
+  function haystackMatches(haystack, query) {
+    if (!query) return true;
+    if (haystack.indexOf(query) !== -1) return true;
+    return haystack.toLowerCase().indexOf(query.toLowerCase()) !== -1;
+  }
+
+  function entryMatchesQuery(entry, query) {
+    if (!query) return true;
+    var haystack = entry.getAttribute("data-search") || "";
+    return haystackMatches(haystack, query);
+  }
+
+  function applyDirectoryFilters() {
+    var dirPage = document.querySelector("[data-dir]");
+    if (!dirPage) return;
+    var active = document.querySelector("[data-dir-filter].is-active");
+    var kind = (active && active.getAttribute("data-dir-filter")) || "all";
+    var input = document.querySelector("[data-dir-search]");
+    var query = normalizeSearchQuery(input && input.value);
+    var visible = 0;
+    document.querySelectorAll(".dir-entry").forEach(function (entry) {
+      var entryKind = entry.getAttribute("data-kind") || "";
+      var kindOk = kind === "all" || entryKind === kind;
+      var queryOk = entryMatchesQuery(entry, query);
+      var show = kindOk && queryOk;
+      entry.classList.toggle("is-hidden", !show);
+      if (show) visible += 1;
+    });
+    document.querySelectorAll(".dir-month-block").forEach(function (block) {
+      var any = false;
+      block.querySelectorAll(".dir-entry").forEach(function (entry) {
+        if (!entry.classList.contains("is-hidden")) any = true;
+      });
+      block.classList.toggle("is-hidden", !any);
+    });
+    var empty = document.querySelector("[data-dir-search-empty]");
+    if (empty) {
+      empty.hidden = visible !== 0;
+    }
+  }
+
   document.querySelectorAll("[data-dir-filter]").forEach(function (btn) {
     btn.addEventListener("click", function () {
-      var kind = btn.getAttribute("data-dir-filter") || "all";
       document.querySelectorAll("[data-dir-filter]").forEach(function (other) {
         other.classList.toggle("is-active", other === btn);
       });
-      document.querySelectorAll(".dir-entry").forEach(function (entry) {
-        var entryKind = entry.getAttribute("data-kind") || "";
-        var show = kind === "all" || entryKind === kind;
-        entry.classList.toggle("is-hidden", !show);
-      });
+      applyDirectoryFilters();
     });
   });
+
+  var dirSearch = document.querySelector("[data-dir-search]");
+  if (dirSearch) {
+    dirSearch.addEventListener("input", applyDirectoryFilters);
+  }
+
+  function categoryLabel(category, dict) {
+    var key = "search.category." + category;
+    if (dict && Object.prototype.hasOwnProperty.call(dict, key)) {
+      return dict[key];
+    }
+    return category;
+  }
+
+  function renderSearchResults(entries, query, mount, emptyEl, dict) {
+    if (!mount) return;
+    mount.innerHTML = "";
+    var needle = normalizeSearchQuery(query);
+    var matches = [];
+    entries.forEach(function (entry) {
+      var haystack = (entry.keywords || []).join(" ");
+      var ok = !needle ||
+        haystackMatches(haystack, needle) ||
+        haystackMatches(entry.title_ta || "", needle) ||
+        haystackMatches(entry.date_en || "", needle) ||
+        haystackMatches(entry.iso || "", needle);
+      if (ok) matches.push(entry);
+    });
+    if (emptyEl) emptyEl.hidden = matches.length !== 0;
+    matches.forEach(function (entry) {
+      var card = document.createElement("a");
+      card.className = "search-result";
+      var href = entry.href || "";
+      if (!/^\\/\\d{4}-\\d{2}-\\d{2}\\/$/.test(href)) {
+        href = entry.iso && /^\\d{4}-\\d{2}-\\d{2}$/.test(entry.iso)
+          ? ("/" + entry.iso + "/")
+          : "/";
+      }
+      card.href = href;
+      var title = document.createElement("span");
+      title.className = "search-result-title";
+      title.textContent = entry.title_ta || "";
+      var meta = document.createElement("span");
+      meta.className = "search-result-meta";
+      meta.textContent = (entry.date_en || entry.iso || "") +
+        " · " + categoryLabel(entry.category || "", dict);
+      card.appendChild(title);
+      card.appendChild(meta);
+      if (entry.details) {
+        var details = document.createElement("span");
+        details.className = "search-result-details";
+        details.textContent = entry.details;
+        card.appendChild(details);
+      }
+      mount.appendChild(card);
+    });
+  }
+
+  var searchPage = document.querySelector("[data-search-page]");
+  if (searchPage) {
+    var searchInput = searchPage.querySelector("[data-site-search]");
+    var searchResults = searchPage.querySelector("[data-search-results]");
+    var searchEmpty = searchPage.querySelector("[data-search-empty]");
+    var searchStatus = searchPage.querySelector("[data-search-status]");
+    var searchIndex = null;
+    function currentDict() {
+      var lang = document.documentElement.lang || "en";
+      return I18N[lang] || I18N.en;
+    }
+    function runSiteSearch() {
+      if (!searchIndex) return;
+      renderSearchResults(
+        searchIndex,
+        searchInput ? searchInput.value : "",
+        searchResults,
+        searchEmpty,
+        currentDict()
+      );
+    }
+    fetch(""" + json.dumps(SEARCH_INDEX_HREF) + """)
+      .then(function (response) { return response.json(); })
+      .then(function (data) {
+        searchIndex = Array.isArray(data) ? data : [];
+        if (searchStatus) searchStatus.hidden = true;
+        runSiteSearch();
+      })
+      .catch(function () {
+        searchIndex = [];
+        if (searchStatus) searchStatus.hidden = true;
+        runSiteSearch();
+      });
+    if (searchInput) {
+      searchInput.addEventListener("input", runSiteSearch);
+    }
+    document.querySelectorAll("[data-lang]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        window.setTimeout(runSiteSearch, 0);
+      });
+    });
+  }
 
   function navTo(selector) {
     var link = document.querySelector(selector);
@@ -1498,7 +1759,7 @@ def site_header_html(
     daily_href: str,
     monthly_href: str,
 ) -> str:
-    """Build the four-link site header nav with language toggle."""
+    """Build the site header nav with language toggle."""
 
     def link(section: str, href: str, label: str, i18n_key: str) -> str:
         classes = "site-header-link is-active" if section == active else "site-header-link"
@@ -1514,6 +1775,7 @@ def site_header_html(
         f'{link("monthly", monthly_href, "Monthly", "nav.monthly")}'
         f'{link("holidays", "/holidays/", "Holidays", "nav.holidays")}'
         f'{link("muhurtham", "/muhurtham/", "Muhurtham", "nav.muhurtham")}'
+        f'{link("search", "/search/", "Search", "nav.search")}'
         "</nav>"
         '<div class="header-tools">'
         f"{lang_toggle_html()}"
@@ -2245,6 +2507,57 @@ def day_html(
 """
 
 
+def search_body_html() -> str:
+    """Render the site-wide search page body (English default)."""
+    return (
+        f'<main class="search-page" data-search-page>'
+        f'<h1 data-i18n="search.title">Search · {YEAR}</h1>'
+        f'<p class="search-blurb" data-i18n="search.blurb">'
+        f"Find holidays, festivals, and Subha Muhurtham dates."
+        f"</p>"
+        f'<label class="visually-hidden" for="site-search-input" '
+        f'data-i18n="search.label">Search</label>'
+        f'<input type="search" id="site-search-input" class="search-input" '
+        f'data-site-search autocomplete="off" spellcheck="false" '
+        f'data-i18n-aria="search.aria" aria-label="Search the 2027 calendar" '
+        f'data-i18n-placeholder="search.placeholder" '
+        f'placeholder="Try pongal, deepavali, amavasai, muhurtham…">'
+        f'<p class="search-status" data-search-status data-i18n="search.loading">'
+        f"Loading search index…"
+        f"</p>"
+        f'<p class="search-empty" data-search-empty hidden data-i18n="search.empty">'
+        f"No matching dates."
+        f"</p>"
+        f'<div class="search-results" data-search-results></div>'
+        f"</main>\n"
+    )
+
+
+def search_html() -> str:
+    """Build the dedicated `/search/` page."""
+    header = site_header_html(active="search", daily_href="/", monthly_href="/monthly/")
+    head = shell_head(
+        title=f"நாள்மணி — தேடல் {YEAR} · NaalMani Search",
+        canonical=f"{SITE_ORIGIN}/search/",
+        description=(
+            "நாள்மணி · 2027 விடுமுறைகள், பண்டிகைகள், முகூர்த்தம் தேடல் / "
+            "Search 2027 holidays, festivals, and muhurtham dates"
+        ),
+        image_url=monthly_image_href("2027-01"),
+        image_width=MONTHLY_SHEET_SIZE[0],
+        image_height=MONTHLY_SHEET_SIZE[1],
+        image_alt="நாள்மணி மாதாந்திர தாள் — 2027-01",
+    )
+    return f"""{head}
+<body>
+{header}
+{search_body_html()}
+<script src="/assets/site.js"></script>
+</body>
+</html>
+"""
+
+
 def sitemap_xml() -> str:
     """Build a deterministic sitemap for every canonical HTML URL."""
     entries: list[tuple[str, str, str]] = [
@@ -2252,6 +2565,7 @@ def sitemap_xml() -> str:
         (f"{SITE_ORIGIN}/monthly/", "weekly", "0.8"),
         (f"{SITE_ORIGIN}/holidays/", "weekly", "0.8"),
         (f"{SITE_ORIGIN}/muhurtham/", "weekly", "0.8"),
+        (f"{SITE_ORIGIN}/search/", "weekly", "0.8"),
     ]
     for month_key in month_keys():
         entries.append((f"{SITE_ORIGIN}/monthly/{month_key}/", "monthly", "0.7"))
@@ -2448,11 +2762,17 @@ def build_web(
     )
 
     write_feeds(destination, documents)
+    write_search_index(destination, documents)
     write_pwa_assets(destination)
     offline_dir = destination / "offline"
     offline_dir.mkdir(parents=True, exist_ok=True)
     (offline_dir / "index.html").write_text(
         offline_html(), encoding="utf-8", newline="\n"
+    )
+    search_dir = destination / "search"
+    search_dir.mkdir(parents=True, exist_ok=True)
+    (search_dir / "index.html").write_text(
+        search_html(), encoding="utf-8", newline="\n"
     )
     (destination / "_headers").write_text(web_headers(), encoding="utf-8", newline="\n")
     (destination / "sitemap.xml").write_text(sitemap_xml(), encoding="utf-8", newline="\n")

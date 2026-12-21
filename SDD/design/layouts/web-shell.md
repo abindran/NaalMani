@@ -11,7 +11,8 @@ polish surfaces from `006` (site header, sheet action bar,
 English-default chrome and the `EN | தமிழ்` toggle from `011`
 land here; installable PWA manifest, icons, Install App control,
 service worker offline behavior, and `/offline/` from `013` land
-here. Follow [design source](../README.md) and
+here; festival / holiday / muhurtham search and `/search/` from
+`014` land here. Follow [design source](../README.md) and
 [DESIGN.md](../DESIGN.md).
 
 ## Tokens used
@@ -38,12 +39,14 @@ to all twelve months. Directory pages `/holidays/` and
 
 Every shell page defaults to **English UI chrome** with
 `html lang="en"` in committed HTML (works without JavaScript). A
-compact site header carries Daily | Monthly | Holidays | Muhurtham
-(Tamil: தினசரி | மாதாந்திரம் | விடுமுறைகள் | முகூர்த்தம்). Href
-rules and path-based active states follow `REQ-POLISH-005`. A
-segmented **EN | தமிழ்** language control (`REQ-I18N-002` / `003`)
-sits in the header bar — below the nav on narrow viewports, beside
-it on desktop — switches chrome via `data-i18n*` keys, persists
+compact site header carries Daily | Monthly | Holidays | Muhurtham |
+Search (Tamil: தினசரி | மாதாந்திரம் | விடுமுறைகள் | முகூர்த்தம் |
+தேடல்). Href rules and path-based active states follow
+`REQ-POLISH-005` plus `/search/` from `REQ-SEARCH-003`. A segmented
+**EN | தமிழ்** language control (`REQ-I18N-002` / `003`) sits in the
+header bar — below the nav on narrow viewports, beside it on
+desktop — switches chrome via `data-i18n*` keys (including
+`data-i18n-placeholder` for search fields), persists
 `naalmani.lang` on toggle click, and honors visit-scoped `?lang=`
 without rewriting storage. The header is additive to the existing
 Daily / Monthly **view toggle** on day and monthly pages (in-page
@@ -75,10 +78,16 @@ In Monthly view, local nav is previous month / month picker / next
 month for `2027-01`…`2027-12`. The image is `/monthly/2027-MM.webp`.
 
 Directory pages group entries by Gregorian month with filter tabs
-(holidays) or category pills (muhurtham). Filter chrome defaults to
-English and switches to Tamil with the language toggle; data-row
-festival and observance names stay Tamil. Filters are progressive
-enhancement; without JavaScript every entry stays visible.
+(holidays) or category pills (muhurtham). Each directory exposes an
+English-default search field that filters rows by Tamil titles and
+English/transliteration keywords in `data-search`, AND-combined with
+the active category filter; empty month blocks hide when no rows
+remain. Filter and search chrome default to English and switch to
+Tamil with the language toggle; data-row festival and observance
+names stay Tamil. Filters and search are progressive enhancement;
+without JavaScript every entry stays visible. Dedicated `/search/`
+loads `/assets/search-index-2027.json` and lists clickable result
+rows to `/YYYY-MM-DD/` across holidays, festivals, and muhurtham.
 
 Calendar sheet WebPs and the monthly PDF stay authentic Sivakasi
 Tamil and are never rewritten by the language toggle.
@@ -89,19 +98,21 @@ description, Open Graph, and Twitter Card tags, plus PWA tags:
 and apple-mobile-web-app capable/title. Daily pages use
 `/images/YYYY-MM-DD.webp` at the locked daily sheet size. Monthly
 pages use `/monthly/YYYY-MM.webp` at the locked monthly size. Root
-`/` uses `/images/2027-01-01.webp`. `/monthly/`, `/holidays/`, and
-`/muhurtham/` use `/monthly/2027-01.webp`. Root `/` also includes
-JSON-LD `WebSite`. The build writes deterministic `sitemap.xml`
-(every canonical HTML URL) and `robots.txt` (`Allow: /` plus the
-sitemap URL) at the site root, plus `manifest.webmanifest`,
-`sw.js`, PWA icons under `/assets/icons/`, and `/offline/`.
+`/` uses `/images/2027-01-01.webp`. `/monthly/`, `/holidays/`,
+`/muhurtham/`, and `/search/` use `/monthly/2027-01.webp`. Root `/`
+also includes JSON-LD `WebSite`. The build writes deterministic
+`sitemap.xml` (every canonical HTML URL, including `/search/`) and
+`robots.txt` (`Allow: /` plus the sitemap URL) at the site root,
+plus `manifest.webmanifest`, `sw.js`, PWA icons under
+`/assets/icons/`, `/offline/`, and `/assets/search-index-2027.json`.
 
 The header may show an **Install App** control only after
 `beforeinstallprompt`. The service worker precaches a light shell
-(`/`, `/monthly/`, `/holidays/`, `/muhurtham/`, `/offline/`, CSS,
-JS, manifest, icon-192), uses network-first HTML with `/offline/`
-fallback, and cache-first / SWR for visited static assets. It does
-not precache all daily WebPs or the monthly PDF on install.
+(`/`, `/monthly/`, `/holidays/`, `/muhurtham/`, `/search/`,
+`/offline/`, CSS, JS, search index, manifest, icon-192), uses
+network-first HTML with `/offline/` fallback, and cache-first /
+SWR for visited static assets including `.json`. It does not
+precache all daily WebPs or the monthly PDF on install.
 
 ## States
 

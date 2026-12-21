@@ -1,12 +1,14 @@
-var CACHE_NAME = "naalmani-v1-013";
+var CACHE_NAME = "naalmani-v1-014";
 var PRECACHE = [
   "/",
   "/monthly/",
   "/holidays/",
   "/muhurtham/",
+  "/search/",
   "/offline/",
   "/assets/site.css",
   "/assets/site.js",
+  "/assets/search-index-2027.json",
   "/manifest.webmanifest",
   "/assets/icons/icon-192.png"
 ];
@@ -46,7 +48,7 @@ function isNavigationRequest(request) {
 }
 
 function isStaticAsset(url) {
-  return /\.(?:webp|png|css|js|ics|woff2?|ttf|otf)(?:\?|$)/i.test(url.pathname) ||
+  return /\.(?:webp|png|css|js|json|ics|woff2?|ttf|otf)(?:\?|$)/i.test(url.pathname) ||
     url.pathname === "/manifest.webmanifest";
 }
 

@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import html
 from collections import defaultdict
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from datetime import date
 from pathlib import Path
 
@@ -52,6 +52,7 @@ class DirectoryEntry:
     kind: str
     label_ta: str
     month_key: str
+    search_text: str = field(default="", compare=False)
 
 
 def _esc(value: object) -> str:
@@ -70,6 +71,43 @@ def muhurtham_kind_for_icon_id(icon_id: str) -> str | None:
     return None
 
 
+def _tamil_parts(document: dict) -> tuple[str, str]:
+    tamil = document.get("tamil") or {}
+    month = str(tamil.get("month") or "").strip()
+    day_value = tamil.get("day")
+    day = "" if day_value is None else str(day_value).strip()
+    return month, day
+
+
+def _entry_keywords(
+    *,
+    document: dict,
+    iso: str,
+    category: str,
+    kind: str,
+    title_ta: str,
+    icon: dict,
+    details: str = "",
+) -> str:
+    from naalmani.search_index import build_keywords, search_blob
+
+    day = date.fromisoformat(iso)
+    tamil_month, tamil_day = _tamil_parts(document)
+    keywords = build_keywords(
+        iso=iso,
+        category=category,
+        kind=kind,
+        title_ta=title_ta,
+        english_label=(icon.get("english_label") or "").strip(),
+        icon_id=(icon.get("id") or "").strip(),
+        month_en=MONTH_EN[day.month],
+        tamil_month=tamil_month,
+        tamil_day=tamil_day,
+        details=details,
+    )
+    return search_blob(keywords)
+
+
 def extract_holiday_entries(documents: list[dict]) -> list[DirectoryEntry]:
     """Build sorted holiday/festival entries from day documents."""
     seen: set[tuple[str, str, str]] = set()
@@ -81,11 +119,14 @@ def extract_holiday_entries(documents: list[dict]) -> list[DirectoryEntry]:
             icon_id = icon.get("id") or ""
             label = (icon.get("tamil_label") or "").strip()
             kind: str | None = None
+            category = ""
             if icon_id == "govt_holiday_emblem":
                 kind = "govt"
+                category = "holiday"
                 label = label or "அரசு விடுமுறை"
             elif icon.get("render_tier") == "tier_3_festival":
                 kind = "festival"
+                category = "festival"
                 label = label or icon_id
             if kind is None:
                 continue
@@ -94,7 +135,20 @@ def extract_holiday_entries(documents: list[dict]) -> list[DirectoryEntry]:
                 continue
             seen.add(key)
             entries.append(
-                DirectoryEntry(iso=iso, kind=kind, label_ta=label, month_key=month_key)
+                DirectoryEntry(
+                    iso=iso,
+                    kind=kind,
+                    label_ta=label,
+                    month_key=month_key,
+                    search_text=_entry_keywords(
+                        document=document,
+                        iso=iso,
+                        category=category,
+                        kind=kind,
+                        title_ta=label,
+                        icon=icon,
+                    ),
+                )
             )
     return sorted(entries)
 
@@ -117,8 +171,27 @@ def extract_muhurtham_entries(documents: list[dict]) -> list[DirectoryEntry]:
             if key in seen:
                 continue
             seen.add(key)
+            details = ""
+            if kind == "suba_muhurtham":
+                from naalmani.ics_feeds import muhurtham_description
+
+                details = muhurtham_description(document)
             entries.append(
-                DirectoryEntry(iso=iso, kind=kind, label_ta=label, month_key=month_key)
+                DirectoryEntry(
+                    iso=iso,
+                    kind=kind,
+                    label_ta=label,
+                    month_key=month_key,
+                    search_text=_entry_keywords(
+                        document=document,
+                        iso=iso,
+                        category="muhurtham",
+                        kind=kind,
+                        title_ta=label,
+                        icon=icon,
+                        details=details,
+                    ),
+                )
             )
     return sorted(entries)
 
@@ -160,8 +233,10 @@ def _month_i18n_key(month_key: str) -> str:
 def _entry_row(entry: DirectoryEntry) -> str:
     day_href = f"/{entry.iso}/"
     month_href = f"/monthly/{entry.month_key}/"
+    search = _esc(entry.search_text)
     return (
-        f'<li class="dir-entry" data-kind="{_esc(entry.kind)}">'
+        f'<li class="dir-entry" data-kind="{_esc(entry.kind)}" '
+        f'data-search="{search}">'
         f'<a class="dir-date" href="{_esc(day_href)}">{_esc(entry.iso)}</a>'
         f'<span class="dir-label">{_esc(entry.label_ta)}</span>'
         f'<a class="dir-month" href="{_esc(month_href)}">{_esc(entry.month_key)}</a>'
@@ -183,6 +258,22 @@ def _month_sections(entries: list[DirectoryEntry]) -> list[str]:
     return sections
 
 
+def _dir_search_controls(*, placeholder: str, placeholder_key: str) -> str:
+    return (
+        f'<div class="dir-search">'
+        f'<label class="visually-hidden" for="dir-search-input" '
+        f'data-i18n="dir.search_label">Search</label>'
+        f'<input type="search" id="dir-search-input" class="dir-search-input" '
+        f'data-dir-search autocomplete="off" spellcheck="false" '
+        f'data-i18n-aria="dir.search_aria" aria-label="Search observances" '
+        f'data-i18n-placeholder="{_esc(placeholder_key)}" '
+        f'placeholder="{_esc(placeholder)}">'
+        f'<p class="dir-search-empty" data-dir-search-empty hidden '
+        f'data-i18n="dir.search_empty">No matching observances.</p>'
+        f"</div>"
+    )
+
+
 def holidays_body_html(
     entries: list[DirectoryEntry], *, pdf_cta: str = "", feeds_cta: str = ""
 ) -> str:
@@ -193,11 +284,16 @@ def holidays_body_html(
         for key, label, i18n in HOLIDAY_FILTERS
     )
     sections = _month_sections(entries)
+    search = _dir_search_controls(
+        placeholder="Search festivals and holidays",
+        placeholder_key="dir.search_placeholder_holidays",
+    )
     return (
         f'<div class="dir-page" data-dir="holidays">'
         f'<h1 data-i18n="dir.holidays_title">Holidays &amp; Festivals · {YEAR}</h1>'
         f"{pdf_cta}"
         f"{feeds_cta}"
+        f"{search}"
         f'<div class="dir-filters" role="tablist" data-i18n-aria="dir.filter_aria" '
         f'aria-label="Category">{filters}</div>'
         f'{"".join(sections)}'
@@ -219,12 +315,17 @@ def muhurtham_body_html(
             f'data-i18n="{_esc(i18n)}">{_esc(label_en)}</button>'
         )
     sections = _month_sections(entries)
+    search = _dir_search_controls(
+        placeholder="Search muhurtham and observances",
+        placeholder_key="dir.search_placeholder_muhurtham",
+    )
     return (
         f'<div class="dir-page" data-dir="muhurtham">'
         f'<h1 data-i18n="dir.muhurtham_title">'
         f"Subha Muhurtham &amp; Observances · {YEAR}</h1>"
         f"{pdf_cta}"
         f"{feeds_cta}"
+        f"{search}"
         f'<div class="dir-filters" role="tablist" data-i18n-aria="dir.filter_aria" '
         f'aria-label="Category">{"".join(pills)}</div>'
         f'{"".join(sections)}'

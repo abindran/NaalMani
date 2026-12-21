@@ -53,6 +53,12 @@
       "short_name": "Muhurtham",
       "url": "/muhurtham/",
       "description": "Open Subha Muhurtham dates"
+    },
+    {
+      "name": "Search",
+      "short_name": "Search",
+      "url": "/search/",
+      "description": "Search festivals, holidays, and muhurtham"
     }
   ]
 }

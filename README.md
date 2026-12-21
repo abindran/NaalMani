@@ -1,19 +1,36 @@
-# நாள்மணி
+# நாள்மணி · NaalMani
 
-Scrape a date from [tamildailycalendar.com](https://www.tamildailycalendar.com) and render a Tamil daily calendar sheet. Browse the committed 2027 daily site at [https://naalmani.uyil.org](https://naalmani.uyil.org).
+Sivakasi-style Tamil daily and monthly calendar sheets for **2027**, with an English-default web UI, Tamil (`தமிழ்`) chrome toggle, subscribeable calendar feeds, offline PWA, and instant festival search.
 
-The sheet is drawn as HTML and captured with headless Chrome, using Noto Sans Tamil so vowel signs and ligatures shape correctly. Colors, type sizes, and spacing come from `SDD/design/tokens/sheet.json`. The visual spec is `SDD/design/DESIGN.md`.
+[![CI](https://github.com/abindran/NaalMani/actions/workflows/ci.yml/badge.svg)](https://github.com/abindran/NaalMani/actions/workflows/ci.yml)
+[![License: AGPL-3.0](https://img.shields.io/badge/License-AGPL--3.0-blue.svg)](LICENSE)
 
-## Setup
+**Live site:** [https://naalmani.uyil.org](https://naalmani.uyil.org)
 
-Python 3.11 or newer, plus Chrome or Chromium, and the Noto fonts used for Tamil and the large date numbers:
+## Preview
 
-- `NotoSansTamil-Regular.ttf`
-- `NotoSansTamil-Bold.ttf`
-- `NotoSansDisplay-Bold.ttf`
-- `NotoSans-Regular.ttf`
+Daily sheet (Thai Pongal, 15 January 2027):
 
-On Debian or Ubuntu those are in `fonts-noto-core` (typically under `/usr/share/fonts/truetype/noto`). `NAALMANI_FONT_DIR` can point at another directory. `NAALMANI_CHROME` can point at the browser binary.
+![NaalMani daily sheet 2027-01-15](web/images/2027-01-15.webp)
+
+Monthly sheet (January 2027):
+
+![NaalMani monthly sheet 2027-01](web/monthly/2027-01.webp)
+
+## Features
+
+- **2027 daily sheets** — 365 Sivakasi-style tear-off pages at `/YYYY-MM-DD/`
+- **2027 monthly sheets** — 12 landscape wall sheets at `/monthly/YYYY-MM/`
+- **Printable PDF** — 12-page A4 landscape bundle at [`/downloads/naalmani-2027-monthly.pdf`](https://naalmani.uyil.org/downloads/naalmani-2027-monthly.pdf)
+- **English-default web UI** with live `EN | தமிழ்` i18n (calendar sheet art stays authentic Tamil)
+- **RFC 5545 `.ics` feeds** — holidays, festivals, Subha Muhurtham, and all-events under `/feeds/`
+- **Installable PWA** with offline support (`manifest.webmanifest` + `/sw.js`)
+- **Instant search** — Tamil + English/transliterated festival, holiday, and muhurtham search on `/holidays/`, `/muhurtham/`, and `/search/`
+- **Automated CI/CD** — GitHub Actions CI plus Cloudflare Workers Static Assets deploy
+
+## Quickstart
+
+Python 3.11+, Chrome/Chromium, and Noto fonts (`NotoSansTamil-Regular.ttf`, `NotoSansTamil-Bold.ttf`, `NotoSansDisplay-Bold.ttf`, `NotoSans-Regular.ttf`). On Debian/Ubuntu: `fonts-noto-core`. Optional: `NAALMANI_FONT_DIR`, `NAALMANI_CHROME`.
 
 ```bash
 python3 -m venv .venv
@@ -21,84 +38,55 @@ source .venv/bin/activate
 pip install -e .
 ```
 
-## Usage
+### Scrape and render
 
 ```bash
-# Structured JSON for 1 January 2027.
 naalmani scrape 2027-01-01 -o out/2027-01-01.json
-
-# Also check that the sheet JPEG is a real image (sends the site Referer).
-naalmani scrape 2027-01-01 --check-image -o out/2027-01-01.json
-
-# Scrape and render a sheet. Fields the site does not provide are left blank.
 naalmani sheet 2027-01-01 -o out/2027-01-01.png --json out/2027-01-01.json
-
-# Render a sheet JSON or a scrape JSON that you already have.
 naalmani render examples/1-1-2027.json -o out/1-1-2027.png
 ```
 
-`examples/1-1-2027.json` is a layout specimen transcribed from a published 1 January 2027 sheet. It fills every region so the layout can be checked. It is not a live scrape.
-
-Dates accept `YYYY-MM-DD`, `DD-MM-YYYY`, or `DD/MM/YYYY`.
-
-## What the site actually returns
-
-The daily page is `tamil_daily_calendar.php`. Its form is `method="get"` with `day`, `month` (zero-padded), `year`, and `Submit`. POST of the same fields returns the same document.
-
-For a requested date the response splits in two:
-
-1. **The sheet image follows the date.** The page embeds `{year}/{day}{month:02d}{year}.jpg`. 1 January 2027 is `2027/1012027.jpg`. 18 December 2026 is `2026/18122026.jpg`. The daywise and monthwise pages are galleries of those same files. A request for the JPEG without a `Referer` from `tamildailycalendar.com` is redirected to `NoHotLinking.jpg`. With that referer, the JPEG is returned.
-
-2. **The HTML panchangam table does not follow the date.** The table under the image is the server's current day. Checked with the requested date, yesterday, tomorrow, previous/next links, and POST, the heading stayed on the server's today while the image URL changed. The table and the image agree only when you ask for today.
-
-When the table matches, the scraper fills `panchangam` with:
-
-Date, Today, Nalla Neram, Gowri Nalla Neram, Raahu Kaalam, Yemagandam, Kuligai, Soolam, Parigaram, Chandirashtamam, Naal, Lagnam, Sun Rise, Sraardha Thithi, Thithi, Star, Subakariyam.
-
-When it does not match, those fields stay under `server_today` and `panchangam` is null. The renderer will not paint today's panchangam onto another day.
-
-These classic sheet regions are not in the HTML at all. They exist only inside the JPEG, when they exist: the daily quote, Hijri date, planetary longitudes, yoga, festival lines, karanam, the 12-house chart, and the twelve rasi palan lines. The rasi palan page is a set of images under `astro_images/` and is not parameterized by the requested date.
-
-Gregorian weekday and the Tamil spelling of the English month (`ஜனவரி`, not the solar month) are derived from the civil date so the header can still be labeled. The Tamil solar day, month, and year come only from the HTML table. Each scrape JSON repeats this in `limitations` and `coverage`.
-
-## Web site (2027)
-
-The static site under `web/` is pre-rendered from `data/2027/` and committed. Each day is `/YYYY-MM-DD/` and shows that day's print sheet as `/images/YYYY-MM-DD.webp` (built with the same `render.py` layout as PNG output). Root `/` redirects to the visitor’s local civil date when it is in 2027, otherwise the nearest 2027 day.
-
-`naalmani build-web` needs Chrome or Chromium and the Noto fonts (same as `naalmani render`), plus Pillow for WebP encoding.
+### Build the static site
 
 ```bash
-# Regenerate web/ HTML, assets, and all 365 sheet images, then commit web/.
+# Full rebuild (HTML + sheet WebPs; needs Chrome + fonts + Pillow)
 naalmani build-web
-
 # Or:
 python3 -m naalmani.web_build
 
-# HTML/assets only (keep existing web/images/):
+# HTML / CSS / JS / feeds / search index / PWA only (keep existing WebPs + PDF)
 python3 -m naalmani.web_build --skip-images
-
-# Parallel Chrome workers for sheet images (default: 2):
-python3 -m naalmani.web_build --workers 4
 ```
 
-`--skip-images` and `--workers` are flags on `python3 -m naalmani.web_build`, not on `naalmani build-web`.
-
-Deploy to Cloudflare Workers Static Assets (no Cloudflare build step):
+Serve or deploy from `web/` with Wrangler (`wrangler.jsonc`):
 
 ```bash
-wrangler deploy
+npx wrangler dev
+npx wrangler deploy
 ```
 
-`wrangler.jsonc` serves `web/` as `naalmani` on `naalmani.uyil.org`.
-
-## Tests
+### Tests and lint
 
 ```bash
-python -m unittest discover -s tests -v
+ruff check naalmani tests
+python3 -m unittest discover -s tests -v
+npx @google/design.md lint SDD/design/DESIGN.md
 ```
 
-Parser tests use saved HTML and do not touch the network. The PNG test runs only when Chrome and the Noto fonts are installed.
+## Project layout
+
+| Path | Role |
+| --- | --- |
+| `data/2027/` | Verified 2027 day JSON (source of truth for the site) |
+| `naalmani/` | Scraper, sheet renderer, web build, ICS, PWA, search index |
+| `web/` | Committed static site (HTML, assets, WebPs, PDF, feeds, SW) |
+| `tests/` | Unit tests tagged with requirement IDs |
+| `SDD/` | Specs, PRDs, design tokens, and agent workflow |
+| `SDD/design/DESIGN.md` | Visual / design.md source of truth |
+| `.github/workflows/` | CI and Cloudflare deploy |
+
+Product requirements and shipped contracts live under `SDD/prd/` and `SDD/specs/`. Start from `SDD/AI_ROOT.md` when changing behavior.
 
 ## License
 
-GNU AGPL v3. See `LICENSE`.
+GNU Affero General Public License v3.0. See [`LICENSE`](LICENSE).
