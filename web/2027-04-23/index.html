@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ta">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -28,7 +28,7 @@
 </head>
 
 <body>
-<nav class="site-header" aria-label="முதன்மை வழிசெலுத்தல்"><a class="site-header-link is-active" data-site-nav="daily" href="/2027-04-23/">தினசரி</a><a class="site-header-link" data-site-nav="monthly" href="/monthly/2027-04/">மாதாந்திரம்</a><a class="site-header-link" data-site-nav="holidays" href="/holidays/">விடுமுறைகள்</a><a class="site-header-link" data-site-nav="muhurtham" href="/muhurtham/">முகூர்த்தம்</a></nav>
+<div class="site-header-bar"><nav class="site-header" data-i18n-aria="nav.aria" aria-label="Main navigation"><a class="site-header-link is-active" data-site-nav="daily" data-i18n="nav.daily" href="/2027-04-23/">Daily</a><a class="site-header-link" data-site-nav="monthly" data-i18n="nav.monthly" href="/monthly/2027-04/">Monthly</a><a class="site-header-link" data-site-nav="holidays" data-i18n="nav.holidays" href="/holidays/">Holidays</a><a class="site-header-link" data-site-nav="muhurtham" data-i18n="nav.muhurtham" href="/muhurtham/">Muhurtham</a></nav><div class="lang-toggle" role="group" data-i18n-aria="lang.aria" aria-label="Language"><button type="button" class="lang-toggle-btn" data-lang="en" aria-pressed="true">EN</button><button type="button" class="lang-toggle-btn" data-lang="ta" aria-pressed="false">தமிழ்</button></div></div>
 <div
   class="page"
   data-page
@@ -43,14 +43,16 @@
   data-monthly-width="1800"
   data-monthly-height="1272"
 >
-  <div class="view-toggle" role="tablist" aria-label="காட்சி">
-    <button type="button" class="view-toggle-btn is-active" data-view-btn="daily">தினசரி</button>
-    <button type="button" class="view-toggle-btn" data-view-btn="monthly">மாதாந்திரம்</button>
+  <div class="view-toggle" role="tablist" data-i18n-aria="view.aria" aria-label="View">
+    <button type="button" class="view-toggle-btn is-active" data-view-btn="daily"
+      data-i18n="view.daily">Daily</button>
+    <button type="button" class="view-toggle-btn" data-view-btn="monthly"
+      data-i18n="view.monthly">Monthly</button>
   </div>
-  <nav class="nav nav-daily" aria-label="நாள் வழிசெலுத்தல்">
-    <a class="nav-link nav-prev" data-nav-prev href="/2027-04-22/">முன்</a>
+  <nav class="nav nav-daily" data-i18n-aria="aria.day_nav" aria-label="Day navigation">
+    <a class="nav-link nav-prev" data-nav-prev data-i18n="nav.prev" data-i18n-aria="aria.prev_day" aria-label="Previous day" href="/2027-04-22/">Prev</a>
     <div class="nav-date">
-      <label class="visually-hidden" for="day-picker">தேதி</label>
+      <label class="visually-hidden" for="day-picker" data-i18n="label.date">Date</label>
       <input
         class="date-picker"
         id="day-picker"
@@ -61,26 +63,32 @@
         value="2027-04-23"
       >
     </div>
-    <a class="nav-link nav-next" data-nav-next href="/2027-04-24/">பின்</a>
+    <a class="nav-link nav-next" data-nav-next data-i18n="nav.next" data-i18n-aria="aria.next_day" aria-label="Next day" href="/2027-04-24/">Next</a>
   </nav>
-  <nav class="nav nav-monthly" aria-label="மாத வழிசெலுத்தல்">
-    <a class="nav-link nav-prev" data-month-prev href="#">முன்</a>
+  <nav class="nav nav-monthly" data-i18n-aria="aria.month_nav" aria-label="Month navigation">
+    <a class="nav-link nav-prev" data-month-prev data-i18n="nav.prev"
+      data-i18n-aria="aria.prev_month" aria-label="Previous month" href="#">Prev</a>
     <div class="nav-date">
-      <label class="visually-hidden" for="month-picker">மாதம்</label>
+      <label class="visually-hidden" for="month-picker" data-i18n="label.month">Month</label>
       <select class="date-picker" id="month-picker" data-month-picker>
         <option value="2027-01">2027-01</option><option value="2027-02">2027-02</option><option value="2027-03">2027-03</option><option value="2027-04" selected>2027-04</option><option value="2027-05">2027-05</option><option value="2027-06">2027-06</option><option value="2027-07">2027-07</option><option value="2027-08">2027-08</option><option value="2027-09">2027-09</option><option value="2027-10">2027-10</option><option value="2027-11">2027-11</option><option value="2027-12">2027-12</option>
       </select>
     </div>
-    <a class="nav-link nav-next" data-month-next href="#">பின்</a>
+    <a class="nav-link nav-next" data-month-next data-i18n="nav.next"
+      data-i18n-aria="aria.next_month" aria-label="Next month" href="#">Next</a>
   </nav>
   <div class="sheet-actions">
-    <a class="sheet-action" data-sheet-download href="/images/2027-04-23.webp" download="naalmani-2027-04-23.webp">பதிவிறக்கு</a>
-    <button type="button" class="sheet-action" data-sheet-print>அச்சிடு</button>
-    <button type="button" class="sheet-action" data-sheet-share>பகிர்</button>
+    <a class="sheet-action" data-sheet-download data-i18n="action.download"
+      href="/images/2027-04-23.webp" download="naalmani-2027-04-23.webp">Download</a>
+    <button type="button" class="sheet-action" data-sheet-print
+      data-i18n="action.print">Print</button>
+    <button type="button" class="sheet-action" data-sheet-share
+      data-i18n="action.share">Share</button>
   </div>
-  <div class="share-toast" data-share-toast role="status" aria-live="polite">இணைப்பு நகலெடுக்கப்பட்டது</div>
-  <p class="fallback-cue" data-fallback-cue>
-    உள்ளூர் தேதி 2027-க்கு வெளியே உள்ளது · அருகிலுள்ள நாள் காட்டப்படுகிறது
+  <div class="share-toast" data-share-toast data-i18n="toast.link_copied"
+    role="status" aria-live="polite">Link copied</div>
+  <p class="fallback-cue" data-fallback-cue data-i18n="fallback.cue">
+    Local date is outside 2027 · Showing the nearest day
   </p>
   <figure class="sheet-frame">
     <img

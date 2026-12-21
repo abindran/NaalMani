@@ -1,7 +1,199 @@
 (function () {
+  var I18N = {
+    en: {
+      "nav.aria": "Main navigation",
+      "nav.daily": "Daily",
+      "nav.monthly": "Monthly",
+      "nav.holidays": "Holidays",
+      "nav.muhurtham": "Muhurtham",
+      "lang.aria": "Language",
+      "view.aria": "View",
+      "view.daily": "Daily",
+      "view.monthly": "Monthly",
+      "action.download": "Download",
+      "action.print": "Print",
+      "action.share": "Share",
+      "action.pdf": "Download 2027 PDF (12 Months)",
+      "toast.link_copied": "Link copied",
+      "nav.prev": "Prev",
+      "nav.next": "Next",
+      "aria.prev_day": "Previous day",
+      "aria.next_day": "Next day",
+      "aria.prev_month": "Previous month",
+      "aria.next_month": "Next month",
+      "aria.day_nav": "Day navigation",
+      "aria.month_nav": "Month navigation",
+      "label.date": "Date",
+      "label.month": "Month",
+      "fallback.cue": "Local date is outside 2027 · Showing the nearest day",
+      "root.title": "NaalMani",
+      "root.subtitle": "2027 Tamil calendar",
+      "root.open": "Open",
+      "root.noscript": "2027-01-01 day page",
+      "notfound.title": "Day not found",
+      "notfound.body": "This address is not in the 2027 calendar.",
+      "notfound.home": "Home",
+      "monthly.landing_title": "Monthly sheets · 2027",
+      "monthly.landing_redirect": "Sending you to your month…",
+      "monthly.landing_noscript": "Without JavaScript, pick a month:",
+      "dir.holidays_title": "Holidays & Festivals · 2027",
+      "dir.muhurtham_title": "Subha Muhurtham & Observances · 2027",
+      "dir.filter_aria": "Category",
+      "dir.filter.all": "All",
+      "dir.filter.govt": "Government Holidays",
+      "dir.filter.festival": "Festivals",
+      "dir.filter.suba_muhurtham": "Subha Muhurtham",
+      "dir.filter.amavasai": "Amavasai",
+      "dir.filter.pournami": "Pournami",
+      "dir.filter.pradosham": "Pradosham",
+      "dir.filter.ekadash": "Ekadasi",
+      "dir.filter.sashti": "Sashti",
+      "dir.filter.chathurthi": "Chathurthi",
+      "dir.filter.karthigai": "Karthigai",
+      "month.01": "January 2027",
+      "month.02": "February 2027",
+      "month.03": "March 2027",
+      "month.04": "April 2027",
+      "month.05": "May 2027",
+      "month.06": "June 2027",
+      "month.07": "July 2027",
+      "month.08": "August 2027",
+      "month.09": "September 2027",
+      "month.10": "October 2027",
+      "month.11": "November 2027",
+      "month.12": "December 2027"
+    },
+    ta: {
+      "nav.aria": "முதன்மை வழிசெலுத்தல்",
+      "nav.daily": "தினசரி",
+      "nav.monthly": "மாதாந்திரம்",
+      "nav.holidays": "விடுமுறைகள்",
+      "nav.muhurtham": "முகூர்த்தம்",
+      "lang.aria": "மொழி",
+      "view.aria": "காட்சி",
+      "view.daily": "தினசரி",
+      "view.monthly": "மாதாந்திரம்",
+      "action.download": "பதிவிறக்கு",
+      "action.print": "அச்சிடு",
+      "action.share": "பகிர்",
+      "action.pdf": "2027 PDF பதிவிறக்கு (12 மாதங்கள்)",
+      "toast.link_copied": "இணைப்பு நகலெடுக்கப்பட்டது",
+      "nav.prev": "முன்",
+      "nav.next": "பின்",
+      "aria.prev_day": "முந்தைய நாள்",
+      "aria.next_day": "அடுத்த நாள்",
+      "aria.prev_month": "முந்தைய மாதம்",
+      "aria.next_month": "அடுத்த மாதம்",
+      "aria.day_nav": "நாள் வழிசெலுத்தல்",
+      "aria.month_nav": "மாத வழிசெலுத்தல்",
+      "label.date": "தேதி",
+      "label.month": "மாதம்",
+      "fallback.cue": "உள்ளூர் தேதி 2027-க்கு வெளியே உள்ளது · அருகிலுள்ள நாள் காட்டப்படுகிறது",
+      "root.title": "நாள்மணி",
+      "root.subtitle": "2027 தமிழ் நாட்காட்டி",
+      "root.open": "தொடங்க",
+      "root.noscript": "2027-01-01 நாள் பக்கம்",
+      "notfound.title": "நாள் கிடைக்கவில்லை",
+      "notfound.body": "2027 நாட்காட்டியில் இந்த முகவரி இல்லை.",
+      "notfound.home": "முகப்பு",
+      "monthly.landing_title": "மாதாந்திர தாள்கள் · 2027",
+      "monthly.landing_redirect": "உங்கள் மாதத்திற்கு அனுப்பப்படுகிறது…",
+      "monthly.landing_noscript": "JavaScript இல்லாமல் ஒரு மாதத்தைத் தேர்ந்தெடுக்கவும்:",
+      "dir.holidays_title": "விடுமுறைகள் & பண்டிகைகள் · 2027",
+      "dir.muhurtham_title": "சுபமுகூர்த்தம் & விரதங்கள் · 2027",
+      "dir.filter_aria": "வகை",
+      "dir.filter.all": "அனைத்தும்",
+      "dir.filter.govt": "அரசு விடுமுறை",
+      "dir.filter.festival": "பண்டிகைகள்",
+      "dir.filter.suba_muhurtham": "சுபமுகூர்த்தம்",
+      "dir.filter.amavasai": "அமாவாசை",
+      "dir.filter.pournami": "பௌர்ணமி",
+      "dir.filter.pradosham": "பிரதோஷம்",
+      "dir.filter.ekadash": "ஏகாதசி",
+      "dir.filter.sashti": "சஷ்டி",
+      "dir.filter.chathurthi": "சதுர்த்தி",
+      "dir.filter.karthigai": "கார்த்திகை",
+      "month.01": "ஜனவரி 2027",
+      "month.02": "பிப்ரவரி 2027",
+      "month.03": "மார்ச் 2027",
+      "month.04": "ஏப்ரல் 2027",
+      "month.05": "மே 2027",
+      "month.06": "ஜூன் 2027",
+      "month.07": "ஜூலை 2027",
+      "month.08": "ஆகஸ்ட் 2027",
+      "month.09": "செப்டம்பர் 2027",
+      "month.10": "அக்டோபர் 2027",
+      "month.11": "நவம்பர் 2027",
+      "month.12": "டிசம்பர் 2027"
+    }
+  };
+
+  var LANG_KEY = "naalmani.lang";
+  var params = new URLSearchParams(window.location.search);
+
+  function normalizeLang(value) {
+    return value === "ta" || value === "en" ? value : null;
+  }
+
+  function resolveLang() {
+    var fromQuery = normalizeLang(params.get("lang"));
+    if (fromQuery) return fromQuery;
+    try {
+      var stored = normalizeLang(window.localStorage.getItem(LANG_KEY));
+      if (stored) return stored;
+    } catch (err) {}
+    return "en";
+  }
+
+  function persistLang(lang) {
+    try {
+      window.localStorage.setItem(LANG_KEY, lang);
+    } catch (err) {}
+  }
+
+  function applyLang(lang, persist) {
+    var next = normalizeLang(lang) || "en";
+    var dict = I18N[next] || I18N.en;
+    document.documentElement.lang = next;
+    document.querySelectorAll("[data-i18n]").forEach(function (el) {
+      var key = el.getAttribute("data-i18n");
+      if (key && Object.prototype.hasOwnProperty.call(dict, key)) {
+        el.textContent = dict[key];
+      }
+    });
+    document.querySelectorAll("[data-i18n-aria]").forEach(function (el) {
+      var key = el.getAttribute("data-i18n-aria");
+      if (key && Object.prototype.hasOwnProperty.call(dict, key)) {
+        el.setAttribute("aria-label", dict[key]);
+      }
+    });
+    document.querySelectorAll("[data-i18n-title]").forEach(function (el) {
+      var key = el.getAttribute("data-i18n-title");
+      if (key && Object.prototype.hasOwnProperty.call(dict, key)) {
+        el.setAttribute("title", dict[key]);
+      }
+    });
+    document.querySelectorAll("[data-lang]").forEach(function (btn) {
+      var pressed = btn.getAttribute("data-lang") === next;
+      btn.setAttribute("aria-pressed", pressed ? "true" : "false");
+    });
+    if (persist) {
+      persistLang(next);
+    }
+    return next;
+  }
+
+  var queryLang = normalizeLang(params.get("lang"));
+  applyLang(resolveLang(), !queryLang);
+
+  document.querySelectorAll("[data-lang]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      applyLang(btn.getAttribute("data-lang"), true);
+    });
+  });
+
   var page = document.querySelector("[data-page]");
   var cue = document.querySelector("[data-fallback-cue]");
-  var params = new URLSearchParams(window.location.search);
   if (cue && params.get("fallback") === "1") {
     cue.classList.add("is-visible");
   }

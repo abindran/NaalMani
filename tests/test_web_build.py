@@ -81,7 +81,7 @@ def _webp_size(path: Path) -> tuple[int, int]:
 def _assert_day_image_page(test: unittest.TestCase, iso: str, html: str) -> None:
     width, height = _sheet_size()
     document = _load_day(iso)
-    test.assertIn('lang="ta"', html)
+    test.assertIn('lang="en"', html)
     test.assertIn(f'src="{image_href(iso)}"', html)
     test.assertIn(f'width="{width}"', html)
     test.assertIn(f'height="{height}"', html)
@@ -249,8 +249,9 @@ def test_image_markup_and_alt(self):
     self.assertIn(f'height="{height}"', html)
     self.assertIn("NaalMani daily calendar sheet for 2027-01-01", html)
     self.assertIn("நாள்மணி நாட்காட்டி", html)
-    self.assertIn("தினசரி", html)
-    self.assertIn("மாதாந்திரம்", html)
+    self.assertIn("Daily", html)
+    self.assertIn("Monthly", html)
+    self.assertIn("data-i18n=\"view.daily\"", html)
     self.assertNotIn("None", html)
 
 

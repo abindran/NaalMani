@@ -55,7 +55,8 @@ def monthly_landing_redirect(self):
     self.assertIn("/monthly/2027-06/", html)
     for month in range(1, 13):
         self.assertIn(f'href="/monthly/2027-{month:02d}/"', html)
-    self.assertIn("விடுமுறைகள்", html)
+    self.assertIn("Holidays", html)
+    self.assertIn("data-i18n=\"nav.holidays\"", html)
 
 
 def action_bar_daily(self):
@@ -73,10 +74,11 @@ def action_bar_daily(self):
     self.assertIn('href="/images/2027-01-01.webp"', html)
     self.assertIn("data-sheet-print", html)
     self.assertIn("data-sheet-share", html)
-    self.assertIn("பதிவிறக்கு", html)
-    self.assertIn("அச்சிடு", html)
-    self.assertIn("பகிர்", html)
-    self.assertIn("இணைப்பு நகலெடுக்கப்பட்டது", html)
+    self.assertIn("Download", html)
+    self.assertIn("Print", html)
+    self.assertIn("Share", html)
+    self.assertIn("Link copied", html)
+    self.assertIn("data-i18n=\"action.download\"", html)
     self.assertIn('data-print="portrait"', html)
     self.assertIn('href="/2027-01-01/"', html)
     self.assertIn('href="/monthly/2027-01/"', html)
@@ -120,7 +122,8 @@ def holiday_extraction(self):
     self.assertIn('href="/2027-01-01/"', body)
     self.assertIn('href="/monthly/2027-01/"', body)
     self.assertIn("அரசு விடுமுறை", body)
-    self.assertIn("பண்டிகைகள்", body)
+    self.assertIn("Festivals", body)
+    self.assertIn("data-i18n=\"dir.filter.festival\"", body)
     once = holidays_body_html(entries)
     twice = holidays_body_html(entries)
     self.assertEqual(once, twice)
@@ -136,6 +139,8 @@ def muhurtham_extraction(self):
     body = muhurtham_body_html(entries)
     self.assertIn('href="/2027-08-20/"', body)
     self.assertIn('href="/monthly/2027-08/"', body)
+    self.assertIn("Subha Muhurtham", body)
+    self.assertIn("data-i18n=\"dir.filter.suba_muhurtham\"", body)
     self.assertIn("சுபமுகூர்த்தம்", body)
     self.assertIn("அமாவாசை", body)
     self.assertEqual(muhurtham_body_html(entries), muhurtham_body_html(entries))
@@ -145,11 +150,13 @@ def header_nav_shell_pages(self):
     root = root_html()
     missing = not_found_html()
     for html in (root, missing):
-        self.assertIn("தினசரி", html)
-        self.assertIn("மாதாந்திரம்", html)
+        self.assertIn("Daily", html)
+        self.assertIn("Monthly", html)
+        self.assertIn("data-i18n=\"nav.daily\"", html)
         self.assertIn('href="/holidays/"', html)
         self.assertIn('href="/muhurtham/"', html)
         self.assertIn('href="/monthly/"', html)
+        self.assertIn("lang-toggle", html)
     holidays = directory_page_html(
         title="t",
         canonical_path="/holidays/",
@@ -168,8 +175,10 @@ def header_nav_shell_pages(self):
         monthly_width=1800,
         monthly_height=1272,
     )
-    self.assertIn('data-site-nav="daily" href="/2027-06-15/"', day)
-    self.assertIn('data-site-nav="monthly" href="/monthly/2027-06/"', day)
+    self.assertIn('data-site-nav="daily"', day)
+    self.assertIn('href="/2027-06-15/"', day)
+    self.assertIn('data-site-nav="monthly"', day)
+    self.assertIn('href="/monthly/2027-06/"', day)
     self.assertIn('data-view-btn="daily"', day)
     self.assertIn('data-view-btn="monthly"', day)
     month = month_html(
@@ -179,8 +188,10 @@ def header_nav_shell_pages(self):
         monthly_width=1800,
         monthly_height=1272,
     )
-    self.assertIn('data-site-nav="daily" href="/2027-06-01/"', month)
-    self.assertIn('data-site-nav="monthly" href="/monthly/2027-06/"', month)
+    self.assertIn('data-site-nav="daily"', month)
+    self.assertIn('href="/2027-06-01/"', month)
+    self.assertIn('data-site-nav="monthly"', month)
+    self.assertIn('href="/monthly/2027-06/"', month)
     self.assertIn('data-view-btn="daily"', month)
 
 

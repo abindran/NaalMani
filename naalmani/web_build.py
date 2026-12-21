@@ -197,14 +197,21 @@ a {{
   padding: var(--space-webPad);
 }}
 
+.site-header-bar {{
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--space-webHeaderGap);
+  margin: 0 0 var(--space-webGap);
+  padding: var(--space-webHeaderPadY) var(--space-webHeaderPadX);
+}}
+
 .site-header {{
   display: grid;
   grid-template-columns: 1fr 1fr;
   justify-content: center;
   align-items: stretch;
   gap: var(--space-webHeaderGap);
-  margin: 0 0 var(--space-webGap);
-  padding: var(--space-webHeaderPadY) var(--space-webHeaderPadX);
 }}
 
 .site-header-link {{
@@ -233,6 +240,48 @@ a {{
 .site-header-link:focus-visible {{
   outline: var(--space-webLine) solid var(--color-templeGreen);
   outline-offset: var(--space-webGapSm);
+}}
+
+.lang-toggle {{
+  display: inline-flex;
+  align-self: center;
+  flex-shrink: 0;
+  border: var(--space-webLine) solid var(--color-primary);
+  border-radius: var(--radius-webSm);
+  overflow: hidden;
+  background: var(--color-surface);
+}}
+
+.lang-toggle-btn {{
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--space-webNavMin);
+  padding: var(--space-webHeaderLinkPadY) var(--space-webHeaderLinkPadX);
+  border: 0;
+  border-right: var(--space-webLine) solid var(--color-primary);
+  background: var(--color-surface);
+  color: var(--color-primary);
+  font-family: var(--font-tamil), var(--font-latin), var(--font-generic);
+  font-size: var(--size-webHeader);
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}}
+
+.lang-toggle-btn:last-child {{
+  border-right: 0;
+}}
+
+.lang-toggle-btn[aria-pressed="true"] {{
+  color: var(--color-templeGreen);
+  background: var(--color-paper);
+}}
+
+.lang-toggle-btn:focus-visible {{
+  outline: var(--space-webLine) solid var(--color-templeGreen);
+  outline-offset: calc(var(--space-webGapSm) * -1);
+  z-index: 1;
 }}
 
 .view-toggle {{
@@ -586,6 +635,13 @@ a {{
     padding: var(--space-webFramePadLg);
   }}
 
+  .site-header-bar {{
+    flex-direction: row;
+    flex-wrap: nowrap;
+    align-items: center;
+    justify-content: center;
+  }}
+
   .site-header {{
     display: flex;
     flex-wrap: nowrap;
@@ -595,10 +651,16 @@ a {{
   .site-header-link {{
     flex: 0 0 auto;
   }}
+
+  .lang-toggle {{
+    align-self: center;
+  }}
 }}
 
 @media print {{
+  .site-header-bar,
   .site-header,
+  .lang-toggle,
   .view-toggle,
   .nav,
   .sheet-actions,
@@ -676,9 +738,201 @@ a {{
 def site_js() -> str:
     """Build the shared day/month page script."""
     return """(function () {
+  var I18N = {
+    en: {
+      "nav.aria": "Main navigation",
+      "nav.daily": "Daily",
+      "nav.monthly": "Monthly",
+      "nav.holidays": "Holidays",
+      "nav.muhurtham": "Muhurtham",
+      "lang.aria": "Language",
+      "view.aria": "View",
+      "view.daily": "Daily",
+      "view.monthly": "Monthly",
+      "action.download": "Download",
+      "action.print": "Print",
+      "action.share": "Share",
+      "action.pdf": "Download 2027 PDF (12 Months)",
+      "toast.link_copied": "Link copied",
+      "nav.prev": "Prev",
+      "nav.next": "Next",
+      "aria.prev_day": "Previous day",
+      "aria.next_day": "Next day",
+      "aria.prev_month": "Previous month",
+      "aria.next_month": "Next month",
+      "aria.day_nav": "Day navigation",
+      "aria.month_nav": "Month navigation",
+      "label.date": "Date",
+      "label.month": "Month",
+      "fallback.cue": "Local date is outside 2027 · Showing the nearest day",
+      "root.title": "NaalMani",
+      "root.subtitle": "2027 Tamil calendar",
+      "root.open": "Open",
+      "root.noscript": "2027-01-01 day page",
+      "notfound.title": "Day not found",
+      "notfound.body": "This address is not in the 2027 calendar.",
+      "notfound.home": "Home",
+      "monthly.landing_title": "Monthly sheets · 2027",
+      "monthly.landing_redirect": "Sending you to your month…",
+      "monthly.landing_noscript": "Without JavaScript, pick a month:",
+      "dir.holidays_title": "Holidays & Festivals · 2027",
+      "dir.muhurtham_title": "Subha Muhurtham & Observances · 2027",
+      "dir.filter_aria": "Category",
+      "dir.filter.all": "All",
+      "dir.filter.govt": "Government Holidays",
+      "dir.filter.festival": "Festivals",
+      "dir.filter.suba_muhurtham": "Subha Muhurtham",
+      "dir.filter.amavasai": "Amavasai",
+      "dir.filter.pournami": "Pournami",
+      "dir.filter.pradosham": "Pradosham",
+      "dir.filter.ekadash": "Ekadasi",
+      "dir.filter.sashti": "Sashti",
+      "dir.filter.chathurthi": "Chathurthi",
+      "dir.filter.karthigai": "Karthigai",
+      "month.01": "January 2027",
+      "month.02": "February 2027",
+      "month.03": "March 2027",
+      "month.04": "April 2027",
+      "month.05": "May 2027",
+      "month.06": "June 2027",
+      "month.07": "July 2027",
+      "month.08": "August 2027",
+      "month.09": "September 2027",
+      "month.10": "October 2027",
+      "month.11": "November 2027",
+      "month.12": "December 2027"
+    },
+    ta: {
+      "nav.aria": "முதன்மை வழிசெலுத்தல்",
+      "nav.daily": "தினசரி",
+      "nav.monthly": "மாதாந்திரம்",
+      "nav.holidays": "விடுமுறைகள்",
+      "nav.muhurtham": "முகூர்த்தம்",
+      "lang.aria": "மொழி",
+      "view.aria": "காட்சி",
+      "view.daily": "தினசரி",
+      "view.monthly": "மாதாந்திரம்",
+      "action.download": "பதிவிறக்கு",
+      "action.print": "அச்சிடு",
+      "action.share": "பகிர்",
+      "action.pdf": "2027 PDF பதிவிறக்கு (12 மாதங்கள்)",
+      "toast.link_copied": "இணைப்பு நகலெடுக்கப்பட்டது",
+      "nav.prev": "முன்",
+      "nav.next": "பின்",
+      "aria.prev_day": "முந்தைய நாள்",
+      "aria.next_day": "அடுத்த நாள்",
+      "aria.prev_month": "முந்தைய மாதம்",
+      "aria.next_month": "அடுத்த மாதம்",
+      "aria.day_nav": "நாள் வழிசெலுத்தல்",
+      "aria.month_nav": "மாத வழிசெலுத்தல்",
+      "label.date": "தேதி",
+      "label.month": "மாதம்",
+      "fallback.cue": "உள்ளூர் தேதி 2027-க்கு வெளியே உள்ளது · அருகிலுள்ள நாள் காட்டப்படுகிறது",
+      "root.title": "நாள்மணி",
+      "root.subtitle": "2027 தமிழ் நாட்காட்டி",
+      "root.open": "தொடங்க",
+      "root.noscript": "2027-01-01 நாள் பக்கம்",
+      "notfound.title": "நாள் கிடைக்கவில்லை",
+      "notfound.body": "2027 நாட்காட்டியில் இந்த முகவரி இல்லை.",
+      "notfound.home": "முகப்பு",
+      "monthly.landing_title": "மாதாந்திர தாள்கள் · 2027",
+      "monthly.landing_redirect": "உங்கள் மாதத்திற்கு அனுப்பப்படுகிறது…",
+      "monthly.landing_noscript": "JavaScript இல்லாமல் ஒரு மாதத்தைத் தேர்ந்தெடுக்கவும்:",
+      "dir.holidays_title": "விடுமுறைகள் & பண்டிகைகள் · 2027",
+      "dir.muhurtham_title": "சுபமுகூர்த்தம் & விரதங்கள் · 2027",
+      "dir.filter_aria": "வகை",
+      "dir.filter.all": "அனைத்தும்",
+      "dir.filter.govt": "அரசு விடுமுறை",
+      "dir.filter.festival": "பண்டிகைகள்",
+      "dir.filter.suba_muhurtham": "சுபமுகூர்த்தம்",
+      "dir.filter.amavasai": "அமாவாசை",
+      "dir.filter.pournami": "பௌர்ணமி",
+      "dir.filter.pradosham": "பிரதோஷம்",
+      "dir.filter.ekadash": "ஏகாதசி",
+      "dir.filter.sashti": "சஷ்டி",
+      "dir.filter.chathurthi": "சதுர்த்தி",
+      "dir.filter.karthigai": "கார்த்திகை",
+      "month.01": "ஜனவரி 2027",
+      "month.02": "பிப்ரவரி 2027",
+      "month.03": "மார்ச் 2027",
+      "month.04": "ஏப்ரல் 2027",
+      "month.05": "மே 2027",
+      "month.06": "ஜூன் 2027",
+      "month.07": "ஜூலை 2027",
+      "month.08": "ஆகஸ்ட் 2027",
+      "month.09": "செப்டம்பர் 2027",
+      "month.10": "அக்டோபர் 2027",
+      "month.11": "நவம்பர் 2027",
+      "month.12": "டிசம்பர் 2027"
+    }
+  };
+
+  var LANG_KEY = "naalmani.lang";
+  var params = new URLSearchParams(window.location.search);
+
+  function normalizeLang(value) {
+    return value === "ta" || value === "en" ? value : null;
+  }
+
+  function resolveLang() {
+    var fromQuery = normalizeLang(params.get("lang"));
+    if (fromQuery) return fromQuery;
+    try {
+      var stored = normalizeLang(window.localStorage.getItem(LANG_KEY));
+      if (stored) return stored;
+    } catch (err) {}
+    return "en";
+  }
+
+  function persistLang(lang) {
+    try {
+      window.localStorage.setItem(LANG_KEY, lang);
+    } catch (err) {}
+  }
+
+  function applyLang(lang, persist) {
+    var next = normalizeLang(lang) || "en";
+    var dict = I18N[next] || I18N.en;
+    document.documentElement.lang = next;
+    document.querySelectorAll("[data-i18n]").forEach(function (el) {
+      var key = el.getAttribute("data-i18n");
+      if (key && Object.prototype.hasOwnProperty.call(dict, key)) {
+        el.textContent = dict[key];
+      }
+    });
+    document.querySelectorAll("[data-i18n-aria]").forEach(function (el) {
+      var key = el.getAttribute("data-i18n-aria");
+      if (key && Object.prototype.hasOwnProperty.call(dict, key)) {
+        el.setAttribute("aria-label", dict[key]);
+      }
+    });
+    document.querySelectorAll("[data-i18n-title]").forEach(function (el) {
+      var key = el.getAttribute("data-i18n-title");
+      if (key && Object.prototype.hasOwnProperty.call(dict, key)) {
+        el.setAttribute("title", dict[key]);
+      }
+    });
+    document.querySelectorAll("[data-lang]").forEach(function (btn) {
+      var pressed = btn.getAttribute("data-lang") === next;
+      btn.setAttribute("aria-pressed", pressed ? "true" : "false");
+    });
+    if (persist) {
+      persistLang(next);
+    }
+    return next;
+  }
+
+  var queryLang = normalizeLang(params.get("lang"));
+  applyLang(resolveLang(), !queryLang);
+
+  document.querySelectorAll("[data-lang]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      applyLang(btn.getAttribute("data-lang"), true);
+    });
+  });
+
   var page = document.querySelector("[data-page]");
   var cue = document.querySelector("[data-fallback-cue]");
-  var params = new URLSearchParams(window.location.search);
   if (cue && params.get("fallback") === "1") {
     cue.classList.add("is-visible");
   }
@@ -981,40 +1235,56 @@ def site_js() -> str:
 """
 
 
+def lang_toggle_html() -> str:
+    """Build the EN | தமிழ் segmented language control."""
+    return (
+        '<div class="lang-toggle" role="group" data-i18n-aria="lang.aria" '
+        'aria-label="Language">'
+        '<button type="button" class="lang-toggle-btn" data-lang="en" '
+        'aria-pressed="true">EN</button>'
+        '<button type="button" class="lang-toggle-btn" data-lang="ta" '
+        'aria-pressed="false">தமிழ்</button>'
+        "</div>"
+    )
+
+
 def site_header_html(
     *,
     active: str,
     daily_href: str,
     monthly_href: str,
 ) -> str:
-    """Build the four-link site header nav."""
+    """Build the four-link site header nav with language toggle."""
 
-    def link(section: str, href: str, label: str) -> str:
+    def link(section: str, href: str, label: str, i18n_key: str) -> str:
         classes = "site-header-link is-active" if section == active else "site-header-link"
         return (
             f'<a class="{classes}" data-site-nav="{_esc(section)}" '
-            f'href="{_esc(href)}">{_esc(label)}</a>'
+            f'data-i18n="{_esc(i18n_key)}" href="{_esc(href)}">{_esc(label)}</a>'
         )
 
     return (
-        '<nav class="site-header" aria-label="முதன்மை வழிசெலுத்தல்">'
-        f'{link("daily", daily_href, "தினசரி")}'
-        f'{link("monthly", monthly_href, "மாதாந்திரம்")}'
-        f'{link("holidays", "/holidays/", "விடுமுறைகள்")}'
-        f'{link("muhurtham", "/muhurtham/", "முகூர்த்தம்")}'
+        '<div class="site-header-bar">'
+        '<nav class="site-header" data-i18n-aria="nav.aria" aria-label="Main navigation">'
+        f'{link("daily", daily_href, "Daily", "nav.daily")}'
+        f'{link("monthly", monthly_href, "Monthly", "nav.monthly")}'
+        f'{link("holidays", "/holidays/", "Holidays", "nav.holidays")}'
+        f'{link("muhurtham", "/muhurtham/", "Muhurtham", "nav.muhurtham")}'
         "</nav>"
+        f"{lang_toggle_html()}"
+        "</div>"
     )
 
 
 PDF_HREF = "/downloads/naalmani-2027-monthly.pdf"
 PDF_DOWNLOAD_NAME = "naalmani-2027-monthly.pdf"
-PDF_LABEL = "2027 PDF பதிவிறக்கு (12 மாதங்கள்)"
+PDF_LABEL = "Download 2027 PDF (12 Months)"
 
 
 def pdf_download_anchor(*, class_name: str = "sheet-action sheet-action-pdf") -> str:
     """Build the committed 2027 monthly PDF download anchor."""
     return (
-        f'<a class="{_esc(class_name)}" data-pdf-download '
+        f'<a class="{_esc(class_name)}" data-pdf-download data-i18n="action.pdf" '
         f'href="{_esc(PDF_HREF)}" download="{_esc(PDF_DOWNLOAD_NAME)}">'
         f"{_esc(PDF_LABEL)}</a>"
     )
@@ -1033,11 +1303,15 @@ def sheet_actions_html(*, href: str, download_name: str, include_pdf: bool = Fal
     """Build Download / Print / Share controls for a sheet page."""
     pdf_control = f"\n    {pdf_download_anchor()}" if include_pdf else ""
     return f"""  <div class="sheet-actions">
-    <a class="sheet-action" data-sheet-download href="{_esc(href)}" download="{_esc(download_name)}">பதிவிறக்கு</a>
-    <button type="button" class="sheet-action" data-sheet-print>அச்சிடு</button>
-    <button type="button" class="sheet-action" data-sheet-share>பகிர்</button>{pdf_control}
+    <a class="sheet-action" data-sheet-download data-i18n="action.download"
+      href="{_esc(href)}" download="{_esc(download_name)}">Download</a>
+    <button type="button" class="sheet-action" data-sheet-print
+      data-i18n="action.print">Print</button>
+    <button type="button" class="sheet-action" data-sheet-share
+      data-i18n="action.share">Share</button>{pdf_control}
   </div>
-  <div class="share-toast" data-share-toast role="status" aria-live="polite">இணைப்பு நகலெடுக்கப்பட்டது</div>
+  <div class="share-toast" data-share-toast data-i18n="toast.link_copied"
+    role="status" aria-live="polite">Link copied</div>
 """
 
 
@@ -1178,7 +1452,7 @@ def shell_head(
             f'<script type="application/ld+json">{json_ld}</script>\n'
         )
     return f"""<!DOCTYPE html>
-<html lang="ta">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -1255,13 +1529,14 @@ def root_html() -> str:
 <body>
 {header}
 <main class="root-card">
-  <h1>நாள்மணி</h1>
-  <p>2027 தமிழ் நாட்காட்டி</p>
+  <h1 data-i18n="root.title">NaalMani</h1>
+  <p data-i18n="root.subtitle">2027 Tamil calendar</p>
   <noscript>
-    <p><a href="/2027-01-01/">2027-01-01 நாள் பக்கம்</a></p>
+    <p><a href="/2027-01-01/" data-i18n="root.noscript">2027-01-01 day page</a></p>
   </noscript>
-  <p><a href="/2027-01-01/">தொடங்க / Open</a></p>
+  <p><a href="/2027-01-01/" data-i18n="root.open">Open</a></p>
 </main>
+<script src="/assets/site.js"></script>
 </body>
 </html>
 """
@@ -1271,7 +1546,7 @@ def not_found_html() -> str:
     """Build ``404.html``."""
     header = site_header_html(active="daily", daily_href="/", monthly_href="/monthly/")
     return f"""{shell_head(
-        title="நாள்மணி — கிடைக்கவில்லை",
+        title="NaalMani — Not found",
         canonical=f"{SITE_ORIGIN}/",
         description="Page not found",
         image_url=image_href("2027-01-01"),
@@ -1282,10 +1557,11 @@ def not_found_html() -> str:
 <body>
 {header}
 <main class="not-found">
-  <h1>நாள் கிடைக்கவில்லை</h1>
-  <p>2027 நாட்காட்டியில் இந்த முகவரி இல்லை.</p>
-  <p><a href="/">முகப்பு</a></p>
+  <h1 data-i18n="notfound.title">Day not found</h1>
+  <p data-i18n="notfound.body">This address is not in the 2027 calendar.</p>
+  <p><a href="/" data-i18n="notfound.home">Home</a></p>
 </main>
+<script src="/assets/site.js"></script>
 </body>
 </html>
 """
@@ -1331,15 +1607,16 @@ def monthly_landing_html() -> str:
 <body>
 {header}
 <main class="monthly-landing">
-  <h1>மாதாந்திர தாள்கள் · 2027</h1>
-  <p>உங்கள் மாதத்திற்கு அனுப்பப்படுகிறது…</p>
+  <h1 data-i18n="monthly.landing_title">Monthly sheets · 2027</h1>
+  <p data-i18n="monthly.landing_redirect">Sending you to your month…</p>
 {pdf_download_cta_html()}  <noscript>
-    <p>JavaScript இல்லாமல் ஒரு மாதத்தைத் தேர்ந்தெடுக்கவும்:</p>
+    <p data-i18n="monthly.landing_noscript">Without JavaScript, pick a month:</p>
   </noscript>
   <ul class="monthly-landing-list">
     {links}
   </ul>
 </main>
+<script src="/assets/site.js"></script>
 </body>
 </html>
 """
@@ -1448,19 +1725,24 @@ def month_html(
   data-monthly-width="{monthly_width}"
   data-monthly-height="{monthly_height}"
 >
-  <div class="view-toggle" role="tablist" aria-label="காட்சி">
-    <a class="view-toggle-btn" data-view-btn="daily" href="/{_esc(first_iso)}/">தினசரி</a>
-    <button type="button" class="view-toggle-btn is-active" data-view-btn="monthly">மாதாந்திரம்</button>
+  <div class="view-toggle" role="tablist" data-i18n-aria="view.aria" aria-label="View">
+    <a class="view-toggle-btn" data-view-btn="daily" data-i18n="view.daily"
+      href="/{_esc(first_iso)}/">Daily</a>
+    <button type="button" class="view-toggle-btn is-active" data-view-btn="monthly"
+      data-i18n="view.monthly">Monthly</button>
   </div>
-  <nav class="nav nav-monthly" aria-label="மாத வழிசெலுத்தல்">
-    <a class="nav-link nav-prev" data-month-prev href="#">முன்</a>
+  <nav class="nav nav-monthly" data-i18n-aria="aria.month_nav" aria-label="Month navigation">
+    <a class="nav-link nav-prev" data-month-prev data-i18n="nav.prev"
+      data-i18n-aria="aria.prev_month" aria-label="Previous month" href="#">Prev</a>
     <div class="nav-date">
-      <label class="visually-hidden" for="month-picker-{_esc(month_key)}">மாதம்</label>
+      <label class="visually-hidden" for="month-picker-{_esc(month_key)}"
+        data-i18n="label.month">Month</label>
       <select class="date-picker" id="month-picker-{_esc(month_key)}" data-month-picker>
         {options}
       </select>
     </div>
-    <a class="nav-link nav-next" data-month-next href="#">பின்</a>
+    <a class="nav-link nav-next" data-month-next data-i18n="nav.next"
+      data-i18n-aria="aria.next_month" aria-label="Next month" href="#">Next</a>
   </nav>
 {actions}  <figure class="sheet-frame">
     <img
@@ -1496,16 +1778,28 @@ def day_html(
     next_href = neighbor_href(day, 1)
     if prev_href:
         prev_html = (
-            f'<a class="nav-link nav-prev" data-nav-prev href="{prev_href}">முன்</a>'
+            f'<a class="nav-link nav-prev" data-nav-prev data-i18n="nav.prev" '
+            f'data-i18n-aria="aria.prev_day" aria-label="Previous day" '
+            f'href="{prev_href}">Prev</a>'
         )
     else:
-        prev_html = '<span class="nav-disabled nav-prev" aria-disabled="true">முன்</span>'
+        prev_html = (
+            '<span class="nav-disabled nav-prev" data-i18n="nav.prev" '
+            'data-i18n-aria="aria.prev_day" aria-label="Previous day" '
+            'aria-disabled="true">Prev</span>'
+        )
     if next_href:
         next_html = (
-            f'<a class="nav-link nav-next" data-nav-next href="{next_href}">பின்</a>'
+            f'<a class="nav-link nav-next" data-nav-next data-i18n="nav.next" '
+            f'data-i18n-aria="aria.next_day" aria-label="Next day" '
+            f'href="{next_href}">Next</a>'
         )
     else:
-        next_html = '<span class="nav-disabled nav-next" aria-disabled="true">பின்</span>'
+        next_html = (
+            '<span class="nav-disabled nav-next" data-i18n="nav.next" '
+            'data-i18n-aria="aria.next_day" aria-label="Next day" '
+            'aria-disabled="true">Next</span>'
+        )
 
     canonical = f"{SITE_ORIGIN}/{iso}/"
     alt = _esc(day_alt_text(document))
@@ -1549,14 +1843,16 @@ def day_html(
   data-monthly-width="{monthly_width}"
   data-monthly-height="{monthly_height}"
 >
-  <div class="view-toggle" role="tablist" aria-label="காட்சி">
-    <button type="button" class="view-toggle-btn is-active" data-view-btn="daily">தினசரி</button>
-    <button type="button" class="view-toggle-btn" data-view-btn="monthly">மாதாந்திரம்</button>
+  <div class="view-toggle" role="tablist" data-i18n-aria="view.aria" aria-label="View">
+    <button type="button" class="view-toggle-btn is-active" data-view-btn="daily"
+      data-i18n="view.daily">Daily</button>
+    <button type="button" class="view-toggle-btn" data-view-btn="monthly"
+      data-i18n="view.monthly">Monthly</button>
   </div>
-  <nav class="nav nav-daily" aria-label="நாள் வழிசெலுத்தல்">
+  <nav class="nav nav-daily" data-i18n-aria="aria.day_nav" aria-label="Day navigation">
     {prev_html}
     <div class="nav-date">
-      <label class="visually-hidden" for="day-picker">தேதி</label>
+      <label class="visually-hidden" for="day-picker" data-i18n="label.date">Date</label>
       <input
         class="date-picker"
         id="day-picker"
@@ -1569,18 +1865,20 @@ def day_html(
     </div>
     {next_html}
   </nav>
-  <nav class="nav nav-monthly" aria-label="மாத வழிசெலுத்தல்">
-    <a class="nav-link nav-prev" data-month-prev href="#">முன்</a>
+  <nav class="nav nav-monthly" data-i18n-aria="aria.month_nav" aria-label="Month navigation">
+    <a class="nav-link nav-prev" data-month-prev data-i18n="nav.prev"
+      data-i18n-aria="aria.prev_month" aria-label="Previous month" href="#">Prev</a>
     <div class="nav-date">
-      <label class="visually-hidden" for="month-picker">மாதம்</label>
+      <label class="visually-hidden" for="month-picker" data-i18n="label.month">Month</label>
       <select class="date-picker" id="month-picker" data-month-picker>
         {options}
       </select>
     </div>
-    <a class="nav-link nav-next" data-month-next href="#">பின்</a>
+    <a class="nav-link nav-next" data-month-next data-i18n="nav.next"
+      data-i18n-aria="aria.next_month" aria-label="Next month" href="#">Next</a>
   </nav>
-{actions}  <p class="fallback-cue" data-fallback-cue>
-    உள்ளூர் தேதி 2027-க்கு வெளியே உள்ளது · அருகிலுள்ள நாள் காட்டப்படுகிறது
+{actions}  <p class="fallback-cue" data-fallback-cue data-i18n="fallback.cue">
+    Local date is outside 2027 · Showing the nearest day
   </p>
   <figure class="sheet-frame">
     <img

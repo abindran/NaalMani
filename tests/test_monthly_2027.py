@@ -335,8 +335,9 @@ def site_js_supports_monthly_deep_links(self):
     )
     self.assertIn('data-view="monthly"', page)
     self.assertIn("/monthly/2027-10.webp", page)
-    self.assertIn("மாதாந்திரம்", page)
-    self.assertIn("தினசரி", page)
+    self.assertIn("Monthly", page)
+    self.assertIn("Daily", page)
+    self.assertIn('data-i18n="view.monthly"', page)
 
 
 @unittest.skipUnless(_has_chrome_and_fonts(), "Chrome and Noto fonts required")
