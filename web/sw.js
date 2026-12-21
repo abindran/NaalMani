@@ -1,4 +1,4 @@
-var CACHE_NAME = "naalmani-v1-014";
+var CACHE_NAME = "naalmani-v1-015";
 var PRECACHE = [
   "/",
   "/monthly/",

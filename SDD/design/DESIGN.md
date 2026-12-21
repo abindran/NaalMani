@@ -128,6 +128,16 @@ typography:
     fontSize: 14px
     fontWeight: 700
     lineHeight: 1.3
+  web-search-input:
+    fontFamily: Noto Sans Tamil
+    fontSize: 1rem
+    fontWeight: 700
+    lineHeight: 1.2
+  web-brand:
+    fontFamily: Noto Sans Tamil
+    fontSize: 18px
+    fontWeight: 700
+    lineHeight: 1.2
   icon-caption:
     fontFamily: Noto Sans Tamil
     fontSize: 16px
@@ -403,6 +413,10 @@ spacing:
   web-toast-pad-x: 14px
   web-dir-gap: 16px
   web-dir-entry-gap: 8px
+  web-dir-entry-min: 40px
+  web-lightbox-pad: 12px
+  web-skip-pad-y: 10px
+  web-skip-pad-x: 14px
   icon-clearance: 16px
   icon-banner-min: 520px
   icon-banner-max: 820px
@@ -479,7 +493,7 @@ spacing:
 
 ## Web shell
 
-The public site at `https://naalmani.uyil.org` is a reading surface for pre-rendered Tamil calendar sheets. The outer page canvas is pure white. **UI chrome defaults to English** in committed HTML (`html lang="en"`), with a live Tamil (`தமிழ்`) option — so the English default works with JavaScript disabled and without a Tamil flash. A compact site header — Daily | Monthly | Holidays | Muhurtham | Search (Tamil: தினசரி | மாதாந்திரம் | விடுமுறைகள் | முகூர்த்தம் | தேடல்) — sits above the chrome on cream-adjacent controls with navy text and temple-green active states. Beside the nav, a Sivakasi-styled segmented language control **EN | தமிழ்** toggles chrome locale, persists `naalmani.lang`, honors optional `?lang=en` / `?lang=ta`, and updates `document.documentElement.lang` without reload. A Daily / Monthly (தினசரி / மாதாந்திரம்) view toggle remains on day and monthly pages for in-page monthly view and `#monthly/2027-MM` / `?view=monthly&month=2027-MM` deep links. In Daily view, navigation is previous, a compact date field, and next; a fallback cue appears only when the root page clamped an out-of-2027 local date; the tear-off sheet image (`/images/YYYY-MM-DD.webp`) sits inside a warm paper frame with a crisp rounded indigo outer border and even cream padding. In Monthly view, navigation is previous month, a month picker for `2027-01`…`2027-12`, and next month. Bare `/monthly/` redirects to the local 2027 month (or January outside 2027). A Sivakasi-themed sheet action bar — Download / Print / Share (பதிவிறக்கு / அச்சிடு / பகிர்) — sits with the framed sheet on every daily and monthly page (direct WebP download, print-only sheet CSS, Web Share with copy-link toast). Monthly pages, the `/monthly/` landing fallback, `/holidays/`, and `/muhurtham/` also offer **Download 2027 PDF (12 Months)** (Tamil: **2027 PDF பதிவிறக்கு (12 மாதங்கள்)**) — a real `<a download>` of the committed twelve-page A4 landscape bundle at `/downloads/naalmani-2027-monthly.pdf`. Directory pages `/holidays/` and `/muhurtham/` list government holidays, festivals, Subha Muhurtham, and key viratham dates from day JSON with month groups, English-default search fields, and filter tabs or pills that switch to Tamil with the toggle; authentic Tamil festival and observance names stay in the data rows while `data-search` carries Tamil plus English/transliteration keywords for instant filtering alongside the active category. Dedicated `/search/` loads the deterministic `/assets/search-index-2027.json` and shows clickable result rows to `/YYYY-MM-DD/` across holidays, festivals, and muhurtham. Compact calendar-feed controls offer Subscribe (`webcal://`), Download `.ics`, and Copy URL for the deterministic RFC 5545 feeds under `/feeds/` (holidays, festivals & observances, Subha Muhurtham, and all-events); `/holidays/` and `/muhurtham/` are the primary Subscribe surfaces (including All), and the homepage lists all four for noscript/crawlers. The site is an installable Progressive Web App: a deterministic `manifest.webmanifest` (short_name NaalMani, standalone, vermilion theme `#C4352A`, paper background `#FBF4E6`), Sivakasi geometric calendar icons under `/assets/icons/`, and every shell head linking the manifest, apple-touch-icon, theme-color, and apple-mobile-web-app tags. An unobtrusive English-default **Install App** control (Tamil via the language toggle) appears in the header only when `beforeinstallprompt` fires. A dependency-free service worker precaches a light app shell (including `/search/` and the search index), serves HTML network-first with `/offline/` fallback, and cache-first / stale-while-revalidate for visited static assets including `.json` — without precaching all daily WebPs or the monthly PDF. The `/offline/` page matches the Sivakasi shell with English-default copy and links to Today, Monthly, Holidays, Muhurtham, and Search. Calendar sheet WebPs remain 100% authentic Sivakasi Tamil and are never rewritten by the language toggle. Every HTML shell page carries absolute canonical, bilingual meta description, Open Graph (`og:type` website, `og:site_name` நாள்மணி · NaalMani, `og:locale` ta_IN, url/title/description, WebP `og:image` with exact sheet width/height), and Twitter `summary_large_image` tags so shared links preview the matching day or month sheet. Root `/` also emits JSON-LD `WebSite`. Deterministic `sitemap.xml` and `robots.txt` sit at the site root for crawlers. Breakpoints and web sizes live in `@tokens/sheet.json` under `breakpoint` and the `web*` keys. The stylesheet uses emitted custom properties only.
+The public site at `https://naalmani.uyil.org` is a reading surface for pre-rendered Tamil calendar sheets. The outer page canvas is pure white. **UI chrome defaults to English** in committed HTML (`html lang="en"`), with a live Tamil (`தமிழ்`) option — so the English default works with JavaScript disabled and without a Tamil flash. Every shell page starts with a visually-hidden-until-focused **Skip to main content** link to `#main-content`, and the document head links a PNG favicon at `/assets/icons/icon-192.png`. A compact site header carries the brand (**NaalMani** / **நாள்மணி**) with Daily | Monthly | Holidays | Muhurtham | Search (Tamil: தினசரி | மாதாந்திரம் | விடுமுறைகள் | முகூர்த்தம் | தேடல்) on cream-adjacent controls with navy text and temple-green active states. On viewports at or below the compact breakpoint (`40rem` / 640px) the header is at most two rows (≤ ~115px): brand + **EN | தமிழ்** (and optional Install App) on row one; a single-line horizontal-scroll pill nav on row two — no four-row stack and no horizontal page overflow. Beside the nav on wider viewports, the Sivakasi-styled segmented language control **EN | தமிழ்** toggles chrome locale, persists `naalmani.lang`, honors optional `?lang=en` / `?lang=ta` (including when root `/` redirects into a day URL), and updates `document.documentElement.lang` without reload. A Daily / Monthly (தினசரி / மாதாந்திரம்) view toggle remains on day and monthly pages for in-page monthly view and `#monthly/2027-MM` / `?view=monthly&month=2027-MM` deep links on desktop, and is hidden on compact/mobile because Daily and Monthly already sit in the top nav. In Daily view, navigation is previous, a compact date field, and next; a fallback cue appears only when the root page clamped an out-of-2027 local date; the tear-off sheet image (`/images/YYYY-MM-DD.webp`) sits inside a warm paper frame with a crisp rounded indigo outer border and even cream padding, and is tappable/clickable and keyboard-activatable to open an accessible fullscreen lightbox (`role="dialog"`) with 1× / 1.75× / 2.5× zoom and overflow pan so small Tamil print stays readable on phones. In Monthly view, navigation is previous month, a month picker for `2027-01`…`2027-12`, and next month, with the same lightbox for `/monthly/2027-MM.webp`. Bare `/monthly/` redirects to the local 2027 month (or January outside 2027). A Sivakasi-themed sheet action bar — Download / Print / Share (பதிவிறக்கு / அச்சிடு / பகிர்) — sits with the framed sheet on every daily and monthly page (direct WebP download, print-only sheet CSS, Web Share with copy-link toast). Monthly pages, the `/monthly/` landing fallback, `/holidays/`, and `/muhurtham/` also offer **Download 2027 PDF (12 Months)** (Tamil: **2027 PDF பதிவிறக்கு (12 மாதங்கள்)**) — a real `<a download>` of the committed twelve-page A4 landscape bundle at `/downloads/naalmani-2027-monthly.pdf`. Directory pages `/holidays/` and `/muhurtham/` list government holidays, festivals, Subha Muhurtham, and key viratham dates from day JSON with month groups, English-default search fields (16px / `1rem` inputs so iOS does not zoom on focus; short placeholders that fit at 390px), and filter tabs or pills that switch to Tamil with the toggle; search and filters sit above a collapsed-on-mobile `<details class="feeds-drawer">` Subscribe summary so the first entries stay above the fold; authentic Tamil festival and observance names stay in the data rows while `data-search` carries Tamil plus English/transliteration keywords for instant filtering alongside the active category; date/title rows keep ≥40px tap targets. Dedicated `/search/` loads the deterministic `/assets/search-index-2027.json` and shows a live result count plus clickable result rows to `/YYYY-MM-DD/` across holidays, festivals, and muhurtham, with Tamil Gregorian month names in date labels when the UI language is Tamil; search details omit placeholder dash runs. Compact calendar-feed controls offer Subscribe (`webcal://`), Download `.ics`, and Copy URL for the deterministic RFC 5545 feeds under `/feeds/` (holidays, festivals & observances, Subha Muhurtham, and all-events); `/holidays/` and `/muhurtham/` are the primary Subscribe surfaces (including All), and the homepage lists all four for noscript/crawlers. The site is an installable Progressive Web App: a deterministic `manifest.webmanifest` (short_name NaalMani, standalone, vermilion theme `#C4352A`, paper background `#FBF4E6`), Sivakasi geometric calendar icons under `/assets/icons/`, and every shell head linking the favicon, manifest, apple-touch-icon, theme-color, and apple-mobile-web-app tags. An unobtrusive English-default **Install App** control (Tamil via the language toggle) appears in the header only when `beforeinstallprompt` fires. A dependency-free service worker (`naalmani-v1-015`) precaches a light app shell (including `/search/` and the search index), serves HTML network-first with `/offline/` fallback, and cache-first / stale-while-revalidate for visited static assets including `.json` — without precaching all daily WebPs or the monthly PDF. The `/offline/` page matches the Sivakasi shell with English-default copy and links to Today, Monthly, Holidays, Muhurtham, and Search. Calendar sheet WebPs remain 100% authentic Sivakasi Tamil and are never rewritten by the language toggle. Every HTML shell page carries absolute canonical, bilingual meta description, Open Graph (`og:type` website, `og:site_name` நாள்மணி · NaalMani, `og:locale` ta_IN, url/title/description, WebP `og:image` with exact sheet width/height), and Twitter `summary_large_image` tags so shared links preview the matching day or month sheet. Root `/` also emits JSON-LD `WebSite`. Deterministic `sitemap.xml` and `robots.txt` sit at the site root for crawlers. Breakpoints and web sizes live in `@tokens/sheet.json` under `breakpoint` (`compact` / `desktop`) and the `web*` keys. The stylesheet uses emitted custom properties only.
 
 ## Elevation & Depth
 
@@ -506,7 +520,7 @@ rounded:
 
 ## Motion & Micro-interaction
 
-The sheet is a still print. Nothing moves, fades, or loops. Reduced motion does not apply because there is no animation.
+The print sheet itself is still. Web chrome may use a short lightbox zoom scale change; reduced-motion visitors get an instant scale with no transition.
 
 ```yaml
 motion:
@@ -514,6 +528,10 @@ motion:
     duration: 0ms
     delay: 0ms
     timingFunction: linear
+  lightbox-zoom:
+    duration: 150ms
+    delay: 0ms
+    timingFunction: ease-out
 ```
 
 ## Voice & Content Strategy
@@ -539,16 +557,19 @@ motion:
 - **Rasi chart:** Twelve outer cells and an empty center. Planet marks in vermilion. Empty cells stay blank.
 - **Rasi palan:** Twelve rows. Sign names in vermilion, notes in indigo. A missing note leaves the row.
 - **Chandirashtamam:** Marigold footer. Title in deep vermilion, value in temple green.
-- **Web site header:** Compact nav row defaulting to English (Daily | Monthly | Holidays | Muhurtham | Search; Tamil தினசரி | மாதாந்திரம் | விடுமுறைகள் | முகூர்த்தம் | தேடல்) on the white page canvas; navy text, temple-green active, cream surface pills, no chaotic wrap on mobile.
-- **Web search field:** Directory and `/search/` text inputs on cream surface with navy border; English-default placeholder and aria-label with Tamil via the language toggle; temple-green focus.
-- **Web search results:** Lightweight result rows (not card chrome) with indigo Tamil titles, date/category meta, and optional muhurtham timing detail; temple-green hover.
-- **Web language toggle:** Compact segmented **EN | தமிழ்** control in the header bar; cream surface, navy border, temple-green pressed segment; `aria-pressed` on each segment; stays crisp beside the nav on mobile.
+- **Web site header:** Compact two-row mobile bar (brand + language/install; horizontal-scroll pill nav) and wider desktop row defaulting to English (Daily | Monthly | Holidays | Muhurtham | Search; Tamil தினசரி | மாதாந்திரம் | விடுமுறைகள் | முகூர்த்தம் | தேடல்) on the white page canvas; navy text, temple-green active, cream surface pills, no chaotic wrap or page overflow on mobile.
+- **Web brand:** Header wordmark **NaalMani** / **நாள்மணி** linking home; indigo text, temple-green focus.
+- **Web skip link:** Visually hidden until focused; marigold surface, deep vermilion text; jumps to `#main-content`.
+- **Web search field:** Directory and `/search/` text inputs on cream surface with navy border and `1rem` (16px) type; short English-default placeholders and aria-labels with Tamil via the language toggle; temple-green focus.
+- **Web search results:** Lightweight result rows (not card chrome) with indigo Tamil titles, date/category meta, live result count, Tamil month names when UI language is Tamil, and optional muhurtham timing detail; temple-green hover.
+- **Web language toggle:** Compact segmented **EN | தமிழ்** control in the header tools row; cream surface, navy border, temple-green pressed segment; `aria-pressed` on each segment; stays crisp on mobile row one.
 - **Web nav:** Touch-sized previous and next links on the white page canvas, indigo text, temple-green when active; English-default labels with Tamil via the language toggle.
-- **Web view toggle:** Daily / Monthly (தினசரி / மாதாந்திரம்) control on the white page canvas; active view in temple green.
+- **Web view toggle:** Daily / Monthly (தினசரி / மாதாந்திரம்) control on the white page canvas for desktop in-page switching; active view in temple green; hidden at compact/mobile widths.
+- **Web sheet lightbox:** Fullscreen dialog over indigo-tinted page; close control ≥44×44px; zoom toggles 1× / 1.75× / 2.5×; overflow scroller for pan; English-default cues with Tamil i18n.
 - **Web sheet action bar:** Download / Print / Share (பதிவிறக்கு / அச்சிடு / பகிர்) controls under the local nav; cream surface, navy border, temple-green focus; share toast on marigold with deep vermilion text (Link copied / இணைப்பு நகலெடுக்கப்பட்டது).
 - **Web PDF download:** On monthly pages (action bar), the `/monthly/` landing, `/holidays/`, and `/muhurtham/`, a Sivakasi-styled control **Download 2027 PDF (12 Months)** (Tamil: **2027 PDF பதிவிறக்கு (12 மாதங்கள்)**) links to `/downloads/naalmani-2027-monthly.pdf` with `download="naalmani-2027-monthly.pdf"`; same cream / navy / vermilion accent language as the sheet action bar.
-- **Web calendar feeds:** Compact Subscribe (.ics) / Download .ics / Copy URL row on `/holidays/`, `/muhurtham/`, and the homepage; cream surface, navy border, vermilion accent bar matching the sheet action bar; English defaults with Tamil via the language toggle.
-- **Web install control:** Compact **Install App** (நிறுவு) button in the header bar; cream surface, navy border, temple-green focus; hidden until `beforeinstallprompt`; English default with Tamil via the language toggle.
+- **Web calendar feeds:** `<details class="feeds-drawer">` Subscribe summary (collapsed on compact/mobile) wrapping Subscribe (.ics) / Download .ics / Copy URL — required after search on `/holidays/` and `/muhurtham/`; the homepage may reuse the same drawer for noscript/crawlers; cream surface, navy border, vermilion accent bar matching the sheet action bar; English defaults with Tamil via the language toggle.
+- **Web install control:** Compact **Install App** (நிறுவு) button in the header tools row; cream surface, navy border, temple-green focus; hidden until `beforeinstallprompt`; English default with Tamil via the language toggle.
 - **Web offline page:** Full-bleed cream paper canvas with indigo title, vermilion accent rule, and temple-green links to Today / Monthly / Holidays / Muhurtham; English-default copy with Tamil via the language toggle.
 - **Web PWA icons:** Geometric tear-off calendar motif on paper fill with vermilion day block, indigo frame, and marigold accent; maskable icon keeps the motif inside the Android safe zone.
 - **Web sheet frame:** Warm paper fill, indigo outer border, rounded corners, and cream padding around the day or monthly sheet image.
@@ -686,6 +707,22 @@ components:
     typography: "{typography.web-header}"
     rounded: "{rounded.web-sm}"
     padding: "{spacing.web-header-link-pad-y} {spacing.web-header-link-pad-x}"
+  web-brand:
+    backgroundColor: "{colors.page}"
+    textColor: "{colors.primary}"
+    typography: "{typography.web-brand}"
+    padding: "{spacing.web-header-link-pad-y} {spacing.web-header-link-pad-x}"
+  web-skip-link:
+    backgroundColor: "{colors.marigold}"
+    textColor: "{colors.vermilion-deep}"
+    typography: "{typography.web-toast}"
+    rounded: "{rounded.web-sm}"
+    padding: "{spacing.web-skip-pad-y} {spacing.web-skip-pad-x}"
+  web-sheet-lightbox:
+    backgroundColor: "{colors.page}"
+    textColor: "{colors.primary}"
+    typography: "{typography.web-action}"
+    padding: "{spacing.web-lightbox-pad}"
   web-language-toggle:
     backgroundColor: "{colors.surface}"
     textColor: "{colors.primary}"
@@ -732,6 +769,12 @@ components:
     typography: "{typography.web-action}"
     rounded: "{rounded.web-sm}"
     padding: "{spacing.web-action-pad-y} {spacing.web-action-pad-x}"
+  web-feeds-drawer:
+    backgroundColor: "{colors.surface}"
+    textColor: "{colors.primary}"
+    typography: "{typography.web-action}"
+    rounded: "{rounded.web-sm}"
+    padding: "{spacing.web-action-pad-y} {spacing.web-action-pad-x}"
   web-install-control:
     backgroundColor: "{colors.surface}"
     textColor: "{colors.primary}"
@@ -766,6 +809,12 @@ components:
     textColor: "{colors.primary}"
     typography: "{typography.web-dir-meta}"
     padding: "{spacing.web-dir-entry-gap}"
+  web-search-field:
+    backgroundColor: "{colors.surface}"
+    textColor: "{colors.primary}"
+    typography: "{typography.web-search-input}"
+    rounded: "{rounded.web-sm}"
+    padding: "{spacing.web-filter-pad-y} {spacing.web-filter-pad-x}"
   monthly-header:
     backgroundColor: "{colors.paper}"
     textColor: "{colors.primary}"
@@ -872,6 +921,8 @@ components:
 - Do offer deterministic RFC 5545 `.ics` subscribe/download controls for holidays, festivals, muhurtham, and all-events feeds.
 - Do ship an installable PWA shell with vermilion theme-color, paper background, light SW precache (including `/search/` and the search index), and an English-default offline page with Tamil i18n.
 - Do offer instant Tamil + English/transliterated search on `/holidays/`, `/muhurtham/`, and `/search/` from day JSON only.
+- Do keep the compact mobile header to two rows with a horizontal-scroll nav and a tappable sheet lightbox for reading dense Tamil print.
+- Do keep directory search above the fold; collapse calendar feeds on compact viewports.
 - Don't precache every daily WebP or the monthly PDF in the service-worker install.
 - Don't hard-code holiday or muhurtham date tables in the web shell.
 - Don't hard-code web chrome colors or lengths; read `@tokens/sheet.json`.

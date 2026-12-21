@@ -114,6 +114,11 @@ def _normalize_keyword(value: str) -> str:
     text = value.strip()
     if not text:
         return ""
+    if re.fullmatch(r"-{3,}", text):
+        return ""
+    text = re.sub(r"-{3,}", " ", text).strip()
+    if not text:
+        return ""
     if any(ord(ch) > 127 for ch in text):
         return text
     return text.casefold()

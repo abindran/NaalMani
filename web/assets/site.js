@@ -7,6 +7,15 @@
       "nav.holidays": "Holidays",
       "nav.muhurtham": "Muhurtham",
       "nav.search": "Search",
+      "brand.name": "NaalMani",
+      "skip.main": "Skip to main content",
+      "zoom.cue": "Tap sheet to zoom",
+      "zoom.open": "Zoom",
+      "zoom.dialog_aria": "Zoomed calendar sheet",
+      "zoom.close_aria": "Close zoomed sheet",
+      "zoom.level_1": "1x",
+      "zoom.level_175": "1.75x",
+      "zoom.level_25": "2.5x",
       "lang.aria": "Language",
       "view.aria": "View",
       "view.daily": "Daily",
@@ -53,19 +62,21 @@
       "dir.filter.karthigai": "Karthigai",
       "dir.search_label": "Search",
       "dir.search_aria": "Search observances",
-      "dir.search_placeholder_holidays": "Search festivals and holidays",
-      "dir.search_placeholder_muhurtham": "Search muhurtham and observances",
+      "dir.search_placeholder_holidays": "Search holidays or festivals…",
+      "dir.search_placeholder_muhurtham": "Search month or date…",
       "dir.search_empty": "No matching observances.",
       "search.title": "Search · 2027",
       "search.blurb": "Find holidays, festivals, and Subha Muhurtham dates.",
       "search.label": "Search",
       "search.aria": "Search the 2027 calendar",
-      "search.placeholder": "Try pongal, deepavali, amavasai, muhurtham…",
+      "search.placeholder": "Search festivals, dates, muhurtham…",
       "search.empty": "No matching dates.",
       "search.loading": "Loading search index…",
+      "search.results": "{n} results",
       "search.category.holiday": "Holiday",
       "search.category.festival": "Festival",
       "search.category.muhurtham": "Muhurtham",
+      "feeds.drawer": "Subscribe to Calendar (.ics)",
       "feeds.title": "Calendar feeds (.ics)",
       "feeds.blurb": "Subscribe in Apple Calendar, Google Calendar, or Outlook.",
       "feeds.all": "All events",
@@ -107,6 +118,15 @@
       "nav.holidays": "விடுமுறைகள்",
       "nav.muhurtham": "முகூர்த்தம்",
       "nav.search": "தேடல்",
+      "brand.name": "நாள்மணி",
+      "skip.main": "முதன்மை உள்ளடக்கத்திற்குச் செல்",
+      "zoom.cue": "பெரிதாக்க தாளைத் தட்டவும்",
+      "zoom.open": "பெரிதாக்கு",
+      "zoom.dialog_aria": "பெரிதாக்கப்பட்ட நாட்காட்டித் தாள்",
+      "zoom.close_aria": "பெரிதாக்கலை மூடு",
+      "zoom.level_1": "1x",
+      "zoom.level_175": "1.75x",
+      "zoom.level_25": "2.5x",
       "lang.aria": "மொழி",
       "view.aria": "காட்சி",
       "view.daily": "தினசரி",
@@ -153,19 +173,21 @@
       "dir.filter.karthigai": "கார்த்திகை",
       "dir.search_label": "தேடல்",
       "dir.search_aria": "விரதங்களைத் தேடு",
-      "dir.search_placeholder_holidays": "பண்டிகைகள் மற்றும் விடுமுறைகளைத் தேடு",
-      "dir.search_placeholder_muhurtham": "முகூர்த்தம் மற்றும் விரதங்களைத் தேடு",
+      "dir.search_placeholder_holidays": "விடுமுறை அல்லது பண்டிகை தேடு…",
+      "dir.search_placeholder_muhurtham": "மாதம் அல்லது தேதி தேடு…",
       "dir.search_empty": "பொருத்தமான விரதங்கள் இல்லை.",
       "search.title": "தேடல் · 2027",
       "search.blurb": "விடுமுறைகள், பண்டிகைகள் மற்றும் சுபமுகூர்த்த நாட்களைக் கண்டறியவும்.",
       "search.label": "தேடல்",
       "search.aria": "2027 நாட்காட்டியைத் தேடு",
-      "search.placeholder": "பொங்கல், தீபாவளி, அமாவாசை, முகூர்த்தம்…",
+      "search.placeholder": "பண்டிகை, தேதி, முகூர்த்தம் தேடு…",
       "search.empty": "பொருத்தமான தேதிகள் இல்லை.",
       "search.loading": "தேடல் அட்டவணை ஏற்றப்படுகிறது…",
+      "search.results": "{n} முடிவுகள்",
       "search.category.holiday": "விடுமுறை",
       "search.category.festival": "பண்டிகை",
       "search.category.muhurtham": "முகூர்த்தம்",
+      "feeds.drawer": "நாட்காட்டி சந்தா (.ics)",
       "feeds.title": "நாட்காட்டி ஊட்டங்கள் (.ics)",
       "feeds.blurb": "Apple Calendar, Google Calendar அல்லது Outlook-இல் சந்தா செய்யவும்.",
       "feeds.all": "அனைத்து நிகழ்வுகள்",
@@ -574,11 +596,25 @@
     return category;
   }
 
-  function renderSearchResults(entries, query, mount, emptyEl, dict) {
+  function formatSearchDate(entry, lang, dict) {
+    var iso = entry.iso || "";
+    if (lang === "ta" && /^\d{4}-\d{2}-\d{2}$/.test(iso)) {
+      var parts = iso.split("-");
+      var monthKey = "month." + parts[1];
+      var monthLabel = (dict[monthKey] || "").replace(/\s*2027\s*$/, "").trim();
+      if (monthLabel) {
+        return String(Number(parts[2])) + " " + monthLabel + " " + parts[0];
+      }
+    }
+    return entry.date_en || iso || "";
+  }
+
+  function renderSearchResults(entries, query, mount, emptyEl, countEl, dict) {
     if (!mount) return;
     mount.innerHTML = "";
     var needle = normalizeSearchQuery(query);
     var matches = [];
+    var lang = document.documentElement.lang || "en";
     entries.forEach(function (entry) {
       var haystack = (entry.keywords || []).join(" ");
       var ok = !needle ||
@@ -589,6 +625,11 @@
       if (ok) matches.push(entry);
     });
     if (emptyEl) emptyEl.hidden = matches.length !== 0;
+    if (countEl) {
+      var template = (dict && dict["search.results"]) || "{n} results";
+      countEl.hidden = false;
+      countEl.textContent = template.replace("{n}", String(matches.length));
+    }
     matches.forEach(function (entry) {
       var card = document.createElement("a");
       card.className = "search-result";
@@ -604,7 +645,7 @@
       title.textContent = entry.title_ta || "";
       var meta = document.createElement("span");
       meta.className = "search-result-meta";
-      meta.textContent = (entry.date_en || entry.iso || "") +
+      meta.textContent = formatSearchDate(entry, lang, dict) +
         " · " + categoryLabel(entry.category || "", dict);
       card.appendChild(title);
       card.appendChild(meta);
@@ -624,6 +665,7 @@
     var searchResults = searchPage.querySelector("[data-search-results]");
     var searchEmpty = searchPage.querySelector("[data-search-empty]");
     var searchStatus = searchPage.querySelector("[data-search-status]");
+    var searchCount = searchPage.querySelector("[data-search-count]");
     var searchIndex = null;
     function currentDict() {
       var lang = document.documentElement.lang || "en";
@@ -636,6 +678,7 @@
         searchInput ? searchInput.value : "",
         searchResults,
         searchEmpty,
+        searchCount,
         currentDict()
       );
     }
@@ -661,6 +704,112 @@
     });
   }
 
+  document.querySelectorAll("[data-feeds-drawer]").forEach(function (drawer) {
+    if (window.matchMedia("(min-width: 48rem)").matches) {
+      drawer.setAttribute("open", "");
+    }
+  });
+
+  var lightbox = document.querySelector("[data-sheet-lightbox]");
+  var lightboxImage = lightbox && lightbox.querySelector("[data-sheet-lightbox-image]");
+  var lightboxScroller = lightbox && lightbox.querySelector("[data-sheet-lightbox-scroller]");
+  var lightboxTrigger = null;
+  var lightboxZoom = 1;
+
+  function setLightboxZoom(level) {
+    lightboxZoom = level;
+    if (lightboxImage) {
+      lightboxImage.style.width = (level * 100) + "%";
+    }
+    document.querySelectorAll("[data-zoom-level]").forEach(function (btn) {
+      var value = Number(btn.getAttribute("data-zoom-level"));
+      btn.classList.toggle("is-active", value === level);
+    });
+  }
+
+  function lightboxFocusables() {
+    if (!lightbox) return [];
+    return Array.prototype.slice.call(
+      lightbox.querySelectorAll(
+        "button:not([disabled]), [href], input, select, textarea, [tabindex]:not([tabindex='-1'])"
+      )
+    ).filter(function (el) {
+      return !el.hasAttribute("hidden") && el.offsetParent !== null;
+    });
+  }
+
+  function openLightbox() {
+    if (!lightbox || !page) return;
+    var source = page.querySelector("[data-sheet-image]");
+    if (!source || !lightboxImage) return;
+    lightboxTrigger = document.activeElement;
+    lightboxImage.setAttribute("src", source.getAttribute("src") || "");
+    lightboxImage.setAttribute("alt", source.getAttribute("alt") || "");
+    lightbox.classList.add("is-open");
+    lightbox.removeAttribute("hidden");
+    document.body.style.overflow = "hidden";
+    setLightboxZoom(1);
+    if (lightboxScroller) {
+      lightboxScroller.scrollLeft = 0;
+      lightboxScroller.scrollTop = 0;
+    }
+    var closeBtn = lightbox.querySelector("[data-sheet-lightbox-close]");
+    if (closeBtn) closeBtn.focus();
+  }
+
+  function closeLightbox() {
+    if (!lightbox || !lightbox.classList.contains("is-open")) return;
+    lightbox.classList.remove("is-open");
+    lightbox.setAttribute("hidden", "");
+    document.body.style.overflow = "";
+    if (lightboxTrigger && typeof lightboxTrigger.focus === "function") {
+      lightboxTrigger.focus();
+    }
+    lightboxTrigger = null;
+  }
+
+  if (lightbox) {
+    document.querySelectorAll("[data-sheet-zoom], [data-sheet-zoom-open]").forEach(function (el) {
+      el.addEventListener("click", function (event) {
+        event.preventDefault();
+        openLightbox();
+      });
+      el.addEventListener("keydown", function (event) {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          openLightbox();
+        }
+      });
+    });
+    var closeControl = lightbox.querySelector("[data-sheet-lightbox-close]");
+    if (closeControl) {
+      closeControl.addEventListener("click", closeLightbox);
+    }
+    var backdrop = lightbox.querySelector("[data-sheet-lightbox-backdrop]");
+    if (backdrop) {
+      backdrop.addEventListener("click", closeLightbox);
+    }
+    document.querySelectorAll("[data-zoom-level]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        setLightboxZoom(Number(btn.getAttribute("data-zoom-level")) || 1);
+      });
+    });
+    lightbox.addEventListener("keydown", function (event) {
+      if (event.key !== "Tab" || !lightbox.classList.contains("is-open")) return;
+      var nodes = lightboxFocusables();
+      if (!nodes.length) return;
+      var first = nodes[0];
+      var last = nodes[nodes.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    });
+  }
+
   function navTo(selector) {
     var link = document.querySelector(selector);
     if (link && link.getAttribute("href")) {
@@ -674,7 +823,11 @@
   }
 
   document.addEventListener("keydown", function (event) {
-    if (focusInField() || !page) return;
+    if (event.key === "Escape") {
+      closeLightbox();
+      return;
+    }
+    if (focusInField() || !page || (lightbox && lightbox.classList.contains("is-open"))) return;
     var view = page.getAttribute("data-view");
     if (event.key === "ArrowLeft") {
       if (view === "monthly") navTo("[data-month-prev]");
