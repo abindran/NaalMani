@@ -68,7 +68,7 @@ def manifest_and_icons(self):
     self.assertTrue(data["icons"])
     self.assertEqual(
         {item["url"] for item in data["shortcuts"]},
-        {"/", "/monthly/", "/holidays/", "/muhurtham/"},
+        {"/", "/monthly/", "/holidays/", "/muhurtham/", "/search/"},
     )
     expected = {
         "icon-192.png": 192,
@@ -139,8 +139,8 @@ def offline_page_and_registration(self):
     self.assertIn("You are offline", body)
     js = site_js()
     dicts = _parse_i18n(js)
-    offline_keys = set(re.findall(r'data-i18n(?:-aria|-title)?="([^"]+)"', html))
-    offline_keys |= set(re.findall(r'data-i18n(?:-aria|-title)?="([^"]+)"', body))
+    offline_keys = set(re.findall(r'data-i18n(?:-aria|-title|-placeholder)?="([^"]+)"', html))
+    offline_keys |= set(re.findall(r'data-i18n(?:-aria|-title|-placeholder)?="([^"]+)"', body))
     for key in offline_keys:
         self.assertIn(key, dicts["en"], key)
         self.assertIn(key, dicts["ta"], key)

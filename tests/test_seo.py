@@ -230,12 +230,13 @@ def sitemap_and_robots(self):
     self.assertNotIn("<lastmod>", xml_text)
     root = ET.fromstring(xml_text)
     locs = [node.text for node in root.findall("sm:url/sm:loc", SITEMAP_NS)]
-    self.assertEqual(len(locs), 381)
+    self.assertEqual(len(locs), 382)
     expected = [
         f"{SITE_ORIGIN}/",
         f"{SITE_ORIGIN}/monthly/",
         f"{SITE_ORIGIN}/holidays/",
         f"{SITE_ORIGIN}/muhurtham/",
+        f"{SITE_ORIGIN}/search/",
     ]
     expected.extend(f"{SITE_ORIGIN}/monthly/{key}/" for key in month_keys())
     expected.extend(f"{SITE_ORIGIN}/{day.isoformat()}/" for day in day_dates())
@@ -252,6 +253,7 @@ def sitemap_and_robots(self):
     self.assertEqual(priorities[f"{SITE_ORIGIN}/monthly/"], ("weekly", "0.8"))
     self.assertEqual(priorities[f"{SITE_ORIGIN}/holidays/"], ("weekly", "0.8"))
     self.assertEqual(priorities[f"{SITE_ORIGIN}/muhurtham/"], ("weekly", "0.8"))
+    self.assertEqual(priorities[f"{SITE_ORIGIN}/search/"], ("weekly", "0.8"))
     self.assertEqual(priorities[f"{SITE_ORIGIN}/monthly/2027-06/"], ("monthly", "0.7"))
     self.assertEqual(priorities[f"{SITE_ORIGIN}/2027-06-15/"], ("monthly", "0.6"))
 
@@ -296,7 +298,7 @@ def seo_validation_surfaces(self):
     )
     self.assertIn('property="og:type" content="website"', html)
     self.assertIn("summary_large_image", html)
-    self.assertEqual(sitemap_xml().count("<loc>"), 381)
+    self.assertEqual(sitemap_xml().count("<loc>"), 382)
     self.assertIn("Sitemap: https://naalmani.uyil.org/sitemap.xml", robots_txt())
     self.assertIn("og:image", (WEB / "index.html").read_text(encoding="utf-8"))
     self.assertIn(

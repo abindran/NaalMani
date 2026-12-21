@@ -23,7 +23,7 @@ ROOT = Path(__file__).resolve().parents[1]
 DATA_2027 = ROOT / "data" / "2027"
 WEB = ROOT / "web"
 
-I18N_ATTRS = ("data-i18n", "data-i18n-aria", "data-i18n-title")
+I18N_ATTRS = ("data-i18n", "data-i18n-aria", "data-i18n-title", "data-i18n-placeholder")
 
 
 def _parse_dicts(js: str) -> dict[str, dict[str, str]]:
