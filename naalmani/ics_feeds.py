@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import re
 from dataclasses import dataclass
 from datetime import date, timedelta
 from pathlib import Path
@@ -95,11 +96,16 @@ def _uid(icon_id: str, iso: str) -> str:
     return f"{icon_id}-{stamp}@naalmani.uyil.org"
 
 
+def _is_dash_placeholder(value: object) -> bool:
+    text = str(value or "").strip()
+    return not text or bool(re.fullmatch(r"-{3,}", text))
+
+
 def _format_window(label: str, morning: object, evening: object) -> str | None:
     parts: list[str] = []
-    if morning:
+    if morning and not _is_dash_placeholder(morning):
         parts.append(f"காலை {morning}")
-    if evening:
+    if evening and not _is_dash_placeholder(evening):
         parts.append(f"மாலை {evening}")
     if not parts:
         return None

@@ -159,6 +159,7 @@ def token_custom_properties(tokens: dict | None = None) -> str:
 def site_css(tokens: dict | None = None) -> str:
     """Build ``site.css`` from design tokens only."""
     data = load_tokens() if tokens is None else tokens
+    compact = (data.get("breakpoint") or {})["compact"]
     desktop = (data.get("breakpoint") or {})["desktop"]
     root = token_custom_properties(data)
     return f"""{root}
@@ -199,6 +200,25 @@ a {{
   border: 0;
 }}
 
+.skip-link {{
+  position: absolute;
+  left: var(--space-webPad);
+  top: var(--space-webPad);
+  z-index: var(--z-skip);
+  padding: var(--space-webSkipPadY) var(--space-webSkipPadX);
+  border-radius: var(--radius-webSm);
+  background: var(--color-marigold);
+  color: var(--color-vermilionDeep);
+  font-size: var(--size-webToast);
+  font-weight: 700;
+  text-decoration: none;
+  transform: translateY(calc(var(--space-webNavMin) * -2));
+}}
+
+.skip-link:focus {{
+  transform: translateY(0);
+}}
+
 .page {{
   width: min(var(--space-webFull), var(--space-webMax));
   margin: 0 auto;
@@ -214,22 +234,57 @@ a {{
   padding: var(--space-webHeaderPadY) var(--space-webHeaderPadX);
 }}
 
+.header-top {{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-webHeaderGap);
+  min-height: var(--space-webNavMin);
+}}
+
+.site-brand {{
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--space-webNavMin);
+  padding: var(--space-webHeaderLinkPadY) var(--space-webHeaderLinkPadX);
+  color: var(--color-primary);
+  font-family: var(--font-tamil), var(--font-latin), var(--font-generic);
+  font-size: var(--size-webBrand);
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+}}
+
+.site-brand:focus-visible {{
+  outline: var(--space-webLine) solid var(--color-templeGreen);
+  outline-offset: var(--space-webGapSm);
+}}
+
 .site-header {{
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  justify-content: center;
+  display: flex;
+  flex-wrap: nowrap;
   align-items: stretch;
   gap: var(--space-webHeaderGap);
+  overflow-x: auto;
+  overflow-y: hidden;
+  white-space: nowrap;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}}
+
+.site-header::-webkit-scrollbar {{
+  display: none;
 }}
 
 .site-header-link {{
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  flex: 0 0 auto;
   min-height: var(--space-webNavMin);
   padding: var(--space-webHeaderLinkPadY) var(--space-webHeaderLinkPadX);
   border: var(--space-webLine) solid var(--color-primary);
-  border-radius: var(--radius-webSm);
+  border-radius: var(--radius-webPill);
   background: var(--color-surface);
   color: var(--color-primary);
   font-family: var(--font-tamil), var(--font-latin), var(--font-generic);
@@ -294,9 +349,9 @@ a {{
 
 .header-tools {{
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   align-items: center;
-  justify-content: center;
+  justify-content: flex-end;
   gap: var(--space-webHeaderGap);
 }}
 
@@ -367,7 +422,7 @@ a {{
 }}
 
 .view-toggle {{
-  display: flex;
+  display: none;
   justify-content: center;
   gap: var(--space-webGapSm);
   margin: 0 0 var(--space-webGap);
@@ -468,16 +523,39 @@ a {{
   margin: 0 0 var(--space-webDirGap);
 }}
 
-.feeds-cta {{
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-webGapSm);
+.feeds-drawer {{
   margin: 0 0 var(--space-webDirGap);
   padding: var(--space-webActionPadY) var(--space-webActionPadX);
   border: var(--space-webLine) solid var(--color-primary);
   border-left: var(--space-webFrameLine) solid var(--color-vermilion);
   border-radius: var(--radius-webSm);
   background: var(--color-surface);
+}}
+
+.feeds-drawer-summary {{
+  display: flex;
+  align-items: center;
+  min-height: var(--space-webNavMin);
+  cursor: pointer;
+  color: var(--color-primary);
+  font-family: var(--font-tamil), var(--font-latin), var(--font-generic);
+  font-size: var(--size-webAction);
+  font-weight: 700;
+  list-style: none;
+}}
+
+.feeds-drawer-summary::-webkit-details-marker {{
+  display: none;
+}}
+
+.feeds-cta {{
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-webGapSm);
+  margin: var(--space-webGapSm) 0 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
 }}
 
 .feeds-cta h2 {{
@@ -603,7 +681,8 @@ a {{
 }}
 
 .dir-search-input,
-.search-input {{
+.search-input,
+input[type="search"] {{
   width: var(--space-webFull);
   min-height: var(--space-webNavMin);
   padding: var(--space-webFilterPadY) var(--space-webFilterPadX);
@@ -612,15 +691,21 @@ a {{
   background: var(--color-surface);
   color: var(--color-primary);
   font-family: var(--font-tamil), var(--font-latin), var(--font-generic);
-  font-size: var(--size-webFilter);
+  font-size: var(--size-webSearchInput);
 }}
 
 .dir-search-empty,
 .search-empty,
-.search-status {{
+.search-status,
+.search-count {{
   margin: 0;
   color: var(--color-vermilionDeep);
   font-size: var(--size-webDirMeta);
+}}
+
+.search-count {{
+  color: var(--color-primary);
+  text-align: center;
 }}
 
 .dir-month-block.is-hidden {{
@@ -689,6 +774,7 @@ a {{
   grid-template-columns: auto 1fr auto;
   gap: var(--space-webGapSm);
   align-items: center;
+  min-height: var(--space-webDirEntryMin);
   padding: var(--space-webDirEntryGap);
   border-bottom: var(--space-webHair) solid var(--color-hairline);
   font-size: var(--size-webDirMeta);
@@ -700,6 +786,9 @@ a {{
 
 .dir-date,
 .dir-month {{
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--space-webDirEntryMin);
   color: var(--color-primary);
   text-decoration: none;
 }}
@@ -814,6 +903,33 @@ a {{
   display: block;
 }}
 
+.sheet-zoom-cue {{
+  display: flex;
+  justify-content: center;
+  margin: 0 0 var(--space-webGapSm);
+}}
+
+.sheet-zoom-btn {{
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--space-webNavMin);
+  padding: var(--space-webActionPadY) var(--space-webActionPadX);
+  border: var(--space-webLine) solid var(--color-primary);
+  border-radius: var(--radius-webSm);
+  background: var(--color-surface);
+  color: var(--color-primary);
+  font-family: var(--font-tamil), var(--font-latin), var(--font-generic);
+  font-size: var(--size-webAction);
+  font-weight: 700;
+  cursor: pointer;
+}}
+
+.sheet-zoom-btn:focus-visible {{
+  outline: var(--space-webLine) solid var(--color-templeGreen);
+  outline-offset: var(--space-webGapSm);
+}}
+
 .sheet-frame {{
   margin: 0;
   max-width: var(--space-webFull);
@@ -822,6 +938,7 @@ a {{
   border-radius: var(--radius-webFrame);
   background: var(--color-paper);
   overflow: hidden;
+  cursor: zoom-in;
 }}
 
 .sheet-image {{
@@ -831,6 +948,87 @@ a {{
   height: auto;
   border-radius: var(--radius-none);
   background: var(--color-paper);
+}}
+
+.sheet-lightbox {{
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-lightbox);
+  display: none;
+  flex-direction: column;
+  gap: var(--space-webGapSm);
+  padding: var(--space-webLightboxPad);
+  background: var(--color-page);
+}}
+
+.sheet-lightbox.is-open {{
+  display: flex;
+}}
+
+.sheet-lightbox-backdrop {{
+  position: absolute;
+  inset: 0;
+  background: var(--color-primary);
+  opacity: 0.18;
+}}
+
+.sheet-lightbox-toolbar {{
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-webGapSm);
+}}
+
+.sheet-lightbox-zooms {{
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-webGapSm);
+}}
+
+.sheet-lightbox-close,
+.sheet-lightbox-zoom {{
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--space-webNavMin);
+  min-height: var(--space-webNavMin);
+  padding: var(--space-webActionPadY) var(--space-webActionPadX);
+  border: var(--space-webLine) solid var(--color-primary);
+  border-radius: var(--radius-webSm);
+  background: var(--color-surface);
+  color: var(--color-primary);
+  font-family: var(--font-tamil), var(--font-latin), var(--font-generic);
+  font-size: var(--size-webAction);
+  font-weight: 700;
+  cursor: pointer;
+}}
+
+.sheet-lightbox-zoom.is-active {{
+  color: var(--color-templeGreen);
+  border-color: var(--color-templeGreen);
+  background: var(--color-paper);
+}}
+
+.sheet-lightbox-scroller {{
+  position: relative;
+  z-index: 1;
+  flex: 1 1 auto;
+  overflow: auto;
+  -webkit-overflow-scrolling: touch;
+  border: var(--space-webLine) solid var(--color-primary);
+  border-radius: var(--radius-webSm);
+  background: var(--color-paper);
+}}
+
+.sheet-lightbox-image {{
+  display: block;
+  width: var(--space-webFull);
+  max-width: none;
+  height: auto;
+  transform-origin: top left;
 }}
 
 .root-card,
@@ -847,6 +1045,12 @@ a {{
 .root-card a,
 .not-found a {{
   color: var(--color-templeGreen);
+}}
+
+@media (min-width: {compact}) {{
+  .view-toggle {{
+    display: flex;
+  }}
 }}
 
 @media (min-width: {desktop}) {{
@@ -866,6 +1070,10 @@ a {{
     justify-content: center;
   }}
 
+  .header-top {{
+    flex: 0 0 auto;
+  }}
+
   .site-header {{
     display: flex;
     flex-wrap: nowrap;
@@ -874,6 +1082,7 @@ a {{
 
   .site-header-link {{
     flex: 0 0 auto;
+    border-radius: var(--radius-webSm);
   }}
 
   .lang-toggle {{
@@ -886,6 +1095,7 @@ a {{
 }}
 
 @media print {{
+  .skip-link,
   .site-header-bar,
   .site-header,
   .lang-toggle,
@@ -894,7 +1104,10 @@ a {{
   .view-toggle,
   .nav,
   .sheet-actions,
+  .sheet-zoom-cue,
+  .sheet-lightbox,
   .pdf-download-cta,
+  .feeds-drawer,
   .feeds-cta,
   .fallback-cue,
   .dir-filters,
@@ -978,6 +1191,15 @@ def site_js() -> str:
       "nav.holidays": "Holidays",
       "nav.muhurtham": "Muhurtham",
       "nav.search": "Search",
+      "brand.name": "NaalMani",
+      "skip.main": "Skip to main content",
+      "zoom.cue": "Tap sheet to zoom",
+      "zoom.open": "Zoom",
+      "zoom.dialog_aria": "Zoomed calendar sheet",
+      "zoom.close_aria": "Close zoomed sheet",
+      "zoom.level_1": "1x",
+      "zoom.level_175": "1.75x",
+      "zoom.level_25": "2.5x",
       "lang.aria": "Language",
       "view.aria": "View",
       "view.daily": "Daily",
@@ -1024,19 +1246,21 @@ def site_js() -> str:
       "dir.filter.karthigai": "Karthigai",
       "dir.search_label": "Search",
       "dir.search_aria": "Search observances",
-      "dir.search_placeholder_holidays": "Search festivals and holidays",
-      "dir.search_placeholder_muhurtham": "Search muhurtham and observances",
+      "dir.search_placeholder_holidays": "Search holidays or festivals…",
+      "dir.search_placeholder_muhurtham": "Search month or date…",
       "dir.search_empty": "No matching observances.",
       "search.title": "Search · 2027",
       "search.blurb": "Find holidays, festivals, and Subha Muhurtham dates.",
       "search.label": "Search",
       "search.aria": "Search the 2027 calendar",
-      "search.placeholder": "Try pongal, deepavali, amavasai, muhurtham…",
+      "search.placeholder": "Search festivals, dates, muhurtham…",
       "search.empty": "No matching dates.",
       "search.loading": "Loading search index…",
+      "search.results": "{n} results",
       "search.category.holiday": "Holiday",
       "search.category.festival": "Festival",
       "search.category.muhurtham": "Muhurtham",
+      "feeds.drawer": "Subscribe to Calendar (.ics)",
       "feeds.title": "Calendar feeds (.ics)",
       "feeds.blurb": "Subscribe in Apple Calendar, Google Calendar, or Outlook.",
       "feeds.all": "All events",
@@ -1078,6 +1302,15 @@ def site_js() -> str:
       "nav.holidays": "விடுமுறைகள்",
       "nav.muhurtham": "முகூர்த்தம்",
       "nav.search": "தேடல்",
+      "brand.name": "நாள்மணி",
+      "skip.main": "முதன்மை உள்ளடக்கத்திற்குச் செல்",
+      "zoom.cue": "பெரிதாக்க தாளைத் தட்டவும்",
+      "zoom.open": "பெரிதாக்கு",
+      "zoom.dialog_aria": "பெரிதாக்கப்பட்ட நாட்காட்டித் தாள்",
+      "zoom.close_aria": "பெரிதாக்கலை மூடு",
+      "zoom.level_1": "1x",
+      "zoom.level_175": "1.75x",
+      "zoom.level_25": "2.5x",
       "lang.aria": "மொழி",
       "view.aria": "காட்சி",
       "view.daily": "தினசரி",
@@ -1124,19 +1357,21 @@ def site_js() -> str:
       "dir.filter.karthigai": "கார்த்திகை",
       "dir.search_label": "தேடல்",
       "dir.search_aria": "விரதங்களைத் தேடு",
-      "dir.search_placeholder_holidays": "பண்டிகைகள் மற்றும் விடுமுறைகளைத் தேடு",
-      "dir.search_placeholder_muhurtham": "முகூர்த்தம் மற்றும் விரதங்களைத் தேடு",
+      "dir.search_placeholder_holidays": "விடுமுறை அல்லது பண்டிகை தேடு…",
+      "dir.search_placeholder_muhurtham": "மாதம் அல்லது தேதி தேடு…",
       "dir.search_empty": "பொருத்தமான விரதங்கள் இல்லை.",
       "search.title": "தேடல் · 2027",
       "search.blurb": "விடுமுறைகள், பண்டிகைகள் மற்றும் சுபமுகூர்த்த நாட்களைக் கண்டறியவும்.",
       "search.label": "தேடல்",
       "search.aria": "2027 நாட்காட்டியைத் தேடு",
-      "search.placeholder": "பொங்கல், தீபாவளி, அமாவாசை, முகூர்த்தம்…",
+      "search.placeholder": "பண்டிகை, தேதி, முகூர்த்தம் தேடு…",
       "search.empty": "பொருத்தமான தேதிகள் இல்லை.",
       "search.loading": "தேடல் அட்டவணை ஏற்றப்படுகிறது…",
+      "search.results": "{n} முடிவுகள்",
       "search.category.holiday": "விடுமுறை",
       "search.category.festival": "பண்டிகை",
       "search.category.muhurtham": "முகூர்த்தம்",
+      "feeds.drawer": "நாட்காட்டி சந்தா (.ics)",
       "feeds.title": "நாட்காட்டி ஊட்டங்கள் (.ics)",
       "feeds.blurb": "Apple Calendar, Google Calendar அல்லது Outlook-இல் சந்தா செய்யவும்.",
       "feeds.all": "அனைத்து நிகழ்வுகள்",
@@ -1545,11 +1780,25 @@ def site_js() -> str:
     return category;
   }
 
-  function renderSearchResults(entries, query, mount, emptyEl, dict) {
+  function formatSearchDate(entry, lang, dict) {
+    var iso = entry.iso || "";
+    if (lang === "ta" && /^\\d{4}-\\d{2}-\\d{2}$/.test(iso)) {
+      var parts = iso.split("-");
+      var monthKey = "month." + parts[1];
+      var monthLabel = (dict[monthKey] || "").replace(/\\s*2027\\s*$/, "").trim();
+      if (monthLabel) {
+        return String(Number(parts[2])) + " " + monthLabel + " " + parts[0];
+      }
+    }
+    return entry.date_en || iso || "";
+  }
+
+  function renderSearchResults(entries, query, mount, emptyEl, countEl, dict) {
     if (!mount) return;
     mount.innerHTML = "";
     var needle = normalizeSearchQuery(query);
     var matches = [];
+    var lang = document.documentElement.lang || "en";
     entries.forEach(function (entry) {
       var haystack = (entry.keywords || []).join(" ");
       var ok = !needle ||
@@ -1560,6 +1809,11 @@ def site_js() -> str:
       if (ok) matches.push(entry);
     });
     if (emptyEl) emptyEl.hidden = matches.length !== 0;
+    if (countEl) {
+      var template = (dict && dict["search.results"]) || "{n} results";
+      countEl.hidden = false;
+      countEl.textContent = template.replace("{n}", String(matches.length));
+    }
     matches.forEach(function (entry) {
       var card = document.createElement("a");
       card.className = "search-result";
@@ -1575,7 +1829,7 @@ def site_js() -> str:
       title.textContent = entry.title_ta || "";
       var meta = document.createElement("span");
       meta.className = "search-result-meta";
-      meta.textContent = (entry.date_en || entry.iso || "") +
+      meta.textContent = formatSearchDate(entry, lang, dict) +
         " · " + categoryLabel(entry.category || "", dict);
       card.appendChild(title);
       card.appendChild(meta);
@@ -1595,6 +1849,7 @@ def site_js() -> str:
     var searchResults = searchPage.querySelector("[data-search-results]");
     var searchEmpty = searchPage.querySelector("[data-search-empty]");
     var searchStatus = searchPage.querySelector("[data-search-status]");
+    var searchCount = searchPage.querySelector("[data-search-count]");
     var searchIndex = null;
     function currentDict() {
       var lang = document.documentElement.lang || "en";
@@ -1607,6 +1862,7 @@ def site_js() -> str:
         searchInput ? searchInput.value : "",
         searchResults,
         searchEmpty,
+        searchCount,
         currentDict()
       );
     }
@@ -1632,6 +1888,112 @@ def site_js() -> str:
     });
   }
 
+  document.querySelectorAll("[data-feeds-drawer]").forEach(function (drawer) {
+    if (window.matchMedia("(min-width: 48rem)").matches) {
+      drawer.setAttribute("open", "");
+    }
+  });
+
+  var lightbox = document.querySelector("[data-sheet-lightbox]");
+  var lightboxImage = lightbox && lightbox.querySelector("[data-sheet-lightbox-image]");
+  var lightboxScroller = lightbox && lightbox.querySelector("[data-sheet-lightbox-scroller]");
+  var lightboxTrigger = null;
+  var lightboxZoom = 1;
+
+  function setLightboxZoom(level) {
+    lightboxZoom = level;
+    if (lightboxImage) {
+      lightboxImage.style.width = (level * 100) + "%";
+    }
+    document.querySelectorAll("[data-zoom-level]").forEach(function (btn) {
+      var value = Number(btn.getAttribute("data-zoom-level"));
+      btn.classList.toggle("is-active", value === level);
+    });
+  }
+
+  function lightboxFocusables() {
+    if (!lightbox) return [];
+    return Array.prototype.slice.call(
+      lightbox.querySelectorAll(
+        "button:not([disabled]), [href], input, select, textarea, [tabindex]:not([tabindex='-1'])"
+      )
+    ).filter(function (el) {
+      return !el.hasAttribute("hidden") && el.offsetParent !== null;
+    });
+  }
+
+  function openLightbox() {
+    if (!lightbox || !page) return;
+    var source = page.querySelector("[data-sheet-image]");
+    if (!source || !lightboxImage) return;
+    lightboxTrigger = document.activeElement;
+    lightboxImage.setAttribute("src", source.getAttribute("src") || "");
+    lightboxImage.setAttribute("alt", source.getAttribute("alt") || "");
+    lightbox.classList.add("is-open");
+    lightbox.removeAttribute("hidden");
+    document.body.style.overflow = "hidden";
+    setLightboxZoom(1);
+    if (lightboxScroller) {
+      lightboxScroller.scrollLeft = 0;
+      lightboxScroller.scrollTop = 0;
+    }
+    var closeBtn = lightbox.querySelector("[data-sheet-lightbox-close]");
+    if (closeBtn) closeBtn.focus();
+  }
+
+  function closeLightbox() {
+    if (!lightbox || !lightbox.classList.contains("is-open")) return;
+    lightbox.classList.remove("is-open");
+    lightbox.setAttribute("hidden", "");
+    document.body.style.overflow = "";
+    if (lightboxTrigger && typeof lightboxTrigger.focus === "function") {
+      lightboxTrigger.focus();
+    }
+    lightboxTrigger = null;
+  }
+
+  if (lightbox) {
+    document.querySelectorAll("[data-sheet-zoom], [data-sheet-zoom-open]").forEach(function (el) {
+      el.addEventListener("click", function (event) {
+        event.preventDefault();
+        openLightbox();
+      });
+      el.addEventListener("keydown", function (event) {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          openLightbox();
+        }
+      });
+    });
+    var closeControl = lightbox.querySelector("[data-sheet-lightbox-close]");
+    if (closeControl) {
+      closeControl.addEventListener("click", closeLightbox);
+    }
+    var backdrop = lightbox.querySelector("[data-sheet-lightbox-backdrop]");
+    if (backdrop) {
+      backdrop.addEventListener("click", closeLightbox);
+    }
+    document.querySelectorAll("[data-zoom-level]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        setLightboxZoom(Number(btn.getAttribute("data-zoom-level")) || 1);
+      });
+    });
+    lightbox.addEventListener("keydown", function (event) {
+      if (event.key !== "Tab" || !lightbox.classList.contains("is-open")) return;
+      var nodes = lightboxFocusables();
+      if (!nodes.length) return;
+      var first = nodes[0];
+      var last = nodes[nodes.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    });
+  }
+
   function navTo(selector) {
     var link = document.querySelector(selector);
     if (link && link.getAttribute("href")) {
@@ -1645,7 +2007,11 @@ def site_js() -> str:
   }
 
   document.addEventListener("keydown", function (event) {
-    if (focusInField() || !page) return;
+    if (event.key === "Escape") {
+      closeLightbox();
+      return;
+    }
+    if (focusInField() || !page || (lightbox && lightbox.classList.contains("is-open"))) return;
     var view = page.getAttribute("data-view");
     if (event.key === "ArrowLeft") {
       if (view === "monthly") navTo("[data-month-prev]");
@@ -1731,6 +2097,14 @@ def site_js() -> str:
 """
 
 
+def skip_link_html() -> str:
+    """Build the visually-hidden-until-focused skip link."""
+    return (
+        '<a class="skip-link" href="#main-content" data-i18n="skip.main">'
+        "Skip to main content</a>\n"
+    )
+
+
 def lang_toggle_html() -> str:
     """Build the EN | தமிழ் segmented language control."""
     return (
@@ -1770,6 +2144,13 @@ def site_header_html(
 
     return (
         '<div class="site-header-bar">'
+        '<div class="header-top">'
+        '<a class="site-brand" href="/" data-i18n="brand.name">NaalMani</a>'
+        '<div class="header-tools">'
+        f"{lang_toggle_html()}"
+        f"{install_app_button_html()}"
+        "</div>"
+        "</div>"
         '<nav class="site-header" data-i18n-aria="nav.aria" aria-label="Main navigation">'
         f'{link("daily", daily_href, "Daily", "nav.daily")}'
         f'{link("monthly", monthly_href, "Monthly", "nav.monthly")}'
@@ -1777,12 +2158,36 @@ def site_header_html(
         f'{link("muhurtham", "/muhurtham/", "Muhurtham", "nav.muhurtham")}'
         f'{link("search", "/search/", "Search", "nav.search")}'
         "</nav>"
-        '<div class="header-tools">'
-        f"{lang_toggle_html()}"
-        f"{install_app_button_html()}"
-        "</div>"
         "</div>"
     )
+
+
+def sheet_lightbox_html() -> str:
+    """Build the accessible fullscreen sheet lightbox dialog."""
+    return """  <div class="sheet-zoom-cue">
+    <button type="button" class="sheet-zoom-btn" data-sheet-zoom
+      data-i18n="zoom.cue">Tap sheet to zoom</button>
+  </div>
+  <div class="sheet-lightbox" data-sheet-lightbox hidden role="dialog" aria-modal="true"
+    data-i18n-aria="zoom.dialog_aria" aria-label="Zoomed calendar sheet">
+    <div class="sheet-lightbox-backdrop" data-sheet-lightbox-backdrop></div>
+    <div class="sheet-lightbox-toolbar">
+      <div class="sheet-lightbox-zooms">
+        <button type="button" class="sheet-lightbox-zoom is-active" data-zoom-level="1"
+          data-i18n="zoom.level_1">1x</button>
+        <button type="button" class="sheet-lightbox-zoom" data-zoom-level="1.75"
+          data-i18n="zoom.level_175">1.75x</button>
+        <button type="button" class="sheet-lightbox-zoom" data-zoom-level="2.5"
+          data-i18n="zoom.level_25">2.5x</button>
+      </div>
+      <button type="button" class="sheet-lightbox-close" data-sheet-lightbox-close
+        data-i18n-aria="zoom.close_aria" aria-label="Close zoomed sheet">&times;</button>
+    </div>
+    <div class="sheet-lightbox-scroller" data-sheet-lightbox-scroller>
+      <img class="sheet-lightbox-image" data-sheet-lightbox-image alt="" decoding="async">
+    </div>
+  </div>
+"""
 
 
 PDF_HREF = "/downloads/naalmani-2027-monthly.pdf"
@@ -1868,13 +2273,17 @@ def feeds_cta_html(*, keys: tuple[str, ...]) -> str:
         if key in wanted
     )
     return (
+        f'<details class="feeds-drawer" data-feeds-drawer>'
+        f'<summary class="feeds-drawer-summary" data-i18n="feeds.drawer">'
+        f"Subscribe to Calendar (.ics)</summary>"
         f'<div class="feeds-cta" data-feeds-cta>'
         f'<h2 data-i18n="feeds.title">Calendar feeds (.ics)</h2>'
         f'<p data-i18n="feeds.blurb">Subscribe in Apple Calendar, Google Calendar, or Outlook.</p>'
         f'<ul class="feeds-list">{items}</ul>'
         f'<div class="share-toast" data-share-toast data-i18n="toast.link_copied" '
         f'role="status" aria-live="polite">Link copied</div>'
-        f"</div>\n"
+        f"</div>"
+        f"</details>\n"
     )
 
 
@@ -2056,6 +2465,7 @@ def shell_head(
 {json_block}<meta name="theme-color" content="{THEME_COLOR}">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="NaalMani">
+<link rel="icon" href="/assets/icons/icon-192.png" type="image/png">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -2090,9 +2500,18 @@ def root_html() -> str:
     target = "2027-12-31";
     fallback = true;
   }
-  var url = "/" + target + "/";
+  var params = new URLSearchParams(window.location.search);
+  var lang = params.get("lang");
+  var query = [];
   if (fallback) {
-    url += "?fallback=1";
+    query.push("fallback=1");
+  }
+  if (lang === "en" || lang === "ta") {
+    query.push("lang=" + lang);
+  }
+  var url = "/" + target + "/";
+  if (query.length) {
+    url += "?" + query.join("&");
   }
   window.location.replace(url);
 })();
@@ -2111,8 +2530,8 @@ def root_html() -> str:
     )
     return f"""{head}
 <body>
-{header}
-<main class="root-card">
+{skip_link_html()}{header}
+<main class="root-card" id="main-content">
   <h1 data-i18n="root.title">NaalMani</h1>
   <p data-i18n="root.subtitle">2027 Tamil calendar</p>
   <noscript>
@@ -2139,8 +2558,8 @@ def not_found_html() -> str:
         image_alt="நாள்மணி நாட்காட்டி — 2027-01-01 / NaalMani daily calendar sheet",
     )}
 <body>
-{header}
-<main class="not-found">
+{skip_link_html()}{header}
+<main class="not-found" id="main-content">
   <h1 data-i18n="notfound.title">Day not found</h1>
   <p data-i18n="notfound.body">This address is not in the 2027 calendar.</p>
   <p><a href="/" data-i18n="notfound.home">Home</a></p>
@@ -2164,7 +2583,7 @@ def offline_html() -> str:
         image_alt="நாள்மணி நாட்காட்டி — 2027-01-01 / NaalMani daily calendar sheet",
     )}
 <body>
-{header}
+{skip_link_html()}{header}
 {offline_body_html()}<script src="/assets/site.js"></script>
 </body>
 </html>
@@ -2214,8 +2633,8 @@ def monthly_landing_html() -> str:
     )
     return f"""{head}
 <body>
-{header}
-<main class="monthly-landing">
+{skip_link_html()}{header}
+<main class="monthly-landing" id="main-content">
   <h1 data-i18n="monthly.landing_title">Monthly sheets · 2027</h1>
   <p data-i18n="monthly.landing_redirect">Sending you to your month…</p>
 {pdf_download_cta_html()}  <noscript>
@@ -2260,7 +2679,7 @@ def directory_page_html(
         image_alt=alt,
     )}
 <body>
-{header}
+{skip_link_html()}{header}
 {body}
 <script src="/assets/site.js"></script>
 </body>
@@ -2319,9 +2738,10 @@ def month_html(
     )
     return f"""{head}
 <body>
-{header}
+{skip_link_html()}{header}
 <div
   class="page"
+  id="main-content"
   data-page
   data-view="monthly"
   data-print="landscape"
@@ -2353,7 +2773,8 @@ def month_html(
     <a class="nav-link nav-next" data-month-next data-i18n="nav.next"
       data-i18n-aria="aria.next_month" aria-label="Next month" href="#">Next</a>
   </nav>
-{actions}  <figure class="sheet-frame">
+{actions}{sheet_lightbox_html()}  <figure class="sheet-frame" data-sheet-zoom-open tabindex="0" role="button"
+    data-i18n-aria="zoom.open" aria-label="Zoom">
     <img
       class="sheet-image"
       data-sheet-image
@@ -2437,9 +2858,10 @@ def day_html(
     )
     return f"""{head}
 <body>
-{header}
+{skip_link_html()}{header}
 <div
   class="page"
+  id="main-content"
   data-page
   data-view="daily"
   data-print="portrait"
@@ -2489,7 +2911,8 @@ def day_html(
 {actions}  <p class="fallback-cue" data-fallback-cue data-i18n="fallback.cue">
     Local date is outside 2027 · Showing the nearest day
   </p>
-  <figure class="sheet-frame">
+{sheet_lightbox_html()}  <figure class="sheet-frame" data-sheet-zoom-open tabindex="0" role="button"
+    data-i18n-aria="zoom.open" aria-label="Zoom">
     <img
       class="sheet-image"
       data-sheet-image
@@ -2510,7 +2933,7 @@ def day_html(
 def search_body_html() -> str:
     """Render the site-wide search page body (English default)."""
     return (
-        f'<main class="search-page" data-search-page>'
+        f'<main class="search-page" id="main-content" data-search-page>'
         f'<h1 data-i18n="search.title">Search · {YEAR}</h1>'
         f'<p class="search-blurb" data-i18n="search.blurb">'
         f"Find holidays, festivals, and Subha Muhurtham dates."
@@ -2521,10 +2944,12 @@ def search_body_html() -> str:
         f'data-site-search autocomplete="off" spellcheck="false" '
         f'data-i18n-aria="search.aria" aria-label="Search the 2027 calendar" '
         f'data-i18n-placeholder="search.placeholder" '
-        f'placeholder="Try pongal, deepavali, amavasai, muhurtham…">'
+        f'placeholder="Search festivals, dates, muhurtham…">'
         f'<p class="search-status" data-search-status data-i18n="search.loading">'
         f"Loading search index…"
         f"</p>"
+        f'<p class="search-count" data-search-count hidden role="status" '
+        f'aria-live="polite"></p>'
         f'<p class="search-empty" data-search-empty hidden data-i18n="search.empty">'
         f"No matching dates."
         f"</p>"
@@ -2550,7 +2975,7 @@ def search_html() -> str:
     )
     return f"""{head}
 <body>
-{header}
+{skip_link_html()}{header}
 {search_body_html()}
 <script src="/assets/site.js"></script>
 </body>

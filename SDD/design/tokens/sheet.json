@@ -57,6 +57,8 @@
     "webToast": "14px",
     "webDirTitle": "20px",
     "webDirMeta": "14px",
+    "webSearchInput": "1rem",
+    "webBrand": "18px",
 
     "iconCaption": "16px",
     "iconCaptionMin": "14px",
@@ -169,6 +171,10 @@
     "webToastPadX": "14px",
     "webDirGap": "16px",
     "webDirEntryGap": "8px",
+    "webDirEntryMin": "40px",
+    "webLightboxPad": "12px",
+    "webSkipPadY": "10px",
+    "webSkipPadX": "14px",
 
     "iconClearance": "16px",
     "iconBannerMin": "520px",
@@ -302,10 +308,13 @@
     "monthlyBadge": "999px"
   },
   "breakpoint": {
+    "compact": "40rem",
     "desktop": "48rem"
   },
   "zIndex": {
     "nav": "1",
-    "toast": "20"
+    "toast": "20",
+    "lightbox": "40",
+    "skip": "50"
   }
 }

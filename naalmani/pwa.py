@@ -14,7 +14,7 @@ VERMILION = "#C4352A"
 MARIGOLD = "#F6C85A"
 PAPER = "#FBF4E6"
 SURFACE = "#FFFDF8"
-CACHE_NAME = "naalmani-v1-014"
+CACHE_NAME = "naalmani-v1-015"
 
 PRECACHE_URLS = (
     "/",
@@ -300,7 +300,7 @@ def pwa_headers() -> str:
 def offline_body_html() -> str:
     """Return the offline page main body (English default)."""
     return (
-        '<main class="offline-page" data-offline-page>'
+        '<main class="offline-page" id="main-content" data-offline-page>'
         '<h1 data-i18n="offline.title">You are offline</h1>'
         '<p data-i18n="offline.body">'
         "This page is not in your cache. Open a cached view below, "

@@ -285,17 +285,17 @@ def holidays_body_html(
     )
     sections = _month_sections(entries)
     search = _dir_search_controls(
-        placeholder="Search festivals and holidays",
+        placeholder="Search holidays or festivals…",
         placeholder_key="dir.search_placeholder_holidays",
     )
     return (
-        f'<div class="dir-page" data-dir="holidays">'
+        f'<div class="dir-page" id="main-content" data-dir="holidays">'
         f'<h1 data-i18n="dir.holidays_title">Holidays &amp; Festivals · {YEAR}</h1>'
         f"{pdf_cta}"
-        f"{feeds_cta}"
         f"{search}"
         f'<div class="dir-filters" role="tablist" data-i18n-aria="dir.filter_aria" '
         f'aria-label="Category">{filters}</div>'
+        f"{feeds_cta}"
         f'{"".join(sections)}'
         f"</div>"
     )
@@ -316,18 +316,18 @@ def muhurtham_body_html(
         )
     sections = _month_sections(entries)
     search = _dir_search_controls(
-        placeholder="Search muhurtham and observances",
+        placeholder="Search month or date…",
         placeholder_key="dir.search_placeholder_muhurtham",
     )
     return (
-        f'<div class="dir-page" data-dir="muhurtham">'
+        f'<div class="dir-page" id="main-content" data-dir="muhurtham">'
         f'<h1 data-i18n="dir.muhurtham_title">'
         f"Subha Muhurtham &amp; Observances · {YEAR}</h1>"
         f"{pdf_cta}"
-        f"{feeds_cta}"
         f"{search}"
         f'<div class="dir-filters" role="tablist" data-i18n-aria="dir.filter_aria" '
         f'aria-label="Category">{"".join(pills)}</div>'
+        f"{feeds_cta}"
         f'{"".join(sections)}'
         f"</div>"
     )

@@ -24,6 +24,7 @@
 <meta name="theme-color" content="#C4352A">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="NaalMani">
+<link rel="icon" href="/assets/icons/icon-192.png" type="image/png">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -47,8 +48,9 @@
 </head>
 
 <body>
-<div class="site-header-bar"><nav class="site-header" data-i18n-aria="nav.aria" aria-label="Main navigation"><a class="site-header-link" data-site-nav="daily" data-i18n="nav.daily" href="/">Daily</a><a class="site-header-link is-active" data-site-nav="monthly" data-i18n="nav.monthly" href="/monthly/">Monthly</a><a class="site-header-link" data-site-nav="holidays" data-i18n="nav.holidays" href="/holidays/">Holidays</a><a class="site-header-link" data-site-nav="muhurtham" data-i18n="nav.muhurtham" href="/muhurtham/">Muhurtham</a><a class="site-header-link" data-site-nav="search" data-i18n="nav.search" href="/search/">Search</a></nav><div class="header-tools"><div class="lang-toggle" role="group" data-i18n-aria="lang.aria" aria-label="Language"><button type="button" class="lang-toggle-btn" data-lang="en" aria-pressed="true">EN</button><button type="button" class="lang-toggle-btn" data-lang="ta" aria-pressed="false">தமிழ்</button></div><button type="button" class="install-app-btn" data-install-app data-i18n="install.app" data-i18n-aria="install.app_aria" aria-label="Install NaalMani app">Install App</button></div></div>
-<main class="monthly-landing">
+<a class="skip-link" href="#main-content" data-i18n="skip.main">Skip to main content</a>
+<div class="site-header-bar"><div class="header-top"><a class="site-brand" href="/" data-i18n="brand.name">NaalMani</a><div class="header-tools"><div class="lang-toggle" role="group" data-i18n-aria="lang.aria" aria-label="Language"><button type="button" class="lang-toggle-btn" data-lang="en" aria-pressed="true">EN</button><button type="button" class="lang-toggle-btn" data-lang="ta" aria-pressed="false">தமிழ்</button></div><button type="button" class="install-app-btn" data-install-app data-i18n="install.app" data-i18n-aria="install.app_aria" aria-label="Install NaalMani app">Install App</button></div></div><nav class="site-header" data-i18n-aria="nav.aria" aria-label="Main navigation"><a class="site-header-link" data-site-nav="daily" data-i18n="nav.daily" href="/">Daily</a><a class="site-header-link is-active" data-site-nav="monthly" data-i18n="nav.monthly" href="/monthly/">Monthly</a><a class="site-header-link" data-site-nav="holidays" data-i18n="nav.holidays" href="/holidays/">Holidays</a><a class="site-header-link" data-site-nav="muhurtham" data-i18n="nav.muhurtham" href="/muhurtham/">Muhurtham</a><a class="site-header-link" data-site-nav="search" data-i18n="nav.search" href="/search/">Search</a></nav></div>
+<main class="monthly-landing" id="main-content">
   <h1 data-i18n="monthly.landing_title">Monthly sheets · 2027</h1>
   <p data-i18n="monthly.landing_redirect">Sending you to your month…</p>
   <div class="pdf-download-cta"><a class="sheet-action sheet-action-pdf" data-pdf-download data-i18n="action.pdf" href="/downloads/naalmani-2027-monthly.pdf" download="naalmani-2027-monthly.pdf">Download 2027 PDF (12 Months)</a></div>

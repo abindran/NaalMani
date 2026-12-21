@@ -24,6 +24,7 @@
 <meta name="theme-color" content="#C4352A">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="NaalMani">
+<link rel="icon" href="/assets/icons/icon-192.png" type="image/png">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -33,9 +34,11 @@
 </head>
 
 <body>
-<div class="site-header-bar"><nav class="site-header" data-i18n-aria="nav.aria" aria-label="Main navigation"><a class="site-header-link is-active" data-site-nav="daily" data-i18n="nav.daily" href="/2027-07-20/">Daily</a><a class="site-header-link" data-site-nav="monthly" data-i18n="nav.monthly" href="/monthly/2027-07/">Monthly</a><a class="site-header-link" data-site-nav="holidays" data-i18n="nav.holidays" href="/holidays/">Holidays</a><a class="site-header-link" data-site-nav="muhurtham" data-i18n="nav.muhurtham" href="/muhurtham/">Muhurtham</a><a class="site-header-link" data-site-nav="search" data-i18n="nav.search" href="/search/">Search</a></nav><div class="header-tools"><div class="lang-toggle" role="group" data-i18n-aria="lang.aria" aria-label="Language"><button type="button" class="lang-toggle-btn" data-lang="en" aria-pressed="true">EN</button><button type="button" class="lang-toggle-btn" data-lang="ta" aria-pressed="false">தமிழ்</button></div><button type="button" class="install-app-btn" data-install-app data-i18n="install.app" data-i18n-aria="install.app_aria" aria-label="Install NaalMani app">Install App</button></div></div>
+<a class="skip-link" href="#main-content" data-i18n="skip.main">Skip to main content</a>
+<div class="site-header-bar"><div class="header-top"><a class="site-brand" href="/" data-i18n="brand.name">NaalMani</a><div class="header-tools"><div class="lang-toggle" role="group" data-i18n-aria="lang.aria" aria-label="Language"><button type="button" class="lang-toggle-btn" data-lang="en" aria-pressed="true">EN</button><button type="button" class="lang-toggle-btn" data-lang="ta" aria-pressed="false">தமிழ்</button></div><button type="button" class="install-app-btn" data-install-app data-i18n="install.app" data-i18n-aria="install.app_aria" aria-label="Install NaalMani app">Install App</button></div></div><nav class="site-header" data-i18n-aria="nav.aria" aria-label="Main navigation"><a class="site-header-link is-active" data-site-nav="daily" data-i18n="nav.daily" href="/2027-07-20/">Daily</a><a class="site-header-link" data-site-nav="monthly" data-i18n="nav.monthly" href="/monthly/2027-07/">Monthly</a><a class="site-header-link" data-site-nav="holidays" data-i18n="nav.holidays" href="/holidays/">Holidays</a><a class="site-header-link" data-site-nav="muhurtham" data-i18n="nav.muhurtham" href="/muhurtham/">Muhurtham</a><a class="site-header-link" data-site-nav="search" data-i18n="nav.search" href="/search/">Search</a></nav></div>
 <div
   class="page"
+  id="main-content"
   data-page
   data-view="daily"
   data-print="portrait"
@@ -95,7 +98,31 @@
   <p class="fallback-cue" data-fallback-cue data-i18n="fallback.cue">
     Local date is outside 2027 · Showing the nearest day
   </p>
-  <figure class="sheet-frame">
+  <div class="sheet-zoom-cue">
+    <button type="button" class="sheet-zoom-btn" data-sheet-zoom
+      data-i18n="zoom.cue">Tap sheet to zoom</button>
+  </div>
+  <div class="sheet-lightbox" data-sheet-lightbox hidden role="dialog" aria-modal="true"
+    data-i18n-aria="zoom.dialog_aria" aria-label="Zoomed calendar sheet">
+    <div class="sheet-lightbox-backdrop" data-sheet-lightbox-backdrop></div>
+    <div class="sheet-lightbox-toolbar">
+      <div class="sheet-lightbox-zooms">
+        <button type="button" class="sheet-lightbox-zoom is-active" data-zoom-level="1"
+          data-i18n="zoom.level_1">1x</button>
+        <button type="button" class="sheet-lightbox-zoom" data-zoom-level="1.75"
+          data-i18n="zoom.level_175">1.75x</button>
+        <button type="button" class="sheet-lightbox-zoom" data-zoom-level="2.5"
+          data-i18n="zoom.level_25">2.5x</button>
+      </div>
+      <button type="button" class="sheet-lightbox-close" data-sheet-lightbox-close
+        data-i18n-aria="zoom.close_aria" aria-label="Close zoomed sheet">&times;</button>
+    </div>
+    <div class="sheet-lightbox-scroller" data-sheet-lightbox-scroller>
+      <img class="sheet-lightbox-image" data-sheet-lightbox-image alt="" decoding="async">
+    </div>
+  </div>
+  <figure class="sheet-frame" data-sheet-zoom-open tabindex="0" role="button"
+    data-i18n-aria="zoom.open" aria-label="Zoom">
     <img
       class="sheet-image"
       data-sheet-image
