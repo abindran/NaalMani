@@ -31,6 +31,18 @@ from naalmani.render import load_tokens, render_png, sheet_pixel_size
 from naalmani.scrape import MONTHS_TA
 from naalmani.search_index import SEARCH_INDEX_HREF, write_search_index
 from naalmani.sheet import document_to_sheet
+from naalmani.site_i18n import site_i18n_catalog
+from naalmani.trust import (
+    about_body_html,
+    ads_txt_body,
+    ads_txt_headers,
+    adsense_head_html,
+    adsense_pub_id,
+    contact_body_html,
+    day_details_html,
+    privacy_body_html,
+    site_footer_html,
+)
 
 SITE_ORIGIN = "https://naalmani.uyil.org"
 YEAR = 2027
@@ -1047,6 +1059,142 @@ input[type="search"] {{
   color: var(--color-templeGreen);
 }}
 
+
+.site-footer {{
+  margin: var(--space-webGap) 0 0;
+  padding: var(--space-webFooterPadY) var(--space-webFooterPadX);
+  border-top: var(--space-webHair) solid var(--color-hairline);
+  background: var(--color-paper);
+}}
+
+.site-footer-nav {{
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-webFooterGap);
+  max-width: var(--space-webMax);
+  margin: 0 auto;
+}}
+
+.site-footer-link {{
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--space-webFooterLinkMin);
+  padding: var(--space-webHeaderLinkPadY) var(--space-webHeaderLinkPadX);
+  border-radius: var(--radius-webSm);
+  color: var(--color-primary);
+  text-decoration: none;
+  white-space: nowrap;
+}}
+
+.site-footer-link:focus,
+.site-footer-link:hover {{
+  color: var(--color-templeGreen);
+}}
+
+.day-details {{
+  margin: var(--space-webDetailsGap) 0 0;
+  padding: var(--space-webDetailsPadY) var(--space-webDetailsPadX);
+  border: var(--space-webLine) solid var(--color-primary);
+  border-radius: var(--radius-web);
+  background: var(--color-paper);
+}}
+
+.day-details h2,
+.day-details-subhead {{
+  margin: 0 0 var(--space-webGapSm);
+  color: var(--color-primary);
+  font-size: var(--size-webTitle);
+}}
+
+.day-details-lede,
+.day-details-summary,
+.day-details-quote {{
+  margin: 0 0 var(--space-webDetailsGap);
+  color: var(--color-primary);
+  font-size: var(--size-webBody);
+  line-height: var(--space-webLineBody);
+}}
+
+.day-details-list {{
+  display: grid;
+  gap: var(--space-webGapSm);
+  margin: 0 0 var(--space-webDetailsGap);
+}}
+
+.day-details-row {{
+  display: grid;
+  grid-template-columns: minmax(8rem, 12rem) 1fr;
+  gap: var(--space-webGapSm);
+}}
+
+.day-details-row dt {{
+  margin: 0;
+  color: var(--color-vermilionDeep);
+  font-size: var(--size-webLabel);
+}}
+
+.day-details-row dd {{
+  margin: 0;
+  color: var(--color-primary);
+  font-size: var(--size-webBody);
+  overflow-wrap: anywhere;
+}}
+
+.trust-page {{
+  max-width: var(--space-webMax);
+  margin: 0 auto;
+  padding: var(--space-webPad);
+}}
+
+.trust-page h1 {{
+  margin: 0 0 var(--space-webGap);
+  padding-bottom: var(--space-webGapSm);
+  border-bottom: var(--space-webLine) solid var(--color-vermilion);
+  color: var(--color-primary);
+  font-size: var(--size-webDirTitle);
+}}
+
+.trust-page h2 {{
+  margin: var(--space-webDirGap) 0 var(--space-webGapSm);
+  color: var(--color-primary);
+  font-size: var(--size-webTitle);
+}}
+
+.trust-page p,
+.trust-meta {{
+  margin: 0 0 var(--space-webGap);
+  color: var(--color-primary);
+  font-size: var(--size-webBody);
+  line-height: var(--space-webLineBody);
+}}
+
+.trust-links {{
+  margin: 0 0 var(--space-webDirGap);
+  padding-left: var(--space-webPad);
+}}
+
+.trust-links a {{
+  color: var(--color-templeGreen);
+}}
+
+.page-intro,
+.dir-intro,
+.search-intro,
+.monthly-intro {{
+  margin: 0 0 var(--space-webGap);
+  color: var(--color-mutedInk);
+  font-size: var(--size-webBody);
+  line-height: var(--space-webLineBody);
+}}
+
+@media (max-width: {compact}) {{
+  .day-details-row {{
+    grid-template-columns: 1fr;
+  }}
+}}
+
 @media (min-width: {compact}) {{
   .view-toggle {{
     display: flex;
@@ -1115,7 +1263,14 @@ input[type="search"] {{
   .root-card,
   .not-found,
   .monthly-landing,
-  .offline-page {{
+  .offline-page,
+  .site-footer,
+  .day-details,
+  .trust-page,
+  .page-intro,
+  .dir-intro,
+  .search-intro,
+  .monthly-intro {{
     display: none !important;
   }}
 
@@ -1182,919 +1337,24 @@ input[type="search"] {{
 
 def site_js() -> str:
     """Build the shared day/month page script."""
-    return """(function () {
-  var I18N = {
-    en: {
-      "nav.aria": "Main navigation",
-      "nav.daily": "Daily",
-      "nav.monthly": "Monthly",
-      "nav.holidays": "Holidays",
-      "nav.muhurtham": "Muhurtham",
-      "nav.search": "Search",
-      "brand.name": "NaalMani",
-      "skip.main": "Skip to main content",
-      "zoom.cue": "Tap sheet to zoom",
-      "zoom.open": "Zoom",
-      "zoom.dialog_aria": "Zoomed calendar sheet",
-      "zoom.close_aria": "Close zoomed sheet",
-      "zoom.level_1": "1x",
-      "zoom.level_175": "1.75x",
-      "zoom.level_25": "2.5x",
-      "lang.aria": "Language",
-      "view.aria": "View",
-      "view.daily": "Daily",
-      "view.monthly": "Monthly",
-      "action.download": "Download",
-      "action.print": "Print",
-      "action.share": "Share",
-      "action.pdf": "Download 2027 PDF (12 Months)",
-      "toast.link_copied": "Link copied",
-      "nav.prev": "Prev",
-      "nav.next": "Next",
-      "aria.prev_day": "Previous day",
-      "aria.next_day": "Next day",
-      "aria.prev_month": "Previous month",
-      "aria.next_month": "Next month",
-      "aria.day_nav": "Day navigation",
-      "aria.month_nav": "Month navigation",
-      "label.date": "Date",
-      "label.month": "Month",
-      "fallback.cue": "Local date is outside 2027 · Showing the nearest day",
-      "root.title": "NaalMani",
-      "root.subtitle": "2027 Tamil calendar",
-      "root.open": "Open",
-      "root.noscript": "2027-01-01 day page",
-      "notfound.title": "Day not found",
-      "notfound.body": "This address is not in the 2027 calendar.",
-      "notfound.home": "Home",
-      "monthly.landing_title": "Monthly sheets · 2027",
-      "monthly.landing_redirect": "Sending you to your month…",
-      "monthly.landing_noscript": "Without JavaScript, pick a month:",
-      "dir.holidays_title": "Holidays & Festivals · 2027",
-      "dir.muhurtham_title": "Subha Muhurtham & Observances · 2027",
-      "dir.filter_aria": "Category",
-      "dir.filter.all": "All",
-      "dir.filter.govt": "Government Holidays",
-      "dir.filter.festival": "Festivals",
-      "dir.filter.suba_muhurtham": "Subha Muhurtham",
-      "dir.filter.amavasai": "Amavasai",
-      "dir.filter.pournami": "Pournami",
-      "dir.filter.pradosham": "Pradosham",
-      "dir.filter.ekadash": "Ekadasi",
-      "dir.filter.sashti": "Sashti",
-      "dir.filter.chathurthi": "Chathurthi",
-      "dir.filter.karthigai": "Karthigai",
-      "dir.search_label": "Search",
-      "dir.search_aria": "Search observances",
-      "dir.search_placeholder_holidays": "Search holidays or festivals…",
-      "dir.search_placeholder_muhurtham": "Search month or date…",
-      "dir.search_empty": "No matching observances.",
-      "search.title": "Search · 2027",
-      "search.blurb": "Find holidays, festivals, and Subha Muhurtham dates.",
-      "search.label": "Search",
-      "search.aria": "Search the 2027 calendar",
-      "search.placeholder": "Search festivals, dates, muhurtham…",
-      "search.empty": "No matching dates.",
-      "search.loading": "Loading search index…",
-      "search.results": "{n} results",
-      "search.category.holiday": "Holiday",
-      "search.category.festival": "Festival",
-      "search.category.muhurtham": "Muhurtham",
-      "feeds.drawer": "Subscribe to Calendar (.ics)",
-      "feeds.title": "Calendar feeds (.ics)",
-      "feeds.blurb": "Subscribe in Apple Calendar, Google Calendar, or Outlook.",
-      "feeds.all": "All events",
-      "feeds.holidays": "Government Holidays",
-      "feeds.festivals": "Festivals & Observances",
-      "feeds.muhurtham": "Subha Muhurtham",
-      "feeds.subscribe": "Subscribe (.ics)",
-      "feeds.download": "Download .ics",
-      "feeds.copy": "Copy URL",
-      "feeds.subscribe_aria": "Subscribe to calendar feed",
-      "feeds.download_aria": "Download calendar feed",
-      "feeds.copy_aria": "Copy calendar feed URL",
-      "month.01": "January 2027",
-      "month.02": "February 2027",
-      "month.03": "March 2027",
-      "month.04": "April 2027",
-      "month.05": "May 2027",
-      "month.06": "June 2027",
-      "month.07": "July 2027",
-      "month.08": "August 2027",
-      "month.09": "September 2027",
-      "month.10": "October 2027",
-      "month.11": "November 2027",
-      "month.12": "December 2027",
-      "install.app": "Install App",
-      "install.app_aria": "Install NaalMani app",
-      "offline.title": "You are offline",
-      "offline.body": "This page is not in your cache. Open a cached view below, or reconnect and try again.",
-      "offline.link_today": "Today",
-      "offline.link_monthly": "Monthly",
-      "offline.link_holidays": "Holidays",
-      "offline.link_muhurtham": "Muhurtham",
-      "offline.link_search": "Search"
-    },
-    ta: {
-      "nav.aria": "முதன்மை வழிசெலுத்தல்",
-      "nav.daily": "தினசரி",
-      "nav.monthly": "மாதாந்திரம்",
-      "nav.holidays": "விடுமுறைகள்",
-      "nav.muhurtham": "முகூர்த்தம்",
-      "nav.search": "தேடல்",
-      "brand.name": "நாள்மணி",
-      "skip.main": "முதன்மை உள்ளடக்கத்திற்குச் செல்",
-      "zoom.cue": "பெரிதாக்க தாளைத் தட்டவும்",
-      "zoom.open": "பெரிதாக்கு",
-      "zoom.dialog_aria": "பெரிதாக்கப்பட்ட நாட்காட்டித் தாள்",
-      "zoom.close_aria": "பெரிதாக்கலை மூடு",
-      "zoom.level_1": "1x",
-      "zoom.level_175": "1.75x",
-      "zoom.level_25": "2.5x",
-      "lang.aria": "மொழி",
-      "view.aria": "காட்சி",
-      "view.daily": "தினசரி",
-      "view.monthly": "மாதாந்திரம்",
-      "action.download": "பதிவிறக்கு",
-      "action.print": "அச்சிடு",
-      "action.share": "பகிர்",
-      "action.pdf": "2027 PDF பதிவிறக்கு (12 மாதங்கள்)",
-      "toast.link_copied": "இணைப்பு நகலெடுக்கப்பட்டது",
-      "nav.prev": "முன்",
-      "nav.next": "பின்",
-      "aria.prev_day": "முந்தைய நாள்",
-      "aria.next_day": "அடுத்த நாள்",
-      "aria.prev_month": "முந்தைய மாதம்",
-      "aria.next_month": "அடுத்த மாதம்",
-      "aria.day_nav": "நாள் வழிசெலுத்தல்",
-      "aria.month_nav": "மாத வழிசெலுத்தல்",
-      "label.date": "தேதி",
-      "label.month": "மாதம்",
-      "fallback.cue": "உள்ளூர் தேதி 2027-க்கு வெளியே உள்ளது · அருகிலுள்ள நாள் காட்டப்படுகிறது",
-      "root.title": "நாள்மணி",
-      "root.subtitle": "2027 தமிழ் நாட்காட்டி",
-      "root.open": "தொடங்க",
-      "root.noscript": "2027-01-01 நாள் பக்கம்",
-      "notfound.title": "நாள் கிடைக்கவில்லை",
-      "notfound.body": "2027 நாட்காட்டியில் இந்த முகவரி இல்லை.",
-      "notfound.home": "முகப்பு",
-      "monthly.landing_title": "மாதாந்திர தாள்கள் · 2027",
-      "monthly.landing_redirect": "உங்கள் மாதத்திற்கு அனுப்பப்படுகிறது…",
-      "monthly.landing_noscript": "JavaScript இல்லாமல் ஒரு மாதத்தைத் தேர்ந்தெடுக்கவும்:",
-      "dir.holidays_title": "விடுமுறைகள் & பண்டிகைகள் · 2027",
-      "dir.muhurtham_title": "சுபமுகூர்த்தம் & விரதங்கள் · 2027",
-      "dir.filter_aria": "வகை",
-      "dir.filter.all": "அனைத்தும்",
-      "dir.filter.govt": "அரசு விடுமுறை",
-      "dir.filter.festival": "பண்டிகைகள்",
-      "dir.filter.suba_muhurtham": "சுபமுகூர்த்தம்",
-      "dir.filter.amavasai": "அமாவாசை",
-      "dir.filter.pournami": "பௌர்ணமி",
-      "dir.filter.pradosham": "பிரதோஷம்",
-      "dir.filter.ekadash": "ஏகாதசி",
-      "dir.filter.sashti": "சஷ்டி",
-      "dir.filter.chathurthi": "சதுர்த்தி",
-      "dir.filter.karthigai": "கார்த்திகை",
-      "dir.search_label": "தேடல்",
-      "dir.search_aria": "விரதங்களைத் தேடு",
-      "dir.search_placeholder_holidays": "விடுமுறை அல்லது பண்டிகை தேடு…",
-      "dir.search_placeholder_muhurtham": "மாதம் அல்லது தேதி தேடு…",
-      "dir.search_empty": "பொருத்தமான விரதங்கள் இல்லை.",
-      "search.title": "தேடல் · 2027",
-      "search.blurb": "விடுமுறைகள், பண்டிகைகள் மற்றும் சுபமுகூர்த்த நாட்களைக் கண்டறியவும்.",
-      "search.label": "தேடல்",
-      "search.aria": "2027 நாட்காட்டியைத் தேடு",
-      "search.placeholder": "பண்டிகை, தேதி, முகூர்த்தம் தேடு…",
-      "search.empty": "பொருத்தமான தேதிகள் இல்லை.",
-      "search.loading": "தேடல் அட்டவணை ஏற்றப்படுகிறது…",
-      "search.results": "{n} முடிவுகள்",
-      "search.category.holiday": "விடுமுறை",
-      "search.category.festival": "பண்டிகை",
-      "search.category.muhurtham": "முகூர்த்தம்",
-      "feeds.drawer": "நாட்காட்டி சந்தா (.ics)",
-      "feeds.title": "நாட்காட்டி ஊட்டங்கள் (.ics)",
-      "feeds.blurb": "Apple Calendar, Google Calendar அல்லது Outlook-இல் சந்தா செய்யவும்.",
-      "feeds.all": "அனைத்து நிகழ்வுகள்",
-      "feeds.holidays": "அரசு விடுமுறை",
-      "feeds.festivals": "பண்டிகைகள் & விரதங்கள்",
-      "feeds.muhurtham": "சுபமுகூர்த்தம்",
-      "feeds.subscribe": "சந்தா (.ics)",
-      "feeds.download": ".ics பதிவிறக்கு",
-      "feeds.copy": "URL நகலெடு",
-      "feeds.subscribe_aria": "நாட்காட்டி ஊட்டத்திற்கு சந்தா",
-      "feeds.download_aria": "நாட்காட்டி ஊட்டத்தைப் பதிவிறக்கு",
-      "feeds.copy_aria": "நாட்காட்டி ஊட்ட URL-ஐ நகலெடு",
-      "month.01": "ஜனவரி 2027",
-      "month.02": "பிப்ரவரி 2027",
-      "month.03": "மார்ச் 2027",
-      "month.04": "ஏப்ரல் 2027",
-      "month.05": "மே 2027",
-      "month.06": "ஜூன் 2027",
-      "month.07": "ஜூலை 2027",
-      "month.08": "ஆகஸ்ட் 2027",
-      "month.09": "செப்டம்பர் 2027",
-      "month.10": "அக்டோபர் 2027",
-      "month.11": "நவம்பர் 2027",
-      "month.12": "டிசம்பர் 2027",
-      "install.app": "நிறுவு",
-      "install.app_aria": "நாள்மணி செயலியை நிறுவு",
-      "offline.title": "நீங்கள் ஆஃப்லைனில் உள்ளீர்கள்",
-      "offline.body": "இந்தப் பக்கம் தற்காலிக சேமிப்பில் இல்லை. கீழுள்ள சேமிக்கப்பட்ட காட்சியைத் திறக்கவும், அல்லது இணைப்பை மீண்டும் முயலவும்.",
-      "offline.link_today": "இன்று",
-      "offline.link_monthly": "மாதாந்திரம்",
-      "offline.link_holidays": "விடுமுறைகள்",
-      "offline.link_muhurtham": "முகூர்த்தம்",
-      "offline.link_search": "தேடல்"
-    }
-  };
-
-  var LANG_KEY = "naalmani.lang";
-  var params = new URLSearchParams(window.location.search);
-
-  function normalizeLang(value) {
-    return value === "ta" || value === "en" ? value : null;
-  }
-
-  function resolveLang() {
-    var fromQuery = normalizeLang(params.get("lang"));
-    if (fromQuery) return fromQuery;
-    try {
-      var stored = normalizeLang(window.localStorage.getItem(LANG_KEY));
-      if (stored) return stored;
-    } catch (err) {}
-    return "en";
-  }
-
-  function persistLang(lang) {
-    try {
-      window.localStorage.setItem(LANG_KEY, lang);
-    } catch (err) {}
-  }
-
-  function applyLang(lang, persist) {
-    var next = normalizeLang(lang) || "en";
-    var dict = I18N[next] || I18N.en;
-    document.documentElement.lang = next;
-    document.querySelectorAll("[data-i18n]").forEach(function (el) {
-      var key = el.getAttribute("data-i18n");
-      if (key && Object.prototype.hasOwnProperty.call(dict, key)) {
-        el.textContent = dict[key];
-      }
-    });
-    document.querySelectorAll("[data-i18n-aria]").forEach(function (el) {
-      var key = el.getAttribute("data-i18n-aria");
-      if (key && Object.prototype.hasOwnProperty.call(dict, key)) {
-        el.setAttribute("aria-label", dict[key]);
-      }
-    });
-    document.querySelectorAll("[data-i18n-title]").forEach(function (el) {
-      var key = el.getAttribute("data-i18n-title");
-      if (key && Object.prototype.hasOwnProperty.call(dict, key)) {
-        el.setAttribute("title", dict[key]);
-      }
-    });
-    document.querySelectorAll("[data-i18n-placeholder]").forEach(function (el) {
-      var key = el.getAttribute("data-i18n-placeholder");
-      if (key && Object.prototype.hasOwnProperty.call(dict, key)) {
-        el.setAttribute("placeholder", dict[key]);
-      }
-    });
-    document.querySelectorAll("[data-lang]").forEach(function (btn) {
-      var pressed = btn.getAttribute("data-lang") === next;
-      btn.setAttribute("aria-pressed", pressed ? "true" : "false");
-    });
-    if (persist) {
-      persistLang(next);
-    }
-    return next;
-  }
-
-  var queryLang = normalizeLang(params.get("lang"));
-  applyLang(resolveLang(), !queryLang);
-
-  document.querySelectorAll("[data-lang]").forEach(function (btn) {
-    btn.addEventListener("click", function () {
-      applyLang(btn.getAttribute("data-lang"), true);
-    });
-  });
-
-  var page = document.querySelector("[data-page]");
-  var cue = document.querySelector("[data-fallback-cue]");
-  if (cue && params.get("fallback") === "1") {
-    cue.classList.add("is-visible");
-  }
-
-  var MONTHS = [
-    "2027-01","2027-02","2027-03","2027-04","2027-05","2027-06",
-    "2027-07","2027-08","2027-09","2027-10","2027-11","2027-12"
-  ];
-
-  function monthFromDate(iso) {
-    return iso && iso.length >= 7 ? iso.slice(0, 7) : "2027-01";
-  }
-
-  function setDailyImage() {
-    if (!page) return;
-    var img = page.querySelector("[data-sheet-image]");
-    if (!img) return;
-    img.setAttribute("src", page.getAttribute("data-daily-src") || "");
-    img.setAttribute("width", page.getAttribute("data-daily-width") || "");
-    img.setAttribute("height", page.getAttribute("data-daily-height") || "");
-    img.setAttribute("alt", page.getAttribute("data-daily-alt") || "");
-    var iso = page.getAttribute("data-date") || "";
-    var download = document.querySelector("[data-sheet-download]");
-    if (download && iso) {
-      download.setAttribute("href", "/images/" + iso + ".webp");
-      download.setAttribute("download", "naalmani-" + iso + ".webp");
-    }
-    page.setAttribute("data-print", "portrait");
-  }
-
-  function setMonthlyImage(month) {
-    if (!page) return;
-    var img = page.querySelector("[data-sheet-image]");
-    if (!img) return;
-    img.setAttribute("src", "/monthly/" + month + ".webp");
-    img.setAttribute("width", page.getAttribute("data-monthly-width") || "");
-    img.setAttribute("height", page.getAttribute("data-monthly-height") || "");
-    img.setAttribute("alt", "நாள்மணி மாதாந்திர தாள் — " + month);
-  }
-
-  function syncMonthControls(month) {
-    var picker = document.querySelector("[data-month-picker]");
-    if (picker) picker.value = month;
-    var idx = MONTHS.indexOf(month);
-    var prev = document.querySelector("[data-month-prev]");
-    var next = document.querySelector("[data-month-next]");
-    if (prev) {
-      if (idx > 0) {
-        prev.setAttribute("href", "#monthly/" + MONTHS[idx - 1]);
-        prev.removeAttribute("aria-disabled");
-        prev.classList.remove("nav-disabled");
-        prev.classList.add("nav-link");
-      } else {
-        prev.removeAttribute("href");
-        prev.setAttribute("aria-disabled", "true");
-        prev.classList.add("nav-disabled");
-        prev.classList.remove("nav-link");
-      }
-    }
-    if (next) {
-      if (idx >= 0 && idx < MONTHS.length - 1) {
-        next.setAttribute("href", "#monthly/" + MONTHS[idx + 1]);
-        next.removeAttribute("aria-disabled");
-        next.classList.remove("nav-disabled");
-        next.classList.add("nav-link");
-      } else {
-        next.removeAttribute("href");
-        next.setAttribute("aria-disabled", "true");
-        next.classList.add("nav-disabled");
-        next.classList.remove("nav-link");
-      }
-    }
-    var download = document.querySelector("[data-sheet-download]");
-    if (download) {
-      download.setAttribute("href", "/monthly/" + month + ".webp");
-      download.setAttribute("download", "naalmani-" + month + ".webp");
-    }
-    if (page) page.setAttribute("data-print", "landscape");
-  }
-
-  function setView(view, month) {
-    if (!page) return;
-    var nextView = view === "monthly" ? "monthly" : "daily";
-    var nextMonth = month || page.getAttribute("data-month") || monthFromDate(page.getAttribute("data-date"));
-    if (MONTHS.indexOf(nextMonth) < 0) nextMonth = "2027-01";
-    page.setAttribute("data-view", nextView);
-    page.setAttribute("data-month", nextMonth);
-    var dailyBtn = document.querySelector('[data-view-btn="daily"]');
-    var monthlyBtn = document.querySelector('[data-view-btn="monthly"]');
-    if (dailyBtn) dailyBtn.classList.toggle("is-active", nextView === "daily");
-    if (monthlyBtn) monthlyBtn.classList.toggle("is-active", nextView === "monthly");
-    if (nextView === "monthly") {
-      setMonthlyImage(nextMonth);
-      syncMonthControls(nextMonth);
-    } else {
-      setDailyImage();
-    }
-  }
-
-  function applyLocation() {
-    var hash = window.location.hash || "";
-    var match = hash.match(/^#monthly\\/(2027-(?:0[1-9]|1[0-2]))$/);
-    if (match) {
-      setView("monthly", match[1]);
-      return;
-    }
-    if (params.get("view") === "monthly") {
-      var qMonth = params.get("month") || monthFromDate(page && page.getAttribute("data-date"));
-      setView("monthly", qMonth);
-      return;
-    }
-    var initialView = page ? page.getAttribute("data-view") : "";
-    if (initialView === "monthly") {
-      setView("monthly", page.getAttribute("data-month"));
-      return;
-    }
-    setView("daily");
-  }
-
-  document.querySelectorAll("[data-view-btn]").forEach(function (btn) {
-    btn.addEventListener("click", function (event) {
-      event.preventDefault();
-      var view = btn.getAttribute("data-view-btn");
-      if (view === "monthly") {
-        var month = page.getAttribute("data-month") || monthFromDate(page.getAttribute("data-date"));
-        history.replaceState(null, "", "#monthly/" + month);
-        setView("monthly", month);
-      } else {
-        history.replaceState(null, "", window.location.pathname + window.location.search);
-        setView("daily");
-      }
-    });
-  });
-
-  var picker = document.querySelector("[data-date-picker]");
-  if (picker) {
-    picker.addEventListener("change", function () {
-      var value = picker.value;
-      if (!value) return;
-      if (value < picker.min || value > picker.max) return;
-      window.location.href = "/" + value + "/";
-    });
-  }
-
-  var monthPicker = document.querySelector("[data-month-picker]");
-  if (monthPicker) {
-    monthPicker.addEventListener("change", function () {
-      var value = monthPicker.value;
-      if (MONTHS.indexOf(value) < 0) return;
-      history.replaceState(null, "", "#monthly/" + value);
-      setView("monthly", value);
-    });
-  }
-
-  document.querySelectorAll("[data-month-prev], [data-month-next]").forEach(function (link) {
-    link.addEventListener("click", function (event) {
-      var href = link.getAttribute("href") || "";
-      var match = href.match(/^#monthly\\/(2027-(?:0[1-9]|1[0-2]))$/);
-      if (!match) return;
-      event.preventDefault();
-      history.replaceState(null, "", href);
-      setView("monthly", match[1]);
-    });
-  });
-
-  var printBtn = document.querySelector("[data-sheet-print]");
-  if (printBtn) {
-    printBtn.addEventListener("click", function (event) {
-      event.preventDefault();
-      window.print();
-    });
-  }
-
-  function showShareToast() {
-    var toast = document.querySelector("[data-share-toast]");
-    if (!toast) return;
-    toast.classList.add("is-visible");
-    window.setTimeout(function () {
-      toast.classList.remove("is-visible");
-    }, 1800);
-  }
-
-  function copyText(url) {
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      return navigator.clipboard.writeText(url).then(showShareToast);
-    }
-    return new Promise(function (resolve, reject) {
-      var input = document.createElement("input");
-      input.value = url;
-      document.body.appendChild(input);
-      input.select();
-      try {
-        document.execCommand("copy");
-        showShareToast();
-        resolve();
-      } catch (err) {
-        reject(err);
-      } finally {
-        document.body.removeChild(input);
-      }
-    });
-  }
-
-  function copyPageLink() {
-    return copyText(window.location.href);
-  }
-
-  var shareBtn = document.querySelector("[data-sheet-share]");
-  if (shareBtn) {
-    shareBtn.addEventListener("click", function (event) {
-      event.preventDefault();
-      var title = document.title || "நாள்மணி";
-      var url = window.location.href;
-      if (navigator.share) {
-        navigator.share({ title: title, url: url }).catch(function () {
-          copyPageLink();
-        });
-      } else {
-        copyPageLink();
-      }
-    });
-  }
-
-  document.querySelectorAll("[data-ics-copy]").forEach(function (btn) {
-    btn.addEventListener("click", function (event) {
-      event.preventDefault();
-      var feedUrl = btn.getAttribute("data-ics-url") || "";
-      if (feedUrl) {
-        copyText(feedUrl);
-      }
-    });
-  });
-
-  function normalizeSearchQuery(value) {
-    return (value || "").trim();
-  }
-
-  function haystackMatches(haystack, query) {
-    if (!query) return true;
-    if (haystack.indexOf(query) !== -1) return true;
-    return haystack.toLowerCase().indexOf(query.toLowerCase()) !== -1;
-  }
-
-  function entryMatchesQuery(entry, query) {
-    if (!query) return true;
-    var haystack = entry.getAttribute("data-search") || "";
-    return haystackMatches(haystack, query);
-  }
-
-  function applyDirectoryFilters() {
-    var dirPage = document.querySelector("[data-dir]");
-    if (!dirPage) return;
-    var active = document.querySelector("[data-dir-filter].is-active");
-    var kind = (active && active.getAttribute("data-dir-filter")) || "all";
-    var input = document.querySelector("[data-dir-search]");
-    var query = normalizeSearchQuery(input && input.value);
-    var visible = 0;
-    document.querySelectorAll(".dir-entry").forEach(function (entry) {
-      var entryKind = entry.getAttribute("data-kind") || "";
-      var kindOk = kind === "all" || entryKind === kind;
-      var queryOk = entryMatchesQuery(entry, query);
-      var show = kindOk && queryOk;
-      entry.classList.toggle("is-hidden", !show);
-      if (show) visible += 1;
-    });
-    document.querySelectorAll(".dir-month-block").forEach(function (block) {
-      var any = false;
-      block.querySelectorAll(".dir-entry").forEach(function (entry) {
-        if (!entry.classList.contains("is-hidden")) any = true;
-      });
-      block.classList.toggle("is-hidden", !any);
-    });
-    var empty = document.querySelector("[data-dir-search-empty]");
-    if (empty) {
-      empty.hidden = visible !== 0;
-    }
-  }
-
-  document.querySelectorAll("[data-dir-filter]").forEach(function (btn) {
-    btn.addEventListener("click", function () {
-      document.querySelectorAll("[data-dir-filter]").forEach(function (other) {
-        other.classList.toggle("is-active", other === btn);
-      });
-      applyDirectoryFilters();
-    });
-  });
-
-  var dirSearch = document.querySelector("[data-dir-search]");
-  if (dirSearch) {
-    dirSearch.addEventListener("input", applyDirectoryFilters);
-  }
-
-  function categoryLabel(category, dict) {
-    var key = "search.category." + category;
-    if (dict && Object.prototype.hasOwnProperty.call(dict, key)) {
-      return dict[key];
-    }
-    return category;
-  }
-
-  function formatSearchDate(entry, lang, dict) {
-    var iso = entry.iso || "";
-    if (lang === "ta" && /^\\d{4}-\\d{2}-\\d{2}$/.test(iso)) {
-      var parts = iso.split("-");
-      var monthKey = "month." + parts[1];
-      var monthLabel = (dict[monthKey] || "").replace(/\\s*2027\\s*$/, "").trim();
-      if (monthLabel) {
-        return String(Number(parts[2])) + " " + monthLabel + " " + parts[0];
-      }
-    }
-    return entry.date_en || iso || "";
-  }
-
-  function renderSearchResults(entries, query, mount, emptyEl, countEl, dict) {
-    if (!mount) return;
-    mount.innerHTML = "";
-    var needle = normalizeSearchQuery(query);
-    var matches = [];
-    var lang = document.documentElement.lang || "en";
-    entries.forEach(function (entry) {
-      var haystack = (entry.keywords || []).join(" ");
-      var ok = !needle ||
-        haystackMatches(haystack, needle) ||
-        haystackMatches(entry.title_ta || "", needle) ||
-        haystackMatches(entry.date_en || "", needle) ||
-        haystackMatches(entry.iso || "", needle);
-      if (ok) matches.push(entry);
-    });
-    if (emptyEl) emptyEl.hidden = matches.length !== 0;
-    if (countEl) {
-      var template = (dict && dict["search.results"]) || "{n} results";
-      countEl.hidden = false;
-      countEl.textContent = template.replace("{n}", String(matches.length));
-    }
-    matches.forEach(function (entry) {
-      var card = document.createElement("a");
-      card.className = "search-result";
-      var href = entry.href || "";
-      if (!/^\\/\\d{4}-\\d{2}-\\d{2}\\/$/.test(href)) {
-        href = entry.iso && /^\\d{4}-\\d{2}-\\d{2}$/.test(entry.iso)
-          ? ("/" + entry.iso + "/")
-          : "/";
-      }
-      card.href = href;
-      var title = document.createElement("span");
-      title.className = "search-result-title";
-      title.textContent = entry.title_ta || "";
-      var meta = document.createElement("span");
-      meta.className = "search-result-meta";
-      meta.textContent = formatSearchDate(entry, lang, dict) +
-        " · " + categoryLabel(entry.category || "", dict);
-      card.appendChild(title);
-      card.appendChild(meta);
-      if (entry.details) {
-        var details = document.createElement("span");
-        details.className = "search-result-details";
-        details.textContent = entry.details;
-        card.appendChild(details);
-      }
-      mount.appendChild(card);
-    });
-  }
-
-  var searchPage = document.querySelector("[data-search-page]");
-  if (searchPage) {
-    var searchInput = searchPage.querySelector("[data-site-search]");
-    var searchResults = searchPage.querySelector("[data-search-results]");
-    var searchEmpty = searchPage.querySelector("[data-search-empty]");
-    var searchStatus = searchPage.querySelector("[data-search-status]");
-    var searchCount = searchPage.querySelector("[data-search-count]");
-    var searchIndex = null;
-    function currentDict() {
-      var lang = document.documentElement.lang || "en";
-      return I18N[lang] || I18N.en;
-    }
-    function runSiteSearch() {
-      if (!searchIndex) return;
-      renderSearchResults(
-        searchIndex,
-        searchInput ? searchInput.value : "",
-        searchResults,
-        searchEmpty,
-        searchCount,
-        currentDict()
-      );
-    }
-    fetch(""" + json.dumps(SEARCH_INDEX_HREF) + """)
-      .then(function (response) { return response.json(); })
-      .then(function (data) {
-        searchIndex = Array.isArray(data) ? data : [];
-        if (searchStatus) searchStatus.hidden = true;
-        runSiteSearch();
-      })
-      .catch(function () {
-        searchIndex = [];
-        if (searchStatus) searchStatus.hidden = true;
-        runSiteSearch();
-      });
-    if (searchInput) {
-      searchInput.addEventListener("input", runSiteSearch);
-    }
-    document.querySelectorAll("[data-lang]").forEach(function (btn) {
-      btn.addEventListener("click", function () {
-        window.setTimeout(runSiteSearch, 0);
-      });
-    });
-  }
-
-  document.querySelectorAll("[data-feeds-drawer]").forEach(function (drawer) {
-    if (window.matchMedia("(min-width: 48rem)").matches) {
-      drawer.setAttribute("open", "");
-    }
-  });
-
-  var lightbox = document.querySelector("[data-sheet-lightbox]");
-  var lightboxImage = lightbox && lightbox.querySelector("[data-sheet-lightbox-image]");
-  var lightboxScroller = lightbox && lightbox.querySelector("[data-sheet-lightbox-scroller]");
-  var lightboxTrigger = null;
-  var lightboxZoom = 1;
-
-  function setLightboxZoom(level) {
-    lightboxZoom = level;
-    if (lightboxImage) {
-      lightboxImage.style.width = (level * 100) + "%";
-    }
-    document.querySelectorAll("[data-zoom-level]").forEach(function (btn) {
-      var value = Number(btn.getAttribute("data-zoom-level"));
-      btn.classList.toggle("is-active", value === level);
-    });
-  }
-
-  function lightboxFocusables() {
-    if (!lightbox) return [];
-    return Array.prototype.slice.call(
-      lightbox.querySelectorAll(
-        "button:not([disabled]), [href], input, select, textarea, [tabindex]:not([tabindex='-1'])"
-      )
-    ).filter(function (el) {
-      return !el.hasAttribute("hidden") && el.offsetParent !== null;
-    });
-  }
-
-  function openLightbox() {
-    if (!lightbox || !page) return;
-    var source = page.querySelector("[data-sheet-image]");
-    if (!source || !lightboxImage) return;
-    lightboxTrigger = document.activeElement;
-    lightboxImage.setAttribute("src", source.getAttribute("src") || "");
-    lightboxImage.setAttribute("alt", source.getAttribute("alt") || "");
-    lightbox.classList.add("is-open");
-    lightbox.removeAttribute("hidden");
-    document.body.style.overflow = "hidden";
-    setLightboxZoom(1);
-    if (lightboxScroller) {
-      lightboxScroller.scrollLeft = 0;
-      lightboxScroller.scrollTop = 0;
-    }
-    var closeBtn = lightbox.querySelector("[data-sheet-lightbox-close]");
-    if (closeBtn) closeBtn.focus();
-  }
-
-  function closeLightbox() {
-    if (!lightbox || !lightbox.classList.contains("is-open")) return;
-    lightbox.classList.remove("is-open");
-    lightbox.setAttribute("hidden", "");
-    document.body.style.overflow = "";
-    if (lightboxTrigger && typeof lightboxTrigger.focus === "function") {
-      lightboxTrigger.focus();
-    }
-    lightboxTrigger = null;
-  }
-
-  if (lightbox) {
-    document.querySelectorAll("[data-sheet-zoom], [data-sheet-zoom-open]").forEach(function (el) {
-      el.addEventListener("click", function (event) {
-        event.preventDefault();
-        openLightbox();
-      });
-      el.addEventListener("keydown", function (event) {
-        if (event.key === "Enter" || event.key === " ") {
-          event.preventDefault();
-          openLightbox();
-        }
-      });
-    });
-    var closeControl = lightbox.querySelector("[data-sheet-lightbox-close]");
-    if (closeControl) {
-      closeControl.addEventListener("click", closeLightbox);
-    }
-    var backdrop = lightbox.querySelector("[data-sheet-lightbox-backdrop]");
-    if (backdrop) {
-      backdrop.addEventListener("click", closeLightbox);
-    }
-    document.querySelectorAll("[data-zoom-level]").forEach(function (btn) {
-      btn.addEventListener("click", function () {
-        setLightboxZoom(Number(btn.getAttribute("data-zoom-level")) || 1);
-      });
-    });
-    lightbox.addEventListener("keydown", function (event) {
-      if (event.key !== "Tab" || !lightbox.classList.contains("is-open")) return;
-      var nodes = lightboxFocusables();
-      if (!nodes.length) return;
-      var first = nodes[0];
-      var last = nodes[nodes.length - 1];
-      if (event.shiftKey && document.activeElement === first) {
-        event.preventDefault();
-        last.focus();
-      } else if (!event.shiftKey && document.activeElement === last) {
-        event.preventDefault();
-        first.focus();
-      }
-    });
-  }
-
-  function navTo(selector) {
-    var link = document.querySelector(selector);
-    if (link && link.getAttribute("href")) {
-      window.location.href = link.getAttribute("href");
-    }
-  }
-
-  function focusInField() {
-    var tag = (document.activeElement && document.activeElement.tagName) || "";
-    return tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT";
-  }
-
-  document.addEventListener("keydown", function (event) {
-    if (event.key === "Escape") {
-      closeLightbox();
-      return;
-    }
-    if (focusInField() || !page || (lightbox && lightbox.classList.contains("is-open"))) return;
-    var view = page.getAttribute("data-view");
-    if (event.key === "ArrowLeft") {
-      if (view === "monthly") navTo("[data-month-prev]");
-      else navTo("[data-nav-prev]");
-    }
-    if (event.key === "ArrowRight") {
-      if (view === "monthly") navTo("[data-month-next]");
-      else navTo("[data-nav-next]");
-    }
-  });
-
-  var touchStartX = null;
-  var touchStartY = null;
-  document.addEventListener(
-    "touchstart",
-    function (event) {
-      if (focusInField() || !event.changedTouches || !event.changedTouches.length) {
-        touchStartX = null;
-        touchStartY = null;
-        return;
-      }
-      touchStartX = event.changedTouches[0].clientX;
-      touchStartY = event.changedTouches[0].clientY;
-    },
-    { passive: true }
-  );
-  document.addEventListener(
-    "touchend",
-    function (event) {
-      if (touchStartX === null || touchStartY === null || focusInField() || !page) return;
-      if (!event.changedTouches || !event.changedTouches.length) return;
-      var dx = event.changedTouches[0].clientX - touchStartX;
-      var dy = event.changedTouches[0].clientY - touchStartY;
-      touchStartX = null;
-      touchStartY = null;
-      if (Math.abs(dx) < 56 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
-      var view = page.getAttribute("data-view");
-      if (dx > 0) {
-        if (view === "monthly") navTo("[data-month-prev]");
-        else navTo("[data-nav-prev]");
-      } else {
-        if (view === "monthly") navTo("[data-month-next]");
-        else navTo("[data-nav-next]");
-      }
-    },
-    { passive: true }
-  );
-
-  window.addEventListener("hashchange", applyLocation);
-  applyLocation();
-
-  var deferredInstall = null;
-  var installBtn = document.querySelector("[data-install-app]");
-  window.addEventListener("beforeinstallprompt", function (event) {
-    event.preventDefault();
-    deferredInstall = event;
-    if (installBtn) {
-      installBtn.classList.add("is-visible");
-    }
-  });
-  if (installBtn) {
-    installBtn.addEventListener("click", function () {
-      if (!deferredInstall) return;
-      var promptEvent = deferredInstall;
-      deferredInstall = null;
-      installBtn.classList.remove("is-visible");
-      promptEvent.prompt();
-    });
-  }
-  window.addEventListener("appinstalled", function () {
-    deferredInstall = null;
-    if (installBtn) {
-      installBtn.classList.remove("is-visible");
-    }
-  });
-
-  if ("serviceWorker" in navigator) {
-    window.addEventListener("load", function () {
-      navigator.serviceWorker.register("/sw.js").catch(function () {});
-    });
-  }
-})();
-"""
+    catalog = site_i18n_catalog()
+    en_lines = json.dumps(catalog["en"], ensure_ascii=False, indent=2).splitlines()
+    ta_lines = json.dumps(catalog["ta"], ensure_ascii=False, indent=2).splitlines()
+    en_body = "\n".join("      " + line.strip() for line in en_lines[1:-1])
+    ta_body = "\n".join("      " + line.strip() for line in ta_lines[1:-1])
+    i18n_block = (
+        "{\n    en: {\n"
+        + en_body
+        + "\n    },\n    ta: {\n"
+        + ta_body
+        + "\n    }\n  }"
+    )
+    return (
+        "(function () {\n  var I18N = "
+        + i18n_block
+        + ";\n\n"
+        + '  var LANG_KEY = "naalmani.lang";\n  var params = new URLSearchParams(window.location.search);\n\n  function normalizeLang(value) {\n    return value === "ta" || value === "en" ? value : null;\n  }\n\n  function resolveLang() {\n    var fromQuery = normalizeLang(params.get("lang"));\n    if (fromQuery) return fromQuery;\n    try {\n      var stored = normalizeLang(window.localStorage.getItem(LANG_KEY));\n      if (stored) return stored;\n    } catch (err) {}\n    return "en";\n  }\n\n  function persistLang(lang) {\n    try {\n      window.localStorage.setItem(LANG_KEY, lang);\n    } catch (err) {}\n  }\n\n  function applyLang(lang, persist) {\n    var next = normalizeLang(lang) || "en";\n    var dict = I18N[next] || I18N.en;\n    document.documentElement.lang = next;\n    document.querySelectorAll("[data-i18n]").forEach(function (el) {\n      var key = el.getAttribute("data-i18n");\n      if (key && Object.prototype.hasOwnProperty.call(dict, key)) {\n        el.textContent = dict[key];\n      }\n    });\n    document.querySelectorAll("[data-i18n-aria]").forEach(function (el) {\n      var key = el.getAttribute("data-i18n-aria");\n      if (key && Object.prototype.hasOwnProperty.call(dict, key)) {\n        el.setAttribute("aria-label", dict[key]);\n      }\n    });\n    document.querySelectorAll("[data-i18n-title]").forEach(function (el) {\n      var key = el.getAttribute("data-i18n-title");\n      if (key && Object.prototype.hasOwnProperty.call(dict, key)) {\n        el.setAttribute("title", dict[key]);\n      }\n    });\n    document.querySelectorAll("[data-i18n-placeholder]").forEach(function (el) {\n      var key = el.getAttribute("data-i18n-placeholder");\n      if (key && Object.prototype.hasOwnProperty.call(dict, key)) {\n        el.setAttribute("placeholder", dict[key]);\n      }\n    });\n    document.querySelectorAll("[data-lang]").forEach(function (btn) {\n      var pressed = btn.getAttribute("data-lang") === next;\n      btn.setAttribute("aria-pressed", pressed ? "true" : "false");\n    });\n    if (persist) {\n      persistLang(next);\n    }\n    return next;\n  }\n\n  var queryLang = normalizeLang(params.get("lang"));\n  applyLang(resolveLang(), !queryLang);\n\n  document.querySelectorAll("[data-lang]").forEach(function (btn) {\n    btn.addEventListener("click", function () {\n      applyLang(btn.getAttribute("data-lang"), true);\n    });\n  });\n\n  var page = document.querySelector("[data-page]");\n  var cue = document.querySelector("[data-fallback-cue]");\n  if (cue && params.get("fallback") === "1") {\n    cue.classList.add("is-visible");\n  }\n\n  var MONTHS = [\n    "2027-01","2027-02","2027-03","2027-04","2027-05","2027-06",\n    "2027-07","2027-08","2027-09","2027-10","2027-11","2027-12"\n  ];\n\n  function monthFromDate(iso) {\n    return iso && iso.length >= 7 ? iso.slice(0, 7) : "2027-01";\n  }\n\n  function setDailyImage() {\n    if (!page) return;\n    var img = page.querySelector("[data-sheet-image]");\n    if (!img) return;\n    img.setAttribute("src", page.getAttribute("data-daily-src") || "");\n    img.setAttribute("width", page.getAttribute("data-daily-width") || "");\n    img.setAttribute("height", page.getAttribute("data-daily-height") || "");\n    img.setAttribute("alt", page.getAttribute("data-daily-alt") || "");\n    var iso = page.getAttribute("data-date") || "";\n    var download = document.querySelector("[data-sheet-download]");\n    if (download && iso) {\n      download.setAttribute("href", "/images/" + iso + ".webp");\n      download.setAttribute("download", "naalmani-" + iso + ".webp");\n    }\n    page.setAttribute("data-print", "portrait");\n  }\n\n  function setMonthlyImage(month) {\n    if (!page) return;\n    var img = page.querySelector("[data-sheet-image]");\n    if (!img) return;\n    img.setAttribute("src", "/monthly/" + month + ".webp");\n    img.setAttribute("width", page.getAttribute("data-monthly-width") || "");\n    img.setAttribute("height", page.getAttribute("data-monthly-height") || "");\n    img.setAttribute("alt", "நாள்மணி மாதாந்திர தாள் — " + month);\n  }\n\n  function syncMonthControls(month) {\n    var picker = document.querySelector("[data-month-picker]");\n    if (picker) picker.value = month;\n    var idx = MONTHS.indexOf(month);\n    var prev = document.querySelector("[data-month-prev]");\n    var next = document.querySelector("[data-month-next]");\n    if (prev) {\n      if (idx > 0) {\n        prev.setAttribute("href", "#monthly/" + MONTHS[idx - 1]);\n        prev.removeAttribute("aria-disabled");\n        prev.classList.remove("nav-disabled");\n        prev.classList.add("nav-link");\n      } else {\n        prev.removeAttribute("href");\n        prev.setAttribute("aria-disabled", "true");\n        prev.classList.add("nav-disabled");\n        prev.classList.remove("nav-link");\n      }\n    }\n    if (next) {\n      if (idx >= 0 && idx < MONTHS.length - 1) {\n        next.setAttribute("href", "#monthly/" + MONTHS[idx + 1]);\n        next.removeAttribute("aria-disabled");\n        next.classList.remove("nav-disabled");\n        next.classList.add("nav-link");\n      } else {\n        next.removeAttribute("href");\n        next.setAttribute("aria-disabled", "true");\n        next.classList.add("nav-disabled");\n        next.classList.remove("nav-link");\n      }\n    }\n    var download = document.querySelector("[data-sheet-download]");\n    if (download) {\n      download.setAttribute("href", "/monthly/" + month + ".webp");\n      download.setAttribute("download", "naalmani-" + month + ".webp");\n    }\n    if (page) page.setAttribute("data-print", "landscape");\n  }\n\n  function setView(view, month) {\n    if (!page) return;\n    var nextView = view === "monthly" ? "monthly" : "daily";\n    var nextMonth = month || page.getAttribute("data-month") || monthFromDate(page.getAttribute("data-date"));\n    if (MONTHS.indexOf(nextMonth) < 0) nextMonth = "2027-01";\n    page.setAttribute("data-view", nextView);\n    page.setAttribute("data-month", nextMonth);\n    var dailyBtn = document.querySelector(\'[data-view-btn="daily"]\');\n    var monthlyBtn = document.querySelector(\'[data-view-btn="monthly"]\');\n    if (dailyBtn) dailyBtn.classList.toggle("is-active", nextView === "daily");\n    if (monthlyBtn) monthlyBtn.classList.toggle("is-active", nextView === "monthly");\n    if (nextView === "monthly") {\n      setMonthlyImage(nextMonth);\n      syncMonthControls(nextMonth);\n    } else {\n      setDailyImage();\n    }\n  }\n\n  function applyLocation() {\n    var hash = window.location.hash || "";\n    var match = hash.match(/^#monthly\\\\/(2027-(?:0[1-9]|1[0-2]))$/);\n    if (match) {\n      setView("monthly", match[1]);\n      return;\n    }\n    if (params.get("view") === "monthly") {\n      var qMonth = params.get("month") || monthFromDate(page && page.getAttribute("data-date"));\n      setView("monthly", qMonth);\n      return;\n    }\n    var initialView = page ? page.getAttribute("data-view") : "";\n    if (initialView === "monthly") {\n      setView("monthly", page.getAttribute("data-month"));\n      return;\n    }\n    setView("daily");\n  }\n\n  document.querySelectorAll("[data-view-btn]").forEach(function (btn) {\n    btn.addEventListener("click", function (event) {\n      event.preventDefault();\n      var view = btn.getAttribute("data-view-btn");\n      if (view === "monthly") {\n        var month = page.getAttribute("data-month") || monthFromDate(page.getAttribute("data-date"));\n        history.replaceState(null, "", "#monthly/" + month);\n        setView("monthly", month);\n      } else {\n        history.replaceState(null, "", window.location.pathname + window.location.search);\n        setView("daily");\n      }\n    });\n  });\n\n  var picker = document.querySelector("[data-date-picker]");\n  if (picker) {\n    picker.addEventListener("change", function () {\n      var value = picker.value;\n      if (!value) return;\n      if (value < picker.min || value > picker.max) return;\n      window.location.href = "/" + value + "/";\n    });\n  }\n\n  var monthPicker = document.querySelector("[data-month-picker]");\n  if (monthPicker) {\n    monthPicker.addEventListener("change", function () {\n      var value = monthPicker.value;\n      if (MONTHS.indexOf(value) < 0) return;\n      history.replaceState(null, "", "#monthly/" + value);\n      setView("monthly", value);\n    });\n  }\n\n  document.querySelectorAll("[data-month-prev], [data-month-next]").forEach(function (link) {\n    link.addEventListener("click", function (event) {\n      var href = link.getAttribute("href") || "";\n      var match = href.match(/^#monthly\\\\/(2027-(?:0[1-9]|1[0-2]))$/);\n      if (!match) return;\n      event.preventDefault();\n      history.replaceState(null, "", href);\n      setView("monthly", match[1]);\n    });\n  });\n\n  var printBtn = document.querySelector("[data-sheet-print]");\n  if (printBtn) {\n    printBtn.addEventListener("click", function (event) {\n      event.preventDefault();\n      window.print();\n    });\n  }\n\n  function showShareToast() {\n    var toast = document.querySelector("[data-share-toast]");\n    if (!toast) return;\n    toast.classList.add("is-visible");\n    window.setTimeout(function () {\n      toast.classList.remove("is-visible");\n    }, 1800);\n  }\n\n  function copyText(url) {\n    if (navigator.clipboard && navigator.clipboard.writeText) {\n      return navigator.clipboard.writeText(url).then(showShareToast);\n    }\n    return new Promise(function (resolve, reject) {\n      var input = document.createElement("input");\n      input.value = url;\n      document.body.appendChild(input);\n      input.select();\n      try {\n        document.execCommand("copy");\n        showShareToast();\n        resolve();\n      } catch (err) {\n        reject(err);\n      } finally {\n        document.body.removeChild(input);\n      }\n    });\n  }\n\n  function copyPageLink() {\n    return copyText(window.location.href);\n  }\n\n  var shareBtn = document.querySelector("[data-sheet-share]");\n  if (shareBtn) {\n    shareBtn.addEventListener("click", function (event) {\n      event.preventDefault();\n      var title = document.title || "நாள்மணி";\n      var url = window.location.href;\n      if (navigator.share) {\n        navigator.share({ title: title, url: url }).catch(function () {\n          copyPageLink();\n        });\n      } else {\n        copyPageLink();\n      }\n    });\n  }\n\n  document.querySelectorAll("[data-ics-copy]").forEach(function (btn) {\n    btn.addEventListener("click", function (event) {\n      event.preventDefault();\n      var feedUrl = btn.getAttribute("data-ics-url") || "";\n      if (feedUrl) {\n        copyText(feedUrl);\n      }\n    });\n  });\n\n  function normalizeSearchQuery(value) {\n    return (value || "").trim();\n  }\n\n  function haystackMatches(haystack, query) {\n    if (!query) return true;\n    if (haystack.indexOf(query) !== -1) return true;\n    return haystack.toLowerCase().indexOf(query.toLowerCase()) !== -1;\n  }\n\n  function entryMatchesQuery(entry, query) {\n    if (!query) return true;\n    var haystack = entry.getAttribute("data-search") || "";\n    return haystackMatches(haystack, query);\n  }\n\n  function applyDirectoryFilters() {\n    var dirPage = document.querySelector("[data-dir]");\n    if (!dirPage) return;\n    var active = document.querySelector("[data-dir-filter].is-active");\n    var kind = (active && active.getAttribute("data-dir-filter")) || "all";\n    var input = document.querySelector("[data-dir-search]");\n    var query = normalizeSearchQuery(input && input.value);\n    var visible = 0;\n    document.querySelectorAll(".dir-entry").forEach(function (entry) {\n      var entryKind = entry.getAttribute("data-kind") || "";\n      var kindOk = kind === "all" || entryKind === kind;\n      var queryOk = entryMatchesQuery(entry, query);\n      var show = kindOk && queryOk;\n      entry.classList.toggle("is-hidden", !show);\n      if (show) visible += 1;\n    });\n    document.querySelectorAll(".dir-month-block").forEach(function (block) {\n      var any = false;\n      block.querySelectorAll(".dir-entry").forEach(function (entry) {\n        if (!entry.classList.contains("is-hidden")) any = true;\n      });\n      block.classList.toggle("is-hidden", !any);\n    });\n    var empty = document.querySelector("[data-dir-search-empty]");\n    if (empty) {\n      empty.hidden = visible !== 0;\n    }\n  }\n\n  document.querySelectorAll("[data-dir-filter]").forEach(function (btn) {\n    btn.addEventListener("click", function () {\n      document.querySelectorAll("[data-dir-filter]").forEach(function (other) {\n        other.classList.toggle("is-active", other === btn);\n      });\n      applyDirectoryFilters();\n    });\n  });\n\n  var dirSearch = document.querySelector("[data-dir-search]");\n  if (dirSearch) {\n    dirSearch.addEventListener("input", applyDirectoryFilters);\n  }\n\n  function categoryLabel(category, dict) {\n    var key = "search.category." + category;\n    if (dict && Object.prototype.hasOwnProperty.call(dict, key)) {\n      return dict[key];\n    }\n    return category;\n  }\n\n  function formatSearchDate(entry, lang, dict) {\n    var iso = entry.iso || "";\n    if (lang === "ta" && /^\\\\d{4}-\\\\d{2}-\\\\d{2}$/.test(iso)) {\n      var parts = iso.split("-");\n      var monthKey = "month." + parts[1];\n      var monthLabel = (dict[monthKey] || "").replace(/\\\\s*2027\\\\s*$/, "").trim();\n      if (monthLabel) {\n        return String(Number(parts[2])) + " " + monthLabel + " " + parts[0];\n      }\n    }\n    return entry.date_en || iso || "";\n  }\n\n  function renderSearchResults(entries, query, mount, emptyEl, countEl, dict) {\n    if (!mount) return;\n    mount.innerHTML = "";\n    var needle = normalizeSearchQuery(query);\n    var matches = [];\n    var lang = document.documentElement.lang || "en";\n    entries.forEach(function (entry) {\n      var haystack = (entry.keywords || []).join(" ");\n      var ok = !needle ||\n        haystackMatches(haystack, needle) ||\n        haystackMatches(entry.title_ta || "", needle) ||\n        haystackMatches(entry.date_en || "", needle) ||\n        haystackMatches(entry.iso || "", needle);\n      if (ok) matches.push(entry);\n    });\n    if (emptyEl) emptyEl.hidden = matches.length !== 0;\n    if (countEl) {\n      var template = (dict && dict["search.results"]) || "{n} results";\n      countEl.hidden = false;\n      countEl.textContent = template.replace("{n}", String(matches.length));\n    }\n    matches.forEach(function (entry) {\n      var card = document.createElement("a");\n      card.className = "search-result";\n      var href = entry.href || "";\n      if (!/^\\\\/\\\\d{4}-\\\\d{2}-\\\\d{2}\\\\/$/.test(href)) {\n        href = entry.iso && /^\\\\d{4}-\\\\d{2}-\\\\d{2}$/.test(entry.iso)\n          ? ("/" + entry.iso + "/")\n          : "/";\n      }\n      card.href = href;\n      var title = document.createElement("span");\n      title.className = "search-result-title";\n      title.textContent = entry.title_ta || "";\n      var meta = document.createElement("span");\n      meta.className = "search-result-meta";\n      meta.textContent = formatSearchDate(entry, lang, dict) +\n        " · " + categoryLabel(entry.category || "", dict);\n      card.appendChild(title);\n      card.appendChild(meta);\n      if (entry.details) {\n        var details = document.createElement("span");\n        details.className = "search-result-details";\n        details.textContent = entry.details;\n        card.appendChild(details);\n      }\n      mount.appendChild(card);\n    });\n  }\n\n  var searchPage = document.querySelector("[data-search-page]");\n  if (searchPage) {\n    var searchInput = searchPage.querySelector("[data-site-search]");\n    var searchResults = searchPage.querySelector("[data-search-results]");\n    var searchEmpty = searchPage.querySelector("[data-search-empty]");\n    var searchStatus = searchPage.querySelector("[data-search-status]");\n    var searchCount = searchPage.querySelector("[data-search-count]");\n    var searchIndex = null;\n    function currentDict() {\n      var lang = document.documentElement.lang || "en";\n      return I18N[lang] || I18N.en;\n    }\n    function runSiteSearch() {\n      if (!searchIndex) return;\n      renderSearchResults(\n        searchIndex,\n        searchInput ? searchInput.value : "",\n        searchResults,\n        searchEmpty,\n        searchCount,\n        currentDict()\n      );\n    }\n    ' + 'fetch(' + json.dumps(SEARCH_INDEX_HREF) + ')' + '\n      .then(function (response) { return response.json(); })\n      .then(function (data) {\n        searchIndex = Array.isArray(data) ? data : [];\n        if (searchStatus) searchStatus.hidden = true;\n        runSiteSearch();\n      })\n      .catch(function () {\n        searchIndex = [];\n        if (searchStatus) searchStatus.hidden = true;\n        runSiteSearch();\n      });\n    if (searchInput) {\n      searchInput.addEventListener("input", runSiteSearch);\n    }\n    document.querySelectorAll("[data-lang]").forEach(function (btn) {\n      btn.addEventListener("click", function () {\n        window.setTimeout(runSiteSearch, 0);\n      });\n    });\n  }\n\n  document.querySelectorAll("[data-feeds-drawer]").forEach(function (drawer) {\n    if (window.matchMedia("(min-width: 48rem)").matches) {\n      drawer.setAttribute("open", "");\n    }\n  });\n\n  var lightbox = document.querySelector("[data-sheet-lightbox]");\n  var lightboxImage = lightbox && lightbox.querySelector("[data-sheet-lightbox-image]");\n  var lightboxScroller = lightbox && lightbox.querySelector("[data-sheet-lightbox-scroller]");\n  var lightboxTrigger = null;\n  var lightboxZoom = 1;\n\n  function setLightboxZoom(level) {\n    lightboxZoom = level;\n    if (lightboxImage) {\n      lightboxImage.style.width = (level * 100) + "%";\n    }\n    document.querySelectorAll("[data-zoom-level]").forEach(function (btn) {\n      var value = Number(btn.getAttribute("data-zoom-level"));\n      btn.classList.toggle("is-active", value === level);\n    });\n  }\n\n  function lightboxFocusables() {\n    if (!lightbox) return [];\n    return Array.prototype.slice.call(\n      lightbox.querySelectorAll(\n        "button:not([disabled]), [href], input, select, textarea, [tabindex]:not([tabindex=\'-1\'])"\n      )\n    ).filter(function (el) {\n      return !el.hasAttribute("hidden") && el.offsetParent !== null;\n    });\n  }\n\n  function openLightbox() {\n    if (!lightbox || !page) return;\n    var source = page.querySelector("[data-sheet-image]");\n    if (!source || !lightboxImage) return;\n    lightboxTrigger = document.activeElement;\n    lightboxImage.setAttribute("src", source.getAttribute("src") || "");\n    lightboxImage.setAttribute("alt", source.getAttribute("alt") || "");\n    lightbox.classList.add("is-open");\n    lightbox.removeAttribute("hidden");\n    document.body.style.overflow = "hidden";\n    setLightboxZoom(1);\n    if (lightboxScroller) {\n      lightboxScroller.scrollLeft = 0;\n      lightboxScroller.scrollTop = 0;\n    }\n    var closeBtn = lightbox.querySelector("[data-sheet-lightbox-close]");\n    if (closeBtn) closeBtn.focus();\n  }\n\n  function closeLightbox() {\n    if (!lightbox || !lightbox.classList.contains("is-open")) return;\n    lightbox.classList.remove("is-open");\n    lightbox.setAttribute("hidden", "");\n    document.body.style.overflow = "";\n    if (lightboxTrigger && typeof lightboxTrigger.focus === "function") {\n      lightboxTrigger.focus();\n    }\n    lightboxTrigger = null;\n  }\n\n  if (lightbox) {\n    document.querySelectorAll("[data-sheet-zoom], [data-sheet-zoom-open]").forEach(function (el) {\n      el.addEventListener("click", function (event) {\n        event.preventDefault();\n        openLightbox();\n      });\n      el.addEventListener("keydown", function (event) {\n        if (event.key === "Enter" || event.key === " ") {\n          event.preventDefault();\n          openLightbox();\n        }\n      });\n    });\n    var closeControl = lightbox.querySelector("[data-sheet-lightbox-close]");\n    if (closeControl) {\n      closeControl.addEventListener("click", closeLightbox);\n    }\n    var backdrop = lightbox.querySelector("[data-sheet-lightbox-backdrop]");\n    if (backdrop) {\n      backdrop.addEventListener("click", closeLightbox);\n    }\n    document.querySelectorAll("[data-zoom-level]").forEach(function (btn) {\n      btn.addEventListener("click", function () {\n        setLightboxZoom(Number(btn.getAttribute("data-zoom-level")) || 1);\n      });\n    });\n    lightbox.addEventListener("keydown", function (event) {\n      if (event.key !== "Tab" || !lightbox.classList.contains("is-open")) return;\n      var nodes = lightboxFocusables();\n      if (!nodes.length) return;\n      var first = nodes[0];\n      var last = nodes[nodes.length - 1];\n      if (event.shiftKey && document.activeElement === first) {\n        event.preventDefault();\n        last.focus();\n      } else if (!event.shiftKey && document.activeElement === last) {\n        event.preventDefault();\n        first.focus();\n      }\n    });\n  }\n\n  function navTo(selector) {\n    var link = document.querySelector(selector);\n    if (link && link.getAttribute("href")) {\n      window.location.href = link.getAttribute("href");\n    }\n  }\n\n  function focusInField() {\n    var tag = (document.activeElement && document.activeElement.tagName) || "";\n    return tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT";\n  }\n\n  document.addEventListener("keydown", function (event) {\n    if (event.key === "Escape") {\n      closeLightbox();\n      return;\n    }\n    if (focusInField() || !page || (lightbox && lightbox.classList.contains("is-open"))) return;\n    var view = page.getAttribute("data-view");\n    if (event.key === "ArrowLeft") {\n      if (view === "monthly") navTo("[data-month-prev]");\n      else navTo("[data-nav-prev]");\n    }\n    if (event.key === "ArrowRight") {\n      if (view === "monthly") navTo("[data-month-next]");\n      else navTo("[data-nav-next]");\n    }\n  });\n\n  var touchStartX = null;\n  var touchStartY = null;\n  document.addEventListener(\n    "touchstart",\n    function (event) {\n      if (focusInField() || !event.changedTouches || !event.changedTouches.length) {\n        touchStartX = null;\n        touchStartY = null;\n        return;\n      }\n      touchStartX = event.changedTouches[0].clientX;\n      touchStartY = event.changedTouches[0].clientY;\n    },\n    { passive: true }\n  );\n  document.addEventListener(\n    "touchend",\n    function (event) {\n      if (touchStartX === null || touchStartY === null || focusInField() || !page) return;\n      if (!event.changedTouches || !event.changedTouches.length) return;\n      var dx = event.changedTouches[0].clientX - touchStartX;\n      var dy = event.changedTouches[0].clientY - touchStartY;\n      touchStartX = null;\n      touchStartY = null;\n      if (Math.abs(dx) < 56 || Math.abs(dx) < Math.abs(dy) * 1.5) return;\n      var view = page.getAttribute("data-view");\n      if (dx > 0) {\n        if (view === "monthly") navTo("[data-month-prev]");\n        else navTo("[data-nav-prev]");\n      } else {\n        if (view === "monthly") navTo("[data-month-next]");\n        else navTo("[data-nav-next]");\n      }\n    },\n    { passive: true }\n  );\n\n  window.addEventListener("hashchange", applyLocation);\n  applyLocation();\n\n  var deferredInstall = null;\n  var installBtn = document.querySelector("[data-install-app]");\n  window.addEventListener("beforeinstallprompt", function (event) {\n    event.preventDefault();\n    deferredInstall = event;\n    if (installBtn) {\n      installBtn.classList.add("is-visible");\n    }\n  });\n  if (installBtn) {\n    installBtn.addEventListener("click", function () {\n      if (!deferredInstall) return;\n      var promptEvent = deferredInstall;\n      deferredInstall = null;\n      installBtn.classList.remove("is-visible");\n      promptEvent.prompt();\n    });\n  }\n  window.addEventListener("appinstalled", function () {\n    deferredInstall = null;\n    if (installBtn) {\n      installBtn.classList.remove("is-visible");\n    }\n  });\n\n  if ("serviceWorker" in navigator) {\n    window.addEventListener("load", function () {\n      navigator.serviceWorker.register("/sw.js").catch(function () {});\n    });\n  }\n})();\n'
+    )
 
 
 def skip_link_html() -> str:
@@ -2439,6 +1699,8 @@ def shell_head(
         json_block = (
             f'<script type="application/ld+json">{json_ld}</script>\n'
         )
+    pub_id = adsense_pub_id()
+    adsense_block = adsense_head_html(pub_id) if pub_id else ""
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -2462,7 +1724,7 @@ def shell_head(
 <meta name="twitter:title" content="{_esc(title)}">
 <meta name="twitter:description" content="{_esc(description)}">
 <meta name="twitter:image" content="{_esc(image)}">
-{json_block}<meta name="theme-color" content="{THEME_COLOR}">
+{json_block}{adsense_block}<meta name="theme-color" content="{THEME_COLOR}">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="NaalMani">
 <link rel="icon" href="/assets/icons/icon-192.png" type="image/png">
@@ -2539,7 +1801,7 @@ def root_html() -> str:
   </noscript>
   <p><a href="/2027-01-01/" data-i18n="root.open">Open</a></p>
 {feeds_cta_html(keys=("all", "holidays", "festivals", "muhurtham"))}</main>
-<script src="/assets/site.js"></script>
+{site_footer_html()}<script src="/assets/site.js"></script>
 </body>
 </html>
 """
@@ -2564,7 +1826,7 @@ def not_found_html() -> str:
   <p data-i18n="notfound.body">This address is not in the 2027 calendar.</p>
   <p><a href="/" data-i18n="notfound.home">Home</a></p>
 </main>
-<script src="/assets/site.js"></script>
+{site_footer_html()}<script src="/assets/site.js"></script>
 </body>
 </html>
 """
@@ -2584,15 +1846,21 @@ def offline_html() -> str:
     )}
 <body>
 {skip_link_html()}{header}
-{offline_body_html()}<script src="/assets/site.js"></script>
+{offline_body_html()}{site_footer_html()}<script src="/assets/site.js"></script>
 </body>
 </html>
 """
 
 
 def web_headers() -> str:
-    """Combine ICS feed and PWA Cloudflare ``_headers`` rules."""
-    return headers_file().rstrip("\n") + "\n" + pwa_headers()
+    """Combine ICS feed, PWA, and ads.txt Cloudflare ``_headers`` rules."""
+    return (
+        headers_file().rstrip("\n")
+        + "\n"
+        + pwa_headers().rstrip("\n")
+        + "\n"
+        + ads_txt_headers()
+    )
 
 
 def monthly_landing_html() -> str:
@@ -2636,6 +1904,7 @@ def monthly_landing_html() -> str:
 {skip_link_html()}{header}
 <main class="monthly-landing" id="main-content">
   <h1 data-i18n="monthly.landing_title">Monthly sheets · 2027</h1>
+  <p class="monthly-intro" data-i18n="monthly.intro">Browse the twelve 2027 monthly wall sheets. Pick a month to open the printable Sivakasi-style grid, download the WebP, or fetch the full-year PDF.</p>
   <p data-i18n="monthly.landing_redirect">Sending you to your month…</p>
 {pdf_download_cta_html()}  <noscript>
     <p data-i18n="monthly.landing_noscript">Without JavaScript, pick a month:</p>
@@ -2644,7 +1913,7 @@ def monthly_landing_html() -> str:
     {links}
   </ul>
 </main>
-<script src="/assets/site.js"></script>
+{site_footer_html()}<script src="/assets/site.js"></script>
 </body>
 </html>
 """
@@ -2681,7 +1950,34 @@ def directory_page_html(
 <body>
 {skip_link_html()}{header}
 {body}
-<script src="/assets/site.js"></script>
+{site_footer_html()}<script src="/assets/site.js"></script>
+</body>
+</html>
+"""
+
+
+def trust_page_html(
+    *,
+    title: str,
+    canonical_path: str,
+    description: str,
+    body: str,
+) -> str:
+    """Wrap a trust-page body in the shared site shell."""
+    header = site_header_html(active="", daily_href="/", monthly_href="/monthly/")
+    return f"""{shell_head(
+        title=title,
+        canonical=f"{SITE_ORIGIN}{canonical_path}",
+        description=description,
+        image_url=monthly_image_href("2027-01"),
+        image_width=MONTHLY_SHEET_SIZE[0],
+        image_height=MONTHLY_SHEET_SIZE[1],
+        image_alt="நாள்மணி மாதாந்திர தாள் — 2027-01",
+    )}
+<body>
+{skip_link_html()}{header}
+{body}
+{site_footer_html()}<script src="/assets/site.js"></script>
 </body>
 </html>
 """
@@ -2760,6 +2056,7 @@ def month_html(
     <button type="button" class="view-toggle-btn is-active" data-view-btn="monthly"
       data-i18n="view.monthly">Monthly</button>
   </div>
+  <p class="monthly-intro" data-i18n="monthly.month_intro">This monthly sheet shows the Sun–Sat grid for the selected month with festival marks and a footer digest. Use Previous / Next or the month picker to move around 2027.</p>
   <nav class="nav nav-monthly" data-i18n-aria="aria.month_nav" aria-label="Month navigation">
     <a class="nav-link nav-prev" data-month-prev data-i18n="nav.prev"
       data-i18n-aria="aria.prev_month" aria-label="Previous month" href="#">Prev</a>
@@ -2786,7 +2083,7 @@ def month_html(
     >
   </figure>
 </div>
-<script src="/assets/site.js"></script>
+{site_footer_html()}<script src="/assets/site.js"></script>
 </body>
 </html>
 """
@@ -2923,8 +2220,8 @@ def day_html(
       decoding="async"
     >
   </figure>
-</div>
-<script src="/assets/site.js"></script>
+{day_details_html(document)}</div>
+{site_footer_html()}<script src="/assets/site.js"></script>
 </body>
 </html>
 """
@@ -2937,6 +2234,11 @@ def search_body_html() -> str:
         f'<h1 data-i18n="search.title">Search · {YEAR}</h1>'
         f'<p class="search-blurb" data-i18n="search.blurb">'
         f"Find holidays, festivals, and Subha Muhurtham dates."
+        f"</p>"
+        f'<p class="search-intro" data-i18n="search.intro">'
+        f"Search across 2027 holidays, festivals, and Subha Muhurtham dates. "
+        f"Type a Tamil name, English keyword, or date fragment to jump straight "
+        f"to a day sheet."
         f"</p>"
         f'<label class="visually-hidden" for="site-search-input" '
         f'data-i18n="search.label">Search</label>'
@@ -2977,7 +2279,7 @@ def search_html() -> str:
 <body>
 {skip_link_html()}{header}
 {search_body_html()}
-<script src="/assets/site.js"></script>
+{site_footer_html()}<script src="/assets/site.js"></script>
 </body>
 </html>
 """
@@ -2991,6 +2293,9 @@ def sitemap_xml() -> str:
         (f"{SITE_ORIGIN}/holidays/", "weekly", "0.8"),
         (f"{SITE_ORIGIN}/muhurtham/", "weekly", "0.8"),
         (f"{SITE_ORIGIN}/search/", "weekly", "0.8"),
+        (f"{SITE_ORIGIN}/about/", "weekly", "0.8"),
+        (f"{SITE_ORIGIN}/privacy/", "weekly", "0.8"),
+        (f"{SITE_ORIGIN}/contact/", "weekly", "0.8"),
     ]
     for month_key in month_keys():
         entries.append((f"{SITE_ORIGIN}/monthly/{month_key}/", "monthly", "0.7"))
@@ -3199,6 +2504,60 @@ def build_web(
     (search_dir / "index.html").write_text(
         search_html(), encoding="utf-8", newline="\n"
     )
+
+    about_dir = destination / "about"
+    about_dir.mkdir(parents=True, exist_ok=True)
+    (about_dir / "index.html").write_text(
+        trust_page_html(
+            title="நாள்மணி — எங்களைப் பற்றி · About NaalMani",
+            canonical_path="/about/",
+            description=(
+                "நாள்மணி · சிவகாசி பாணி 2027 தமிழ் நாட்காட்டி பற்றி / "
+                "About the NaalMani Sivakasi-style Tamil calendar for 2027"
+            ),
+            body=about_body_html(),
+        ),
+        encoding="utf-8",
+        newline="\n",
+    )
+    privacy_dir = destination / "privacy"
+    privacy_dir.mkdir(parents=True, exist_ok=True)
+    (privacy_dir / "index.html").write_text(
+        trust_page_html(
+            title="நாள்மணி — தனியுரிமைக் கொள்கை · Privacy Policy",
+            canonical_path="/privacy/",
+            description=(
+                "நாள்மணி தனியுரிமைக் கொள்கை / "
+                "NaalMani Privacy Policy for advertising cookies and local storage"
+            ),
+            body=privacy_body_html(),
+        ),
+        encoding="utf-8",
+        newline="\n",
+    )
+    contact_dir = destination / "contact"
+    contact_dir.mkdir(parents=True, exist_ok=True)
+    (contact_dir / "index.html").write_text(
+        trust_page_html(
+            title="நாள்மணி — தொடர்பு · Contact",
+            canonical_path="/contact/",
+            description=(
+                "நாள்மணி தொடர்பு / "
+                "Contact NaalMani via GitHub Issues for corrections and inquiries"
+            ),
+            body=contact_body_html(),
+        ),
+        encoding="utf-8",
+        newline="\n",
+    )
+
+    ads_path = destination / "ads.txt"
+    pub_id = adsense_pub_id()
+    if pub_id:
+        ads_path.write_text(ads_txt_body(pub_id), encoding="utf-8", newline="\n")
+    elif ads_path.exists():
+        ads_path.unlink()
+
     (destination / "_headers").write_text(web_headers(), encoding="utf-8", newline="\n")
     (destination / "sitemap.xml").write_text(sitemap_xml(), encoding="utf-8", newline="\n")
     (destination / "robots.txt").write_text(robots_txt(), encoding="utf-8", newline="\n")

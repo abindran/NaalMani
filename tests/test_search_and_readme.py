@@ -155,9 +155,9 @@ def directory_and_search_ui_i18n(self):
 
     sw = (WEB / "sw.js").read_text(encoding="utf-8")
     self.assertEqual(sw, service_worker_js())
-    self.assertEqual(CACHE_NAME, "naalmani-v1-015")
+    self.assertEqual(CACHE_NAME, "naalmani-v1-016")
     self.assertIn(CACHE_NAME, sw)
-    self.assertNotEqual(CACHE_NAME, "naalmani-v1-014")
+    self.assertNotEqual(CACHE_NAME, "naalmani-v1-015")
     self.assertIn("/search/", PRECACHE_URLS)
     self.assertIn(SEARCH_INDEX_HREF, PRECACHE_URLS)
     self.assertIn(json.dumps("/search/"), sw)

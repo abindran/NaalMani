@@ -1,10 +1,13 @@
-var CACHE_NAME = "naalmani-v1-015";
+var CACHE_NAME = "naalmani-v1-016";
 var PRECACHE = [
   "/",
   "/monthly/",
   "/holidays/",
   "/muhurtham/",
   "/search/",
+  "/about/",
+  "/privacy/",
+  "/contact/",
   "/offline/",
   "/assets/site.css",
   "/assets/site.js",
