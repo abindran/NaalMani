@@ -14,8 +14,9 @@ service worker offline behavior, and `/offline/` from `013` land
 here; festival / holiday / muhurtham search and `/search/` from
 `014` land here; mobile UX polish (compact header, sheet lightbox,
 feeds drawer, skip link, favicon, search polish) from `015` lands
-here. Follow [design source](../README.md) and
-[DESIGN.md](../DESIGN.md).
+here; AdSense readiness (trust pages, site footer, day-details,
+editorial intros, optional ads.txt) from `016` lands here. Follow
+[design source](../README.md) and [DESIGN.md](../DESIGN.md).
 
 ## Tokens used
 
@@ -68,13 +69,22 @@ Below the header: view toggle (day/month pages, desktop), local nav
 on monthly pages), then the framed sheet image with a tap-to-zoom
 lightbox (1× / 1.75× / 2.5× and overflow pan). Max content width
 uses `--space-webMax`. Frame padding is even on desktop and
-slightly tighter on mobile with no horizontal overflow. The
+slightly tighter on mobile with no horizontal overflow. On daily
+pages, a visible `<section class="day-details">` follows the sheet
+with English-default labels, authentic Tamil values from day JSON,
+a short lede, and present panchangam / observance fields — additive
+indexable text, not a rebuilt sheet cell layout. The `/monthly/`
+landing, month pages, `/holidays/`, `/muhurtham/`, and `/search/`
+carry brief editorial intro paragraphs. Trust pages `/about/`,
+`/privacy/`, and `/contact/` sit in the same shell. Every HTML shell
+ends with a compact `<footer class="site-footer">` linking About,
+Privacy Policy, Contact, Uyil, and GitHub (≥40px tap targets). The
 `/monthly/` landing fallback and `/holidays/` / `/muhurtham/`
 directory pages expose the same PDF download CTA
 (`href="/downloads/naalmani-2027-monthly.pdf"`,
-`download="naalmani-2027-monthly.pdf"`) as a banner or footer
-link so visitors can fetch the twelve-page A4 landscape bundle
-without opening each month. Directory search and filters precede a
+`download="naalmani-2027-monthly.pdf"`) as a banner CTA so visitors
+can fetch the twelve-page A4 landscape bundle without opening each
+month. Directory search and filters precede a
 `<details class="feeds-drawer">` Subscribe summary that starts
 collapsed on compact/mobile; `/holidays/` exposes All plus
 government-holidays and festivals `.ics` feeds; `/muhurtham/`
@@ -84,7 +94,8 @@ lists all four under `/feeds/` for noscript and crawlers
 
 In Daily view, local nav is previous / date picker / next for civil
 days. The image is `/images/YYYY-MM-DD.webp`. Day bands live inside
-that image, not as a second HTML layout.
+that image; day-details HTML complements it for accessibility and
+crawlers without replacing the sheet.
 
 In Monthly view, local nav is previous month / month picker / next
 month for `2027-01`…`2027-12`. The image is `/monthly/2027-MM.webp`.
@@ -116,19 +127,23 @@ pages use `/monthly/YYYY-MM.webp` at the locked monthly size. Root
 `/` uses `/images/2027-01-01.webp`. `/monthly/`, `/holidays/`,
 `/muhurtham/`, and `/search/` use `/monthly/2027-01.webp`. Root `/`
 also includes JSON-LD `WebSite`. The build writes deterministic
-`sitemap.xml` (every canonical HTML URL, including `/search/`) and
+`sitemap.xml` (every canonical HTML URL, including `/search/`,
+`/about/`, `/privacy/`, and `/contact/` at weekly priority 0.8) and
 `robots.txt` (`Allow: /` plus the sitemap URL) at the site root,
-plus `manifest.webmanifest`, `sw.js` (`naalmani-v1-015`), PWA icons
+plus `manifest.webmanifest`, `sw.js` (`naalmani-v1-016`), PWA icons
 under `/assets/icons/`, `/offline/`, and
-`/assets/search-index-2027.json`.
+`/assets/search-index-2027.json`. Optional `web/ads.txt` is written
+only when `NAALMANI_ADSENSE_PUB_ID` matches `^pub-[0-9]+$`;
+`_headers` serves `/ads.txt` as `text/plain; charset=utf-8`.
 
 The header may show an **Install App** control only after
 `beforeinstallprompt`. The service worker precaches a light shell
 (`/`, `/monthly/`, `/holidays/`, `/muhurtham/`, `/search/`,
-`/offline/`, CSS, JS, search index, manifest, icon-192), uses
-network-first HTML with `/offline/` fallback, and cache-first /
-SWR for visited static assets including `.json`. It does not
-precache all daily WebPs or the monthly PDF on install.
+`/about/`, `/privacy/`, `/contact/`, `/offline/`, CSS, JS, search
+index, manifest, icon-192), uses network-first HTML with `/offline/`
+fallback, and cache-first / SWR for visited static assets including
+`.json`. It does not precache all daily WebPs or the monthly PDF on
+install.
 
 ## States
 
@@ -150,8 +165,8 @@ precache all daily WebPs or the monthly PDF on install.
 - Feeds drawer starts collapsed at compact widths; may open on
   desktop.
 - Print media hides chrome (including the language toggle, install
-  control, skip link, and lightbox) and prints only the sheet
-  (portrait daily, landscape monthly).
+  control, skip link, lightbox, site footer, and day-details) and
+  prints only the sheet (portrait daily, landscape monthly).
 - A missing day or monthly image path is a build failure; the site
   does not invent a substitute.
 

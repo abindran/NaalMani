@@ -175,6 +175,13 @@
     "webLightboxPad": "12px",
     "webSkipPadY": "10px",
     "webSkipPadX": "14px",
+    "webFooterGap": "8px",
+    "webFooterPadY": "16px",
+    "webFooterPadX": "12px",
+    "webFooterLinkMin": "40px",
+    "webDetailsGap": "12px",
+    "webDetailsPadY": "16px",
+    "webDetailsPadX": "14px",
 
     "iconClearance": "16px",
     "iconBannerMin": "520px",

@@ -187,8 +187,8 @@ def search_index_no_dash_placeholders_and_cache_bump(self):
     for document in documents:
         details = muhurtham_description(document)
         self.assertNotRegex(details, r"-{3,}")
-    self.assertEqual(CACHE_NAME, "naalmani-v1-015")
-    self.assertIn("naalmani-v1-015", site_js() + CACHE_NAME)
+    self.assertEqual(CACHE_NAME, "naalmani-v1-016")
+    self.assertIn("naalmani-v1-016", site_js() + CACHE_NAME)
     self.assertIn("search.results", site_js())
     self.assertIn("formatSearchDate", site_js())
 
@@ -278,7 +278,7 @@ def html_rebuild_preserves_binaries(self):
             before["pdf"],
         )
         sw = (web_out / "sw.js").read_text(encoding="utf-8")
-        self.assertIn("naalmani-v1-015", sw)
+        self.assertIn("naalmani-v1-016", sw)
         index = (web_out / "assets" / "search-index-2027.json").read_text(encoding="utf-8")
         self.assertNotRegex(index, r"-{3,}")
 

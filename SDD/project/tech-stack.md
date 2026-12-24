@@ -39,6 +39,9 @@
 - `NAALMANI_CHROME` selects the browser.
 - `NAALMANI_FONT_DIR` selects the font directory.
 - `NAALMANI_TOKENS` selects the token file.
+- `NAALMANI_ADSENSE_PUB_ID` (optional, `pub-` + digits) writes
+  `web/ads.txt` and optional AdSense head tags during `build_web`.
+- `NAALMANI_CONTACT_EMAIL` (optional) renders a mailto on `/contact/`.
 - Colors, type sizes, spacing, and radii come from
   `SDD/design/tokens/sheet.json`.
   The narrative spec is `SDD/design/DESIGN.md`.
@@ -62,8 +65,9 @@
   `web/manifest.webmanifest`, `web/sw.js`, `web/offline/`, PWA
   icons under `web/assets/icons/`, and `web/_headers` so
   `/feeds/*.ics` is `text/calendar; charset=utf-8`, `/sw.js` is
-  `Cache-Control: no-cache`, and `/manifest.webmanifest` is
-  `application/manifest+json; charset=utf-8`.
+  `Cache-Control: no-cache`, `/manifest.webmanifest` is
+  `application/manifest+json; charset=utf-8`, and `/ads.txt` is
+  `text/plain; charset=utf-8` when generated.
 - Browser fonts load from Google Fonts with system fallbacks for
   the navigation chrome.
 - `wrangler.jsonc` deploys `web/` with Cloudflare Workers Static

@@ -109,7 +109,78 @@
       "offline.link_monthly": "Monthly",
       "offline.link_holidays": "Holidays",
       "offline.link_muhurtham": "Muhurtham",
-      "offline.link_search": "Search"
+      "offline.link_search": "Search",
+      "footer.aria": "Site footer",
+      "footer.about": "About",
+      "footer.privacy": "Privacy Policy",
+      "footer.contact": "Contact",
+      "footer.uyil": "Uyil",
+      "footer.github": "GitHub",
+      "about.title": "About NaalMani",
+      "about.p1": "NaalMani is an open Sivakasi-style Tamil daily tear-off calendar for 2027. It publishes print-quality daily and monthly sheets so families can read panchangam, festivals, and auspicious timings the way a traditional Tamil wall calendar presents them.",
+      "about.p2": "A Sivakasi-style Tamil daily tear-off calendar is a ruled day sheet with oversized Gregorian numerals, Tamil year and solar month, thithi and nakshatram notes, Nalla Neram and Raahu Kaalam boxes, and festival marks — meant to be read at a glance and torn off day by day.",
+      "about.p3": "For 2027, NaalMani ships one daily WebP sheet for every civil day, twelve monthly wall sheets, a printable twelve-month PDF, and deterministic .ics calendar feeds for government holidays, festivals, Subha Muhurtham, and all events.",
+      "about.p4": "Each day is stored as verified JSON under data/2027/ with fields such as Tamil date, summary prose, strip timings, Nalla Neram, Gowri Nalla Neram, Raahu Kaalam, Yemagandam, Kuligai, icons for holidays and festivals, and optional banner notes. Sheets and feeds are generated from that dataset. Verification means the committed day files match the repository tests and chart-audit checks for 2027 — field presence, icon catalog labels, and deterministic rebuilds — not a live scrape on each page view.",
+      "about.p5": "NaalMani is open source under the AGPL-3.0-only license. The project lives on GitHub and is published for the Uyil community.",
+      "about.link_uyil": "Uyil",
+      "about.link_github": "GitHub repository",
+      "privacy.title": "Privacy Policy",
+      "privacy.effective": "Effective / updated: December 2026",
+      "privacy.p1": "This Privacy Policy explains how NaalMani (https://naalmani.uyil.org) handles information when you visit the site.",
+      "privacy.ads_heading": "Advertising cookies",
+      "privacy.p2": "Third-party vendors, including Google, use cookies to serve ads based on a user's prior visits to this website or other websites.",
+      "privacy.p3": "Google's use of advertising cookies enables it and its partners to serve ads based on visits to this site and/or other sites on the Internet.",
+      "privacy.p4": "You can opt out of personalized advertising through Google Ads Settings and industry opt-out tools. Learn how Google uses information from sites or apps that use its services.",
+      "privacy.link_ads_settings": "Google Ads Settings",
+      "privacy.link_ads_settings_alt": "Google Ads Settings (alternate)",
+      "privacy.link_aboutads": "AboutAds.info opt-out",
+      "privacy.link_partner_sites": "How Google uses information from sites or apps that use our services",
+      "privacy.local_heading": "Local browser storage",
+      "privacy.p5": "NaalMani does not create user accounts, does not offer sign-ups, and does not collect personal data directly. The site may store your language choice in localStorage under the key naalmani.lang when you use the EN | தமிழ் toggle. If you install the Progressive Web App, a service worker may cache pages and static assets on your device for offline use.",
+      "privacy.p6": "Questions about this policy can be sent through the Contact page.",
+      "privacy.link_contact": "Contact",
+      "contact.title": "Contact",
+      "contact.p1": "Use GitHub Issues for data corrections, calendar bugs, feature requests, and sponsorship or advertising inquiries about NaalMani.",
+      "contact.link_issues": "GitHub Issues",
+      "contact.link_repo": "GitHub repository",
+      "contact.link_uyil": "Uyil",
+      "contact.email_blurb": "You can also reach the maintainer by email.",
+      "contact.p2": "Prefer GitHub Issues so corrections stay public and searchable. A public email appears here only when the site owner has configured one.",
+      "day.details_title": "Day details",
+      "day.lede_prefix": "NaalMani day sheet for",
+      "day.lede_tamil": "Tamil",
+      "day.lede_observances": "Observances include",
+      "day.summary_heading": "Panchangam notes",
+      "day.quote_heading": "Quote",
+      "day.label.gregorian": "Gregorian date",
+      "day.label.weekday": "Weekday",
+      "day.label.month_ta": "Gregorian month (Tamil)",
+      "day.label.tamil_year": "Tamil year",
+      "day.label.tamil_date": "Tamil date",
+      "day.label.hijri": "Hijri date",
+      "day.label.sunrise": "Sunrise",
+      "day.label.lagna": "Lagna",
+      "day.label.thithi": "Thithi",
+      "day.label.nakshatram": "Nakshatram",
+      "day.label.yogam": "Yogam",
+      "day.label.karanam": "Karanam",
+      "day.label.nalla_neram": "Nalla Neram",
+      "day.label.gowri_nalla_neram": "Gowri Nalla Neram",
+      "day.label.raahu_kaalam": "Raahu Kaalam",
+      "day.label.yemagandam": "Yemagandam",
+      "day.label.kuligai": "Kuligai",
+      "day.label.soolam": "Soolam",
+      "day.label.parigaram": "Parigaram",
+      "day.label.chandirashtamam": "Chandirashtamam",
+      "day.label.note": "Note",
+      "day.label.festivals": "Festivals & observances",
+      "day.label.banner_notes": "Muhurtham / banner notes",
+      "monthly.intro": "Browse the twelve 2027 monthly wall sheets. Pick a month to open the printable Sivakasi-style grid, download the WebP, or fetch the full-year PDF.",
+      "monthly.month_intro": "This monthly sheet shows the Sun–Sat grid for the selected month with festival marks and a footer digest. Use Previous / Next or the month picker to move around 2027.",
+      "dir.holidays_intro": "Scan 2027 government holidays and festivals derived from verified day JSON. Search or filter by category, then open a day sheet or subscribe to calendar feeds.",
+      "dir.muhurtham_intro": "Find Subha Muhurtham and key viratham dates for 2027. Search by month or date, filter by observance type, and subscribe to the muhurtham feed when you want reminders.",
+      "search.intro": "Search across 2027 holidays, festivals, and Subha Muhurtham dates. Type a Tamil name, English keyword, or date fragment to jump straight to a day sheet.",
+      "contact.email_aria": "Email the maintainer"
     },
     ta: {
       "nav.aria": "முதன்மை வழிசெலுத்தல்",
@@ -220,7 +291,78 @@
       "offline.link_monthly": "மாதாந்திரம்",
       "offline.link_holidays": "விடுமுறைகள்",
       "offline.link_muhurtham": "முகூர்த்தம்",
-      "offline.link_search": "தேடல்"
+      "offline.link_search": "தேடல்",
+      "footer.aria": "தள அடிக்குறிப்பு",
+      "footer.about": "எங்களைப் பற்றி",
+      "footer.privacy": "தனியுரிமைக் கொள்கை",
+      "footer.contact": "தொடர்பு",
+      "footer.uyil": "உயில்",
+      "footer.github": "GitHub",
+      "about.title": "நாள்மணி பற்றி",
+      "about.p1": "நாள்மணி என்பது 2027-க்கான திறந்த சிவகாசி பாணி தமிழ் தினசரி கிழித்துப் பயன்படுத்தும் நாட்காட்டி. குடும்பங்கள் பாரம்பரிய தமிழ் சுவர் நாட்காட்டியைப் போல பஞ்சாங்கம், பண்டிகைகள், சுபநேரங்களை அச்சிடும் தரமான தினசரி மற்றும் மாதாந்திர தாள்களில் படிக்க இதை வெளியிடுகிறோம்.",
+      "about.p2": "சிவகாசி பாணி தமிழ் தினசரி கிழித்துப் பயன்படுத்தும் நாட்காட்டி என்பது பெரிய கிரெகொரியன் எண்கள், தமிழ் ஆண்டு மற்றும் சூரிய மாதம், திதி மற்றும் நட்சத்திர குறிப்புகள், நல்ல நேரம் மற்றும் ராகுகாலம் பெட்டிகள், பண்டிகை அடையாளங்கள் கொண்ட வரிசைப்பட்ட நாள் தாள் — ஒரே பார்வையில் படித்து நாள்தோறும் கிழிக்க வடிவமைக்கப்பட்டது.",
+      "about.p3": "2027-க்கு நாள்மணி ஒவ்வொரு நாளுக்கும் ஒரு தினசரி WebP தாள், பன்னிரண்டு மாதாந்திர சுவர் தாள்கள், அச்சிடக்கூடிய பன்னிரண்டு மாத PDF, மற்றும் அரசு விடுமுறை, பண்டிகைகள், சுபமுகூர்த்தம், அனைத்து நிகழ்வுகளுக்கான .ics ஊட்டங்களை வழங்குகிறது.",
+      "about.p4": "ஒவ்வொரு நாளும் data/2027/ கீழ் சரிபார்க்கப்பட்ட JSON ஆக சேமிக்கப்படுகிறது — தமிழ் தேதி, சுருக்க உரை, நேர பட்டி, நல்ல நேரம், கௌரி நல்ல நேரம், ராகுகாலம், எமகண்டம், குளிகை, விடுமுறை/பண்டிகை ஐகான்கள், விருப்ப பதாகை குறிப்புகள். தாள்களும் ஊட்டங்களும் அந்த தரவிலிருந்து உருவாக்கப்படுகின்றன. சரிபார்ப்பு என்பது 2027-க்கான களஞ்சிய சோதனைகள் மற்றும் விளக்கப்பட தணிக்கைகளுடன் பொருந்தும் committed நாள் கோப்புகள் — புல இருப்பும், ஐகான் பட்டியல் பெயர்களும், deterministic மறுஉருவாக்கங்களும் — ஒவ்வொரு பக்கப் பார்வையிலும் நேரடி scrape அல்ல.",
+      "about.p5": "நாள்மணி AGPL-3.0-only உரிமத்தின் கீழ் திறந்த மூலமாகும். திட்டம் GitHub-இல் உள்ளது மற்றும் உயில் சமூகத்திற்காக வெளியிடப்படுகிறது.",
+      "about.link_uyil": "உயில்",
+      "about.link_github": "GitHub களஞ்சியம்",
+      "privacy.title": "தனியுரிமைக் கொள்கை",
+      "privacy.effective": "நடைமுறை / புதுப்பிப்பு: டிசம்பர் 2026",
+      "privacy.p1": "இந்த தனியுரிமைக் கொள்கை https://naalmani.uyil.org தளத்தைப் பார்வையிடும்போது நாள்மணி தகவலை எவ்வாறு கையாளுகிறது என்பதை விளக்குகிறது.",
+      "privacy.ads_heading": "விளம்பர குக்கீகள்",
+      "privacy.p2": "Google உள்ளிட்ட மூன்றாம் தரப்பு விற்பனையாளர்கள், இந்த இணையதளத்திற்கோ அல்லது பிற இணையதளங்களுக்கோ பயனர் முன்பு சென்றதை அடிப்படையாகக் கொண்டு விளம்பரங்களை வழங்க குக்கீகளைப் பயன்படுத்துகின்றனர்.",
+      "privacy.p3": "Google விளம்பர குக்கீகளைப் பயன்படுத்துவதால், இந்த தளத்திற்கும்/அல்லது இணையத்திலுள்ள பிற தளங்களுக்கும் சென்றதை அடிப்படையாகக் கொண்டு அதற்கும் அதன் பங்குதாரர்களுக்கும் விளம்பரங்களை வழங்க முடிகிறது.",
+      "privacy.p4": "Google Ads அமைப்புகள் மற்றும் தொழில் தேர்வுநீக்கக் கருவிகள் வழியாக தனிப்பயன் விளம்பரத்திலிருந்து விலகலாம். Google தன் சேவைகளைப் பயன்படுத்தும் தளங்கள் அல்லது செயலிகளிலிருந்து தகவலை எவ்வாறு பயன்படுத்துகிறது என்பதையும் அறியலாம்.",
+      "privacy.link_ads_settings": "Google Ads அமைப்புகள்",
+      "privacy.link_ads_settings_alt": "Google Ads அமைப்புகள் (மாற்று)",
+      "privacy.link_aboutads": "AboutAds.info தேர்வுநீக்கம்",
+      "privacy.link_partner_sites": "Google தன் சேவைகளைப் பயன்படுத்தும் தளங்கள் அல்லது செயலிகளிலிருந்து தகவலை எவ்வாறு பயன்படுத்துகிறது",
+      "privacy.local_heading": "உள்ளூர் உலாவி சேமிப்பு",
+      "privacy.p5": "நாள்மணி பயனர் கணக்குகளை உருவாக்குவதில்லை, பதிவுகளை வழங்குவதில்லை, நேரடியாக தனிப்பட்ட தரவை சேகரிப்பதில்லை. EN | தமிழ் மாற்றியைப் பயன்படுத்தும்போது naalmani.lang என்ற திறப்பில் localStorage-இல் மொழி விருப்பத்தை சேமிக்கலாம். Progressive Web App-ஐ நிறுவினால், ஆஃப்லைன் பயன்பாட்டிற்கு சேவை பணியாளர் உங்கள் சாதனத்தில் பக்கங்களையும் நிலையான சொத்துகளையும் தற்காலிகமாக சேமிக்கலாம்.",
+      "privacy.p6": "இந்தக் கொள்கை குறித்த கேள்விகளை தொடர்பு பக்கம் வழியாக அனுப்பலாம்.",
+      "privacy.link_contact": "தொடர்பு",
+      "contact.title": "தொடர்பு",
+      "contact.p1": "தரவு திருத்தங்கள், நாட்காட்டி பிழைகள், அம்சக் கோரிக்கைகள், மற்றும் நாள்மணி பற்றிய ஆதரவு அல்லது விளம்பர விசாரணைகளுக்கு GitHub Issues-ஐப் பயன்படுத்தவும்.",
+      "contact.link_issues": "GitHub Issues",
+      "contact.link_repo": "GitHub களஞ்சியம்",
+      "contact.link_uyil": "உயில்",
+      "contact.email_blurb": "பராமரிப்பாளரை மின்னஞ்சல் வழியாகவும் தொடர்பு கொள்ளலாம்.",
+      "contact.p2": "திருத்தங்கள் பொதுவாகவும் தேடக்கூடியதாகவும் இருக்க GitHub Issues-ஐ விரும்புங்கள். தள உரிமையாளர் அமைத்திருந்தால் மட்டுமே பொது மின்னஞ்சல் இங்கே தோன்றும்.",
+      "day.details_title": "நாள் விவரங்கள்",
+      "day.lede_prefix": "நாள்மணி நாள் தாள்",
+      "day.lede_tamil": "தமிழ்",
+      "day.lede_observances": "விரதங்கள் / பண்டிகைகள்",
+      "day.summary_heading": "பஞ்சாங்கக் குறிப்புகள்",
+      "day.quote_heading": "மேற்கோள்",
+      "day.label.gregorian": "கிரெகொரியன் தேதி",
+      "day.label.weekday": "கிழமை",
+      "day.label.month_ta": "கிரெகொரியன் மாதம் (தமிழ்)",
+      "day.label.tamil_year": "தமிழ் ஆண்டு",
+      "day.label.tamil_date": "தமிழ் தேதி",
+      "day.label.hijri": "ஹிஜ்ரி தேதி",
+      "day.label.sunrise": "சூரிய உதயம்",
+      "day.label.lagna": "லக்னம்",
+      "day.label.thithi": "திதி",
+      "day.label.nakshatram": "நட்சத்திரம்",
+      "day.label.yogam": "யோகம்",
+      "day.label.karanam": "கரணம்",
+      "day.label.nalla_neram": "நல்ல நேரம்",
+      "day.label.gowri_nalla_neram": "கௌரி நல்ல நேரம்",
+      "day.label.raahu_kaalam": "ராகுகாலம்",
+      "day.label.yemagandam": "எமகண்டம்",
+      "day.label.kuligai": "குளிகை",
+      "day.label.soolam": "சூலம்",
+      "day.label.parigaram": "பரிகாரம்",
+      "day.label.chandirashtamam": "சந்திராஷ்டமம்",
+      "day.label.note": "குறிப்பு",
+      "day.label.festivals": "பண்டிகைகள் & விரதங்கள்",
+      "day.label.banner_notes": "முகூர்த்தம் / பதாகை குறிப்புகள்",
+      "monthly.intro": "2027-இன் பன்னிரண்டு மாதாந்திர சுவர் தாள்களை உலாவுங்கள். அச்சிடும் சிவகாசி பாணி கட்டத்தைத் திறக்க ஒரு மாதத்தைத் தேர்ந்தெடுக்கவும், WebP பதிவிறக்கவும், அல்லது முழு ஆண்டு PDF-ஐப் பெறவும்.",
+      "monthly.month_intro": "இந்த மாதாந்திர தாள் தேர்ந்தெடுத்த மாதத்தின் ஞாயிறு–சனி கட்டத்தையும் பண்டிகை அடையாளங்களையும் அடிக்குறிப்பு தொகுப்பையும் காட்டுகிறது. 2027-இல் நகர Previous / Next அல்லது மாத தேர்வியைப் பயன்படுத்தவும்.",
+      "dir.holidays_intro": "சரிபார்க்கப்பட்ட நாள் JSON-இலிருந்து பெறப்பட்ட 2027 அரசு விடுமுறைகளையும் பண்டிகைகளையும் பாருங்கள். தேடவும், வகையால் வடிகட்டவும், பிறகு நாள் தாளைத் திறக்கவும் அல்லது நாட்காட்டி ஊட்டங்களுக்குச் சந்தா செய்யவும்.",
+      "dir.muhurtham_intro": "2027-க்கான சுபமுகூர்த்தம் மற்றும் முக்கிய விரத நாட்களைக் கண்டறியுங்கள். மாதம் அல்லது தேதியால் தேடவும், விரத வகையால் வடிகட்டவும், நினைவூட்டல்களுக்கு முகூர்த்தம் ஊட்டத்திற்குச் சந்தா செய்யவும்.",
+      "search.intro": "2027 விடுமுறைகள், பண்டிகைகள், சுபமுகூர்த்த தேதிகள் முழுவதும் தேடுங்கள். தமிழ் பெயர், ஆங்கிலச் சொல், அல்லது தேதி துண்டை உள்ளிட்டு நேரடியாக நாள் தாளுக்குச் செல்லுங்கள்.",
+      "contact.email_aria": "பராமரிப்பாளருக்கு மின்னஞ்சல் அனுப்பு"
     }
   };
 
@@ -397,7 +539,7 @@
 
   function applyLocation() {
     var hash = window.location.hash || "";
-    var match = hash.match(/^#monthly\/(2027-(?:0[1-9]|1[0-2]))$/);
+    var match = hash.match(/^#monthly\\/(2027-(?:0[1-9]|1[0-2]))$/);
     if (match) {
       setView("monthly", match[1]);
       return;
@@ -453,7 +595,7 @@
   document.querySelectorAll("[data-month-prev], [data-month-next]").forEach(function (link) {
     link.addEventListener("click", function (event) {
       var href = link.getAttribute("href") || "";
-      var match = href.match(/^#monthly\/(2027-(?:0[1-9]|1[0-2]))$/);
+      var match = href.match(/^#monthly\\/(2027-(?:0[1-9]|1[0-2]))$/);
       if (!match) return;
       event.preventDefault();
       history.replaceState(null, "", href);
@@ -598,10 +740,10 @@
 
   function formatSearchDate(entry, lang, dict) {
     var iso = entry.iso || "";
-    if (lang === "ta" && /^\d{4}-\d{2}-\d{2}$/.test(iso)) {
+    if (lang === "ta" && /^\\d{4}-\\d{2}-\\d{2}$/.test(iso)) {
       var parts = iso.split("-");
       var monthKey = "month." + parts[1];
-      var monthLabel = (dict[monthKey] || "").replace(/\s*2027\s*$/, "").trim();
+      var monthLabel = (dict[monthKey] || "").replace(/\\s*2027\\s*$/, "").trim();
       if (monthLabel) {
         return String(Number(parts[2])) + " " + monthLabel + " " + parts[0];
       }
@@ -634,8 +776,8 @@
       var card = document.createElement("a");
       card.className = "search-result";
       var href = entry.href || "";
-      if (!/^\/\d{4}-\d{2}-\d{2}\/$/.test(href)) {
-        href = entry.iso && /^\d{4}-\d{2}-\d{2}$/.test(entry.iso)
+      if (!/^\\/\\d{4}-\\d{2}-\\d{2}\\/$/.test(href)) {
+        href = entry.iso && /^\\d{4}-\\d{2}-\\d{2}$/.test(entry.iso)
           ? ("/" + entry.iso + "/")
           : "/";
       }

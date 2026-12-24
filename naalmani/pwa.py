@@ -14,7 +14,7 @@ VERMILION = "#C4352A"
 MARIGOLD = "#F6C85A"
 PAPER = "#FBF4E6"
 SURFACE = "#FFFDF8"
-CACHE_NAME = "naalmani-v1-015"
+CACHE_NAME = "naalmani-v1-016"
 
 PRECACHE_URLS = (
     "/",
@@ -22,6 +22,9 @@ PRECACHE_URLS = (
     "/holidays/",
     "/muhurtham/",
     "/search/",
+    "/about/",
+    "/privacy/",
+    "/contact/",
     "/offline/",
     "/assets/site.css",
     "/assets/site.js",

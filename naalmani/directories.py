@@ -291,6 +291,11 @@ def holidays_body_html(
     return (
         f'<div class="dir-page" id="main-content" data-dir="holidays">'
         f'<h1 data-i18n="dir.holidays_title">Holidays &amp; Festivals · {YEAR}</h1>'
+        f'<p class="dir-intro" data-i18n="dir.holidays_intro">'
+        f"Scan 2027 government holidays and festivals derived from verified day "
+        f"JSON. Search or filter by category, then open a day sheet or subscribe "
+        f"to calendar feeds."
+        f"</p>"
         f"{pdf_cta}"
         f"{search}"
         f'<div class="dir-filters" role="tablist" data-i18n-aria="dir.filter_aria" '
@@ -323,6 +328,11 @@ def muhurtham_body_html(
         f'<div class="dir-page" id="main-content" data-dir="muhurtham">'
         f'<h1 data-i18n="dir.muhurtham_title">'
         f"Subha Muhurtham &amp; Observances · {YEAR}</h1>"
+        f'<p class="dir-intro" data-i18n="dir.muhurtham_intro">'
+        f"Find Subha Muhurtham and key viratham dates for 2027. Search by month "
+        f"or date, filter by observance type, and subscribe to the muhurtham feed "
+        f"when you want reminders."
+        f"</p>"
         f"{pdf_cta}"
         f"{search}"
         f'<div class="dir-filters" role="tablist" data-i18n-aria="dir.filter_aria" '
